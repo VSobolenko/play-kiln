@@ -470,6 +470,7 @@ tests a **program** rather than a predicate. Deleting either would lose the only
 | `node scripts/harness-inventory.mjs` | the factory's own surface, for a session that is about to change it | exit 0 |
 | `node scripts/approve-release.mjs --check --slot <slug>` | whether this revision is approved for release | `NOT APPROVED`, exit 2 — correct: no approval is recorded for the current revision |
 | `node scripts/console-walkthrough.mjs --check` | the walkthrough still matches the shared console model | **retired by the console port**: the file, its model and `docs/play-console-walkthrough.md` are gone; see §9 |
+| `node scripts/check-annex-traceability.mjs [--change <name>]` | every requirement citation in a change's `annex/C-coverage-matrix.md` resolved against the specs' real `### Requirement:` titles — the check that proves an annex is traceable rather than merely long | exit 0 on `app-barstock`, 2026-10-23 — 235 citations, 0 unresolved. Added after a lenient version of the same check reported "0 unresolved" while four citations named requirement titles the specs had folded away; `--list-skipped` prints rows it does not judge |
 
 ## 6. Commands that need a device, a build, a key or Play access
 
