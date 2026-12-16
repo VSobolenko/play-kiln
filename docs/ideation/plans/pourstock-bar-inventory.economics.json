@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "archetype": "purchase_led_single_unlock",
+  "payingUser": "An owner, bar manager or head bartender at an independent bar, pub or restaurant bar who counts stock after closing.",
+  "paidUnit": "A permanent one-time unlock for unlimited bars, bottle items, stock counts, partial-bottle level entry, recipe pour-cost and variance reports, CSV import/export, and local backup.",
+  "priceUsd": 19.99,
+  "momentOfPayment": "After setting up one bar and completing a first stock count for free, when saving a second count to compare variance, adding unlimited bottles or recipes, or exporting the variance and restock order sheet.",
+  "distinctnessSentence": "PourStock is an offline one-phone bar stock-count workbook that counts open bottles by discrete fill level, computes recipe pour-cost and count-to-count usage variance, and shares a variance sheet plus restock order through Android share without an account, sync server, barcode hardware or monthly fee.",
+  "evidenceRef": "docs/ideation/2026-12-16-pourstock-bar-inventory.md#market-evidence",
+  "day1RevenuePath": "The listing targets the measured bar-inventory shelf where Backbar is 3.3 stars at 10K+ and Bar Patrol is 2.2 stars at 5K+ with a sampled review naming a $60/month fee; the manager completes one count for free and buys the $19.99 permanent unlock when saving a second count or exporting the variance and restock order.",
+  "killCriteria": {
+    "windowDays": 60,
+    "minInstalls": 300,
+    "minRevenueUsd": 200
+  },
+  "assumptionsUnverified": [
+    "That an independent bar owner or manager will pay 19.99 US dollars one-time for an offline phone stock-count workbook instead of using a free spreadsheet or a distributor-provided platform.",
+    "That 12 net sales per month are reachable at 300+ installs in sixty days with no paid acquisition channel; the shelf exposes ratings and install badges, not conversion data.",
+    "That discrete fill-level counting of partial bottles matches real bar practice across spirits, wine and draft without a connected scale or barcode scanner.",
+    "That the PourStock title and mark do not collide with an existing Play title or class-9 trademark; no title or trademark register search was run."
+  ]
+}

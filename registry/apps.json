@@ -123,6 +123,18 @@
       "status": "scaffolded",
       "createdAt": "2026-10-21T18:24:57.369Z",
       "updatedAt": "2026-10-21T18:24:57.369Z"
+    },
+    {
+      "id": "eave-home-maintenance",
+      "dir": "apps/2026-12-16-eave-home-maintenance",
+      "name": "Eave: Home Maintenance",
+      "applicationId": "com.gexetr.eavehomemaintenance",
+      "idea": "Offline home equipment service-record ledger: custom assets, nameplate photos, service history, local due-date reminders, PDF/CSV handoff and backup — one-time unlock, no account.",
+      "archetype": "purchase_led_single_unlock",
+      "promises": 5,
+      "status": "scaffolded",
+      "createdAt": "2026-12-16T13:26:28.107Z",
+      "updatedAt": "2026-12-16T13:26:28.107Z"
     }
   ]
 }

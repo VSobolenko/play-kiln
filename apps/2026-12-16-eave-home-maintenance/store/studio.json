@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "_comment": "Eave: Home Maintenance visual identity — cold slate-blue dusk, limewash paper, verdigris/copper accent, ember reserved for overdue and due work. Declared before UI styling; Color.kt carries every role hex verbatim.",
+  "_mark": "mark-eave is a gabled eave roof in verdigris over a limewash paper home/ledger plate carrying a dark slate service tick — its own mark, not an alias of any existing registry entry.",
+  "_palette": "Cold slate neutral fields (C<=12) at dusk, warm limewash paper in light. `amber` is the verdigris accent (#3BB3A0), `accent_deep` is copper oxide (#7A452A); scheme-only ember roles live in Color.kt for overdue/due states and never enter this 11-role studio palette.",
+  "mark": "mark-eave",
+  "palette": {
+    "ink": "#10171F",
+    "ink_soft": "#1E272F",
+    "ink_lift": "#333C46",
+    "amber": "#3BB3A0",
+    "amber_deep": "#14574E",
+    "amber_pale": "#CDE7DF",
+    "accent_deep": "#7A452A",
+    "paper": "#F2EFE4",
+    "muted": "#767D85",
+    "bezel": "#000000",
+    "bezel_rim": "#89929A"
+  },
+  "headlines": [
+    "Every system on one shelf",
+    "Each asset keeps its spine",
+    "Add any fixture, not just HVAC",
+    "Log the visit while it is fresh",
+    "Due work turns ember",
+    "Hand off a clean PDF or CSV"
+  ],
+  "kickers": [
+    "HOME LEDGER",
+    "ASSET DETAIL",
+    "CUSTOM ASSET",
+    "SERVICE ENTRY",
+    "UPKEEP REMINDERS",
+    "RECORD HANDOFF"
+  ],
+  "featureTagline": "Offline home-equipment ledger with photos, service history, due reminders and PDF or CSV handoff — one-time unlock.",
+  "featurePill": "OFFLINE  ·  ONE-TIME UNLOCK"
+}

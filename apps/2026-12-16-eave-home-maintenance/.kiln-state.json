@@ -1,0 +1,17 @@
+{
+  "slug": "eave-home-maintenance",
+  "applicationId": "com.gexetr.eavehomemaintenance",
+  "appName": "Eave: Home Maintenance",
+  "idea": "Offline home equipment service-record ledger: custom assets, nameplate photos, service history, local due-date reminders, PDF/CSV handoff and backup — one-time unlock, no account.",
+  "createdAt": "2026-12-16T13:26:28.107Z",
+  "scaffoldVersion": "android-compose-v1",
+  "status": "scaffolded",
+  "economics": {
+    "archetype": "purchase_led_single_unlock",
+    "priceUsd": 6.99
+  },
+  "differentiators": {
+    "promises": 5,
+    "core": 4
+  }
+}

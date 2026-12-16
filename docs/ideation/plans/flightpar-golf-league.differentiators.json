@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "slot": "flightpar-golf-league",
+  "reconRef": "docs/ideation/2026-12-16-flightpar-golf-league.md#promise-contract",
+  "jobCoverage": {
+    "before": { "claimId": "import-league-roster" },
+    "during": { "claimId": "weekly-score-handicap-standings" },
+    "after": { "claimId": "share-weekly-results" }
+  },
+  "claims": [
+    {
+      "id": "import-league-roster",
+      "weight": "core",
+      "jobStage": "before",
+      "depthFamily": "data_in",
+      "promise": "The secretary can bring an existing league roster and schedule in from a CSV file or pasted spreadsheet text and enter course rating and slope once, instead of retyping every member or forcing players into a league website account.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "docs/ideation/2026-12-16-flightpar-golf-league.md#market-evidence",
+        "finding": "10K+ Unknown Golf (3.9 stars, 50 reviews) has a sampled 1-star review stating 'registration with USGA required', and 10K+ GolfSoftware.com (4 stars) drew 2 of 3 sampled critical reviews on support; the weak incumbents push account-bound portals rather than a local roster import."
+      },
+      "comparison": {
+        "incumbent": "com.unknowngolf",
+        "limitation": "Sampled 1-star review reports required USGA registration and another reports a failed login on a 10K+ install app, so the secretary cannot start offline from an existing roster.",
+        "source": "docs/ideation/2026-12-16-flightpar-golf-league.md#market-evidence"
+      },
+      "status": "deferred",
+      "deferredReason": "The CSV/clipboard importer, roster model and course rating/slope setup screen do not exist yet; implementation must prove ACTION_OPEN_DOCUMENT or ClipboardManager in the shipped artifact."
+    },
+    {
+      "id": "weekly-score-handicap-standings",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "The secretary enters weekly gross scores per player, marks substitutes or no-shows, and gets updated league-defined course handicaps, net results and season points standings with an undo for a mistyped hole.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "docs/ideation/2026-12-16-flightpar-golf-league.md#market-evidence",
+        "finding": "Golf League Guru (2.7 stars, 34 reviews, 10K+ installs) has a sampled 1-star review saying the app will not let the reviewer put a score in; EZ Golf League (3.5 stars, 34 reviews, 1K+ installs) has a sampled 2-star review saying results and leaderboard never load."
+      },
+      "comparison": {
+        "incumbent": "com.golfleague.guru",
+        "limitation": "Sampled 1-star review reports score entry blocked; the app is rated 2.7 stars from 34 reviews at 10K+ installs.",
+        "source": "docs/ideation/2026-12-16-flightpar-golf-league.md#market-evidence"
+      },
+      "status": "deferred",
+      "deferredReason": "The weekly score card, league rule settings, handicap/points engine and undo history do not exist until the slot is built."
+    },
+    {
+      "id": "share-weekly-results",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "The secretary shares a clean weekly results sheet (PDF or CSV with net scores, points standings and notes) through Android share and saves a copy to a chosen folder, so the league sees results without every member installing an account-bound app.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "docs/ideation/2026-12-16-flightpar-golf-league.md#market-evidence",
+        "finding": "The weak-pocket sample has 10K+ Unknown Golf at 3.9 stars (50 reviews) with a sampled 1-star review citing required USGA registration, and EZ Golf League at 3.5 stars (34 reviews) with a sampled 2-star review saying results and leaderboard never load; both show the member-facing results handoff as the failing surface."
+      },
+      "comparison": {
+        "incumbent": "com.ezgolfleague.golfapp",
+        "limitation": "Sampled 2-star review says results and leaderboard never load on a 3.5-star, 1K+ app with 34 reviews.",
+        "source": "docs/ideation/2026-12-16-flightpar-golf-league.md#market-evidence"
+      },
+      "status": "deferred",
+      "deferredReason": "The PdfDocument/CSV composer, FileProvider and ACTION_SEND handoff do not exist until the slot is built."
+    },
+    {
+      "id": "season-ledger-durability",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "durability",
+      "promise": "The whole season is stored locally with Android backup and restore rules, an undoable score revision and a manual backup file, so a lost phone or a mis-tapped hole does not erase the league's standings or dues ledger.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "docs/ideation/2026-12-16-flightpar-golf-league.md#market-evidence",
+        "finding": "GolfLeagueSite (4.7 stars, 36 reviews, 1K+ installs) has a sampled 2-star review saying the app locked up while trying to save a score; the shelf also carries a paid $9.99 Golf League Manager: Pro with 10+ installs, showing league record-keeping is a job someone prices."
+      },
+      "comparison": {
+        "incumbent": "com.golfleaguesite.livescoring",
+        "limitation": "Sampled 2-star review reports the app locking up while saving a score on a 4.7-star, 1K+ app.",
+        "source": "docs/ideation/2026-12-16-flightpar-golf-league.md#market-evidence"
+      },
+      "status": "deferred",
+      "deferredReason": "Local persistence, backup/restore rules, undo state and the manual backup file do not exist yet; implementation must prove dataExtractionRules or fullBackupContent."
+    }
+  ]
+}

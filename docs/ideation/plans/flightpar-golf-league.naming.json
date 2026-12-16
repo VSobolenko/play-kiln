@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "slot": "flightpar-golf-league",
+  "reconRef": "docs/ideation/2026-12-16-flightpar-golf-league.md#naming",
+  "title": "FlightPar: Golf League",
+  "slug": "flightpar-golf-league",
+  "applicationId": "com.gexetr.flightpargolfleague",
+  "archetype": "carrier_job_noun",
+  "candidates": [
+    {
+      "name": "FlightPar: Golf League",
+      "archetype": "carrier_job_noun",
+      "score": 89,
+      "dimensions": {
+        "jobFit": 4.5,
+        "searchability": 4.5,
+        "distinctiveness": 4.5,
+        "radioTest": 4.5,
+        "uniqueness": 4.0,
+        "lengthFit": 4.5,
+        "localeSurvival": 4.5
+      },
+      "why": "Flight names a group of golfers and Par names the game, while the job noun Golf League keeps the organizer search hook; the title is 22 characters and has one clear spelling."
+    },
+    {
+      "name": "TeeLedger",
+      "archetype": "compound",
+      "score": 85,
+      "dimensions": {
+        "jobFit": 4.5,
+        "searchability": 3.5,
+        "distinctiveness": 4.5,
+        "radioTest": 4.5,
+        "uniqueness": 4.0,
+        "lengthFit": 5.0,
+        "localeSurvival": 3.5
+      },
+      "why": "It says scorekeeping ledger compactly and is easy to pronounce, but it under-signals league organization and the season standings job in the store title."
+    },
+    {
+      "name": "LeagueTee",
+      "archetype": "compound",
+      "score": 80,
+      "dimensions": {
+        "jobFit": 4.0,
+        "searchability": 3.5,
+        "distinctiveness": 4.0,
+        "radioTest": 4.5,
+        "uniqueness": 3.5,
+        "lengthFit": 5.0,
+        "localeSurvival": 3.5
+      },
+      "why": "The compound names league and golf, but reversing the usual phrase sounds less natural aloud and omits the explicit Golf League job phrase."
+    },
+    {
+      "name": "SundayFoursome",
+      "archetype": "evocative",
+      "score": 76,
+      "dimensions": {
+        "jobFit": 3.5,
+        "searchability": 2.5,
+        "distinctiveness": 4.5,
+        "radioTest": 4.5,
+        "uniqueness": 4.0,
+        "lengthFit": 4.5,
+        "localeSurvival": 3.0
+      },
+      "why": "It evokes a weekly golf group clearly, but Foursome is ambiguous outside golf and the title carries no searchable organizer or league job noun."
+    },
+    {
+      "name": "PinHigh",
+      "archetype": "coined",
+      "score": 67,
+      "dimensions": {
+        "jobFit": 3.0,
+        "searchability": 2.0,
+        "distinctiveness": 4.0,
+        "radioTest": 3.5,
+        "uniqueness": 3.5,
+        "lengthFit": 5.0,
+        "localeSurvival": 3.0
+      },
+      "why": "It is a compact golf term, but it describes a shot result rather than league administration and has no discoverable job noun for the shelf query."
+    },
+    {
+      "name": "Golf League Manager",
+      "archetype": "descriptive",
+      "score": 66,
+      "dimensions": {
+        "jobFit": 5.0,
+        "searchability": 4.5,
+        "distinctiveness": 1.0,
+        "radioTest": 4.0,
+        "uniqueness": 1.0,
+        "lengthFit": 5.0,
+        "localeSurvival": 2.0
+      },
+      "why": "Negative control: the generic category phrase is already carried by the measured paid incumbent Golf League Manager: Pro and owns no distinctiveness for search or brand."
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Golf League Manager",
+      "reason": "Negative control and generic category phrase already used by Golf League Manager: Pro on the measured shelf, so it spends Play's strongest ranking field on a head term we cannot own."
+    },
+    {
+      "name": "TeeLedger",
+      "reason": "Strong compound but it drops the explicit league organizer job phrase from the store title, making the league-management and season-standings intent less searchable."
+    },
+    {
+      "name": "SundayFoursome",
+      "reason": "Evocative golf phrasing with weak searchability and no job noun; a listener may not connect it to running league standings and dues."
+    }
+  ],
+  "searchPhrases": [
+    "golf league organizer",
+    "golf league scorekeeper",
+    "golf league management app"
+  ],
+  "audience": "Volunteer league secretaries and commissioners who run a small weekly golf league for a workplace, church, club or neighborhood group and need a phone-first season ledger.",
+  "rationale": "MEASURED shelf context: the golf league organizer result set is headed by Golf League Guru (2.7 stars, 10K+), League Golfer (4.1 stars, 5K+), Golf League Tracker (4.5 stars, 5K+), Unknown Golf (3.9 stars, 10K+), and Golf League Manager: Pro (paid $9.99). FlightPar pairs an ownable two-syllable golf carrier with the explicit job noun Golf League to hold both search intent and distinctiveness.",
+  "collisionCheck": "UNVERIFIED: no Play title search for the exact candidate and no trademark register search were executed. Before the owner approves a slot, search Google Play, USPTO, EUIPO/TMview, WIPO and the Russian national register for FlightPar and close variants in class 9. A clean search is not legal clearance.",
+  "localisationCheck": "INFERRED: en-US \"FlightPar: Golf League\" is 22 characters, leaving 8 characters of slack under Play's 30-character cap; ru-RU \"FlightPar: Гольф-лига\" is 21 characters, leaving 9 characters of slack. Whether Russian-speaking league secretaries discover the Latin carrier is unmeasured and needs a native-language review.",
+  "evidence": "docs/ideation/2026-12-16-flightpar-golf-league.md#naming",
+  "localizedTitles": {
+    "en-US": "FlightPar: Golf League",
+    "ru-RU": "FlightPar: Гольф-лига"
+  },
+  "scoringRubric": {
+    "scale": "0-5 per dimension, weighted",
+    "weights": {
+      "jobFit": 20,
+      "searchability": 15,
+      "distinctiveness": 15,
+      "radioTest": 15,
+      "uniqueness": 15,
+      "lengthFit": 10,
+      "localeSurvival": 10
+    },
+    "floor": "chosen >= 70 with no dimension below 2.5; a hard check outranks the score"
+  },
+  "assumptionsUnverified": [
+    "FlightPar may collide with an existing Play title or class-9 trademark because no title or trademark search was executed.",
+    "The Latin carrier may not be the most discoverable Russian-locale choice even with the localized job noun."
+  ]
+}

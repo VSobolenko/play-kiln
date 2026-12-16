@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Slot identity seed colors, used only by launcher artwork and the pre-Compose window.
+         Runtime UI colors always come from MaterialTheme.colorScheme. -->
+    <color name="playkiln_seed">#3BB3A0</color>
+    <color name="playkiln_seed_dark">#14574E</color>
+
+    <!-- Window background shown before Compose draws its first frame. It is the light scheme's own
+         `background` role, `Color.kt`'s `Paper` (#F2EFE4), so the window never flashes a colour the
+         theme does not paint. -->
+    <color name="playkiln_window_background">#F2EFE4</color>
+</resources>

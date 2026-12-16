@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "slot": "whelpwise-breeding-log",
+  "reconRef": "docs/ideation/2026-12-16-whelpwise-breeding-log.md#promise-contract",
+  "jobCoverage": {
+    "before": { "claimId": "import-existing-records" },
+    "during": { "claimId": "whelping-litter-log" },
+    "after": { "claimId": "share-puppy-handover-records" }
+  },
+  "claims": [
+    {
+      "id": "import-existing-records",
+      "weight": "supporting",
+      "jobStage": "before",
+      "depthFamily": "data_in",
+      "promise": "A breeder can bring existing dog and litter records in from a CSV file or pasted spreadsheet text and attach puppy photos through the Android Photo Picker, instead of retyping a kennel into another closed app.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "docs/ideation/2026-12-16-whelpwise-breeding-log.md#market-evidence",
+        "finding": "Breedera (3.0 stars, 139 reviews, 10K+ installs) has a sampled 1-star review saying a notebook or spreadsheet could hold the same information without payment, and Herobreeder (3.2 stars, 1K+) has a sampled 3-star review saying there is no way to get the data out."
+      },
+      "comparison": {
+        "incumbent": "com.iHatch_Apps.PuppyFat",
+        "limitation": "Sampled 1-star review on the 10K+ 3.0-star app says a notebook or spreadsheet could hold the same info without payment, so moving existing records in and out is the failing handoff.",
+        "source": "docs/ideation/2026-12-16-whelpwise-breeding-log.md#market-evidence"
+      },
+      "status": "deferred",
+      "deferredReason": "The CSV/clipboard importer, dog and litter model and Photo Picker attachment flow do not exist yet; implementation must prove ACTION_OPEN_DOCUMENT or ClipboardManager and PickVisualMedia."
+    },
+    {
+      "id": "whelping-litter-log",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "A breeder records heat and mating dates, gets a due-date view, and logs each puppy at birth and daily in a weight timeline with the whole litter's growth chart, so puppy health and growth are tracked in one place.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "docs/ideation/2026-12-16-whelpwise-breeding-log.md#market-evidence",
+        "finding": "Puppy-Center (3.9 stars, 86 reviews, 10K+ installs) has a sampled 1-star review saying the reviewer is still searching for a better app for tracking the health and growth of pups and that it is not worth 21.44 US dollars."
+      },
+      "comparison": {
+        "incumbent": "com.puppycenter",
+        "limitation": "Sampled 1-star review on the 10K+ 3.9-star app says it lacks health and growth tracking for puppies.",
+        "source": "docs/ideation/2026-12-16-whelpwise-breeding-log.md#market-evidence"
+      },
+      "status": "deferred",
+      "deferredReason": "The dog, mating, litter, whelping and puppy weight model plus the growth chart and undo history do not exist until the slot is built."
+    },
+    {
+      "id": "reminders-deworming-vaccination",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "reminder",
+      "promise": "The app schedules local reminders for the deworming and vaccination schedule of every puppy, the next heat window and buyer pickup, so a breeder does not miss a preventatives or care date under a busy litter.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "docs/ideation/2026-12-16-whelpwise-breeding-log.md#market-evidence",
+        "finding": "Breedera (3.0 stars, 139 reviews, 10K+ installs) has a sampled 2-star review saying the reviewer cannot log regular preventatives on the free version, and Puppy-Center (3.9 stars, 10K+) has a sampled 1-star review asking for puppy health and growth tracking."
+      },
+      "comparison": {
+        "incumbent": "com.iHatch_Apps.PuppyFat",
+        "limitation": "Sampled 2-star review says preventatives cannot be logged on the free version of the 10K+ 3.0-star app.",
+        "source": "docs/ideation/2026-12-16-whelpwise-breeding-log.md#market-evidence"
+      },
+      "status": "deferred",
+      "deferredReason": "The care schedule generator, NotificationChannel/WorkManager reminder engine and POST_NOTIFICATIONS permission flow do not exist yet; implementation must prove NotificationChannel or WorkManager."
+    },
+    {
+      "id": "share-puppy-handover-records",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "A breeder exports and shares a per-puppy handover record (weight history, deworming and vaccination dates, microchip, parent details) as PDF or CSV through Android share or a chosen folder, so the buyer and the vet receive the real record instead of screenshots and notes.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "docs/ideation/2026-12-16-whelpwise-breeding-log.md#market-evidence",
+        "finding": "Herobreeder (3.2 stars, 1K+ installs) has a sampled 3-star review saying there is no way to get the data out, and Breedera (3.0 stars, 139 reviews, 10K+) has a sampled 1-star review comparing the app unfavourably to a notebook or spreadsheet."
+      },
+      "comparison": {
+        "incumbent": "com.herobreeder.app",
+        "limitation": "Sampled 3-star review on the 3.2-star 1K+ app says there is no way to get the data out.",
+        "source": "docs/ideation/2026-12-16-whelpwise-breeding-log.md#market-evidence"
+      },
+      "status": "deferred",
+      "deferredReason": "The puppy handover PDF/CSV composer, FileProvider and ACTION_SEND/CREATE_DOCUMENT handoff do not exist until the slot is built; implementation must prove PdfDocument, FileProvider or ACTION_SEND."
+    },
+    {
+      "id": "backup-restore-litter-data",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "durability",
+      "promise": "The whole kennel and litter history is stored locally with Android backup and restore rules, an undoable correction and a manual backup file, so a lost phone or accidental edit does not erase a litter's records.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "docs/ideation/2026-12-16-whelpwise-breeding-log.md#market-evidence",
+        "finding": "Herobreeder (3.2 stars, 1K+ installs) has a sampled 1-star review saying all info disappeared and the app would not open, and Breedera (3.0 stars, 10K+) drew a paywall and data-portability complaint in the same shelf sample."
+      },
+      "comparison": {
+        "incumbent": "com.herobreeder.app",
+        "limitation": "Sampled 1-star review on the 3.2-star 1K+ app reports all information disappeared after setup.",
+        "source": "docs/ideation/2026-12-16-whelpwise-breeding-log.md#market-evidence"
+      },
+      "status": "deferred",
+      "deferredReason": "Local database persistence, backup and restore rules, undo state and the manual backup file do not exist yet; implementation must prove dataExtractionRules or fullBackupContent."
+    }
+  ]
+}

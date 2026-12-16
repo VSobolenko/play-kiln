@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared brand and component strings owned by the home screen worker. -->
+    <string name="component_brand_wordmark" translatable="true">Eave</string>
+    <string name="component_back" translatable="true">Back</string>
+    <string name="component_retry" translatable="true">Try again</string>
+    <string name="component_empty_title" translatable="true">Nothing here yet</string>
+    <string name="component_empty_body" translatable="true">Content will appear here once it is added.</string>
+    <string name="component_loading" translatable="true">Loading…</string>
+    <string name="component_due_none" translatable="true">Not scheduled</string>
+    <string name="component_due_scheduled" translatable="true">Scheduled</string>
+    <string name="component_due_soon" translatable="true">Due soon</string>
+    <string name="component_due_overdue" translatable="true">Overdue</string>
+    <string name="component_receipt_photo" translatable="true">Receipt attached</string>
+    <string name="component_receipt_icon" translatable="true">Receipt photo</string>
+    <string name="component_cost_format" translatable="true">$%1$s</string>
+    <string name="component_warranty_label" translatable="true">Warranty</string>
+    <string name="component_open_entry" translatable="true">Open service record</string>
+
+    <!-- Service-kind labels shared by the service timeline and asset history surfaces. -->
+    <string name="service_kind_service" translatable="true">Service</string>
+    <string name="service_kind_repair" translatable="true">Repair</string>
+    <string name="service_kind_filter_change" translatable="true">Filter change</string>
+    <string name="service_kind_inspection" translatable="true">Inspection</string>
+    <string name="service_kind_other" translatable="true">Other</string>
+
+    <!-- Home screen. -->
+    <string name="home_hero_kicker" translatable="true">Home maintenance ledger</string>
+    <string name="home_default_home_label" translatable="true">My home</string>
+    <string name="home_hero_subtitle" translatable="true">Every filter, repair and warranty date in one calm place.</string>
+    <string name="home_action_settings" translatable="true">Open settings</string>
+    <string name="home_action_about" translatable="true">About the app</string>
+    <string name="home_stat_assets" translatable="true">Assets</string>
+    <string name="home_stat_due_soon" translatable="true">Due soon</string>
+    <string name="home_stat_overdue" translatable="true">Overdue</string>
+    <string name="home_stat_entries" translatable="true">Records</string>
+    <string name="home_plan_free" translatable="true">Free plan</string>
+    <string name="home_plan_unlocked" translatable="true">Unlocked</string>
+    <string name="home_unlock_action" translatable="true">Unlock</string>
+    <string name="home_unlock_description" translatable="true">Unlock full access</string>
+    <string name="home_export_action" translatable="true">Export history</string>
+    <string name="home_export_description" translatable="true">Export or share your service history</string>
+
+    <string name="home_section_due_title" translatable="true">Due &amp; upcoming</string>
+    <string name="home_section_due_empty_title" translatable="true">Nothing due yet</string>
+    <string name="home_section_due_empty_body" translatable="true">Reminders and warranty dates will appear here once you add them to an asset.</string>
+    <string name="home_view_all_reminders" translatable="true">View all reminders</string>
+
+    <string name="home_section_assets_title" translatable="true">Home equipment</string>
+    <string name="home_asset_serial_format" translatable="true">S/N %1$s</string>
+    <string name="home_asset_warranty_format" translatable="true">Warranty until %1$s</string>
+    <string name="home_asset_next_task_format" translatable="true">%1$s · %2$s</string>
+    <string name="home_asset_open_description" translatable="true">Open %1$s</string>
+    <string name="home_asset_untitled" translatable="true">Untitled asset</string>
+
+    <string name="home_assets_empty_title" translatable="true">No equipment yet</string>
+    <string name="home_assets_empty_body" translatable="true">Add a fridge, a freezer, a sump pump, a roof — anything you maintain — and keep its service records together.</string>
+    <string name="home_add_first_asset" translatable="true">Add your first asset</string>
+    <string name="home_add_asset" translatable="true">Add asset</string>
+
+    <string name="home_free_limit_short" translatable="true">Free plan includes up to 4 assets.</string>
+    <string name="home_free_limit_notice" translatable="true">Free plan includes up to 4 assets. Unlock once for unlimited equipment, reminders, PDF and CSV export.</string>
+    <string name="home_message_asset_limit" translatable="true">Free plan includes up to 4 assets. Unlock to add more.</string>
+</resources>

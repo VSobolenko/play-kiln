@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "slot": "eave-home-maintenance",
+  "reconRef": "apps/2026-12-16-eave-home-maintenance/docs/2026-12-16-eave-home-maintenance.md#naming",
+  "title": "Eave: Home Maintenance",
+  "slug": "eave-home-maintenance",
+  "applicationId": "com.gexetr.eavehomemaintenance",
+  "archetype": "carrier_job_noun",
+  "candidates": [
+    {
+      "name": "Eave: Home Maintenance",
+      "archetype": "carrier_job_noun",
+      "score": 88,
+      "dimensions": {
+        "jobFit": 4,
+        "searchability": 4.5,
+        "distinctiveness": 4.5,
+        "radioTest": 4.5,
+        "uniqueness": 4,
+        "lengthFit": 5,
+        "localeSurvival": 4.5
+      },
+      "why": "Eave names the house's own edge, roof and gutters in one short word a listener can spell, while Home Maintenance carries the shelf query; the title is 22 characters and the Russian variant is 17."
+    },
+    {
+      "name": "Dwell: Home Maintenance",
+      "archetype": "carrier_job_noun",
+      "score": 86,
+      "dimensions": {
+        "jobFit": 4.5,
+        "searchability": 4.5,
+        "distinctiveness": 4,
+        "radioTest": 4.5,
+        "uniqueness": 3,
+        "lengthFit": 5,
+        "localeSurvival": 3.5
+      },
+      "why": "Dwell clearly means home and fits the job, but it is a common real-estate and design word with crowded brand use, lowering uniqueness and making the locale variant less natural."
+    },
+    {
+      "name": "DwellLedger",
+      "archetype": "compound",
+      "score": 80,
+      "dimensions": {
+        "jobFit": 4.5,
+        "searchability": 3,
+        "distinctiveness": 4,
+        "radioTest": 4,
+        "uniqueness": 3.5,
+        "lengthFit": 4,
+        "localeSurvival": 3
+      },
+      "why": "The compound says home ledger compactly, but it drops the explicit Home Maintenance search phrase from the store title and the ten-letter carrier leaves little room for a job noun in the Russian title."
+    },
+    {
+      "name": "Maintainly",
+      "archetype": "coined",
+      "score": 75,
+      "dimensions": {
+        "jobFit": 3.5,
+        "searchability": 2,
+        "distinctiveness": 4.5,
+        "radioTest": 4,
+        "uniqueness": 4,
+        "lengthFit": 4,
+        "localeSurvival": 3
+      },
+      "why": "A coined maintenance word is distinctive, but it is opaque aloud, gives Play no job phrase to rank, and would need a longer descriptive suffix that pushes the title past the 30-character cap."
+    },
+    {
+      "name": "Hearthside",
+      "archetype": "evocative",
+      "score": 68,
+      "dimensions": {
+        "jobFit": 3,
+        "searchability": 2,
+        "distinctiveness": 4,
+        "radioTest": 3.5,
+        "uniqueness": 4,
+        "lengthFit": 3,
+        "localeSurvival": 2.5
+      },
+      "why": "It evokes a warm home but not maintenance records specifically, has no searchable job noun, and pairing it with Home Maintenance reaches 28 characters with only 2 characters of slack."
+    },
+    {
+      "name": "Home Maintenance Log",
+      "archetype": "descriptive",
+      "score": 66,
+      "dimensions": {
+        "jobFit": 5,
+        "searchability": 4.5,
+        "distinctiveness": 1,
+        "radioTest": 4,
+        "uniqueness": 1,
+        "lengthFit": 5,
+        "localeSurvival": 2
+      },
+      "why": "Negative control: the generic category phrase is already carried by measured incumbents including Home Maintenance Log by Mobilia with 50+ reviews, owns no distinctiveness and is ambiguous outside English."
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Home Maintenance Log",
+      "reason": "Negative control and generic category phrase already carried by Home Maintenance Log by Mobilia with 50+ reviews on the measured shelf, so it spends Play's strongest ranking field on a head term we cannot own."
+    },
+    {
+      "name": "Dwell: Home Maintenance",
+      "reason": "Runner-up with a real home meaning, but Dwell is a common real-estate and design word with crowded brand use and weaker locale fit than the short, ownable Eave carrier."
+    },
+    {
+      "name": "Maintainly",
+      "reason": "Coined and distinctive but opaque, with no job phrase for the shelf query and no room for Home Maintenance inside the 30-character cap."
+    },
+    {
+      "name": "Hearthside",
+      "reason": "Warm and homely, but it does not say upkeep or records, has no searchable job noun and overflows the 30-character cap when paired with Home Maintenance."
+    }
+  ],
+  "searchPhrases": [
+    "home maintenance tracker",
+    "home maintenance log",
+    "appliance maintenance log",
+    "home service record"
+  ],
+  "audience": "Homeowners and renters responsible for a house's appliances and systems who want to log service, filter changes, repairs and warranty dates on the phone and hand a clean record to a buyer or technician.",
+  "rationale": "MEASURED shelf context: the home maintenance tracker result set carries Homer (3.3 stars, 248 reviews, 50K+ installs), Housed (3.6 stars, 18 reviews, 1K+ installs), HomeBeacon (4.2 stars, 5 reviews, 100+ installs) and paid Onward Software Home Maintenance Tracker at $6.99; Eave pairs an ownable one-syllable house-edge word with the explicit Home Maintenance job phrase to hold both search intent and distinctiveness.",
+  "collisionCheck": "UNVERIFIED: no Play title search for the exact candidate and no trademark register search were executed. Before the owner approves a slot, search Google Play, USPTO, EUIPO/TMview, WIPO and the Russian national register for Eave and close variants in class 9. A clean search is not legal clearance.",
+  "localisationCheck": "INFERRED: en-US \"Eave: Home Maintenance\" is 22 characters, leaving 8 characters of slack under Play's 30-character cap; ru-RU \"Eave: Журнал дома\" is 17 characters, leaving 13 characters of slack. Whether Russian-speaking homeowners discover the Latin carrier is unmeasured and needs a native-language review.",
+  "evidence": "apps/2026-12-16-eave-home-maintenance/docs/2026-12-16-eave-home-maintenance.md#naming",
+  "localizedTitles": {
+    "en-US": "Eave: Home Maintenance",
+    "ru-RU": "Eave: Журнал дома"
+  },
+  "scoringRubric": {
+    "scale": "0-5 per dimension, weighted",
+    "weights": {
+      "jobFit": 20,
+      "searchability": 15,
+      "distinctiveness": 15,
+      "radioTest": 15,
+      "uniqueness": 15,
+      "lengthFit": 10,
+      "localeSurvival": 10
+    },
+    "floor": "chosen >= 70 with no dimension below 2.5; a hard check outranks the score"
+  },
+  "assumptionsUnverified": [
+    "Eave may collide with an existing Play title or a class-9 trademark because no title or trademark register search was executed.",
+    "The Latin carrier may not be the most discoverable Russian-locale choice even with the localized job noun."
+  ]
+}

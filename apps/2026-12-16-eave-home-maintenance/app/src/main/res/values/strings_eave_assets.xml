@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notification channel and shared actions -->
+    <string name="reminder_warranty_label" translatable="true">Service and warranty reminders</string>
+    <string name="assets_undo" translatable="true">Undo</string>
+    <string name="assets_back" translatable="true">Back</string>
+    <string name="assets_unlock_action" translatable="true">Unlock</string>
+
+    <!-- Due status labels -->
+    <string name="due_status_none" translatable="true">No schedule</string>
+    <string name="due_status_scheduled" translatable="true">Scheduled</string>
+    <string name="due_status_due_soon" translatable="true">Due soon</string>
+    <string name="due_status_overdue" translatable="true">Overdue</string>
+    <string name="due_status_warranty" translatable="true">Warranty: %1$s</string>
+
+    <!-- Asset detail -->
+    <string name="asset_detail_title_fallback" translatable="true">Asset</string>
+    <string name="asset_detail_edit" translatable="true">Edit asset</string>
+    <string name="asset_detail_delete" translatable="true">Delete asset</string>
+    <string name="asset_detail_delete_confirm_title" translatable="true">Delete this asset?</string>
+    <string name="asset_detail_delete_confirm_body" translatable="true">Its service entries and reminders will be removed. You can undo right after.</string>
+    <string name="asset_detail_delete_confirm_action" translatable="true">Delete</string>
+    <string name="asset_detail_deleted_snackbar" translatable="true">Asset deleted</string>
+    <string name="asset_detail_restored_snackbar" translatable="true">Asset restored</string>
+    <string name="asset_detail_deleted_title" translatable="true">Asset deleted</string>
+    <string name="asset_detail_deleted_body" translatable="true">Its service entries were removed too. Undo brings the asset back exactly as it was.</string>
+    <string name="asset_detail_missing_title" translatable="true">Asset not found</string>
+    <string name="asset_detail_missing_body" translatable="true">This asset is no longer in your ledger.</string>
+    <string name="asset_detail_go_back" translatable="true">Go back</string>
+    <string name="asset_detail_add_entry" translatable="true">Add service entry</string>
+    <string name="asset_detail_service_history" translatable="true">Service history</string>
+    <string name="asset_detail_empty_title" translatable="true">No service logged yet</string>
+    <string name="asset_detail_empty_body" translatable="true">Record repairs, filter changes and inspections so the next technician sees what was done.</string>
+    <string name="asset_detail_details_header" translatable="true">Equipment details</string>
+    <string name="asset_detail_type_label" translatable="true">Type</string>
+    <string name="asset_detail_make_label" translatable="true">Make</string>
+    <string name="asset_detail_model_label" translatable="true">Model</string>
+    <string name="asset_detail_serial_label" translatable="true">Serial</string>
+    <string name="asset_detail_installed_label" translatable="true">Installed</string>
+    <string name="asset_detail_warranty_label" translatable="true">Warranty ends</string>
+    <string name="asset_detail_not_set" translatable="true">Not set</string>
+    <string name="asset_detail_stat_entries" translatable="true">Entries</string>
+    <string name="asset_detail_stat_entries_value" translatable="true">%1$d</string>
+    <string name="asset_detail_stat_next_due" translatable="true">Next due</string>
+    <string name="asset_detail_stat_next_due_none" translatable="true">None</string>
+    <string name="asset_detail_photos_header" translatable="true">Nameplate photos</string>
+    <string name="asset_detail_photos_empty" translatable="true">No nameplate photos yet</string>
+    <string name="asset_detail_photo_content_description" translatable="true">Nameplate photo %1$d</string>
+    <string name="asset_detail_photo_fullscreen_description" translatable="true">Nameplate photo enlarged</string>
+    <string name="asset_detail_close_photo" translatable="true">Close photo</string>
+    <string name="asset_detail_free_entry_note" translatable="true">Service entries are free. Reminders, photos and export unlock with the one-time purchase.</string>
+    <string name="asset_detail_unlock_action" translatable="true">Unlock reminders and export</string>
+
+    <!-- Asset edit -->
+    <string name="asset_edit_title_add" translatable="true">Add asset</string>
+    <string name="asset_edit_title_edit" translatable="true">Edit asset</string>
+    <string name="asset_edit_save" translatable="true">Save asset</string>
+    <string name="asset_edit_name_label" translatable="true">Name</string>
+    <string name="asset_edit_name_placeholder" translatable="true">Kitchen fridge</string>
+    <string name="asset_edit_name_required" translatable="true">Name is required</string>
+    <string name="asset_edit_type_label" translatable="true">Type</string>
+    <string name="asset_edit_type_placeholder" translatable="true">Fridge, sump pump, roof</string>
+    <string name="asset_edit_type_chips_header" translatable="true">Quick picks</string>
+    <string name="asset_edit_make_label" translatable="true">Make</string>
+    <string name="asset_edit_model_label" translatable="true">Model</string>
+    <string name="asset_edit_serial_label" translatable="true">Serial number</string>
+    <string name="asset_edit_install_date_label" translatable="true">Install date (YYYY-MM-DD)</string>
+    <string name="asset_edit_warranty_end_label" translatable="true">Warranty end (YYYY-MM-DD)</string>
+    <string name="asset_edit_date_invalid" translatable="true">Use the YYYY-MM-DD date format</string>
+    <string name="asset_edit_photos_header" translatable="true">Nameplate photos</string>
+    <string name="asset_edit_take_photo" translatable="true">Take photo</string>
+    <string name="asset_edit_pick_gallery" translatable="true">Choose from gallery</string>
+    <string name="asset_edit_photo_remove" translatable="true">Remove photo</string>
+    <string name="asset_edit_photo_content_description" translatable="true">Nameplate photo %1$d</string>
+    <string name="asset_edit_photos_locked" translatable="true">Nameplate photos are part of the one-time unlock.</string>
+    <string name="asset_edit_photo_error" translatable="true">Could not add that photo. Try again.</string>
+    <string name="asset_edit_intervals_header" translatable="true">Service intervals</string>
+    <string name="asset_edit_intervals_empty" translatable="true">No intervals yet. Add one to schedule a reminder.</string>
+    <string name="asset_edit_interval_task_label" translatable="true">Task</string>
+    <string name="asset_edit_interval_task_placeholder" translatable="true">Replace water filter</string>
+    <string name="asset_edit_interval_task_required" translatable="true">Describe the task</string>
+    <string name="asset_edit_interval_months_label" translatable="true">Every N months</string>
+    <string name="asset_edit_interval_months_chip" translatable="true">%1$d mo</string>
+    <string name="asset_edit_interval_months_invalid" translatable="true">Enter a whole number of months from 1 to 120</string>
+    <string name="asset_edit_interval_last_done_label" translatable="true">Last done (YYYY-MM-DD)</string>
+    <string name="asset_edit_interval_add" translatable="true">Add interval</string>
+    <string name="asset_edit_interval_remove" translatable="true">Remove interval</string>
+    <string name="asset_edit_intervals_locked" translatable="true">Reminders are part of the one-time unlock. Existing intervals stay as they are.</string>
+    <string name="asset_edit_paywall_title" translatable="true">Free plan includes one asset</string>
+    <string name="asset_edit_paywall_body" translatable="true">Unlock once to track unlimited assets, nameplate and receipt photos, reminders and export.</string>
+    <string name="asset_edit_paywall_action" translatable="true">Unlock unlimited assets</string>
+    <string name="asset_edit_default_home_label" translatable="true">My home</string>
+    <string name="asset_type_fridge" translatable="true">Fridge</string>
+    <string name="asset_type_freezer" translatable="true">Freezer</string>
+    <string name="asset_type_hvac" translatable="true">HVAC</string>
+    <string name="asset_type_water_heater" translatable="true">Water heater</string>
+    <string name="asset_type_sump_pump" translatable="true">Sump pump</string>
+    <string name="asset_type_water_softener" translatable="true">Water softener</string>
+    <string name="asset_type_septic" translatable="true">Septic system</string>
+    <string name="asset_type_well" translatable="true">Well</string>
+    <string name="asset_type_roof" translatable="true">Roof</string>
+    <string name="asset_type_gutters" translatable="true">Gutters</string>
+    <string name="asset_type_generator" translatable="true">Generator</string>
+
+    <!-- Entry edit -->
+    <string name="entry_edit_title_add" translatable="true">Add service entry</string>
+    <string name="entry_edit_title_edit" translatable="true">Edit service entry</string>
+    <string name="entry_edit_save" translatable="true">Save entry</string>
+    <string name="entry_edit_for_asset" translatable="true">Asset: %1$s</string>
+    <string name="entry_edit_date_label" translatable="true">Date (YYYY-MM-DD)</string>
+    <string name="entry_edit_date_required" translatable="true">Date is required</string>
+    <string name="entry_edit_date_invalid" translatable="true">Use the YYYY-MM-DD date format</string>
+    <string name="entry_edit_kind_label" translatable="true">Service kind</string>
+    <string name="entry_edit_cost_label" translatable="true">Cost (optional)</string>
+    <string name="entry_edit_cost_invalid" translatable="true">Enter a cost of 0 or more</string>
+    <string name="entry_edit_vendor_label" translatable="true">Vendor or technician</string>
+    <string name="entry_edit_note_label" translatable="true">Notes</string>
+    <string name="entry_edit_note_placeholder" translatable="true">What was done, parts replaced, readings</string>
+    <string name="entry_edit_receipt_header" translatable="true">Receipt photo</string>
+    <string name="entry_edit_receipt_take" translatable="true">Take receipt photo</string>
+    <string name="entry_edit_receipt_pick" translatable="true">Choose receipt from gallery</string>
+    <string name="entry_edit_receipt_remove" translatable="true">Remove receipt photo</string>
+    <string name="entry_edit_receipt_content_description" translatable="true">Receipt photo</string>
+    <string name="entry_edit_receipt_locked" translatable="true">Receipt photos are part of the one-time unlock.</string>
+    <string name="entry_edit_receipt_error" translatable="true">Could not add that photo. Try again.</string>
+    <string name="entry_edit_delete" translatable="true">Delete entry</string>
+    <string name="entry_edit_delete_confirm_title" translatable="true">Delete this entry?</string>
+    <string name="entry_edit_delete_confirm_body" translatable="true">You can undo right after. Nothing else is removed.</string>
+    <string name="entry_edit_delete_confirm_action" translatable="true">Delete</string>
+    <string name="entry_edit_saved" translatable="true">Entry saved</string>
+    <string name="entry_edit_deleted" translatable="true">Entry deleted</string>
+    <string name="entry_edit_asset_missing" translatable="true">Asset not found</string>
+    <string name="entry_edit_asset_missing_body" translatable="true">Open the asset again from your ledger.</string>
+
+    <!-- Reminders -->
+    <string name="reminders_title" translatable="true">Reminders</string>
+    <string name="reminders_locked_title" translatable="true">Reminders come with the unlock</string>
+    <string name="reminders_locked_body" translatable="true">Unlock once to schedule local due-date reminders for every asset and interval, add photos and export your ledger.</string>
+    <string name="reminders_unlock_action" translatable="true">Unlock reminders</string>
+    <string name="reminders_notifications_header" translatable="true">Notifications</string>
+    <string name="reminders_notifications_on" translatable="true">Notifications are allowed, so due tasks can reach you on this device.</string>
+    <string name="reminders_notifications_off" translatable="true">Allow notifications so due tasks can reach you. Reminders stay on this device.</string>
+    <string name="reminders_notifications_enable" translatable="true">Allow notifications</string>
+    <string name="reminders_section_overdue" translatable="true">Overdue</string>
+    <string name="reminders_section_due_soon" translatable="true">Due soon</string>
+    <string name="reminders_section_scheduled" translatable="true">Scheduled</string>
+    <string name="reminders_section_warranty" translatable="true">Warranty watch</string>
+    <string name="reminders_empty_title" translatable="true">No reminders yet</string>
+    <string name="reminders_empty_body" translatable="true">Add a service interval or a warranty end date to an asset and its due dates will appear here.</string>
+    <string name="reminders_empty_action" translatable="true">Go back</string>
+    <string name="reminders_due_on" translatable="true">Due %1$s</string>
+    <string name="reminders_no_date" translatable="true">No date yet</string>
+    <string name="reminders_warranty_badge" translatable="true">Warranty</string>
+    <string name="reminders_open_asset" translatable="true">Open asset</string>
+</resources>
