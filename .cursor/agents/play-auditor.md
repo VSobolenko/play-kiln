@@ -18,9 +18,15 @@ own.
 Adapter settings, and nothing more:
 
 - Use Google skill `play-policy-insights` (android-skills MCP or
-  `.agents/skills/android-official/play-play-policy-insights/`) and
+  `.cursor/skills/vendor/android/play/play-policy-insights/`) and
   `docs/research/2026-09-20-android-play-ai-agents.md`.
 - `readonly: true` — output is a severity-ordered checklist; do not edit code.
 - The areas this pass covers, so the audit has a fixed scope rather than a remembered one: targetSdk,
   backup rules, Data safety against code and SDKs, privacy, ads, restricted permissions, Photo
   Picker, genAI reporting, thin-wrapper risk.
+
+## Skills to load
+
+Mandatory for this role (`harness/skill-matrix.md` rows 8, 13, 15): `play-compliance`,
+`play-policy-insights`, `r8-analyzer`, `play-store-listing`, and `play-billing-one-time-unlock` when
+the slot sells a purchase. Read them before the audit; the matrix is the source.

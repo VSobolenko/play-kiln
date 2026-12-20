@@ -202,8 +202,8 @@ class PlayBillingManager(
                     // Acknowledge first, then answer: an unacknowledged purchase is one Play takes
                     // back after three days, and a caller that sees `Purchased` must already be able
                     // to observe the entitlement.
-                    confirmed.forEach { acknowledge(it) }
-                    if (confirmed.any { ownsProduct(it) }) {
+                    val owned = confirmed.filter(::ownsProduct)
+                    if (owned.isNotEmpty() && owned.all { acknowledge(it) }) {
                         mutableIsUnlocked.value = true
                         deferred?.complete(PurchaseOutcome.Purchased)
                     } else {
@@ -213,7 +213,7 @@ class PlayBillingManager(
                         deferred?.complete(
                             PurchaseOutcome.Failed(
                                 result.responseCode,
-                                "Play answered OK without a purchased unlock in the response",
+                                "Play did not acknowledge a purchased unlock",
                             ),
                         )
                     }
@@ -360,8 +360,8 @@ class PlayBillingManager(
     private suspend fun restoreOwnedPurchases() {
         val purchases = queryPurchases() ?: return
         val owned = purchases.filter { purchase -> ownsProduct(purchase) }
-        owned.forEach { acknowledge(it) }
-        mutableIsUnlocked.value = owned.isNotEmpty()
+        val acknowledged = owned.all { acknowledge(it) }
+        if (acknowledged) mutableIsUnlocked.value = owned.isNotEmpty()
     }
 
     /** One product, one entitlement: the unlock is owned when Play lists it as purchased. */
@@ -374,18 +374,20 @@ class PlayBillingManager(
      * Never consumes: the unlock is a non-consumable, and consuming it would make it purchasable
      * again, which is the opposite of a one-time unlock.
      */
-    private suspend fun acknowledge(purchase: Purchase) {
-        if (purchase.isAcknowledged) return
-        withTimeoutOrNull(ACK_TIMEOUT_MS) {
+    private suspend fun acknowledge(purchase: Purchase): Boolean {
+        if (purchase.isAcknowledged) return true
+        return withTimeoutOrNull(ACK_TIMEOUT_MS) {
             suspendCancellableCoroutine { continuation ->
                 val params = AcknowledgePurchaseParams.newBuilder()
                     .setPurchaseToken(purchase.purchaseToken)
                     .build()
-                client.acknowledgePurchase(params) { _ ->
-                    if (continuation.isActive) continuation.resume(Unit)
+                client.acknowledgePurchase(params) { result ->
+                    if (continuation.isActive) continuation.resume(
+                        result.responseCode == BillingClient.BillingResponseCode.OK,
+                    )
                 }
             }
-        }
+        } ?: false
     }
 
     private suspend fun queryPurchases(): List<Purchase>? = withTimeoutOrNull(QUERY_TIMEOUT_MS) {

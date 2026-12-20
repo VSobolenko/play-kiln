@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Русские строки для импорта списка деталей и группового редактирования.
+    Набор ключей совпадает с values/strings_parts_io.xml один в один.
+-->
+<resources>
+
+    <!-- Импорт CSV: действие, затем предпросмотр, без которого ничего не записывается. -->
+    <string name="parts_import_action">Импорт деталей</string>
+    <string name="parts_import_preview_title">Предпросмотр импорта</string>
+    <string name="parts_import_preview_lead">Пока вы не подтвердите, ничего не добавляется. Прошедшие строки встанут после деталей, которые уже есть в заказе; ничего не заменяется и не переставляется.</string>
+    <string name="parts_import_columns_title">Читаемые столбцы, по порядку</string>
+    <string name="parts_import_columns_body">1 — название · 2 — материал · 3 — длина · 4 — количество</string>
+    <string name="parts_import_columns_extra">Ячейки после четвёртой не читаются: строка с ними отклоняется, а не обрезается.</string>
+    <string name="parts_import_header_ignored">Пропущенные столбцы заголовка: %1$s</string>
+    <string name="parts_import_no_header">Строки заголовка нет: каждая строка считается деталью.</string>
+    <string name="parts_import_rows_title">Строк к добавлению: %1$d</string>
+    <string name="parts_import_row_detail">%1$s · %2$s × %3$d</string>
+    <string name="parts_import_rows_empty">Ни одну строку из этого файла добавить нельзя.</string>
+    <string name="parts_import_refused_title">Отклонённых строк: %1$d</string>
+    <string name="parts_import_refused_line">Строка %1$d — %2$s</string>
+    <string name="parts_import_refused_row">«%1$s» — %2$s</string>
+    <string name="parts_import_refused_raw">В файле: «%1$s»</string>
+
+    <!-- По одному предложению на причину отказа; новая причина — новый ключ, а не строка в коде. -->
+    <string name="parts_import_reason_empty_file">Файл пуст.</string>
+    <string name="parts_import_reason_header">В заголовке не четыре столбца, поэтому порядок столбцов неизвестен.</string>
+    <string name="parts_import_reason_columns">В строке не ровно четыре ячейки — обычно это запятая внутри названия без кавычек.</string>
+    <string name="parts_import_reason_label">Название не заполнено.</string>
+    <string name="parts_import_reason_material">Ячейка материала не заполнена.</string>
+    <string name="parts_import_reason_length">Ячейка длины не заполнена.</string>
+    <string name="parts_import_reason_length_format">Длина записана не так, как читает приложение. Запятая как десятичный разделитель не принимается.</string>
+    <string name="parts_import_reason_length_zero">Длина равна нулю или отрицательная.</string>
+    <string name="parts_import_reason_length_long">Длина больше 60 футов.</string>
+    <string name="parts_import_reason_length_range">Длина выходит за диапазон, который хранит приложение.</string>
+    <string name="parts_import_reason_quantity">Количество — не целое число.</string>
+    <string name="parts_import_reason_quantity_range">Количество должно быть целым числом от 1 до 999.</string>
+    <string name="parts_import_reason_material_unknown">«%1$s» не совпадает ни с одной спецификацией материала на этом устройстве.</string>
+    <string name="parts_import_reason_material_ambiguous">«%1$s» совпадает с несколькими спецификациями материала.</string>
+    <string name="parts_import_reason_save">Список отклонил эту строку; для неё ничего не изменено.</string>
+
+    <!-- Предупреждения: они не мешают импорту, и ничего не объединяется и не переименовывается. -->
+    <string name="parts_import_duplicate_labels">Эти названия встречаются дважды — в заказе или в файле: %1$s. Обе строки сохраняются; ничего не объединяется и не переименовывается.</string>
+    <string name="parts_import_duplicate_rows">Строк, повторяющих предыдущую: %1$d. Обе сохраняются.</string>
+
+    <!-- Пределы отклоняют весь импорт целиком; они никогда не обрезают список. -->
+    <string name="parts_import_limit_rows">После импорта стало бы %1$d строк деталей, а предел — %2$d. Ничего не добавлено.</string>
+    <string name="parts_import_limit_instances">После импорта стало бы %1$d штук, а предел — %2$d. Ничего не добавлено.</string>
+    <string name="parts_import_blocked">Уберите часть строк из файла и импортируйте снова.</string>
+    <string name="parts_import_confirm">Добавить в список: %1$d</string>
+
+    <!-- Результат записи и три случая, когда файл не доходит до предпросмотра. -->
+    <string name="parts_import_commit_done">Добавлено строк: %1$d.</string>
+    <string name="parts_import_commit_partial">Добавлено %1$d из %2$d строк.</string>
+    <string name="parts_import_commit_refused">«%1$s» не сохранена: %2$s</string>
+    <string name="parts_import_problem_unreadable">Файл не удалось прочитать. Выберите его снова или скопируйте на устройство и повторите.</string>
+    <string name="parts_import_problem_encoding">Файл не в UTF-8. Сохраните или экспортируйте его в UTF-8 и импортируйте снова: если прочитать его как есть, буквы с диакритикой и кириллица придут испорченными.</string>
+    <string name="parts_import_problem_write">Ничего не добавлено: импорт отклонён одним целым шагом. Попробуйте снова.</string>
+
+    <!-- Групповое редактирование выбранных деталей. Бесплатно: Pro в приложении А §A.10 — это CSV и шаблоны. -->
+    <string name="parts_bulk_select">Выбрать</string>
+    <string name="parts_bulk_select_all">Выбрать все</string>
+    <string name="parts_bulk_selected_count">Выбрано: %1$d</string>
+    <string name="parts_bulk_actions_title">Действия с выбранными деталями</string>
+    <string name="parts_bulk_hint_select">Отметьте нужные детали — строку или её флажок, — и одно действие применится ко всем.</string>
+    <string name="parts_bulk_row_selected">Выбрано</string>
+    <string name="parts_bulk_row_not_selected">Не выбрано</string>
+    <string name="parts_bulk_row_toggle">Выбрать эту деталь</string>
+    <string name="parts_bulk_row_long_press">Выбрать несколько деталей</string>
+    <string name="parts_bulk_set_quantity">Задать количество</string>
+    <string name="parts_bulk_set_material">Задать материал</string>
+    <string name="parts_bulk_delete">Удалить выбранные</string>
+    <string name="parts_bulk_quantity_title">Количество для деталей: %1$d</string>
+    <string name="parts_bulk_quantity_body">Каждая выбранная деталь получит это количество. Названия, материалы и длины не меняются.</string>
+    <string name="parts_bulk_material_title">Материал для деталей: %1$d</string>
+    <string name="parts_bulk_material_body">Все выбранные детали будут выкраиваться из выбранного материала. Длины и количества не меняются.</string>
+    <string name="parts_bulk_delete_title">Удалить деталей: %1$d?</string>
+    <string name="parts_bulk_delete_body">Выбранные строки будут удалены из заказа. План, построенный до этого, нужно пересчитать.</string>
+    <string name="parts_bulk_result_quantity">Количество задано для %1$d из %2$d деталей.</string>
+    <string name="parts_bulk_result_material">Материал задан для %1$d из %2$d деталей.</string>
+    <string name="parts_bulk_result_delete">Удалено %1$d из %2$d деталей.</string>
+
+</resources>

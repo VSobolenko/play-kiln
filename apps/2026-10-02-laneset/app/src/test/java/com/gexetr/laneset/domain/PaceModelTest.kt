@@ -57,4 +57,14 @@ class PaceModelTest {
             PaceModel.intervalTargetSeconds(85.0, 0)
         }
     }
+
+    @Test
+    fun nonFiniteTrialAndPaceInputsAreRejected() {
+        assertThrows(IllegalArgumentException::class.java) {
+            PaceModel.thresholdPacePer100(Double.POSITIVE_INFINITY, 150.0)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            PaceModel.intervalTargetSeconds(Double.NaN, 100)
+        }
+    }
 }

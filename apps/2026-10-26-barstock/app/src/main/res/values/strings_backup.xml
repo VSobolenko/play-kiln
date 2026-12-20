@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Notebook backup and restore copy.
+
+    These keys live here rather than in `strings.xml` because they belong to one feature that is
+    wired end to end in one place. The eight keys `strings.xml` already carries
+    (`settings_backup`, `settings_backup_hint`, `settings_restore`, `settings_restore_title`,
+    `settings_restore_body`, `settings_restore_done`, `settings_restore_invalid`,
+    `settings_restore_failed`) are reused by the screen as they are; this file adds only the cases
+    they do not cover, so no key is declared twice under `res/values/`.
+-->
+<resources>
+
+    <string name="settings_backup_header">Notebook backup</string>
+    <string name="settings_backup_never">Never</string>
+    <string name="settings_backup_writing">Writing the file…</string>
+    <string name="settings_backup_written">Backed up %1$d rows to the file you chose.</string>
+    <string name="settings_backup_nothing">The notebook had nothing in it yet, so the file you chose is an empty backup.</string>
+    <string name="settings_backup_write_failed">The backup file was not written. The notebook is unchanged.</string>
+
+    <string name="settings_restore_hint">One JSON notebook file replaces what is on this phone.</string>
+    <string name="settings_restore_scope">Every job, plan, piece and stock movement on this phone is replaced by what the file holds. This cannot be undone.</string>
+    <string name="settings_restore_reading">Reading the backup file…</string>
+    <string name="settings_restore_writing">Replacing the notebook…</string>
+    <string name="settings_restore_confirm_action">Replace the notebook</string>
+    <string name="settings_restore_file_date">File exported</string>
+    <string name="settings_restore_file_counts">In the file</string>
+    <string name="settings_restore_phone_counts">On this phone</string>
+    <string name="settings_restore_counts_value">jobs: %1$d · materials: %2$d · movements: %3$d</string>
+    <string name="settings_restore_export_first">Back up this notebook first</string>
+    <string name="settings_restore_done_counts">Restored — jobs: %1$d, materials: %2$d, movements: %3$d.</string>
+
+    <string name="settings_restore_failed_unreadable">That file could not be read, so the notebook was not changed.</string>
+    <string name="settings_restore_failed_too_large">That file is larger than 256 MB, so the notebook was not changed.</string>
+    <string name="settings_restore_failed_version">This backup was made by a newer version of BarStock (format %1$d; this app reads format %2$d). Update BarStock, then restore. Your notebook has not been changed.</string>
+    <string name="settings_restore_failed_malformed">That backup is damaged at %1$s, so the notebook was not changed.</string>
+    <string name="settings_restore_failed_inconsistent">That backup does not hold together at %1$s (%2$d problems), so the notebook was not changed.</string>
+
+</resources>

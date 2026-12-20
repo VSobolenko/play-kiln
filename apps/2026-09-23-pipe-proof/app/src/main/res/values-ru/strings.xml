@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PlayKiln: проверка конвейера</string>
+    <string name="app_idea">Одноразовая проверка конвейера: от каркаса до подписанных APK и AAB, пакета для магазина и проверенных проверок без ручных правок.</string>
+    <string name="home_about_action">О приложении</string>
+    <string name="home_intro">Сфокусированная отправная точка, готовая стать вашим приложением.</string>
+    <string name="home_idea_label">Идея</string>
+    <string name="home_primary_action">Попробовать стартовое действие</string>
+    <string name="home_primary_action_again">Выполнить снова</string>
+    <string name="home_status_ready">Готово, когда будете готовы вы</string>
+    <string name="home_status_complete">Стартовое действие выполнено</string>
+    <string name="home_snackbar_completed">Стартовое действие выполнено.</string>
+    <string name="home_snackbar_already_completed">Стартовое действие уже выполнено.</string>
+    <string name="about_title">О приложении</string>
+    <string name="about_back">Назад</string>
+    <string name="about_body">%1$s начиналось как стартовый проект PlayKiln: Kotlin, Material 3, доступные элементы управления и небольшая архитектура, которую заменит настоящий продукт.</string>
+    <string name="about_privacy_note">Этот стартовый проект не запрашивает разрешений и не передаёт данные.</string>
+</resources>

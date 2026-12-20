@@ -17,3 +17,9 @@ Adapter settings, and nothing more:
 - Findings are written to `apps/<slot>/.kiln/eval.md`; the verdict vocabulary is `PASS` / `FIX` /
   `KILL`.
 - Never hand chain-of-thought to the generator — findings only.
+
+## Skills to load
+
+Mandatory for this role (`harness/skill-matrix.md` rows 10–11): `verification-before-completion`,
+`test-driven-development`, `android-testing-best-practices`, `testing-setup`, `android-cli`,
+`run-playkiln`, `systematic-debugging`. Read them before grading; the matrix is the source.

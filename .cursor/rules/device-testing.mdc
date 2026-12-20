@@ -1,6 +1,7 @@
 ---
 description: A physical phone over adb is the test target and never an emulator, so every behaviour claim is a run on the artifact the owner is handed
-alwaysApply: true
+globs: apps/**/device-verification.json,scripts/media-capture.mjs,scripts/core/device.mjs,scripts/lib/apk-provenance.mjs,scripts/lib/capture-publish.mjs,scripts/test-apk-provenance.mjs,scripts/test-capture-publish.mjs,.cursor/mcp.json,.cursor/commands/ui-verify.md
+alwaysApply: false
 ---
 
 # The test runs on the phone, not in an emulator
@@ -16,7 +17,7 @@ the reviewer. The agent that built the app runs it. The owner's instruction, rec
 > и качать можно, и устанавливать можно. Поэтому это полностью телефон для тестирования, может
 > спокойно им управлять."
 
-In one sentence: **the attached Samsung Galaxy A16 over adb is the test target, it is fully ours to
+In one sentence: **the attached Samsung Galaxy A40 over adb is the test target, it is fully ours to
 drive, and an emulator is not used** — because a running AVD loads the machine, and a slow machine
 slows every later slot in the same day. The emulator is not a cheaper device; it is a tax on the whole
 factory.
@@ -114,6 +115,7 @@ as any second device does.
   anywhere else outside the repository. `.cursor/rules/workspace-hygiene.mdc` governs this and the
   reason is the owner's machine: a factory that fills the system temp directory has spent something
   that was not its to spend, and a PNG among the files makes that mess unreadable rather than small.
+- **From a factory process, `adb` goes through `scripts/adb.mjs`** (`node scripts/adb.mjs -s R58MB3SGZVL shell …`, `--out <path>` for a screenshot): it decides adb's state directory inside `.kiln/scratch/`, where a sandboxed worker has a writable home, and falls back to setting the variables inside `cmd.exe` when a sandbox strips the environment block.
 - **A capture is bytes, and on Windows it is never piped as text.** `adb exec-out screencap -p`
   through a text pipeline mangles CR/LF and yields a file that is not a PNG — the device-capture
   readiness probe recorded the trap, and `media-capture.mjs` passes `{ binary: true }` for exactly

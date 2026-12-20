@@ -116,11 +116,11 @@ internal fun parsePaceTime(input: String): Double? {
     if (text.isEmpty()) return null
     val parts = text.split(':')
     return when (parts.size) {
-        1 -> text.toDoubleOrNull()
+        1 -> text.toDoubleOrNull()?.takeIf(Double::isFinite)
         2 -> {
             val minutes = parts[0].trim().toIntOrNull() ?: return null
             val seconds = parts[1].trim().toDoubleOrNull() ?: return null
-            if (minutes < 0 || seconds < 0.0 || seconds >= 60.0) return null
+            if (minutes < 0 || !seconds.isFinite() || seconds < 0.0 || seconds >= 60.0) return null
             minutes * 60.0 + seconds
         }
         else -> null

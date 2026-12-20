@@ -191,6 +191,11 @@ function matchSites(sources, pattern) {
 
 const SETTINGS_DIR = /(^|\/)(settings|preferences)\//i
 const SETTINGS_NAMED_FILE = /(^|\/)[A-Za-z0-9_]*(?:Settings|Preferences)[A-Za-z0-9_]*\.kt$/i
+// A `settings/` package under the data or domain layer is the settings *model* (and its storage),
+// not the surface: the architecture contract puts the persisted model in `domain/` and its
+// DataStore in `data/`. Only the remaining `settings/` packages are UI.
+const MODEL_LAYER = /(^|\/)(data|domain)\//i
+const isSettingsSurfacePath = (rel) => SETTINGS_DIR.test(rel) && !MODEL_LAYER.test(rel)
 
 /**
  * The files that make up the settings *surface* (the UI), as opposed to the settings *data*.
@@ -201,7 +206,7 @@ const SETTINGS_NAMED_FILE = /(^|\/)[A-Za-z0-9_]*(?:Settings|Preferences)[A-Za-z0
  */
 function settingsSurfaceFiles(sources) {
   return sources.filter((file) => {
-    if (SETTINGS_DIR.test(file.rel)) return true
+    if (isSettingsSurfacePath(file.rel)) return true
     return SETTINGS_NAMED_FILE.test(file.rel) && file.code.includes('@Composable')
   })
 }
@@ -260,7 +265,7 @@ export function declaredSettingsProperties(sources) {
       })
     }
   }
-  const model = properties.filter((property) => !SETTINGS_DIR.test(property.rel))
+  const model = properties.filter((property) => !isSettingsSurfacePath(property.rel))
   return model.length > 0 ? model : properties
 }
 
@@ -1250,6 +1255,43 @@ export function settingsFixtures() {
         () => {
           expectFinding('settings.theme', { [STORE_REL]: GOOD_STORE.replace('    val themeMode: ThemeMode = ThemeMode.System,\n', '') }, 'no theme preference')
           expectFinding('settings.theme', { [ACTIVITY_REL]: null }, "not read by any theme host")
+        }
+      ])
+
+      cases.push([
+        'a settings model moved into a domain/settings/ package is still judged as the model',
+        () => {
+          // The architecture contract asks for the model in `domain/`, so a `settings/` directory
+          // can hold data, not only UI. Before this case, any `settings/` path counted as the
+          // surface, an unrelated data-layer class shadowed the model, and a wired theme reported
+          // "no theme preference" (the barstock regression, 2026-12-12).
+          const MODEL_REL = 'app/src/main/java/com/gexetr/demo/domain/settings/AppSettings.kt'
+          const model = [
+            'package com.gexetr.demo.domain.settings',
+            '',
+            'enum class ThemeMode { FOLLOW_SYSTEM, LIGHT, DARK }',
+            '',
+            'data class AppSettings(',
+            '    val themeMode: ThemeMode = ThemeMode.FOLLOW_SYSTEM,',
+            '    val hapticsEnabled: Boolean = true,',
+            ')',
+            ''
+          ].join('\n')
+          const shadow = 'package com.gexetr.demo.data.repo\n\ndata class PlanSnapshotSettings(\n    val kerfNm: Int,\n)\n'
+          const base = { [STORE_REL]: null, [MODEL_REL]: model, 'app/src/main/java/com/gexetr/demo/data/repo/Jobs.kt': shadow }
+          expectTrue(
+            withGood(base, (dir) => findingsFor(dir, 'settings.theme')).length === 0,
+            'a model declared under domain/settings/ was not judged as the settings model'
+          )
+          // The theme half must still fail when the model's theme preference is gone, with the
+          // shadow present: the fix must not make the check blind.
+          expectTrue(
+            withGood(
+              { ...base, [MODEL_REL]: model.replace(/\n\s*val themeMode:[^\n]*/, '') },
+              (dir) => findingsFor(dir, 'settings.theme')
+            ).some((finding) => finding.includes('no theme preference')),
+            'with the shadow present, a model without a theme preference no longer fails'
+          )
         }
       ])
 

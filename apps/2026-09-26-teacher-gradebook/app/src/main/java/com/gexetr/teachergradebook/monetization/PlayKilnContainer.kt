@@ -6,7 +6,8 @@ import com.gexetr.capability.billing.BillingController
 import com.gexetr.capability.billing.PlayBillingController
 import com.gexetr.teachergradebook.data.DocumentStore
 import com.gexetr.teachergradebook.data.FileRecordBookRepository
-import com.gexetr.teachergradebook.data.RecordBookRepository
+import com.gexetr.teachergradebook.domain.RecordBookRepository
+import com.gexetr.teachergradebook.ui.recordbook.RecordBookViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -29,6 +30,7 @@ class PlayKilnContainer(private val application: Application) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     val documentStore = DocumentStore(application)
+    val reports = ReportService()
 
     val recordBookRepository: RecordBookRepository =
         FileRecordBookRepository(DocumentStore.recordFile(application))
@@ -44,6 +46,11 @@ class PlayKilnContainer(private val application: Application) {
     )
 
     val entitlements = EntitlementController(billing, scope)
+
+    fun recordBookFactory() = RecordBookViewModel.factory(
+        repository = recordBookRepository,
+        entitlements = { entitlements.state.value.unlocked },
+    )
 
     /** Called from the activity's `onCreate`; the purchase flow needs a live window. */
     fun attach(activity: Activity) {

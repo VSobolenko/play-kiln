@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BarStock: Cut Planner monochrome launcher layer.
+     The same mark-barstock silhouette as ic_launcher_foreground, drawn as one
+     even-odd mask: the bar plate with the cut notch and the three rule ticks cut
+     out of it as holes. The platform tints this layer from the system theme, so
+     its only fill is the neutral mask white; the shape, not the colour, is the
+     mark. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M33.50,39.00H74.50A3.50,3.50 0 0,1 78.00,42.50V56.50A3.50,3.50 0 0,1 74.50,60.00H33.50A3.50,3.50 0 0,1 30.00,56.50V42.50A3.50,3.50 0 0,1 33.50,39.00ZM52.00,39.00H56.00V50.00H52.00ZM43.25,61.75H46.75V66.25H43.25ZM52.25,61.75H55.75V68.75H52.25ZM61.25,61.75H64.75V66.25H61.25Z" />
+</vector>

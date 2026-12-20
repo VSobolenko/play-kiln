@@ -1,0 +1,12 @@
+---
+description: Keep autonomous Gradle verification independent of another slot's wrapper cache lock.
+alwaysApply: true
+---
+
+# Gradle cache isolation
+
+Before an autonomous Gradle command, confirm that its wrapper distribution cache is writable and
+contains the pinned Gradle distribution. If the shared cache is locked by another consumer, use a
+per-slot `GRADLE_USER_HOME` only when that home has a preseeded matching distribution; do not turn
+a verification run into an unreviewed network download. Record an unavailable cache as UNVERIFIED,
+not as a product build failure.

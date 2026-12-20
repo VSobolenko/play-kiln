@@ -30,6 +30,12 @@ Two modes share one phase:
 Decide the mode in step 0. Never create a second slot for an idea that already has one —
 extend the existing slot.
 
+**Every dispatch brief names its role's skills.** `harness/skill-matrix.md` maps each stage to its
+role and mandatory skills. Before dispatching a worker for the spec, the scaffold, implementation,
+the tests or the device run, read that row and name the skills in the brief: a subagent never sees
+this conversation, so a skill the brief does not name is a skill it cannot read
+(`.cursor/rules/parallel-execution.mdc`).
+
 ## Steps
 
 ### 0. Classify

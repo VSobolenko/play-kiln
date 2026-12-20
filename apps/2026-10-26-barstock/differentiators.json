@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "slot": "barstock",
+  "reconRef": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#12-competitor-comparison",
+  "claims": [
+    {
+      "id": "plans-against-real-stock",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "Every plan is computed against the bars and offcuts actually recorded on the rack, with each bar's feasibility, kerf, end trim and remainder printed, instead of optimising a typed stock list the shop then has to re-check by hand at the saw.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#12-competitor-comparison",
+        "finding": "Cutter shows 100K+ installs and a 3.3 rating at the snapshot while advertising offcuts, and the recorded shop thread asks for a 1D optimiser that also knows inventory, so the gap is the link between plan and rack."
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/barstock/domain/planning/Optimizer.kt",
+        "symbol": "Optimizer",
+        "assertion": "The solver plans against the job's own PlanInput snapshot and returns each bar's feasibility, kerf, end trim and remainder, separating reusable remainders from scrap by the shop's threshold (Optimizer.kt:38,52,461-486)."
+      }
+    },
+    {
+      "id": "ticket-numbers-every-cut",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "The plan becomes a numbered cut ticket at the saw: one bar at a time, the order of cuts, the measured length, the leftover written down, so the operator never redoes arithmetic with both hands on the saw.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#55-cut-execution--saw-mode",
+        "finding": "Sawvy lists a guided cut sequence among its features and CutList Optimizer holds 1M+ installs, so a cut sequence is table stakes and the app must make the ticket a resumable record rather than a printout."
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/barstock/ui/ticket/TicketViewModel.kt",
+        "symbol": "TicketStepUi",
+        "assertion": "The ticket is a persisted per-step record: every step carries its bar, bar index and order, and the current not-started step is shown with its part label so the operator reads the next cut instead of redoing the arithmetic (TicketViewModel.kt:37-43,98-120)."
+      }
+    },
+    {
+      "id": "records-actual-against-plan",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "core_operation",
+      "promise": "Finishing a job records what was actually cut against what was planned, so stock is corrected from evidence rather than from memory and a deviation becomes a movement the ledger explains.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#13-proposed-market-position",
+        "finding": "The brief's background research records Fabricatr marketing stock-on-hand and cutting-station features that reclassify drops, which establishes reconciliation as a recognised fabrication workflow and leaves the local-first single-device version open."
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/barstock/data/ledger/Reconciliation.kt",
+        "symbol": "Reconciliation",
+        "assertion": "Confirming a finished job reconciles each planned bar against what was actually cut in one transaction: unconfirmed worked bars and inconsistent outcome rows are refused, and the stock movements are written from the measured remainders (Reconciliation.kt:65,75,113-139)."
+      }
+    },
+    {
+      "id": "offcut-returns-to-the-next-job",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "find",
+      "promise": "A remnant created by one job is labelled, searchable by material and length, and offered as real stock to the next job, so usable material stops disappearing into a rack nobody can read.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#13-proposed-market-position",
+        "finding": "Fabricatr's vendor page and the recorded small-shop thread both name reusing remnants between jobs, and the measured Android incumbents describe offcuts without a searchable remnant rack tied to a material identity."
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/barstock/ui/inventory/InventoryViewModel.kt",
+        "symbol": "searchQuery",
+        "assertion": "The remnant rack is searched and filtered by one database query, not by filtering a loaded list: the searchQuery/materialFilter/min-max length state feeds StockPieceDao.observeMatchingPieces through InventoryRepository, whose WHERE clause matches the piece id, its qrToken and its location against the typed text and narrows by material and by a length window (InventoryViewModel.kt, matchingPieces; Daos.kt:277-304). One query re-runs per filter change, so what the offcut list shows is what the query returned; the material chips and the two length fields are its UI, and a typed bound the length grammar cannot read is flagged beside its field instead of silently narrowing nothing (InventoryScreen.kt, PieceFilterRow)."
+      }
+    },
+    {
+      "id": "notebook-backup-restores",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "The whole notebook leaves the phone as one versioned file and comes back through restore, so a lost or replaced device does not take the shop's job history and stock ledger with it.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#21-in-scope-for-the-first-serious-release",
+        "finding": "The brief's own scope requires full JSON backup and restore, and the measured incumbents (Kerfo, CutLedger) list local projects and whole-notebook backup, so a record that cannot leave the device is below the shelf."
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/barstock/ui/common/ShareIntents.kt",
+        "symbol": "createJson",
+        "assertion": "The notebook leaves through ACTION_CREATE_DOCUMENT (line 93) via createJson (line 106), the intent the settings screen launches to write the versioned JSON, and the same screen reads a backup back through an OpenDocument launcher before it is restored (SettingsScreen.kt:105,133)."
+      }
+    },
+    {
+      "id": "plan-pdf-leaves-the-phone",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "The free plan prints as a PDF and shares as text with the assumptions, the cut count and the kerf arithmetic on the page, so a fabricator can hand the plan to a colleague without buying anything.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#12-competitor-comparison",
+        "finding": "Cutter (100K+ installs, 3.3 rating), Kerfo and CutLedger all list PDF or spreadsheet output, so a free plan PDF is the baseline a paid tier may remove a footer from but never remove."
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/barstock/ui/report/PlanPdf.kt",
+        "symbol": "PlanPdf",
+        "assertion": "The plan report is a real PDF drawn with the platform PdfDocument (lines 7,99) from the same lengths the text report uses, so the assumptions, cut count and kerf arithmetic on the page cannot disagree with what the app shares."
+      }
+    },
+    {
+      "id": "parts-arrive-from-the-drawing",
+      "weight": "supporting",
+      "jobStage": "before",
+      "depthFamily": "data_in",
+      "promise": "A part list arrives from the user's own material ? pasted from a drawing note or imported from a spreadsheet ? instead of being retyped row by row, with invalid rows named rather than silently dropped.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#21-in-scope-for-the-first-serious-release",
+        "finding": "CutList Optimizer holds 1M+ installs and lists CSV import and export, and the brief's scope requires parts entry, duplication and CSV or text import, so a planner without an import path makes the shop retype a drawing."
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/barstock/ui/parts/PartsScreen.kt",
+        "symbol": "BulkImportDialog",
+        "assertion": "A part list enters through the system document picker (ActivityResultContracts.OpenDocument, line 190) and the paste/CSV dialog (BulkImportDialog, line 1280), and refused rows are named by line and reason instead of being silently skipped."
+      }
+    },
+    {
+      "id": "bulk-part-edit",
+      "weight": "supporting",
+      "jobStage": "before",
+      "depthFamily": "bulk",
+      "promise": "Selecting several parts changes quantity, material or removal in one action, so a twenty-row drawing is corrected in one pass rather than twenty.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "docs/research/2026-10-02-user-review-depth-signals.md#2-the-extras-users-name-most-often",
+        "finding": "Bulk operations are ranked among the measured extras users ask for after export and search, and a part list is the place where a row-by-row correction costs the most time."
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/barstock/ui/parts/PartsViewModel.kt",
+        "symbol": "bulkQuantity",
+        "assertion": "One selection drives quantity, material and delete: toggleSelection/selectAll build it and each bulk action applies to every selected row in one pass, counting applied and failed rows rather than stopping at the first refusal (PartsViewModel.kt:573-661)."
+      }
+    },
+    {
+      "id": "label-identifies-the-remnant",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "Every reusable remnant can print a QR label carrying its identity, so the piece on the rack can be found by scanning it instead of by measuring it again.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#12-competitor-comparison",
+        "finding": "The glass-and-acrylic optimiser lists QR or barcode labels with a remnant rack, and the brief puts labels in Pro, so the difference between a rack and a pile is whether the label can be printed and scanned back."
+      },
+      "status": "narrowed",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/barstock/data/db/Daos.kt",
+        "symbol": "byQrToken",
+        "assertion": "A stock piece carries a unique qrToken and byQrToken resolves that code to the piece (Daos.kt:127,293-294), so a remnant's identity is recorded and findable in the data layer."
+      },
+      "narrowedTo": "Each remnant's identity is stored as a unique QR token and can be looked up by it, and kept offcuts are offered to the next job as real stock.",
+      "lostCoverage": "Printing the QR onto a label and scanning it back: no label sheet exists (QrEncoder.kt:9 names a PieceLabelPdf that is not in the tree) and the app has no camera permission or scanner, so the rack is still read by measuring."
+    },
+    {
+      "id": "ticket-resumes-after-a-death",
+      "weight": "supporting",
+      "jobStage": "during",
+      "depthFamily": "durability",
+      "promise": "A cut ticket interrupted by a dead battery or an Android kill reopens on the same bar and the same step, so the operator does not restart a job because the screen went dark.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "docs/research/2026-10-02-user-review-depth-signals.md#2-the-extras-users-name-most-often",
+        "finding": "Durability of in-progress work is the family the depth research ranks beside export, and a cutting station is exactly where a process death happens at the worst moment."
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/AndroidManifest.xml",
+        "symbol": "dataExtractionRules",
+        "assertion": "The ticket is database state, not screen state: a restart reloads the open execution and its steps and startExecution answers StartResult.Resumed (ExecutionRepository.kt:99-108), and the app declares its cloud-backup and device-transfer rules so the notebook survives more than the process (AndroidManifest.xml:14,16)."
+      }
+    },
+    {
+      "id": "stale-plan-is-visible",
+      "weight": "supporting",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "Editing a part, a stock record or the kerf marks an existing plan stale and blocks execution until it is recalculated, with the reason shown, so nobody cuts from numbers the app no longer stands behind.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#103-required-error-states",
+        "finding": "The brief's required error states name a stale plan and a reconciliation blocked because inventory changed since the snapshot, so staleness is a correctness requirement it states rather than polish this plan invented."
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/barstock/domain/planning/PlanInputDigest.kt",
+        "symbol": "PlanInputDigest",
+        "assertion": "A revision stores the digest of the exact inputs it was solved from - parts, materials, kerf, trims, threshold, engine version - and a freshly built digest decides CURRENT against STALE, so a changed part or stock marks the plan out of date instead of leaving it cuttable (PlanInputDigest.kt:25,108-109; PlanRepository.kt:259-260)."
+      }
+    },
+    {
+      "id": "works-with-no-signal",
+      "weight": "supporting",
+      "jobStage": "during",
+      "depthFamily": "trust",
+      "promise": "Planning, the ledger, the ticket and the reports work with no network at all and with no account, and the app says so plainly instead of showing a spinner it cannot satisfy.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#13-proposed-market-position",
+        "finding": "2 of the 5 Android listings in the snapshot ? Sawvy (one-time Pro, no account) and Kerfo (local, offline projects) ? advertise offline operation, so this is expected behaviour on the shelf and its absence would be a defect."
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/barstock/data/db/BarstockDatabase.kt",
+        "symbol": "BarstockDatabase",
+        "assertion": "Every job, plan, piece and movement lives in a local Room database (line 50) with no network client in the shipped app, so planning, the ledger, the ticket and the reports run with no signal and no account; only the Play Billing entitlement query can be offline, and it keeps its last known state."
+      }
+    },
+    {
+      "id": "stocktake-counts-the-rack",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "bulk",
+      "promise": "Stocktake walks the rack once, lets the user correct several pieces in one pass, and posts the differences as explained movements instead of silently overwriting balances.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#21-in-scope-for-the-first-serious-release",
+        "finding": "The owner put stocktake mode in v1 on 2026-10-26 (OD-005), and a movement ledger is only trustworthy if the physical count can be reconciled in bulk while keeping the reason."
+      },
+      "status": "narrowed",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/barstock/ui/inventory/InventoryViewModel.kt",
+        "symbol": "confirmStocktake",
+        "assertion": "A counted quantity is posted through InventoryRepository.stocktakeApply, which writes the difference as an ADJUSTMENT movement carrying the operator's reason and refuses an unchanged or invalid count, so the balance is rebuilt from the ledger rather than overwritten (InventoryViewModel.kt:66-83; InventoryRepository.kt:321-350)."
+      },
+      "narrowedTo": "A batch's counted quantity is posted as an explained adjustment movement with the operator's reason, one batch at a time.",
+      "lostCoverage": "Walking the rack in one pass and correcting several pieces together: the stocktake dialog counts a single batch and there is no multi-piece selection, so a rack of ten is ten dialogs."
+    }
+  ],
+  "jobCoverage": {
+    "before": {
+      "claimId": "parts-arrive-from-the-drawing"
+    },
+    "during": {
+      "claimId": "plans-against-real-stock"
+    },
+    "after": {
+      "claimId": "offcut-returns-to-the-next-job"
+    }
+  }
+}

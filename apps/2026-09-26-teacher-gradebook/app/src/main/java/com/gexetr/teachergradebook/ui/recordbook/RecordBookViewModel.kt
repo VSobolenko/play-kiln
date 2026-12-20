@@ -3,7 +3,6 @@ package com.gexetr.teachergradebook.ui.recordbook
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.gexetr.teachergradebook.data.RecordBookRepository
 import com.gexetr.teachergradebook.domain.BackupCodec
 import com.gexetr.teachergradebook.domain.CsvFormat
 import com.gexetr.teachergradebook.domain.CsvLabels
@@ -15,6 +14,7 @@ import com.gexetr.teachergradebook.domain.GradeMath
 import com.gexetr.teachergradebook.domain.LimitCheck
 import com.gexetr.teachergradebook.domain.LimitReason
 import com.gexetr.teachergradebook.domain.RecordBookEditor
+import com.gexetr.teachergradebook.domain.RecordBookRepository
 import com.gexetr.teachergradebook.domain.model.AttendanceStatus
 import com.gexetr.teachergradebook.domain.model.Classroom
 import com.gexetr.teachergradebook.domain.model.GradeBand

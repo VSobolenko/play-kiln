@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "slot": "inningkeeper-dugout-lineup",
+  "reconRef": "docs/ideation/2026-12-12-inningkeeper-dugout-lineup.md#visual-direction",
+  "title": "InningKeeper: Lineup Card",
+  "slug": "inningkeeper-dugout-lineup",
+  "applicationId": "com.gexetr.inningkeeperdugoutlineup",
+  "archetype": "carrier_job_noun",
+  "candidates": [
+    {
+      "name": "InningKeeper: Lineup Card",
+      "archetype": "carrier_job_noun",
+      "score": 84,
+      "dimensions": { "jobFit": 4.5, "searchability": 4.0, "distinctiveness": 4.0, "radioTest": 4.5, "uniqueness": 4.0, "lengthFit": 4.5, "localeSurvival": 4.0 },
+      "why": "Inning + keeper names the coach's job (who plays where, each inning) and Lineup Card is the measured noun parents type; 23 characters."
+    },
+    {
+      "name": "InningKeeper",
+      "archetype": "coined",
+      "score": 80,
+      "dimensions": { "jobFit": 4.0, "searchability": 3.0, "distinctiveness": 4.5, "radioTest": 4.5, "uniqueness": 4.0, "lengthFit": 5.0, "localeSurvival": 4.0 },
+      "why": "The carrier alone: clean radio test, weaker search hook."
+    },
+    {
+      "name": "Dugout Card",
+      "archetype": "compound",
+      "score": 76,
+      "dimensions": { "jobFit": 4.0, "searchability": 3.5, "distinctiveness": 4.0, "radioTest": 4.0, "uniqueness": 3.5, "lengthFit": 5.0, "localeSurvival": 3.5 },
+      "why": "Evocative and short, but 'dugout' is a baseball word that does not survive ru translation and the pitch ledger is not on the card."
+    },
+    {
+      "name": "Pitch Guard",
+      "archetype": "compound",
+      "score": 73,
+      "dimensions": { "jobFit": 3.5, "searchability": 3.5, "distinctiveness": 4.0, "radioTest": 4.5, "uniqueness": 3.5, "lengthFit": 5.0, "localeSurvival": 3.0 },
+      "why": "Names only the rest ledger; the lineup is the daily act."
+    },
+    {
+      "name": "Roster Rotator",
+      "archetype": "descriptive",
+      "score": 69,
+      "dimensions": { "jobFit": 4.0, "searchability": 4.0, "distinctiveness": 3.0, "radioTest": 4.0, "uniqueness": 3.0, "lengthFit": 5.0, "localeSurvival": 3.0 },
+      "why": "Says the rotation, misses the card and the rest ledger, and reads like the shelf's existing titles."
+    },
+    {
+      "name": "Baseball Lineup",
+      "archetype": "descriptive",
+      "score": 33,
+      "dimensions": { "jobFit": 5.0, "searchability": 5.0, "distinctiveness": 1.0, "radioTest": 5.0, "uniqueness": 1.0, "lengthFit": 5.0, "localeSurvival": 2.5 },
+      "why": "Negative control: the bare category title the 10K+ incumbents already carry."
+    }
+  ],
+  "rejected": [
+    { "name": "Baseball Lineup", "reason": "Bare category noun already carried by measured incumbents with 10K+ installs." },
+    { "name": "Pitch Guard", "reason": "Names only the rest ledger; the lineup card is the daily act." },
+    { "name": "Dugout Card", "reason": "Baseball slang does not survive ru translation and omits the rest ledger." },
+    { "name": "Roster Rotator", "reason": "Reads like the shelf's existing titles and misses the card and the ledger." }
+  ],
+  "searchPhrases": ["baseball lineup app", "pitch count tracker", "youth baseball coach app"],
+  "audience": "Volunteer and parent youth baseball/softball coaches running a 9-15 kid roster who must not overuse a pitcher.",
+  "rationale": "MEASURED - the shelf leads with Baseball Line-Up, Baseball Softball Lineups and Baseball Fielding Rotation; InningKeeper avoids each as a head title while Lineup Card keeps the query.",
+  "collisionCheck": "UNVERIFIED - no Play search or trademark screen for InningKeeper was run; Fair Innings (com.fernhartlabs.youthbaseballlineup) is taken on this shelf (MEASURED).",
+  "localisationCheck": "INFERRED - en title \"InningKeeper: Lineup Card\" is 23 characters (7 slack under Play's 30); ru \"InningKeeper: состав на игру\" is 26 characters with 4 slack.",
+  "evidence": "docs/ideation/2026-12-12-inningkeeper-dugout-lineup.md#visual-direction",
+  "localizedTitles": { "en-US": "InningKeeper: Lineup Card", "ru-RU": "InningKeeper: состав на игру" },
+  "scoringRubric": {
+    "scale": "0-5 per dimension, weighted",
+    "weights": { "jobFit": 20, "searchability": 15, "distinctiveness": 15, "radioTest": 15, "uniqueness": 15, "lengthFit": 10, "localeSurvival": 10 },
+    "floor": "chosen >= 70 with no dimension below 2.5; a hard collision check outranks the score"
+  },
+  "assumptionsUnverified": [
+    "InningKeeper has not been searched in trademark registers or a dedicated Play collision screen.",
+    "The ru title at 26 characters has only 4 of slack; a longer translation would overflow Play's 30."
+  ]
+}

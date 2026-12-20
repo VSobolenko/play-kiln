@@ -31,7 +31,7 @@ object SetGenerator {
      * worse than a refusal the caller can act on.
      */
     fun generateSession(constraints: SessionConstraints, pacePer100Seconds: Double): Session {
-        require(pacePer100Seconds > 0.0) {
+        require(pacePer100Seconds.isFinite() && pacePer100Seconds > 0.0) {
             "pacePer100Seconds must be positive, was $pacePer100Seconds s"
         }
         require(constraints.poolLengthMeters > 0) {

@@ -24,6 +24,11 @@ so run the writers in parallel over disjoint file lists, and put the grading (`e
 were not chosen: step 0's gate must pass before anything is signed, and Gradle is one consumer per
 slot (`.cursor/rules/parallel-execution.mdc`).
 
+**Every dispatch brief names its role's skills.** `harness/skill-matrix.md` maps each stage to its
+role and mandatory skills. Before dispatching the release build/signing, the store pack/ASO writer or
+the submission audit, read that row and name the skills in the brief: a subagent never sees this
+conversation, so a skill the brief does not name is a skill it cannot read.
+
 ## 0. Confirm the gate
 
 ```bash

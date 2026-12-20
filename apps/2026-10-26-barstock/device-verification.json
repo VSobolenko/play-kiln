@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "serial": "R58MB3SGZVL",
+  "testedAt": "2026-12-12T08:00:00Z",
+  "artifact": "app/build/outputs/apk/debug/app-debug.apk",
+  "apkSha256": "88e4ba5a98853b6d06a6c2d8354aea22c228c0241228ca1855a5dc9d3426c909",
+  "buildDigest": "572681b9fc841f92f029642d7786f1c56a6ce548fdb1d721159f0bf0c38cac0b",
+  "observations": [
+    "Launch on SM-A405FM (A40, serial R58MB3SGZVL): Home shows 'In the shop', Active jobs, Parts to cut, Inventory, the stale-plan banner 'Stock changed — plan needs recalculating', Quick actions Create a job / Inventory / History, and Recent jobs.",
+    "Opened seeded job Testjob: Job workflow showed Complete status, Plan section 'Out of date', Continue to Plan; Plan screen reported Proven optimal then after Recalculate honestly reported Infeasible / Yield 0% when free stock was gone.",
+    "Inventory Bars tab lists '20mm square tube · Too short to keep · N bars' with Stocktake; Offcuts tab exposes Search, Material (All / 20mm square tube), At least / At most length filters, Clear filters, and empty-state 'No offcuts recorded' before any keep.",
+    "Created job 'Repaircheck' from Create a job, opened Parts, Add part: Label 'Shelf', Material '20mm square tube', Length '25' parsed as 'Read as 25 in', Save produced '1 rows · 1 pieces' and 'Continue to Stock and settings'.",
+    "Stocktake recorded 2 bars of 20mm square tube ('Report saved.'); Plan the cuts on Repaircheck returned Proven optimal, Yield 99%, Bars 1, Parts placed 1/1, Kept offcuts 214 7/8 in.",
+    "Cut ticket → Start cutting opened shop mode ('big targets, no accidental back'); Cut done with measured length 25 recorded the step; Go to reconciliation opened Reconcile with remainder choices Too short to keep / Scrap it / Keep as an offcut.",
+    "Kept remainder 214.875 in as offcut labelled RemnantA and Confirm reconciliation navigated to Report: 1 parts / 25 in of material, 1 planned / 1 recorded, Share text / Save PDF / Export CSV.",
+    "Export CSV opened the system Create Document picker with suggested name Testjob.csv earlier and wrote a CSV under Downloads with header bar,cut,length and a Shelf row; Testjob.pdf already present from a prior Save PDF on the same device.",
+    "After reconcile, Inventory → Offcuts showed '1 offcuts', 20mm square tube, 214 7/8 in, Free, location RemnantA; Search 'RemnantA' and Material '20mm square tube' kept the offcut visible with Clear filters available.",
+    "Settings opened from Home: Appearance (Follow system / Light / Dark), Dynamic colour note for this Android version, Language / App language, Behaviour / Haptics, Notebook backup; no crash in logcat during the run."
+  ]
+}

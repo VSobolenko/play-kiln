@@ -1,9 +1,9 @@
 package com.gexetr.laneset
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -39,7 +39,7 @@ import kotlinx.coroutines.launch
  * `dynamicColor` decide which palette composes; `hapticsEnabled` is handed to the shell, which gives
  * it to the screen whose action it changes.
  */
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
 
     /**
      * Runs the connect/disconnect pair, so a stop can cancel a connect that has not settled yet — a

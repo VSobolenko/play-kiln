@@ -31,3 +31,8 @@ Adapter settings, and nothing more:
 - The grounded-claims duty binds this card — `.cursor/rules/grounded-claims.mdc`: every factual
   sentence names what was read or run that makes it true, and a pocket whose demand is not measured
   is `UNVERIFIED`, never a finding.
+
+## Skills to load
+
+Mandatory for this role (`harness/skill-matrix.md` row 1): `brainstorming`, `writing-plans`,
+`context-layers`. Read them before the first scan; the matrix is the source.

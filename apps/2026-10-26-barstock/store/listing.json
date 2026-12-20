@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "appName": "BarStock: Cut Planner",
+  "slug": "barstock",
+  "applicationId": "com.gexetr.barstock",
+  "idea": "Offline cut planner and stock ledger for small fabrication shops: plan cuts against the bars and offcuts actually on the rack, run a numbered cut ticket at the saw, reconcile what was cut, and reuse labelled remnants in the next job…",
+  "defaultLocale": "en-US",
+  "category": "PRODUCTIVITY",
+  "tags": [
+    "offline",
+    "focus",
+    "productivity"
+  ],
+  "contactEmail": "v.sobolenko.vs@gmail.com",
+  "privacyPolicyUrl": "https://telegra.ph/BarStock-Cut-Planner--privacy-policy-12-11",
+  "locales": {
+    "en-US": {
+      "title": "BarStock: Cut Planner",
+      "shortDescription": "Offline cut planner and stock ledger for small fab shops.",
+      "fullDescription": "BarStock: Cut Planner plans the cuts a small fabrication shop actually makes, against the bars and offcuts that are actually on the rack.\n\nParts, stock, plan, saw, ledger:\n• Add the parts a job needs once, with quantity, material, and an allowance per piece. Lengths can be typed as fractions like 25 1/2 or decimals like 648.\n• Plan against real stock: bars you own, offcuts kept from earlier jobs, and stock you intend to buy. Kerf, end trim and the shortest usable remnant are part of the calculation, not an afterthought.\n• Every bar is laid out with what fits on it, what is left, and whether the remainder is kept as an offcut or counted as waste. Parts that do not fit are named with the reason and what would make them fit.\n• Open a numbered cut ticket at the saw, record each cut as it happens, mark problems, and reconcile the bars against what is really on the rack. Kept remnants go back to stock with a label, so the next job can reuse them.\n• Export the plan as a PDF, as shareable text, or as CSV, and back the whole notebook up as one JSON file you can restore.\n\nNo account, no ads, no upload: the jobs, the stock and the ledger stay on this phone. One optional one-time Pro unlock adds the inventory ledger, the cut ticket and reconciliation, CSV import and export, QR labels and the notebook backup. The calculator, the plan, its PDF and the text share are free.\n\nQuestions, wishes or problems? Leave them in a Play review and they reach the developer.\n\nData use is disclosed in the Data safety section.",
+      "screenshotCaptions": [
+        "Plan the cuts before you cut the metal",
+        "Kerf, end trim and waste, calculated",
+        "A numbered cut ticket at the saw",
+        "Reconcile the bars against the rack",
+        "Offcuts stay on the ledger, labelled",
+        "One price, no subscription"
+      ],
+      "featureBullets": [
+        "Plans cuts from the bars and offcuts you actually own",
+        "A numbered cut ticket, reconciliation and a stock ledger",
+        "Offline: no account, no ads, everything stays on the phone"
+      ]
+    },
+    "ru-RU": {
+      "title": "BarStock: Раскрой и склад",
+      "shortDescription": "Офлайн-раскрой и учёт прутков и обрезков для мастерской.",
+      "fullDescription": "BarStock: Раскрой и склад планирует ту порезку, которую делает небольшая мастерская, по тем пруткам и обрезкам, что реально лежат на стеллаже.\n\nДетали, склад, план, пила, учёт:\n• Занесите детали задания один раз: количество, материал и припуск на штуку. Длину можно вводить и дробью, как 25 1/2, и десятичной, как 648.\n• Планируйте по реальному складу: свои прутки, обрезки от прошлых заданий и материал, который собираетесь купить. Пропил пилы, торцовка и минимальная полезная длина обрезка входят в расчёт, а не приписываются после.\n• По каждому прутку видно, что на нём разместилось, сколько осталось и уходит остаток в обрезки или в отходы. Не разместившиеся детали называются с причиной и с тем, что помогло бы им поместиться.\n• Откройте нумерованный билет на порезку у пилы, отмечайте каждый рез по ходу, помечайте проблемы и сверьте прутки с тем, что реально на стеллаже. Сохранённые остатки возвращаются на склад с меткой, и следующее задание их использует.\n• Выгрузите план в PDF, поделитесь текстом или CSV, а всю записную книжку сохраните одним JSON-файлом и восстановите из него.\n\nБез аккаунта, без рекламы, без выгрузки: задания, склад и учёт остаются на этом телефоне. Одна необязательная покупка Pro открывает складской учёт, билет на порезку и сверку, импорт и экспорт CSV, QR-метки и резервную копию. Калькулятор, план, его PDF и отправка текста бесплатны.\n\nЕсть пожелания или проблемы? Напишите их в отзыве в Play — они доходят до разработчика.\n\nИспользование данных описано в разделе «Безопасность данных».",
+      "screenshotCaptions": [
+        "Сначала план, потом порезка",
+        "Пропил, торцовка и отходы — в расчёте",
+        "Нумерованный билет на порезку",
+        "Сверка прутков с тем, что на стеллаже",
+        "Обрезки с меткой остаются в учёте",
+        "Одна цена, без подписки"
+      ],
+      "featureBullets": [
+        "Раскрой из тех прутков и обрезков, что уже есть",
+        "Нумерованный билет, сверка и складской учёт",
+        "Офлайн: без аккаунта и рекламы, всё на телефоне"
+      ]
+    }
+  },
+  "dataSafety": {
+    "collectsData": true,
+    "reason": "Derived from the enabled capabilities and their bundled SDK declarations.",
+    "dataTypes": [
+      {
+        "type": "Financial info",
+        "purpose": "App functionality",
+        "shared": false,
+        "optional": false,
+        "notes": "Purchase history: product IDs the user bought and their entitlement state. Payment instruments are handled entirely by Google Play and never reach the app."
+      }
+    ],
+    "thirdPartySdks": [
+      {
+        "name": "Google Play Billing Library",
+        "version": "9.1.0",
+        "policyUrl": "https://developer.android.com/google/play/billing"
+      }
+    ],
+    "encryptedInTransit": true,
+    "hasAccountDeletion": false
+  },
+  "permissions": [],
+  "ads": {
+    "containsAds": false,
+    "reason": "Enabled capabilities declare no advertising SDKs."
+  },
+  "contentRating": {
+    "questionnaire": "notes",
+    "targetAudience": ""
+  },
+  "graphicsSource": {
+    "iconGlyph": "focus",
+    "brandColor": "#6eeffe",
+    "accentColor": "#c23df2"
+  },
+  "capabilityCompliance": {
+    "enabled": [
+      "billing"
+    ],
+    "requiresConsent": false,
+    "requiresPurchaseAuthority": false,
+    "purchaseAuthority": null
+  }
+}

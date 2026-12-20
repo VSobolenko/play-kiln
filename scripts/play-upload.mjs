@@ -39,6 +39,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 
+import { LISTING_LIMITS } from './lib/play-assets.mjs'
 import { approvalRemediation, checkReleaseApproval } from './lib/release-approval.mjs'
 
 const ROOT = process.cwd()
@@ -220,7 +221,7 @@ function validateListing(listing) {
   if (locales.length === 0) throw new BlockedError('listing.json contains no locales')
   for (const locale of locales) {
     const entry = listing.locales[locale]
-    for (const [field, limit] of [['title', 30], ['shortDescription', 80], ['fullDescription', 4000]]) {
+    for (const [field, limit] of Object.entries(LISTING_LIMITS)) {
       if (typeof entry?.[field] !== 'string' || entry[field].trim() === '') {
         throw new BlockedError(`listing.locales.${locale}.${field} must be a non-empty string`)
       }

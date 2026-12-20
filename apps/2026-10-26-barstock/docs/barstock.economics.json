@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "archetype": "purchase_led_single_unlock",
+  "priceUsd": 19.99,
+  "payingUser": "The owner-operator or saw operator of a small independent U.S. fabrication shop cutting tube, pipe, railing, extrusion and bar stock, who plans cuts today on paper or in a free one-off calculator and cannot tell what material is actually on the rack.",
+  "paidUnit": "One lifetime Pro unlock of the same app on the purchaser's Google Play account, product id pro_lifetime, non-consumable. No subscription, no ads, no account, no second paid product.",
+  "momentOfPayment": "After a free user has built a complete plan and seen the result, at the first attempt to use a Pro workflow: saving a fourth job, opening the inventory ledger, starting a cut ticket, printing a remnant label, running CSV import or export, or restoring a notebook backup.",
+  "distinctnessSentence": "BarStock closes the loop between the plan, the physical bar, the cuts that were actually made and the stock that remains: the app keeps a movement ledger of real material, so a remnant created by job A is findable, labelled and reusable in job B without re-entering it, offline, with no account and one purchase.",
+  "day1RevenuePath": "A fabricator finds the app through Play search for cut-list and material-specific terms, plans a first job free with no account and no ads, meets one Pro sheet at the first Pro action, and sees the localised Play price there; one purchase unlocks the ledger and the job history permanently.",
+  "evidenceRef": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#12-competitor-comparison",
+  "killCriteria": {
+    "windowDays": 90,
+    "minInstalls": 500,
+    "minRevenueUsd": 500
+  },
+  "assumptionsUnverified": [
+    "No competitor revenue or paid-conversion figure is public: the $19.99 price is the top of the brief's $14.99-19.99 hypothesis and has not been tested against a real willingness to pay.",
+    "Google Play install bands are global and cannot be read as U.S. shop counts, so the size of the paying audience is unmeasured.",
+    "The hands-on benchmark the brief requires (Cutter, Kerfo and Linear Cutting on a phone) had not been run when this plan was written, so the closed-loop wedge is a design claim until that comparison exists.",
+    "The three-saved-job free limit is a hypothesis: it has not been tested against the free tiers of the measured incumbents, and it may be either too tight to be a useful free tier or too loose to motivate a purchase."
+  ]
+}

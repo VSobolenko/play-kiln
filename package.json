@@ -9,7 +9,6 @@
   "scripts": {
     "kiln:status": "node scripts/kiln-status.mjs",
     "kiln:verify": "node scripts/verify.mjs",
-    "kiln:core": "node scripts/verify.mjs",
     "kiln:release": "node scripts/prepare-release.mjs",
     "kiln:new": "node scripts/new-slot.mjs",
     "kiln:assets": "python scripts/store/render.py"

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "_comment": "BarStock visual identity, declared before any screen is styled. A workshop bench, not a phone app: warm paper stock, graphite ink, one industrial blue-teal accent for the saw, muted workshop green for validated and completed work, amber for assumptions and shortfalls, oxide red for errors. Read by scripts/store-studio.py to draw the launcher mark, the adaptive-icon vectors, the feature graphic and the store compositions, and read by scripts/core/palette.mjs against the slot's own Color.kt.",
+  "_mark": "mark-barstock is its own geometry: a length of bar stock seen face-on, one cut notch opening from the top edge, and a measured tick rule beneath it. It reads at 48 dp, keeps its ink inside the 66 dp adaptive-icon safe zone, and is never an alias of another slot's mark.",
+  "_palette": "Neutral warm fields (HCT chroma <= C12) so the one blue-teal accent is the only saturated surface, and meaning roles carry the rest: `green` validated/completed, `amber` assumption/shortfall, `error` a real error. The studio draws the pack with this set; the app's dark scheme lives in Color.kt and is deliberately not declared here, because a pack is rendered once in one light identity.",
+  "_claim_bounds": "Every headline must be true of the shipped build: it plans cuts from stock the user already owns, writes cut tickets, reconciles the ledger and exports PDF/CSV/JSON. It does not talk to a supplier, does not sync between devices, and does not promise a material yield any saw cannot deliver.",
+  "mark": "mark-barstock",
+  "palette": {
+    "paper": "#F4F1EA",
+    "paper_lift": "#EFEBE2",
+    "ink": "#1B1D1F",
+    "ink_soft": "#4A4741",
+    "rule": "#CAC5BA",
+    "accent": "#0E5A6B",
+    "accent_pale": "#B3DFE8",
+    "accent_deep": "#00363F",
+    "green": "#4C6B45",
+    "green_pale": "#CCEBC2",
+    "amber": "#7A5300",
+    "error": "#A83A2B"
+  },
+  "headlines": [
+    "Every bar balances",
+    "Type a length, any way",
+    "Plan from the stock you own",
+    "Cut at the saw, not the desk",
+    "Offcuts stay on the ledger",
+    "One price, no subscription"
+  ],
+  "kickers": [
+    "THE PLAN",
+    "ENTRY",
+    "INVENTORY",
+    "SHOP MODE",
+    "REMNANTS",
+    "PURCHASE"
+  ],
+  "featureTagline": "Type the parts, see the bars, cut the stock you already own — every length exact to the nanometre and every offcut accounted for.",
+  "featurePill": "OFFLINE  ·  ONE-TIME UNLOCK"
+}

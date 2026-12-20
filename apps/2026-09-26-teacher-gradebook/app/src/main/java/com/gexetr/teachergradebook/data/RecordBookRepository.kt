@@ -1,6 +1,7 @@
 package com.gexetr.teachergradebook.data
 
 import com.gexetr.teachergradebook.domain.BackupCodec
+import com.gexetr.teachergradebook.domain.RecordBookRepository
 import com.gexetr.teachergradebook.domain.model.RecordBook
 import java.io.File
 
@@ -17,14 +18,6 @@ import java.io.File
  * one thing that must never happen to a gradebook is a half-written file: a truncated document is
  * an unreadable record, and it would fail exactly when the teacher has been working longest.
  */
-interface RecordBookRepository {
-    /** Reads the stored record, or an empty one on a first run. Never throws. */
-    fun load(): RecordBook
-
-    /** Writes the record. Returns false when the write did not reach the disk. */
-    fun save(book: RecordBook): Boolean
-}
-
 class FileRecordBookRepository(
     private val file: File,
 ) : RecordBookRepository {

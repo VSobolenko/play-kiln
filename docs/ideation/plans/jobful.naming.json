@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "slot": "jobful",
+  "reconRef": "docs/ideation/2026-12-12-job-costing-ledger.md#naming",
+  "title": "Jobful: Job Costing",
+  "slug": "jobful",
+  "applicationId": "com.gexetr.jobful",
+  "archetype": "carrier_job_noun",
+  "candidates": [
+    {
+      "name": "Jobful: Job Costing",
+      "archetype": "carrier_job_noun",
+      "score": 85.5,
+      "dimensions": { "jobFit": 4.5, "searchability": 4.0, "distinctiveness": 4.0, "radioTest": 4.5, "uniqueness": 4.0, "lengthFit": 5.0, "localeSurvival": 4.0 },
+      "why": "A coined carrier (job + -ful) plus the measured job noun keeps search hooks while avoiding the bare category title."
+    },
+    {
+      "name": "Ledgerline: Job Cost",
+      "archetype": "carrier_job_noun",
+      "score": 80.5,
+      "dimensions": { "jobFit": 4.0, "searchability": 4.0, "distinctiveness": 4.0, "radioTest": 3.5, "uniqueness": 3.5, "lengthFit": 5.0, "localeSurvival": 3.5 },
+      "why": "Ledger names the book of record, but the carrier is less familiar in ru and duplicates the generic ledger word."
+    },
+    {
+      "name": "Costbook",
+      "archetype": "compound",
+      "score": 74,
+      "dimensions": { "jobFit": 3.5, "searchability": 3.5, "distinctiveness": 4.0, "radioTest": 4.5, "uniqueness": 3.5, "lengthFit": 5.0, "localeSurvival": 3.5 },
+      "why": "Names spending only, not profit, so it promises less than the job actually is."
+    },
+    {
+      "name": "Jobpit",
+      "archetype": "coined",
+      "score": 72,
+      "dimensions": { "jobFit": 3.5, "searchability": 3.0, "distinctiveness": 4.5, "radioTest": 4.5, "uniqueness": 4.0, "lengthFit": 5.0, "localeSurvival": 3.0 },
+      "why": "Memorable and short, but pits jobs against each other and survives translation poorly."
+    },
+    {
+      "name": "Site Margin",
+      "archetype": "metaphorical",
+      "score": 70.5,
+      "dimensions": { "jobFit": 4.0, "searchability": 3.0, "distinctiveness": 4.5, "radioTest": 4.0, "uniqueness": 3.5, "lengthFit": 5.0, "localeSurvival": 3.0 },
+      "why": "Says exactly what the app shows, but margin is jargon most trades would not type."
+    },
+    {
+      "name": "Job Costing",
+      "archetype": "descriptive",
+      "score": 62.5,
+      "dimensions": { "jobFit": 5.0, "searchability": 5.0, "distinctiveness": 1.0, "radioTest": 5.0, "uniqueness": 1.0, "lengthFit": 5.0, "localeSurvival": 3.0 },
+      "why": "Negative control: the bare category phrase the incumbents already use as their head title."
+    }
+  ],
+  "rejected": [
+    { "name": "Job Costing", "reason": "Bare category noun; spends Play's strongest ranking field on a head term the 1M+ incumbents already own." },
+    { "name": "Costbook", "reason": "Names spending only, not per-job profit, so it promises less than the job." },
+    { "name": "Job Ledger", "reason": "An existing Play app (package com.jobledger) carries the exact title." }
+  ],
+  "searchPhrases": ["job costing app", "contractor invoice app", "receipt expenses tracker"],
+  "audience": "One-person contractors and tradespeople who price, run and bill their own jobs with no office staff.",
+  "rationale": "MEASURED - the shelf titles lead with Invoice, Estimate and Receipt; Jobful avoids those as the head title while the subtitle keeps the job noun for listing and search.",
+  "collisionCheck": "UNVERIFIED - no Play search or trademark screen for Jobful was run; this is not clearance.",
+  "localisationCheck": "INFERRED - en title \"Jobful: Job Costing\" is 19 characters (11 slack under Play's 30); ru \"Jobful: учёт заказов\" is 20 characters with slack; Latin carrier survival in Cyrillic search is unmeasured.",
+  "evidence": "docs/ideation/2026-12-12-job-costing-ledger.md#naming",
+  "localizedTitles": { "en-US": "Jobful: Job Costing", "ru-RU": "Jobful: учёт заказов" },
+  "scoringRubric": {
+    "scale": "0-5 per dimension, weighted",
+    "weights": { "jobFit": 20, "searchability": 15, "distinctiveness": 15, "radioTest": 15, "uniqueness": 15, "lengthFit": 10, "localeSurvival": 10 },
+    "floor": "chosen >= 70 with no dimension below 2.5; a hard collision check outranks the score"
+  },
+  "assumptionsUnverified": [
+    "Jobful has not been searched in trademark registers or a dedicated Play collision screen.",
+    "No observed data says a coined carrier outperforms a descriptive Job Costing title for this shelf."
+  ]
+}

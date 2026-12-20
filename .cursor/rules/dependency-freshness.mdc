@@ -1,6 +1,7 @@
 ---
 description: Third-party deps stay on latest stable; the shipped bundle is checked for Play-flagged antiques
-alwaysApply: true
+globs: **/build.gradle.kts,**/libs.versions.toml,scripts/lib/play-dependency-floors.json,scripts/lib/dependency-floors.mjs,scripts/lib/aab-metadata.mjs,scripts/core/deps.mjs
+alwaysApply: false
 ---
 
 # Third-party libraries are latest stable only

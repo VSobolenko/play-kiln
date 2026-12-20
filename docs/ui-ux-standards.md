@@ -45,7 +45,7 @@ handling all key off the back stack it is given, so a hand-rolled list turns all
   <https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture>
 - Which `navigation3-*` artifact a slot depends on:
   <https://developer.android.com/jetpack/androidx/releases/navigation>
-- Vendored, in this repository: `.agents/skills/android-official/navigation-navigation-3/SKILL.md`.
+- Vendored, in this repository: `.cursor/skills/vendor/android/navigation/navigation-3/SKILL.md`.
 
 ## 2. Adaptive layout — a window, not a phone
 
@@ -59,7 +59,7 @@ the detail replaces the list.
   apps higher: <https://developer.android.com/develop/ui/compose/layouts/adaptive>
 - Build a list-detail layout —
   <https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail>
-- Vendored, in this repository: `.agents/skills/android-official/jetpack-compose-adaptive/SKILL.md`.
+- Vendored, in this repository: `.cursor/skills/vendor/android/jetpack-compose/adaptive/SKILL.md`.
 
 The APIs the sensor looks for are `currentWindowAdaptiveInfo`, `WindowSizeClass`,
 `calculateWindowSizeClass`, `ListDetailSceneStrategy`, `SupportingPaneSceneStrategy`,
@@ -217,7 +217,7 @@ camera depends on the device, the orientation, the content and the font scale. T
 named in `docs/research/2026-10-02-android-window-insets.md` §6 — turn on **Simulate a display with a
 cutout**, rotate to landscape, and repeat in both **Gesture** and **3-button** navigation.
 
-- Vendored, in this repository: `.agents/skills/android-official/system-edge-to-edge/SKILL.md`.
+- Vendored, in this repository: `.cursor/skills/vendor/android/system/edge-to-edge/SKILL.md`.
 
 ## 7. The modern Android platform surface
 

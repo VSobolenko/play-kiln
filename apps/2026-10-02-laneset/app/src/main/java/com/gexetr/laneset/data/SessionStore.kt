@@ -208,7 +208,7 @@ object SessionSerializer {
         val gearOnDeck = gear ?: return null
         val estimatedTotalSeconds = totalSeconds ?: return null
         val totalDistanceMeters = totalMeters ?: return null
-        if (paceValue <= 0.0 || poolLength <= 0 || minutesAvailable <= 0) return null
+        if (!paceValue.isFinite() || paceValue <= 0.0 || poolLength <= 0 || minutesAvailable <= 0) return null
         if (sections.isEmpty()) return null
 
         val session = Session(

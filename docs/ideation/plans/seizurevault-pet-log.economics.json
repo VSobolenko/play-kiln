@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "archetype": "purchase_led_single_unlock",
+  "payingUser": "The owner of a dog with epilepsy who already pays for medication and neurology visits and keeps a diary the vet reads.",
+  "paidUnit": "A permanent on-device unlock for unlimited seizure history, attached video, the dated vet packet as PDF and CSV, and a restorable backup file.",
+  "priceUsd": 6.99,
+  "momentOfPayment": "After the first logged seizure, when the owner asks for the vet packet or for more than the free seven-day history.",
+  "distinctnessSentence": "A dog-seizure diary bought once with no account that cannot lose the record to an update: an in-moment timer, attached video, cluster flags and a dated PDF and CSV the vet can read.",
+  "evidenceRef": "docs/ideation/2026-12-12-seizurevault-pet-log.md#demand-evidence",
+  "day1RevenuePath": "A free week demonstrates the log; the owner buys the permanent unlock from Google Play Billing before the next vet visit or when the free window fills.",
+  "killCriteria": { "windowDays": 60, "minInstalls": 400, "minRevenueUsd": 100 },
+  "assumptionsUnverified": [
+    "Whether a one-time 6.99 dollar unlock converts at all against a free incumbent and a 40-dollar-a-year general pet tracker; no P&L exists on this shelf, so the 43-sales-a-month target is an assumption.",
+    "Whether the incumbent's roughly 21 thousand installs are owners who chose it or clinic referrals, which decides whether that base can migrate.",
+    "Whether Play treats a seizure diary as a plain health listing rather than a medical declaration that delays the first upload.",
+    "Whether vets read the exported packet the way the owners hope they will."
+  ]
+}

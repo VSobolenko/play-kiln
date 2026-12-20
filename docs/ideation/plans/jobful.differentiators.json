@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "slot": "jobful",
+  "reconRef": "docs/ideation/2026-12-12-job-costing-ledger.md#demand-evidence-labelled",
+  "jobCoverage": {
+    "before": { "claimId": "start-from-your-own-prices-and-receipts" },
+    "during": { "claimId": "profit-per-job" },
+    "after": { "claimId": "invoice-and-tax-pack-leave-the-phone" }
+  },
+  "claims": [
+    {
+      "id": "profit-per-job",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "Every receipt and hour lands against the job that spent it, so each job shows its live profit against its quote while the work is running instead of at tax time.",
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-job-costing-ledger.md#demand-evidence-labelled", "finding": "Joist's Play page showed 4.6 stars over 13.7K reviews at 1M+ downloads, and the 1,400-review coding behind Workyard's 2026 comparison attributed 279 complaints to price increases and features moved to higher plans, while Knowify sells job costing only on plans of 99 to 329 dollars a month." },
+      "comparison": { "incumbent": "Joist and Knowify", "limitation": "Per-job profit is either locked behind a subscription tier or absent from the entry plan.", "source": "docs/ideation/2026-12-12-job-costing-ledger.md#demand-evidence-labelled" },
+      "status": "deferred",
+      "deferredReason": "No domain model or job screen exists yet; the entry that debits a job at a stored cost and the fixture proving margin equals quote minus receipts minus hours are the first things to build."
+    },
+    {
+      "id": "invoice-and-tax-pack-leave-the-phone",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "Each job ends as a PDF invoice the user shares to the client and a CSV tax pack they file, so the record leaves the phone without an account, a server or a subscription that can hold it hostage.",
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-job-costing-ledger.md#demand-evidence-labelled", "finding": "Smart Receipts' Play page showed 4.5 stars over 10.1K reviews at 1M+ downloads, and its own developer reply states that Version 5 requires 'a Pro Subscription for Data Recovery and Backup', while a reviewer reported being unable to migrate a decade of reports to a new phone for free." },
+      "status": "deferred",
+      "deferredReason": "No PDF writer, CSV writer or share path exists yet; the promise resolves when a fixture asserts the generated invoice file and the CSV both leave through ACTION_SEND or ACTION_CREATE_DOCUMENT."
+    },
+    {
+      "id": "start-from-your-own-prices-and-receipts",
+      "weight": "core",
+      "jobStage": "before",
+      "depthFamily": "data_in",
+      "promise": "The user brings their own client list, price list and receipt photos in through the phone's picker, so a new job starts from last season's prices and the paper already in their hand instead of a blank form.",
+      "evidence": { "strength": "ON RECORD", "source": "docs/ideation/2026-12-12-job-costing-ledger.md#device-capabilities", "finding": "docs/ideation/README.md records that the Android Photo Picker (ActivityResultContracts.PickVisualMedia) needs no runtime permission at all, so bringing receipt photos in costs nothing against the permission-minimisation bar." },
+      "status": "deferred",
+      "deferredReason": "No importer or photo attachment exists; the promise resolves when a CSV import through ACTION_OPEN_DOCUMENT and a PickVisualMedia receipt both appear on a job, with a fixture proving no storage permission is requested."
+    },
+    {
+      "id": "the-book-survives-the-phone",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "durability",
+      "promise": "The book is one file the user owns: autosaved locally, backed up and restorable, so a reinstall or a new phone cannot strand years of jobs the way a lapsed subscription does.",
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-job-costing-ledger.md#demand-evidence-labelled", "finding": "Workyard's coding of 1,400 Joist reviews counted 88 complaints that past records were locked without a subscription, and one Play reviewer wrote 'Once your subscription ends, you no longer have access to any of your data.'" },
+      "status": "deferred",
+      "deferredReason": "No backup format or restore path exists; the promise resolves when a backup written on one install restores every job on a cleared install, proven by a fixture."
+    },
+    {
+      "id": "find-any-job-by-any-word",
+      "weight": "supporting",
+      "jobStage": "during",
+      "depthFamily": "find",
+      "promise": "A job is found by client, address or any word on a line item, so last year's price for the same kind of job is one search away.",
+      "evidence": { "strength": "INFERRED", "source": "docs/ideation/2026-12-12-job-costing-ledger.md#demand-evidence-labelled", "finding": "Read from the shelf: Foreman's listing says clients already used are remembered and GetCost's says the client's history is one tap away, so history retrieval is expected of the category; no incumbent's search was opened or read." },
+      "status": "deferred",
+      "deferredReason": "No search exists; the promise resolves when a query matches a client name, an address and a line-item word in a fixture with Fts or MATCH."
+    }
+  ]
+}

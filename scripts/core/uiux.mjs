@@ -26,7 +26,7 @@
 // The standards are published, not invented, per the owner's instruction ("there are professionals;
 // use ready standards"): Material 3 type scale and touch targets, WCAG 2.2 SC 1.4.4 and 1.4.12, the
 // AndroidX Compose adaptive / insets / accessibility guides, and the three officially vendored skills
-// under `.agents/skills/android-official/`. The full list is `UIUX_STANDARD_SOURCES`, it lives in
+// under `.cursor/skills/vendor/android/`. The full list is `UIUX_STANDARD_SOURCES`, it lives in
 // `docs/ui-ux-standards.md`, and `checkRuleAgreement` fails when a citation disappears — so the doc
 // cannot drift away from what the sensor enforces.
 //
@@ -82,7 +82,7 @@ export const UIUX_STANDARDS_REL = 'docs/ui-ux-standards.md'
  * Every external standard the rules below rest on, with the claim it supports.
  *
  * `checkRuleAgreement` asserts each string is present in `docs/ui-ux-standards.md`, so this table is
- * the rule's citation list rather than a suggestion about one. The three `.agents/skills/...` entries
+ * the rule's citation list rather than a suggestion about one. The three `.cursor/skills/...` entries
  * are also asserted to exist on disk, because a vendored skill that has been deleted is a citation
  * that cannot be read.
  */
@@ -103,9 +103,9 @@ export const UIUX_STANDARD_SOURCES = Object.freeze([
   ['https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture', 'Predictive back — the system animation is opted into with a one-line `android:enableOnBackInvokedCallback` declaration, and the gesture has nothing to preview unless the host owns the back stack'],
   ['https://developer.android.com/develop/ui/compose/tooling/previews', 'Compose previews — `@PreviewFontScales` and `fontScale` render the layout at more than one text size'],
   ['https://developer.android.com/jetpack/androidx/releases/navigation', 'AndroidX navigation releases — which `navigation3-*` artifact a slot depends on'],
-  ['.agents/skills/android-official/jetpack-compose-adaptive/SKILL.md', 'vendored: Compose adaptive layouts'],
-  ['.agents/skills/android-official/navigation-navigation-3/SKILL.md', 'vendored: Navigation 3'],
-  ['.agents/skills/android-official/system-edge-to-edge/SKILL.md', 'vendored: edge-to-edge, imePadding and adjustResize'],
+  ['.cursor/skills/vendor/android/jetpack-compose/adaptive/SKILL.md', 'vendored: Compose adaptive layouts'],
+  ['.cursor/skills/vendor/android/navigation/navigation-3/SKILL.md', 'vendored: Navigation 3'],
+  ['.cursor/skills/vendor/android/system/edge-to-edge/SKILL.md', 'vendored: edge-to-edge, imePadding and adjustResize'],
   // Added 2026-10-02 with the strengthened `uiux.insets` and the new `uiux.platform`, each taken from
   // a URL `docs/research/2026-10-02-android-window-insets.md` or
   // `docs/research/2026-10-02-modern-android-platform-surface.md` actually fetched. The claims say

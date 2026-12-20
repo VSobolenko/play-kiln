@@ -137,8 +137,11 @@
     <string name="settings_language_header" translatable="true">Язык</string>
     <string name="settings_language_title" translatable="true">Язык приложения</string>
     <string name="settings_language_summary" translatable="true">Выберите язык, который использует приложение.</string>
-    <string name="settings_language_summary_legacy" translatable="true">Измените язык в настройках Android.</string>
-    <string name="settings_language_unavailable" translatable="true">На этом устройстве нет настроек языка для приложений.</string>
+    <string name="settings_language_picker_title" translatable="true">Выберите язык приложения</string>
+    <string name="settings_language_system" translatable="true">Использовать язык системы</string>
+    <string name="settings_language_english" translatable="true">Английский</string>
+    <string name="settings_language_russian" translatable="true">Русский</string>
+    <string name="settings_close" translatable="true">Закрыть</string>
     <string name="settings_behaviour_header" translatable="true">Поведение</string>
     <string name="settings_haptics_title" translatable="true">Виброотклик</string>
     <string name="settings_haptics_summary" translatable="true">Вибрировать при выполнении основного действия.</string>

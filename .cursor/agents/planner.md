@@ -22,3 +22,8 @@ Adapter settings, and nothing more:
   `specs/<capability>/`, and report its path. `scripts/new-slot.mjs` refuses to create the slot
   without it, and the reason is `.cursor/rules/spec-first.mdc`.
 - Read the L1 contract (`AGENTS.md`), `DESIGN.md` and the OpenSpec specs before proposing.
+
+## Skills to load
+
+Mandatory for this role (`harness/skill-matrix.md` row 3): `openspec-propose`, `writing-plans`,
+`openspec-apply-change`. Read them before authoring the change; the matrix is the source.

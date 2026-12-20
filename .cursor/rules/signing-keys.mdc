@@ -1,6 +1,7 @@
 ---
 description: Signing keys are the app's permanent identity — generating or rotating one needs the owner's own instruction, the key lives outside the repository, and a key without a backup is an app that cannot be updated
-alwaysApply: true
+globs: scripts/sign-release.mjs,scripts/lib/signing.mjs,scripts/core/signing.mjs,scripts/prepare-release.mjs,scripts/approve-release.mjs,scripts/lib/release-approval.mjs,**/keystore.properties,**/keystore.properties.example,**/*.jks,**/*.keystore,docs/signing.md
+alwaysApply: false
 ---
 
 # The key is the app's identity, not a build detail

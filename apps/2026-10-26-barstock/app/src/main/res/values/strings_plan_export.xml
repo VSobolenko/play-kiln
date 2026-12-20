@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The plan screen's handoff: the sentences the screen shows around its two actions, and the
+    document vocabulary the PDF and the text report print (ReportStrings).
+
+    It is a file of its own for the same reason the plan is a screen of its own: the report screen
+    owns `report_*`, and the plan document's words belong to the plan. Where a sentence already
+    exists in `strings.xml` and says exactly the right thing — the solver statuses, the precision
+    fractions, the kerf/trim/threshold labels, the unplaced reasons, `plan_bar` — the Kotlin factory
+    reads it from there instead of restating it here.
+
+    Nothing in this file is gated. A Free shop exports the whole plan, and the only difference is the
+    one footer line `plan_export_report_free_footer`, which the renderers print from the entitlement
+    (`DEC-report-12`, annex A §A.10).
+-->
+<resources>
+
+    <!-- ============================================================ The screen's own words -->
+    <!-- The panel's title and its two button labels already exist in `strings.xml`
+         (`plan_export_title`, `plan_share_pdf`, `plan_share_text`) and are read from there, so the
+         plan screen and the plan document cannot drift into two vocabularies for one action. -->
+    <string name="plan_export_body">The whole plan on paper: assumptions, every bar with its cuts, the kerf and trim loss, and the parts that did not fit. The PDF and the text share are Free; the only difference in a paid tier is the footer line.</string>
+    <string name="plan_export_working">Preparing the file…</string>
+    <string name="plan_export_share_chooser">Send the cutting report</string>
+    <string name="plan_export_pdf_file_name">Cutting report %1$s</string>
+    <string name="plan_export_pdf_saved">The PDF is saved.</string>
+    <string name="plan_export_pdf_failed">The PDF was not saved — the file could not be written. Nothing in the plan changed.</string>
+    <string name="plan_export_share_unavailable">No app on this phone can take text, so nothing was sent.</string>
+    <string name="plan_export_integrity_mismatch">The saved plan disagrees with itself (%1$s: %2$d against %3$d), so nothing was exported. Recalculate the plan.</string>
+    <string name="plan_export_plan_unreadable">This saved plan could not be read back. Recalculate it, then export again.</string>
+    <string name="plan_export_unplaced_not_stored">%1$d parts did not fit. This saved revision keeps their count but not their rows, so nothing is listed here. Recalculate the plan to print the list.</string>
+
+    <!-- ============================================================ Document chrome -->
+    <string name="plan_export_report_title">Cutting report</string>
+    <string name="plan_export_report_shop">Shop</string>
+    <string name="plan_export_report_job">Job</string>
+    <string name="plan_export_report_reference">Reference</string>
+    <string name="plan_export_report_customer">Customer</string>
+    <string name="plan_export_report_generated">Generated</string>
+    <string name="plan_export_report_revision">Revision</string>
+    <string name="plan_export_report_engine">Engine</string>
+    <string name="plan_export_report_input">Input fingerprint</string>
+    <string name="plan_export_report_solver">Solver</string>
+    <string name="plan_export_report_objective">Objective</string>
+
+    <!-- ============================================================ Units and precision -->
+    <string name="plan_export_report_units">All dimensions in %1$s, shown to %2$s.</string>
+    <string name="plan_export_report_unit_inch">inches</string>
+    <string name="plan_export_report_unit_millimetre">millimetres</string>
+    <string name="plan_export_report_precision_decimal_inch">0.001 in</string>
+    <string name="plan_export_report_precision_decimal_millimetre">0.001 mm</string>
+    <!-- A leading space is part of this template: it is appended straight to a formatted length, so
+         it is written as \u0020 — aapt trims raw leading whitespace in a string resource. -->
+    <string name="plan_export_report_not_exact">\u0020(not exact at %1$s)</string>
+    <string name="plan_export_report_not_exact_note">%1$s is shown as a decimal because %2$s cannot express it.</string>
+
+    <!-- ============================================================ The cost note -->
+    <string name="plan_export_report_cost_comparable">Material cost: comparable across this plan.</string>
+    <string name="plan_export_report_cost_missing">Material cost: not comparable — none of the purchase options carries a price.</string>
+    <string name="plan_export_report_cost_incomparable">Material cost: not comparable — only some of the purchase options carry a price.</string>
+
+    <!-- ============================================================ Assumptions -->
+    <string name="plan_export_report_assumptions">Assumptions</string>
+    <string name="plan_export_report_zero_kerf">Kerf is zero: this plan assumes a saw that removes no material. Set the real kerf in Settings if that is not true.</string>
+
+    <!-- ============================================================ Totals -->
+    <string name="plan_export_report_totals">Totals</string>
+    <string name="plan_export_report_requested">Parts requested</string>
+    <string name="plan_export_report_placed">Parts placed</string>
+    <string name="plan_export_report_unplaced_count">Parts not placed</string>
+    <string name="plan_export_report_existing_bars">Bars from stock</string>
+    <string name="plan_export_report_existing_length">Length used from stock</string>
+    <string name="plan_export_report_purchase_bars">Bars to buy</string>
+    <string name="plan_export_report_purchase_length">Length to buy</string>
+    <string name="plan_export_report_purchase_cost">Purchase cost</string>
+    <string name="plan_export_report_part_length">Part length</string>
+    <string name="plan_export_report_kerf_loss">Kerf loss</string>
+    <string name="plan_export_report_trim_loss">Trim loss</string>
+    <string name="plan_export_report_predicted_remainder">Predicted remainder</string>
+    <string name="plan_export_report_reusable_count">Remnants worth keeping</string>
+    <string name="plan_export_report_reusable_length">Length worth keeping</string>
+    <string name="plan_export_report_scrap">Predicted scrap</string>
+
+    <!-- ============================================================ Parts that did not fit -->
+    <string name="plan_export_report_no_unplaced">No part was left unplaced.</string>
+    <string name="plan_export_report_unplaced_columns">Part · Material · Length · Qty · Reason</string>
+    <string name="plan_export_report_unplaced_line">%1$s · %2$s · %3$s · ×%4$d · %5$s</string>
+    <string name="plan_export_report_blocked_by">Reserved by: %1$s</string>
+    <string name="plan_export_report_reason_short">Not enough stock is left for this part.</string>
+
+    <!-- ============================================================ One section per bar -->
+    <string name="plan_export_report_bars">Bars</string>
+    <string name="plan_export_report_no_bars">No bar could be planned.</string>
+    <string name="plan_export_report_same_spec">Same material specification</string>
+    <string name="plan_export_report_shared_group">Shared group %1$s</string>
+    <string name="plan_export_report_cut_number">Cut</string>
+    <string name="plan_export_report_cut_part">Part</string>
+    <string name="plan_export_report_cut_length">Length</string>
+    <string name="plan_export_report_bar_summary">%1$s total, %2$d cuts, %3$s left</string>
+    <string name="plan_export_report_bar_remainder">Remainder</string>
+    <string name="plan_export_report_bar_length">Bar length</string>
+    <string name="plan_export_report_bar_trim">Trim</string>
+    <string name="plan_export_report_bar_kerf">Kerf</string>
+
+    <!-- ============================================================ Closing and footer -->
+    <string name="plan_export_report_closing">Before you cut</string>
+    <string name="plan_export_report_note">Planning record. Verify physical stock, dimensions, kerf and machine setup before cutting.</string>
+    <string name="plan_export_report_free_footer">Made with BarStock Free. Full report, labels and notebook backup are Pro.</string>
+    <string name="plan_export_report_page">Page %1$d of %2$d</string>
+    <string name="plan_export_report_engine_line">Engine %1$s</string>
+    <string name="plan_export_report_input_line">Input %1$s</string>
+
+</resources>

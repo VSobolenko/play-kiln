@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slot": "inningkeeper-dugout-lineup",
+  "reconRef": "docs/ideation/2026-12-12-inningkeeper-dugout-lineup.md#demand-evidence-labelled",
+  "jobCoverage": {
+    "before": { "claimId": "roster-and-schedule-in" },
+    "during": { "claimId": "fair-rotation-and-rest-guard" },
+    "after": { "claimId": "share-the-lineup-card" }
+  },
+  "claims": [
+    {
+      "id": "roster-and-schedule-in",
+      "weight": "supporting",
+      "jobStage": "before",
+      "depthFamily": "data_in",
+      "promise": "The coach imports the roster once and the season's games, so every lineup starts from the real team instead of retyping names and dates.",
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-inningkeeper-dugout-lineup.md#demand-evidence-labelled", "finding": "The 3.4 star Baseball Line-Up (Manager) with 241 reviews has a critical review saying importing a file crashes the app, and the 10K+ Baseball Softball Lineups markets export and import as a needed feature." },
+      "status": "deferred",
+      "deferredReason": "SAF document import and the roster store do not exist until the slot is built."
+    },
+    {
+      "id": "fair-rotation-and-rest-guard",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "One tap builds a fair fielding rotation that shares bench and infield time and respects league position rules, while a pitch-count ledger keeps any pitcher who is resting out of the mound slot across all his teams.",
+      "comparison": { "incumbent": "com.freebaseballlineups.testapp", "limitation": "Its reviews say it does not enforce league rules such as consecutive outfield innings, and it cannot add or remove a player mid-game without starting over.", "source": "docs/ideation/2026-12-12-inningkeeper-dugout-lineup.md#demand-evidence-labelled" },
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-inningkeeper-dugout-lineup.md#demand-evidence-labelled", "finding": "The 10K+ Baseball Fielding Rotation App at 4.0 to 4.28 stars is complained about for not enforcing consecutive-outfield rules and for restarting when a player arrives late; MLB Pitch Smart sets mandatory rest days by pitch count." },
+      "status": "deferred",
+      "deferredReason": "The rotation planner, position-eligibility rules and pitch-rest ledger are unbuilt."
+    },
+    {
+      "id": "share-the-lineup-card",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "The coach exports a printable lineup card and an umpire pitch-record card as a PDF through Android share, so the dugout, the assistant coach and the umpire all hold the same record.",
+      "comparison": { "incumbent": "com.teamsnap.teamsnap", "limitation": "The 5M+ TeamSnap is rated 2.9 stars and is a subscription team platform rather than a dugout card tool.", "source": "docs/ideation/2026-12-12-inningkeeper-dugout-lineup.md#demand-evidence-labelled" },
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-inningkeeper-dugout-lineup.md#demand-evidence-labelled", "finding": "TeamSnap is 5M+ installs at 2.9 stars over 30.1K reviews, and the 10K+ lineup apps are rated 3.4 to 4.0, so the shelf pays but serves the card badly." },
+      "status": "deferred",
+      "deferredReason": "The PDF renderer, FileProvider and ACTION_SEND handoff do not exist until the slot is built."
+    },
+    {
+      "id": "remind-the-rest-days",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "reminder",
+      "promise": "A notification on the day a rested pitcher becomes eligible again, so a coach does not have to remember the count from two games ago.",
+      "evidence": { "strength": "INFERRED", "source": "docs/ideation/2026-12-12-inningkeeper-dugout-lineup.md#demand-evidence-labelled", "finding": "Pitch Smart rest spans up to four calendar days, longer than most coaches keep the numbers in their head." },
+      "status": "deferred",
+      "deferredReason": "NotificationChannel and the eligibility scheduler are unbuilt."
+    }
+  ]
+}

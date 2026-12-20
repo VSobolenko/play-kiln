@@ -32,19 +32,23 @@ process**. It spawns at most one subprocess, and only when `--build` is asked fo
 | `node scripts/verify.mjs --slot <slug> --build` | the same, plus `assembleDebug` | **`[needs Gradle]` — not run** |
 | `node scripts/verify.mjs --json` | the same report, machine-readable | not run separately; covered by the rows above |
 
+On PowerShell, `node scripts/verify.mjs --json > out.json` writes UTF-16 and the file is not
+parseable; pipe it through `| Out-File -Encoding utf8` instead.
+
 The checks it runs, as `scripts/core/index.mjs` declares them:
 
 | id | module | needs a slot |
 |---|---|---|
-| `invariants` | `assets.mjs`, `apk.mjs`, `build.mjs`, `config.mjs`, `icon.mjs`, `project.mjs`, `facts.mjs`, `uiux.mjs`, `settings.mjs`, `localization.mjs` | no |
+| `invariants` | `apk.mjs`, `arch.mjs`, `aso.mjs`, `assets.mjs`, `budget.mjs`, `build.mjs`, `config.mjs`, `deps.mjs`, `device.mjs`, `facts.mjs`, `harness.mjs`, `icon.mjs`, `icons.mjs`, `ideas.mjs`, `journey.mjs`, `localization.mjs`, `manifest.mjs`, `naming.mjs`, `palette.mjs`, `policy.mjs`, `project.mjs`, `review.mjs`, `settings.mjs`, `signing.mjs`, `skills.mjs`, `spec.mjs`, `uiux.mjs` | no |
 | `assets` | `assets.mjs` (`packChecks`) | yes |
-| `icon` | `icon.mjs` (`checkAdaptiveIcon`) | yes |
+| `icon` | `icon.mjs` (`checkAdaptiveIcon`) and `icons.mjs` (`iconsChecks`) — two halves, the launcher mark and the borrowed UI-icon set, reported as seven legs `icons.mark` … `icons.tint` | yes |
+| `palette` | `palette.mjs` (`paletteChecks`) — nine legs `palette.declared` … `palette.dislike` | yes |
 | `apk` | `apk.mjs` (`apkChecks`) | yes |
-| `build` | `build.mjs` (`buildChecks`) | yes |
+| `build` | `build.mjs` (`buildChecks`) and `deps.mjs` (`depsChecks`); reports `build.fragmentConstraint` and `deps.artifact` | yes |
 | `manifest` | `manifest.mjs` (`manifestChecks`) | yes |
-| `policy` | `policy.mjs` (`policyChecks`) | yes |
+| `policy` | `policy.mjs`, `naming.mjs`, `device.mjs`, `spec.mjs`, `journey.mjs`, `arch.mjs`; reports `slot.spec` and `ui.journey` | yes |
 | `project` | `project.mjs` (`slotChecks`) | yes |
-| `ui` | `uiux.mjs`, `settings.mjs`, `localization.mjs` | yes |
+| `ui` | `uiux.mjs`, `settings.mjs`, `localization.mjs`, `review.mjs` | yes |
 
 ### The `ui` group, added 2026-09-30
 
@@ -59,6 +63,7 @@ group and print `file:line` findings.
 | `scripts/core/uiux.mjs` | `uiux.navigation`, `uiux.adaptive`, `uiux.text-layout`, `uiux.motion`, `uiux.a11y`, `uiux.insets`, `uiux.platform`, `uiux.content-colour`, `uiux.scaffold`, `uiux.rule`, `uiux.fixtures` | Navigation 3 hosts its own back stack; a multi-destination slot reads the window size class; text can wrap and grow; screens animate; every interactive element has a name and a 48 dp target; the keyboard is placed; content is not drawn under the status bar, the camera cutout or the gesture bar; and the app behaves like a modern Android app — predictive back opted in, no alpha Material 3 Expressive artifact on a pinned BOM; default-coloured text is visible against the colour it is drawn on rather than falling back to Compose's black on a dark background; and the scaffold carries all of it before any slot does |
 | `scripts/core/settings.mjs` | `settings.surface`, `settings.reachable`, `settings.language`, `settings.theme`, `settings.behaviour`, `settings.strings`, `settings.persistence`, `settings.documented` | a settings surface exists, is reachable from the app, and every preference in it reaches the code that acts on it — a toggle that changes nothing is theatre |
 | `scripts/core/localization.mjs` | `locale.multilingual`, `locale.placeholder`, `locale.hardcoded`, `locale.pseudolocale` | a slot is born multilingual; a declared tree is a translation rather than a copy or a sentinel; no user-facing prose is compiled into Kotlin; no pseudolocale ships |
+| `scripts/core/review.mjs` | `review.dependency`, `review.api`, `review.throttle`, `review.settings` | In-App Review is wired through Play's own API, not a hand-rolled dialog or a stray dependency; it is throttled by the platform contract rather than re-implemented; and its setting reaches the code that acts on it |
 | `scripts/core/baseline.mjs` | — (shared) | **which slots a new rule gates.** The creation date comes from `registry/apps.json` and "is this an app at all" from the presence of an `economics.json`, so the four slots that already existed carry a finding as a printed note instead of a permanent red row, while every slot created from 2026-09-30 is gated. A finding that exists and is not reported would read exactly like a finding that is not there, so the note is printed either way |
 
 Three deliberate ownership splits, recorded so the modules cannot drift into duplicates:
@@ -438,6 +443,8 @@ Every command below was run on 2026-09-30 and passed.
 | `python scripts/test-checklist-products.py` | the generated console checklist against a billing slot's own Kotlin | exit 0 — 21/21 |
 | `python scripts/test-release-notes.py` | the release-note format and its 500-character cap | exit 0 — 26/26 |
 | `python scripts/test-store-release-tone.py` | finished-product store copy: ban early/WIP tone in release notes and listing descriptions; prompts invite Play review feedback | run after editing `scripts/store/model.py` tone helpers or `validate.py` tone rows |
+| `python scripts/test-store-privacy.py` | the privacy-policy URL across the three listing states (absent, placeholder, real), its seed, checks and verdict | exit 0 — `VERDICT: PASS` |
+| `python scripts/test-listing-reasons.py` | the two authored reasons in `listing.json` | exit 0 — 24/24 |
 | `python scripts/test-console-answers.py` | the generated console answer sheet against the pack | **retired by the console port**: the file and its generator are gone; see §9 |
 
 ### Suites the 2026-09-30 deletion group did NOT retire, and the cases that stop them

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "archetype": "purchase_led_single_unlock",
+  "payingUser": "A commissioned notary - mobile notary, loan signing agent or small office - who must journal each act as it legally happens and produce the journal years later for a court, an auditor or the commissioning authority.",
+  "paidUnit": "The complete notary journal bought once: the entry set, the dated PDF and CSV export and the backup stay free forever after that one purchase.",
+  "priceUsd": 7.99,
+  "momentOfPayment": "After the first acts are journaled for free and the notary needs the full export or the backup, at the moment the record must be producible.",
+  "distinctnessSentence": "An offline-first notary journal bought once, where the record never leaves the phone unless the notary exports it, and the export is free forever - against leaders who rent the journal monthly and keep it in the cloud.",
+  "evidenceRef": "docs/ideation/2026-12-12-waxledger.md#demand-evidence",
+  "day1RevenuePath": "The listing meets the notary journal query where NotaryAct at 10K+ installs and Notary eJournal at 5K+ both rent; the notary journals a first act for free, meets the unlock at the export, and the purchase arrives through the billing capability this plan requires.",
+  "killCriteria": { "windowDays": 90, "minInstalls": 3000, "minRevenueUsd": 150 },
+  "assumptionsUnverified": [
+    "The 2 percent unlock conversion is unverified: docs/monetization-strategy.md section 4 gives a 1 to 3 percent band that no slot in this repository has measured.",
+    "That notaries prefer offline custody is inferred from the cloud-first leaders; no review was read saying it in words.",
+    "That an offline journal needs no CA registration is inferred from Cal. Gov. Code section 8231.14 naming online-notarization platforms, and is unconfirmed.",
+    "Whether a professional audience pays 7.99 once rather than 49.99 a year is untested; the shelf shows only rentals at the rated leaders.",
+    "The 4,442,904 US notaries is a 2022 census figure, and how many of them keep a journal app rather than paper is unknown."
+  ]
+}

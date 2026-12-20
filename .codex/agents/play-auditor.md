@@ -18,7 +18,7 @@ own.
 Adapter settings, and nothing more:
 
 - Use Google skill `play-policy-insights` (android-skills MCP or
-  `.agents/skills/android-official/play-play-policy-insights/`) and
+  `.cursor/skills/vendor/android/play/play-policy-insights/`) and
   `docs/research/2026-09-20-android-play-ai-agents.md`.
 - `readonly: true` — output is a severity-ordered checklist; do not edit code.
 - The areas this pass covers, so the audit has a fixed scope rather than a remembered one: targetSdk,

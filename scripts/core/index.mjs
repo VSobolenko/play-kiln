@@ -4,8 +4,10 @@
 // a chain (verify.mjs ran selftest.mjs, which discovered and ran 22 suites, some of which
 // asserted that other scripts called runGradleTasks). That chain is why a one-line fix cost an hour
 // and why a green run could not be read as anything.
+import { archFixtures, checkArch } from './arch.mjs'
 import { checkAssetFixtures, checkLimitsAgreement, checkReleaseNoteFixtures, packChecks } from './assets.mjs'
 import { apkChecks, sixteenKbFixtures } from './apk.mjs'
+import { asoFixtures, checkAso } from './aso.mjs'
 import { buildChecks, buildFixtures, checkCopyFilter, checkNamespaceSweep, checkScratchHygiene, checkToolchainPins } from './build.mjs'
 import { depsChecks, depsFixtures } from './deps.mjs'
 import { checkConfig } from './config.mjs'
@@ -16,11 +18,13 @@ import { groundedClaimsFixtures, harnessChecks, harnessFixtures, rulesFixtures }
 import { manifestChecks, manifestFixtures } from './manifest.mjs'
 import { deviceChecks, deviceFixtures } from './device.mjs'
 import { ideasChecks, ideasFixtures } from './ideas.mjs'
+import { checkJourney, journeyFixtures } from './journey.mjs'
 import { namingChecks, namingFixtures } from './naming.mjs'
 import { PALETTE_IDS, paletteChecks, paletteFixtures } from './palette.mjs'
 import { policyChecks, policyFixtures } from './policy.mjs'
 import { checkSpec, specFixtures } from './spec.mjs'
 import { checkSigningExample, checkSigningFixtures } from './signing.mjs'
+import { checkSkills, skillsFixtures } from './skills.mjs'
 import { checkHarnessRefFixtures, checkHarnessRefs, checkSecretFixtures, checkSize, checkSizeFixtures, slotChecks } from './project.mjs'
 import { recordFixtures } from './budget.mjs'
 
@@ -105,8 +109,10 @@ export const CHECKS = Object.freeze([
     needsSlot: false,
     run: () => [
       checkLimitsAgreement(),
+      archFixtures(),
       checkAssetFixtures(),
       checkReleaseNoteFixtures(),
+      asoFixtures(),
       iconFixtures(),
       ...asVerdicts(iconsFixtures()),
       ...asVerdicts(paletteFixtures()),
@@ -115,6 +121,7 @@ export const CHECKS = Object.freeze([
       ...asVerdicts(depsFixtures()),
       factFixtures(),
       harnessFixtures(),
+      skillsFixtures(),
       manifestFixtures(),
       policyFixtures(),
       specFixtures(),
@@ -122,6 +129,7 @@ export const CHECKS = Object.freeze([
       ...asVerdicts(deviceFixtures()),
       ...asVerdicts(ideasFixtures()),
       ...ideasChecks(),
+      ...asVerdicts(journeyFixtures()),
       checkHarnessRefFixtures(),
       checkHarnessRefs(),
       rulesFixtures(),
@@ -135,6 +143,8 @@ export const CHECKS = Object.freeze([
       checkSigningFixtures(),
       checkFactLedger(),
       ...harnessChecks(),
+      checkSkills(),
+      checkAso(),
       ...asVerdicts(uiuxFixtures()),
       ...uiuxProjectChecks(),
       ...asVerdicts(settingsFixtures()),
@@ -200,12 +210,14 @@ export const CHECKS = Object.freeze([
   {
     id: 'policy',
     needsSlot: true,
-    reports: [{ id: 'slot.spec' }],
+    reports: [{ id: 'slot.spec' }, { id: 'ui.journey' }],
     run: (slotDir) => [
       ...policyChecks(slotDir),
       ...namingChecks(slotDir),
       ...deviceChecks(slotDir),
-      checkSpec(slotDir)
+      checkSpec(slotDir),
+      checkJourney(slotDir),
+      checkArch(slotDir)
     ]
   },
   { id: 'project', needsSlot: true, run: (slotDir) => slotChecks(slotDir) },

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BarStock: Cut Planner launcher mark - mark-barstock.
+     A length of bar stock seen face-on, one cut notch opening from its top edge,
+     and a measured tick rule beneath it. The geometry is the BARSTOCK primitive
+     stack declared in scripts/lib/icon_design.py (MARK_REGISTRY -> mark-barstock)
+     rendered in the 108dp adaptive viewport: the bar is a 48 x 21 plate centred at
+     (54, 49.5) with a 3.5 corner radius, the notch is a 4 x 11 paper plate cut into
+     the top edge at (54, 44.5), and the rule is three ink plates under the bar,
+     the middle tick the longest (3.5 x 7 at (54, 65.25)), the side ticks 3.5 x 4.5
+     at (45, 64) and (63, 64). Every fill is a role of store/studio.json's palette:
+     accent for the bar, paper for the notch, ink for the rule. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#0E5A6B"
+        android:pathData="M33.50,39.00H74.50A3.50,3.50 0 0,1 78.00,42.50V56.50A3.50,3.50 0 0,1 74.50,60.00H33.50A3.50,3.50 0 0,1 30.00,56.50V42.50A3.50,3.50 0 0,1 33.50,39.00Z" />
+    <path
+        android:fillColor="#F4F1EA"
+        android:pathData="M52.00,39.00H56.00V50.00H52.00Z" />
+    <path
+        android:fillColor="#1B1D1F"
+        android:pathData="M43.25,61.75H46.75V66.25H43.25Z" />
+    <path
+        android:fillColor="#1B1D1F"
+        android:pathData="M52.25,61.75H55.75V68.75H52.25Z" />
+    <path
+        android:fillColor="#1B1D1F"
+        android:pathData="M61.25,61.75H64.75V66.25H61.25Z" />
+</vector>

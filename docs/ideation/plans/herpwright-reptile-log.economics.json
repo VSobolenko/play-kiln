@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "archetype": "purchase_led_single_unlock",
+  "payingUser": "A keeper or small breeder with several reptiles whose husbandry records live in an app that lost them, locked them out or charges monthly for a backup: they already pay for this job today (ReptiCare 5.99/month, Herpfiles 2.99/month, Reptile Keeper 3.99/month) and the record is the animal's medical history.",
+  "paidUnit": "One permanent unlock of the whole ledger: unlimited animals, the vet-ready PDF, the sale card and restorable backup export, with no advertising, no account and no renewal.",
+  "priceUsd": 7.99,
+  "momentOfPayment": "After the free tier of five animals has been used, at the point the keeper opens the vet PDF or adds the sixth animal, behind one priced sheet with no trial clock and no subscription prompt.",
+  "distinctnessSentence": "Where the Play incumbents keep the record on a server that has locked paying users out and charge monthly for a backup, and the one local-first journal that exists is a browser app, this app is a native Android ledger whose every write is journaled, whose backup is a file the keeper owns, and whose output is a one-page vet PDF and a sale card shared from the phone, at one price.",
+  "evidenceRef": "docs/ideation/2026-12-12-herpwright-reptile-log.md#demand-evidence",
+  "day1RevenuePath": "Listed against reptile feeding log, reptile weight tracker and snake shed record queries, where demand is visible as four incumbents rated 3.3 to 4.2 with 646 reviews between them; the keeper installs after the free tier has logged a first feeding, and the first unlock arrives through the billing capability this plan requires.",
+  "killCriteria": { "windowDays": 90, "minInstalls": 3700, "minRevenueUsd": 500 },
+  "assumptionsUnverified": [
+    "Willingness to pay 7.99 dollars outright is unverified: HerpFolio sells a comparable local-first journal for 29 dollars once, but every Play incumbent still rents.",
+    "Install-to-unlock conversion is assumed at 2 percent; no slot in this repository has ever measured a conversion rate.",
+    "The 15 percent service fee and the refund and currency allowances are plan assumptions carried from the monetization strategy document rather than measurements of this account.",
+    "HerpFolio already ships import, portable backup, a sitter card and a one-payment model as a browser app; whether it has a Play listing was not confirmed.",
+    "The 3.3 to 4.2 ratings are four sampled apps, and Play serves a sample of reviews.",
+    "Nothing shows a new listing reaching 3,700 installs in 90 days against these incumbents."
+  ]
+}

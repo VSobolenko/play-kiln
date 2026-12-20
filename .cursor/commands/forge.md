@@ -173,6 +173,12 @@ awaited in a queue. Partition the file lists *before* dispatching, because two w
 corrupt each other, and remember that only one Gradle consumer may hold a slot at a time
 (`.cursor/rules/build-speed.mdc`).
 
+**Every dispatch brief names its role's skills.** The stage-to-skill mapping is
+`harness/skill-matrix.md`: before dispatching a role, read its row and name each mandatory skill in
+the brief. A subagent never sees this conversation, so a skill the brief does not name is a skill it
+cannot read (`.cursor/rules/parallel-execution.mdc`) — the same reason the read boundary and the
+grounded-claims duty travel in the brief.
+
 Two things are specific to arriving through `/forge`:
 
 - **The slot inherits the recipe that was just approved.** `--slug`, `--name`, `--idea`, `--economics`,

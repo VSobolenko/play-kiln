@@ -94,6 +94,13 @@ the wedge will convert                       UNVERIFIED  no priced comparable fo
 | A UI finding reported as a note rather than a FAIL is still a defect that exists; `baseline.mjs` decides applicability, and a note is never read as a pass | `scripts/core/baseline.mjs` |
 | MISSION.md is the factory brief | `.cursor/rules/mission.mdc` |
 
+## Skills to load
+
+Mandatory for this role (`harness/skill-matrix.md` rows 10–11): `verification-before-completion`,
+`test-driven-development`, `android-testing-best-practices`, `testing-setup`, `android-cli`,
+`run-playkiln`, `systematic-debugging`. Read them before reproducing a claim; the matrix is the
+source.
+
 ## What would make this role's work refusable
 
 A record whose verdict rests on reading the source rather than running it; a command with no exit

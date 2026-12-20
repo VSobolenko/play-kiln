@@ -25,7 +25,7 @@ Emails about “support backup / optimize memory” map mainly to: **Auto Backup
 
 ## B. How the industry builds Android with AI agents (do not invent)
 
-1. **Official Google Android skills** (`github.com/android/skills`) — Agent Skills standard; install via Android CLI `android skills add`. Covers edge-to-edge, Navigation 3, Play policy insights, R8, intent security, AGP 9, etc. **Installed into** `.agents/skills/android-official/`.
+1. **Official Google Android skills** (`github.com/android/skills`) — Agent Skills standard; install via Android CLI `android skills add`. Covers edge-to-edge, Navigation 3, Play policy insights, R8, intent security, AGP 9, etc. **Installed into** `.agents/skills/android-official/` (consolidated into `.cursor/skills/vendor/android/` on 2026-12-12).
 2. **AGENTS.md as the Codex channel** — external agents don't see Cursor rules; durable policy must live in AGENTS.md (also OpenAI/Cursor harness practice).
 3. **Harness engineering loop** — plan → execute → observe → independent verify → repair → feed failures back into skills (OpenAI / Cursor long-running agent patterns). PlayKiln already mirrors this with `/ship` + dual peers.
 4. **Grounding** — use Context7 / official docs MCP for live API truth; do **not** invent Android MCPs. Real MCP set: context7, playwright (store assets), codex, optional firebase. Android CLI when installed locally.

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "slot": "seizurevault-pet-log",
+  "reconRef": "docs/ideation/2026-12-12-seizurevault-pet-log.md#demand-evidence",
+  "jobCoverage": {
+    "before": { "claimId": "carry-in-the-old-diary" },
+    "during": { "claimId": "seizure-timer-in-the-moment" },
+    "after": { "claimId": "vet-packet-handoff" }
+  },
+  "claims": [
+    {
+      "id": "seizure-timer-in-the-moment",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "One tap starts an exact-duration timer with a five-minute alert, a rescue-medication dose and the before, during and after phases held on the same event.",
+      "comparison": { "incumbent": "com.rvc.phonegap", "limitation": "Its medication log was reported on 2026-08-21 to stamp the wrong weekday, and its own users ask for more versatile records.", "source": "docs/ideation/2026-12-12-seizurevault-pet-log.md#demand-evidence" },
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-seizurevault-pet-log.md#demand-evidence", "finding": "The only rated seizure app scores 2.7 from 187 ratings with 32 percent one-star, and a 2026-08-21 review shows the medication log reporting Saturday for a Sunday date." },
+      "status": "deferred",
+      "deferredReason": "No timer, phase capture or rescue-dose row exists; resolve when a unit test logs one event with a measured duration and a five-minute alert."
+    },
+    {
+      "id": "vault-survives-updates",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "durability",
+      "promise": "The record is a local vault with no account that exports at any time, and a reinstall restores it from the owner's own backup file.",
+      "comparison": { "incumbent": "com.rvc.phonegap", "limitation": "A 2026-09-18 review reports being locked out after an update and losing five years of data; an App Store review reports 4.5 years lost.", "source": "docs/ideation/2026-12-12-seizurevault-pet-log.md#demand-evidence" },
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-seizurevault-pet-log.md#demand-evidence", "finding": "Multiple reviews on the 21-thousand-install incumbent report 4 to 5 years of seizure history lost after a forced logout, with a password reset that never sends its link." },
+      "status": "deferred",
+      "deferredReason": "No local store or process-death test exists; resolve when a kill-and-recreate test restores the same rows from a backup file with no account."
+    },
+    {
+      "id": "vet-packet-handoff",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "A dated PDF and a CSV of every event, duration, cluster flag and medication adherence leave through the share sheet or a SAF document write.",
+      "comparison": { "incumbent": "com.rvc.phonegap", "limitation": "It emails a diary export, and its users ask for the report in other formats they can actually use.", "source": "docs/ideation/2026-12-12-seizurevault-pet-log.md#demand-evidence" },
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-seizurevault-pet-log.md#demand-evidence", "finding": "A 2018 review of the only rated seizure app asks that the info be pluggable into different formats, and a 2023 review praises its vet export, so the handoff exists and is the part users want more of." },
+      "status": "deferred",
+      "deferredReason": "No PDF or share path exists; resolve when instrumentation observes ACTION_SEND or ACTION_CREATE_DOCUMENT resolving a FileProvider URI."
+    },
+    {
+      "id": "medication-reminders-correct-day",
+      "weight": "supporting",
+      "jobStage": "during",
+      "depthFamily": "reminder",
+      "promise": "Per-medication reminders with a given, skipped or refused record stamped from the phone's own date, never an app calendar that can disagree with it.",
+      "comparison": { "incumbent": "com.rvc.phonegap", "limitation": "The 2026-08-21 review shows its medication entry stamping Saturday on a Sunday.", "source": "docs/ideation/2026-12-12-seizurevault-pet-log.md#demand-evidence" },
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-seizurevault-pet-log.md#demand-evidence", "finding": "The incumbent, rated 2.7 from 187 ratings, lists per-medication alarms as a feature, and a 2026-08-21 review reports the logged day being one day off, which is exactly the defect a reminder cannot have." },
+      "status": "deferred",
+      "deferredReason": "No channel or dose record exists; resolve when a NotificationChannel fires and the dose row carries the device date."
+    },
+    {
+      "id": "attach-video-or-photo",
+      "weight": "supporting",
+      "jobStage": "during",
+      "depthFamily": "data_in",
+      "promise": "An event carries a short clip or photo taken with the camera or picked from the gallery, stored beside it.",
+      "comparison": { "incumbent": "com.rvc.phonegap", "limitation": "Its listing offers text fields and an email export, not a media attachment on the event.", "source": "docs/ideation/2026-12-12-seizurevault-pet-log.md#demand-evidence" },
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-seizurevault-pet-log.md#demand-evidence", "finding": "A reviewer on a 147-install entrant praised it as understanding dog owners, and the shelf's own listings name video only as a paid extra on some apps; the incumbent's 187-rating listing offers no media attach." },
+      "status": "deferred",
+      "deferredReason": "No media attach path exists; resolve when TakePicture or PickVisualMedia stores a clip with its event and no upload."
+    },
+    {
+      "id": "carry-in-the-old-diary",
+      "weight": "supporting",
+      "jobStage": "before",
+      "depthFamily": "data_in",
+      "promise": "The owner brings the CSV or PDF diary they already keep and it becomes starting history instead of a blank app.",
+      "comparison": { "incumbent": "com.rvc.phonegap", "limitation": "It exports a diary but offers no way to take one in, and a 2025 review recommends switching to another app because it looks abandoned.", "source": "docs/ideation/2026-12-12-seizurevault-pet-log.md#demand-evidence" },
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-seizurevault-pet-log.md#demand-evidence", "finding": "A 2024-11-09 review on the 21-thousand-install incumbent says it does not work and recommends another app, so the migration of an existing diary is the entry moment for a new one." },
+      "status": "deferred",
+      "deferredReason": "No importer exists; resolve when a fixture CSV becomes the expected starting rows through ACTION_OPEN_DOCUMENT."
+    }
+  ]
+}

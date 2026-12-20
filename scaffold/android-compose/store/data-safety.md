@@ -36,4 +36,4 @@ List every SDK that may collect data (Ads, Analytics, Crash, Auth, AI APIs):
 
 ## Agent note
 
-Run `.agents/skills/android-official/play-play-policy-insights/` before marking ready.
+Run `.cursor/skills/vendor/android/play/play-policy-insights/` before marking ready.

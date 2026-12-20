@@ -8,7 +8,7 @@
       The difference from the light file is only where `@color/playkiln_window_background` resolves:
       `values-night/colors.xml` redefines it as the dark scheme's own `background` role.
     -->
-    <style name="Theme.PlayKilnSlot" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.PlayKilnSlot" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowActionModeOverlay">true</item>
         <item name="android:windowBackground">@color/playkiln_window_background</item>

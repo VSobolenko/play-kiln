@@ -141,6 +141,11 @@ restated here.
 | Recon reads the market and never the factory's own slots; taken jobs are `id`/`name`/`idea` from the registry, not an inspection | `.cursor/rules/ideation-gate.mdc` § "The factory is not the market" |
 | MISSION.md is the factory brief | `.cursor/rules/mission.mdc` |
 
+## Skills to load
+
+Mandatory for this role (`harness/skill-matrix.md` row 1): `brainstorming`, `writing-plans`,
+`context-layers`. Read them before the first scan; the matrix is the source.
+
 ## How it judges — revenue first
 
 The scout is looking for **money**, not for emptiness. `.cursor/rules/ideation-gate.mdc` § "The

@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "slot": "barstock",
+  "title": "BarStock: Cut Planner",
+  "slug": "barstock",
+  "applicationId": "com.gexetr.barstock",
+  "archetype": "carrier_job_noun",
+  "candidates": [
+    {
+      "name": "BarStock: Cut Planner",
+      "archetype": "carrier_job_noun",
+      "score": 84.5,
+      "dimensions": {
+        "jobFit": 4.5,
+        "searchability": 4.5,
+        "distinctiveness": 4.0,
+        "radioTest": 4.5,
+        "uniqueness": 3.5,
+        "lengthFit": 4.5,
+        "localeSurvival": 4.0
+      },
+      "why": "BarStock is the owner's own carrier and names the material a fabricator actually buys; Cut Planner is the phrase a user types, and the pair avoids the bare CutList head term while leaving the inventory half to the short description."
+    },
+    {
+      "name": "Cut Planner",
+      "archetype": "descriptive",
+      "score": 44,
+      "dimensions": {
+        "jobFit": 4.0,
+        "searchability": 4.5,
+        "distinctiveness": 1.0,
+        "radioTest": 5.0,
+        "uniqueness": 1.0,
+        "lengthFit": 5.0,
+        "localeSurvival": 4.0
+      },
+      "why": "Negative control: the repeated generic phrase in the measured shelf. It names the category job and nothing a user could prefer, so it spends Play's strongest ranking field on the head term the leader already owns."
+    },
+    {
+      "name": "Kerf Ledger",
+      "archetype": "compound",
+      "score": 73.5,
+      "dimensions": {
+        "jobFit": 4.0,
+        "searchability": 3.5,
+        "distinctiveness": 3.5,
+        "radioTest": 4.0,
+        "uniqueness": 2.5,
+        "lengthFit": 5.0,
+        "localeSurvival": 3.5
+      },
+      "why": "Kerf is a real cutting term and Ledger names the stock half, but the pair reads as an inventory product rather than a cut planner and sits close to the existing CutLedger title."
+    },
+    {
+      "name": "Barwise: Cut & Stock",
+      "archetype": "coined",
+      "score": 71,
+      "dimensions": {
+        "jobFit": 3.5,
+        "searchability": 3.0,
+        "distinctiveness": 4.0,
+        "radioTest": 4.0,
+        "uniqueness": 3.5,
+        "lengthFit": 4.5,
+        "localeSurvival": 3.0
+      },
+      "why": "Barwise is pronounceable and ownable, but it is a made-up word that carries no search language for a shop user, and Cut & Stock reads as two jobs in one title."
+    },
+    {
+      "name": "Offcut",
+      "archetype": "evocative",
+      "score": 60,
+      "dimensions": {
+        "jobFit": 2.5,
+        "searchability": 2.0,
+        "distinctiveness": 3.5,
+        "radioTest": 4.5,
+        "uniqueness": 3.0,
+        "lengthFit": 5.0,
+        "localeSurvival": 2.5
+      },
+      "why": "It names the remnant the app saves rather than the planning job the user is searching for, and the term has no clean Russian equivalent that fits a 30-character title."
+    },
+    {
+      "name": "StockCut",
+      "archetype": "compound",
+      "score": 58,
+      "dimensions": {
+        "jobFit": 3.5,
+        "searchability": 3.0,
+        "distinctiveness": 2.0,
+        "radioTest": 4.5,
+        "uniqueness": 1.0,
+        "lengthFit": 5.0,
+        "localeSurvival": 3.5
+      },
+      "why": "It is short and clear, but a live web product already uses the exact name for linear-stock planning, and the brief explicitly forbids publishing under it, so its score cannot save it."
+    },
+    {
+      "name": "Rack & Bar",
+      "archetype": "metaphorical",
+      "score": 52,
+      "dimensions": {
+        "jobFit": 2.0,
+        "searchability": 1.5,
+        "distinctiveness": 3.0,
+        "radioTest": 3.5,
+        "uniqueness": 3.0,
+        "lengthFit": 5.0,
+        "localeSurvival": 2.5
+      },
+      "why": "It evokes the rack of material but says nothing about cutting or planning, and it cannot survive translation without becoming a phrase that means nothing."
+    }
+  ],
+  "rejected": [
+    {
+      "name": "StockCut",
+      "reason": "A live web product already uses the exact name for the same linear-stock planning job, and the brief forbids publishing under it (brief section 16). A collision with a working product in the same job is a search and trademark risk, so it lost regardless of how short the name is."
+    },
+    {
+      "name": "Kerf Ledger",
+      "reason": "It names the inventory half and drops the planning half, and it reads as a variant of CutLedger, the iOS paid planner the brief tells us not to imitate. Two products competing for the same words is the opposite of a derived name."
+    },
+    {
+      "name": "Cut Planner",
+      "reason": "It is the negative control: the bare category phrase every incumbent in the measured shelf already uses, with nothing a user could prefer and no room for the material vocabulary that makes this app specific."
+    }
+  ],
+  "searchPhrases": [
+    "cut list optimizer",
+    "linear cut planner",
+    "bar stock inventory app",
+    "pipe cut list"
+  ],
+  "audience": "Owner-operator or saw operator in a small independent U.S. fabrication shop cutting tube, pipe, railing, extrusion or solid bar, who plans cuts on paper or in a free one-off calculator.",
+  "rationale": "BarStock is the owner's own carrier and is also the material noun a fabricator uses, while Cut Planner is the job phrase a user actually types; the pair separates this listing from the bare CutList optimizer head term and leaves the stock-ledger half to the 80-character short description. Measured at 21 characters in en-US and 25 in ru-RU, both with at least five characters of slack.",
+  "collisionCheck": "UNVERIFIED as a Play search: no live Play query for BarStock or bar stock was run in this session, so no claim is made that the title is free. On record: a StockCut web product exists for the same linear-stock job, and CutLedger is an iOS paid planner, so neither may be the public name. Trademark clearance in class 9 is brief section 16's open task OD-006 and stays the owner's to close.",
+  "localisationCheck": "en-US BarStock: Cut Planner measures 21 characters and the shipped ru-RU title BarStock: Раскрой и склад measures 25. Both are under Play's 30-character cap with at least five characters of slack, and the Russian string is authored rather than machine-translated; the rejected alternative Планировщик раскроя measured 29 and was refused for one character of slack.",
+  "evidence": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#12-competitor-comparison",
+  "localizedTitles": {
+    "en-US": "BarStock: Cut Planner",
+    "ru-RU": "BarStock: Раскрой и склад"
+  },
+  "scoringRubric": {
+    "scale": "0-5 per dimension, weighted",
+    "weights": {
+      "jobFit": 20,
+      "searchability": 15,
+      "distinctiveness": 15,
+      "radioTest": 15,
+      "uniqueness": 15,
+      "lengthFit": 10,
+      "localeSurvival": 10
+    },
+    "floor": "chosen >= 70 with no dimension below 2.5; a hard collision or Play rule outranks the score"
+  },
+  "assumptionsUnverified": [
+    "Trademark availability for downloadable software class 9 is unverified.",
+    "A Play title search cannot establish exclusivity, and no live search was run in this session.",
+    "The Russian title's search quality has not been reviewed by a native speaker."
+  ]
+}

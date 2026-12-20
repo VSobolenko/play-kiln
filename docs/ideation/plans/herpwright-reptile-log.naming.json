@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "title": "Herpwright: Reptile Log",
+  "slug": "herpwright-reptile-log",
+  "applicationId": "com.gexetr.herpwrightreptilelog",
+  "archetype": "carrier_job_noun",
+  "candidates": [
+    { "name": "Herpwright: Reptile Log", "archetype": "carrier_job_noun", "score": 82, "why": "An ownable coined carrier built from the keeper's own word (herp) plus a trade suffix, followed by the two-word job noun a user actually types; 23 characters leaves 7 of slack under Play's 30, and no product of that name surfaced in an indexed search." },
+    { "name": "Herpfolio", "archetype": "compound", "score": 71, "why": "Evocative and short, but a live local-first reptile journal already ships as HerpFolio at herpfolio.com, so the token is one letter from a competitor's name." },
+    { "name": "Moltscape", "archetype": "coined", "score": 66, "why": "A keeper-flavoured coinage that passes the radio test, but MoltScape is already a live AI-agent MMORPG and a token of the same name, and a non-keeper cannot tell what it does." },
+    { "name": "Shedline", "archetype": "compound", "score": 62, "why": "Short and rhythmic, but Shedline NZ is an established marquee company, and to a non-keeper shed reads as a garden building." },
+    { "name": "Reptile Log", "archetype": "descriptive", "score": 55, "why": "Findable and instantly understood, but it is the shelf's shared shape with no distinguishing token." },
+    { "name": "Reptile Tracker", "archetype": "descriptive", "score": 34, "why": "The negative control: a bare category phrase on a generic noun, indistinguishable from a dozen listings." }
+  ],
+  "rejected": [
+    { "name": "Herpfolio", "reason": "A live reptile journal already uses HerpFolio at herpfolio.com, so the name is a competitor's with one letter changed." },
+    { "name": "Moltscape", "reason": "MoltScape is an existing AI-agent game and a crypto token, so the carrier is occupied outside this niche." },
+    { "name": "Shedline", "reason": "Shedline NZ is an established marquee brand, and the word misreads to a non-keeper." },
+    { "name": "ScaleLedger", "reason": "Eliminated by collision: Scale Ledger is an industrial weighing-software company (scaleledger.app, now MetraCrypt)." },
+    { "name": "Reptile Tracker", "reason": "A bare category phrase on a generic noun, kept in the field only as the negative control." }
+  ],
+  "searchPhrases": ["reptile feeding log", "reptile weight tracker", "snake shed record"],
+  "audience": "A keeper or small breeder with several reptiles in the US or RU who logs feedings, sheds and weights, has already lost records or been locked out of a paid account, and wants the record to be theirs at one price rather than rented.",
+  "rationale": "The carrier space on this shelf is measurably occupied: HerpFolio, MoltScape, Shedline and Scale Ledger were each eliminated by a named colliding entity, so the field was generated and eliminated rather than defended. Herpwright survives because no product of that name surfaced, it is pronounceable, and it pairs with the job noun a searcher types.",
+  "collisionCheck": "Web-searched the exact title and every serious carrier on 2026-12-12. No Herpwright product surfaced; the nearest tokens are HerpWise and HerpWiki. Four carriers were eliminated by named collisions. Play search was not run this session, and a clean web search is not trademark clearance: no register was queried.",
+  "localisationCheck": "Herpwright: Reptile Log is 23 characters, 7 under Play's 30, and ships the same Latin brand string in en-US and ru-RU, following the recorded Pool Diagnosis precedent where a Latin brand title is kept untranslated in the ru listing. The honest gap: whether a Russian-speaking keeper who searches in Cyrillic can find it was not measured.",
+  "evidence": "docs/ideation/2026-12-12-herpwright-reptile-log.md#name-field",
+  "localizedTitles": { "en-US": "Herpwright: Reptile Log", "ru-RU": "Herpwright: Reptile Log" },
+  "scoringRubric": {
+    "scale": "0-5 per dimension, weighted",
+    "weights": { "jobFit": 20, "searchability": 15, "distinctiveness": 15, "radioTest": 15, "uniqueness": 15, "lengthFit": 10, "localeSurvival": 10 },
+    "floor": "chosen >= 70 with no dimension below 2.5; a hard collision check outranks the score"
+  },
+  "assumptionsUnverified": [
+    "Ownability of a coined carrier is unverified beyond an indexed web search: no trademark register was queried.",
+    "Play search for Herpwright was not run this session, so a live app of that exact name may exist unseen."
+  ]
+}

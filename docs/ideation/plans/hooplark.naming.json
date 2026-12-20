@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slot": "hooplark",
+  "reconRef": "docs/ideation/2026-12-12-hooplark.md#naming",
+  "title": "HoopLark: Cross Stitch",
+  "slug": "hooplark",
+  "applicationId": "com.gexetr.hooplark",
+  "archetype": "carrier_job_noun",
+  "candidates": [
+    { "name": "HoopLark: Cross Stitch", "archetype": "carrier_job_noun", "score": 83, "dimensions": { "jobFit": 4.5, "searchability": 4.5, "distinctiveness": 4.0, "radioTest": 4.5, "uniqueness": 4.0, "lengthFit": 4.5, "localeSurvival": 3.5 }, "why": "A coined carrier from the craft's own tool (the hoop) plus the job noun a stitcher types; 23 characters leaves 7 of slack." },
+    { "name": "Stitchmark", "archetype": "compound", "score": 77, "dimensions": { "jobFit": 4.0, "searchability": 3.5, "distinctiveness": 4.0, "radioTest": 4.5, "uniqueness": 3.5, "lengthFit": 5.0, "localeSurvival": 3.5 }, "why": "Says exactly what the app does, but the word is shared with every craft app." },
+    { "name": "Threadwise", "archetype": "compound", "score": 74, "dimensions": { "jobFit": 3.5, "searchability": 3.0, "distinctiveness": 4.0, "radioTest": 4.5, "uniqueness": 3.5, "lengthFit": 5.0, "localeSurvival": 3.0 }, "why": "Warm and easy to say, but thread is only one part of the chart." },
+    { "name": "Chartline", "archetype": "coined", "score": 68, "dimensions": { "jobFit": 3.5, "searchability": 3.0, "distinctiveness": 3.5, "radioTest": 4.0, "uniqueness": 3.0, "lengthFit": 5.0, "localeSurvival": 3.0 }, "why": "Generic and reads like a charting library." },
+    { "name": "Cross Stitch Tracker", "archetype": "descriptive", "score": 55, "dimensions": { "jobFit": 5.0, "searchability": 5.0, "distinctiveness": 1.5, "radioTest": 5.0, "uniqueness": 1.5, "lengthFit": 4.0, "localeSurvival": 2.5 }, "why": "Clear and findable, but owns no brand and is the shelf's shared phrase." },
+    { "name": "Stitch", "archetype": "descriptive", "score": 25, "dimensions": { "jobFit": 4.0, "searchability": 4.0, "distinctiveness": 1.0, "radioTest": 5.0, "uniqueness": 1.0, "lengthFit": 5.0, "localeSurvival": 2.0 }, "why": "Negative control: a bare generic word indistinguishable from hundreds of listings." }
+  ],
+  "rejected": [
+    { "name": "Pattern Keeper Pro", "reason": "Echoes the live leader Pattern Keeper; Play's Impersonation policy forbids trading on another app's name." },
+    { "name": "Stitchmark", "reason": "Shared with every craft app; no ownable token, 77 against the chosen 83." },
+    { "name": "Chartline", "reason": "Reads like a charting library, not a cross-stitch companion." }
+  ],
+  "searchPhrases": ["cross stitch chart app", "stitch tracker", "cross stitch pattern keeper"],
+  "audience": "Home cross-stitchers working medium-to-large charts who want proper backstitch, knot and fractional marks and a one-time price.",
+  "rationale": "The carrier comes from the craft's own vocabulary and the job noun keeps the query; no product named HoopLark surfaced in an indexed search.",
+  "collisionCheck": "UNVERIFIED - the Play search and trademark registers were not queried for HoopLark in this session; the adjacent Pattern Keeper and Markup R-XP are MEASURED on the shelf. A clean web search is not clearance.",
+  "localisationCheck": "INFERRED - en title \"HoopLark: Cross Stitch\" is 23 characters (7 slack under Play's 30); ru \"HoopLark: вышивка\" is 17 characters with 13 slack.",
+  "evidence": "docs/ideation/2026-12-12-hooplark.md#naming",
+  "localizedTitles": { "en-US": "HoopLark: Cross Stitch", "ru-RU": "HoopLark: вышивка" },
+  "scoringRubric": {
+    "scale": "0-5 per dimension, weighted",
+    "weights": { "jobFit": 20, "searchability": 15, "distinctiveness": 15, "radioTest": 15, "uniqueness": 15, "lengthFit": 10, "localeSurvival": 10 },
+    "floor": "chosen >= 70 with no dimension below 2.5; a hard collision check outranks the score"
+  },
+  "assumptionsUnverified": [
+    "HoopLark has not been cleared against existing Play titles or class-9 marks.",
+    "The Cyrillic listing may not be found by a Russian-speaking stitcher who searches in Cyrillic."
+  ]
+}

@@ -507,6 +507,25 @@ COVERKIT: tuple[dict, ...] = (
     disc("amber_deep", (dp(46), dp(46)), dp(6.5)),
 )
 
+# mark-barstock — a length of bar stock seen face-on, one cut notch opening from its top edge,
+# and a measured tick rule beneath it. Built as its own stack, never an alias of another slot's
+# mark. Every primitive is a plate, so no shape tapers: a filled polygon's medial axis narrows to
+# nothing at a corner, and the stroke sensor reads that taper as a hairline.
+#
+# The three masses are not decoration. The notch is a paper plate cut into the bar's top edge, so
+# the silhouette's bounding box is the bar plus the ticks below it; the middle tick is the longest
+# because it is the one a saw operator lines a mark against. Measured: the outermost ink is
+# 27.00dp of the 31dp circle keyline (87.1%, inside MIN_REACH_RATIO..1.0), the silhouette spans
+# x 27.78..72.22, y 36.11..63.66, and its bounding-box centre (54, 53.9) sits 0.6px from the
+# optical anchor at 512.
+BARSTOCK: tuple[dict, ...] = (
+    plate("accent", (dp(54), dp(49.5)), (dp(48), dp(21)), dp(3.5)),
+    plate("paper", (dp(54), dp(44.5)), (dp(4), dp(11)), 0.0),
+    plate("ink", (dp(45), dp(64)), (dp(3.5), dp(4.5)), 0.0),
+    plate("ink", (dp(54), dp(65.25)), (dp(3.5), dp(7)), 0.0),
+    plate("ink", (dp(63), dp(64)), (dp(3.5), dp(4.5)), 0.0),
+)
+
 MARK_REGISTRY: dict[str, dict] = {
     "pipe": {"primitives": PIPE, "keyline": "circle",
              "note": "a pipe cross-section measured across its bore"},
@@ -526,6 +545,9 @@ MARK_REGISTRY: dict[str, dict] = {
                     "note": "Lightfold: a print standing on a lit plinth, in four material tones"},
     "mark-coverkit": {"primitives": COVERKIT, "keyline": "circle",
                       "note": "a landscape cover frame with cyan title bar for social covers"},
+    "mark-barstock": {"primitives": BARSTOCK, "keyline": "circle",
+                      "note": "a length of bar stock face-on: one cut notch in its top edge and "
+                              "a measured tick rule beneath it"},
 }
 DEFAULT_MARK = "pipe"
 

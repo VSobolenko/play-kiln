@@ -90,7 +90,8 @@ class DataStorePaceStore(private val context: Context) : PaceStore {
                     timeTrial400Seconds = time400,
                     timeTrial200Seconds = time200,
                     thresholdPacePer100Seconds = threshold,
-                )
+                ).takeIf { time400.isFinite() && time200.isFinite() && threshold.isFinite() }
+                    ?: PaceProfile.EMPTY
             }
         }
 

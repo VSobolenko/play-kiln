@@ -83,6 +83,12 @@ the wedge will convert                       UNVERIFIED  no priced comparable fo
 | Improve the root harness when the same defect recurs across slots | `.cursor/rules/project-conventions.mdc` |
 | MISSION.md is the factory brief | `.cursor/rules/mission.mdc` |
 
+## Skills to load
+
+Mandatory for this role (`harness/skill-matrix.md` row 18): `kiln-improve`, `writing-skills`,
+`systematic-debugging`. Read them before the hunt that turns a repeated defect into a harness
+upgrade; the matrix is the source.
+
 ## What would make this role's work refusable
 
 Every finding tracing back to a claim some role already made, which means the pass was a second

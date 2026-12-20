@@ -5,6 +5,10 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
 import com.gexetr.pipeproof.ui.about.AboutScreen
@@ -48,34 +52,40 @@ fun PlayKilnApp() {
         mutableStateListOf<PlayKilnDestination>(HomeDestination)
     }
 
-    NavDisplay(
-        backStack = backStack,
-        onBack = {
-            if (backStack.size > 1) {
-                backStack.removeLastOrNull()
-            }
-        },
-        entryProvider = { key ->
-            when (key) {
-                HomeDestination -> NavEntry(key) {
-                    HomeRoute(
-                        onNavigateToAbout = {
-                            if (backStack.lastOrNull() != AboutDestination) {
-                                backStack.add(AboutDestination)
-                            }
-                        },
-                    )
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onBackground,
+    ) {
+        NavDisplay(
+            backStack = backStack,
+            onBack = {
+                if (backStack.size > 1) {
+                    backStack.removeLastOrNull()
                 }
-                AboutDestination -> NavEntry(key) {
-                    AboutScreen(
-                        onBack = {
-                            if (backStack.size > 1) {
-                                backStack.removeLastOrNull()
-                            }
-                        },
-                    )
+            },
+            entryProvider = { key ->
+                when (key) {
+                    HomeDestination -> NavEntry(key) {
+                        HomeRoute(
+                            onNavigateToAbout = {
+                                if (backStack.lastOrNull() != AboutDestination) {
+                                    backStack.add(AboutDestination)
+                                }
+                            },
+                        )
+                    }
+                    AboutDestination -> NavEntry(key) {
+                        AboutScreen(
+                            onBack = {
+                                if (backStack.size > 1) {
+                                    backStack.removeLastOrNull()
+                                }
+                            },
+                        )
+                    }
                 }
-            }
-        },
-    )
+            },
+        )
+    }
 }

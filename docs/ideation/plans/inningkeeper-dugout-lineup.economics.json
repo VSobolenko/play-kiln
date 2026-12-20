@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "archetype": "purchase_led_single_unlock",
+  "payingUser": "A volunteer or parent youth baseball or softball coach who runs a 9 to 15 kid roster and has to decide who plays where each inning without overusing a pitcher.",
+  "paidUnit": "One lifetime unlock of the full dugout tool: multiple teams, season playing-time totals, the cross-team pitch-rest ledger and the printable lineup and umpire card exports.",
+  "priceUsd": 4.99,
+  "momentOfPayment": "After the coach has built and shared one free game's lineup card and taps Unlock to keep a second team, the season totals and the rest ledger.",
+  "distinctnessSentence": "The rest ledger follows each pitcher across every team he plays on, and the lineup re-plans mid-game when a late arrival or an injury changes who is there, where the measured 10K+ lineup apps enforce neither and the 5M+ youth-sports leader is rated 2.9.",
+  "evidenceRef": "docs/ideation/2026-12-12-inningkeeper-dugout-lineup.md#demand-evidence-labelled",
+  "day1RevenuePath": "The listing meets the youth baseball lineup query where three 10K+ apps carry in-app purchases at 3.4 to 4.28 stars; the shared lineup card is the visible value moment for the 4.99 unlock.",
+  "killCriteria": { "windowDays": 60, "minInstalls": 300, "minRevenueUsd": 30 },
+  "assumptionsUnverified": [
+    "That coaches will pay for the rest ledger and mid-game re-plan when a free app (Fair Innings) already offers rotation, pitch counts, rest days and a PDF card, which was measured at 3 downloads on 2026-12-07.",
+    "That the 4.99 unlock converts beside free competitors, since the shelf shows IAP but no measured price conversion.",
+    "That the 2.9 star team-management leader's unhappy users will leave the platform for a separate dugout tool rather than tolerate it."
+  ]
+}

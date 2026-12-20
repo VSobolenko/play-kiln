@@ -177,6 +177,15 @@ class GradeMathTest {
     }
 
     @Test
+    fun `persisted non-finite score or assignment values contribute no average`() {
+        val assignment = Assignment(id = "z", categoryId = "c", name = "Corrupt", points = Double.POSITIVE_INFINITY)
+
+        assertNull(GradeMath.assignmentPercent(Fixtures.score("s", "z", 5.0), assignment, true))
+        assertNull(GradeMath.assignmentPercent(Fixtures.score("s", "z", Double.POSITIVE_INFINITY), assignment.copy(points = 10.0), true))
+        assertNull(GradeMath.letterFor(Double.NaN, listOf(GradeBand(90.0, "A"))))
+    }
+
+    @Test
     fun `rounding modes are applied as stated`() {
         assertEquals(92.3, GradeMath.round(92.25, RoundingRule(RoundMode.HALF_UP, 1)), eps)
         assertEquals(92.2, GradeMath.round(92.25, RoundingRule(RoundMode.HALF_EVEN, 1)), eps)

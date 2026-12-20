@@ -35,10 +35,10 @@ object PaceModel {
      * negative pace, because a silently wrong target would print on every interval.
      */
     fun thresholdPacePer100(timeTrial400Seconds: Double, timeTrial200Seconds: Double): Double {
-        require(timeTrial200Seconds > 0.0) {
+        require(timeTrial200Seconds.isFinite() && timeTrial200Seconds > 0.0) {
             "the 200 m time trial must be positive, was $timeTrial200Seconds s"
         }
-        require(timeTrial400Seconds > timeTrial200Seconds) {
+        require(timeTrial400Seconds.isFinite() && timeTrial400Seconds > timeTrial200Seconds) {
             "the 400 m time trial must be slower than the 200 m one, was " +
                 "$timeTrial400Seconds s against $timeTrial200Seconds s"
         }
@@ -53,7 +53,7 @@ object PaceModel {
      * nearest whole second, and the value is never zero even for a token distance.
      */
     fun intervalTargetSeconds(pacePer100Seconds: Double, distanceMeters: Int): Int {
-        require(pacePer100Seconds > 0.0) {
+        require(pacePer100Seconds.isFinite() && pacePer100Seconds > 0.0) {
             "pacePer100Seconds must be positive, was $pacePer100Seconds s"
         }
         require(distanceMeters > 0) {

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "archetype": "purchase_led_single_unlock",
+  "payingUser": "The owner-occupier or landlord with 10-40 appliances and systems who has once needed a receipt and could not find it; a secondary buyer is someone filing an insurance claim after water damage.",
+  "paidUnit": "One permanent unlock of the appliance vault: the claim-ready PDF pack, unlimited appliances and the full warranty and filter clock; the free tier keeps 3 appliances and no PDF pack.",
+  "priceUsd": 9.99,
+  "momentOfPayment": "At the moment the user needs the claim pack or adds a second appliance set, after the first three appliances were entered for free.",
+  "distinctnessSentence": "An offline appliance vault that reads each data plate and receipt on the phone itself, keeps a per-appliance filter and service clock, and exports a claim-ready PDF pack with the receipt scans and serial numbers embedded for insurance or repair claims - one-time price, no account, no cloud.",
+  "evidenceRef": "docs/ideation/2026-12-12-serialwise-appliance-claim-vault.md#demand-evidence-labelled",
+  "day1RevenuePath": "The listing meets home-records and warranty queries where HearthLog sells Premium at 29.99 a year and HouseBook holds 100K+ installs; the owner enters three appliances for free, meets the paywall at the claim pack or the fourth appliance, and the unlock arrives through the billing capability this plan requires.",
+  "killCriteria": { "windowDays": 120, "minInstalls": 400, "minRevenueUsd": 120 },
+  "assumptionsUnverified": [
+    "Whether owners prefer a one-time 9.99 over HearthLog's 29.99 per year is unverified; only the yearly price is on record.",
+    "Install-to-sale conversion is unverified; no comparable's numbers are public, and the plan assumes 2.5 percent.",
+    "OCR legibility of stamped data plates is unverified; the on-device reader may need typed fallback for worn plates.",
+    "Whether the claim pack is actually used or only appreciated is unverified; the wedge depends on it being used."
+  ]
+}

@@ -182,7 +182,7 @@ object RecordBookEditor {
         dropLowest: Int = 0,
     ): EditResult {
         if (name.isBlank()) return EditResult.Rejected(EditRejection.CategoryNeedsName)
-        if (weight <= 0.0 || weight.isNaN()) {
+        if (!weight.isFinite() || weight <= 0.0) {
             return EditResult.Rejected(EditRejection.CategoryWeightNotPositive)
         }
         if (dropLowest < 0) return EditResult.Rejected(EditRejection.DropLowestNegative)
@@ -199,7 +199,7 @@ object RecordBookEditor {
         dropLowest: Int,
     ): EditResult {
         if (name.isBlank()) return EditResult.Rejected(EditRejection.CategoryNeedsName)
-        if (weight <= 0.0 || weight.isNaN()) {
+        if (!weight.isFinite() || weight <= 0.0) {
             return EditResult.Rejected(EditRejection.CategoryWeightNotPositive)
         }
         if (dropLowest < 0) return EditResult.Rejected(EditRejection.DropLowestNegative)
@@ -268,7 +268,7 @@ object RecordBookEditor {
         date: String? = null,
     ): EditResult {
         if (name.isBlank()) return EditResult.Rejected(EditRejection.AssignmentNeedsName)
-        if (points <= 0.0 || points.isNaN()) {
+        if (!points.isFinite() || points <= 0.0) {
             return EditResult.Rejected(EditRejection.AssignmentPointsNotPositive)
         }
         val classroom = book.classes.firstOrNull { it.id == classId }
@@ -299,7 +299,7 @@ object RecordBookEditor {
         categoryId: String,
     ): EditResult {
         if (name.isBlank()) return EditResult.Rejected(EditRejection.AssignmentNeedsName)
-        if (points <= 0.0 || points.isNaN()) {
+        if (!points.isFinite() || points <= 0.0) {
             return EditResult.Rejected(EditRejection.AssignmentPointsNotPositive)
         }
         val classroom = book.classes.firstOrNull { it.id == classId }
@@ -357,7 +357,7 @@ object RecordBookEditor {
             ?: return EditResult.Rejected(EditRejection.AssignmentGone)
 
         if (kind == GradeKind.SCORE) {
-            if (points.isNaN() || points < 0.0) {
+            if (!points.isFinite() || points < 0.0) {
                 return EditResult.Rejected(EditRejection.EarnedPointsNegative)
             }
             if (points > assignment.points) {

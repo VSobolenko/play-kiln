@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "slot": "barstock",
+  "reconRef": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#12-competitor-comparison",
+  "claims": [
+    {
+      "id": "plans-against-real-stock",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "Every plan is computed against the bars and offcuts actually recorded on the rack, with each bar's feasibility, kerf, end trim and remainder printed, instead of optimising a typed stock list the shop then has to re-check by hand at the saw.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#12-competitor-comparison",
+        "finding": "Cutter shows 100K+ installs and a 3.3 rating at the snapshot while advertising offcuts, and the recorded shop thread asks for a 1D optimiser that also knows inventory, so the gap is the link between plan and rack."
+      },
+      "status": "deferred",
+      "deferredReason": "Nothing is built at scaffold time: the optimiser and its feasibility and remainder output are deferred until the engine and its tests exist."
+    },
+    {
+      "id": "ticket-numbers-every-cut",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "The plan becomes a numbered cut ticket at the saw: one bar at a time, the order of cuts, the measured length, the leftover written down, so the operator never redoes arithmetic with both hands on the saw.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#55-cut-execution--saw-mode",
+        "finding": "Sawvy lists a guided cut sequence among its features and CutList Optimizer holds 1M+ installs, so a cut sequence is table stakes and the app must make the ticket a resumable record rather than a printout."
+      },
+      "status": "deferred",
+      "deferredReason": "Nothing is built at scaffold time: the cut ticket screen and its per-bar step model are deferred until the execution flow exists."
+    },
+    {
+      "id": "records-actual-against-plan",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "core_operation",
+      "promise": "Finishing a job records what was actually cut against what was planned, so stock is corrected from evidence rather than from memory and a deviation becomes a movement the ledger explains.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#13-proposed-market-position",
+        "finding": "The brief's background research records Fabricatr marketing stock-on-hand and cutting-station features that reclassify drops, which establishes reconciliation as a recognised fabrication workflow and leaves the local-first single-device version open."
+      },
+      "status": "deferred",
+      "deferredReason": "Nothing is built at scaffold time: reconciliation and its transactional rollback are deferred until the ledger exists."
+    },
+    {
+      "id": "offcut-returns-to-the-next-job",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "find",
+      "promise": "A remnant created by one job is labelled, searchable by material and length, and offered as real stock to the next job, so usable material stops disappearing into a rack nobody can read.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#13-proposed-market-position",
+        "finding": "Fabricatr's vendor page and the recorded small-shop thread both name reusing remnants between jobs, and the measured Android incumbents describe offcuts without a searchable remnant rack tied to a material identity."
+      },
+      "status": "deferred",
+      "deferredReason": "Nothing is built at scaffold time: the remnant identity, its search and its offer to a later job are deferred until the inventory ledger and the picker exist."
+    },
+    {
+      "id": "notebook-backup-restores",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "The whole notebook leaves the phone as one versioned file and comes back through restore, so a lost or replaced device does not take the shop's job history and stock ledger with it.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#21-in-scope-for-the-first-serious-release",
+        "finding": "The brief's own scope requires full JSON backup and restore, and the measured incumbents (Kerfo, CutLedger) list local projects and whole-notebook backup, so a record that cannot leave the device is below the shelf."
+      },
+      "status": "deferred",
+      "deferredReason": "Nothing is built at scaffold time: the backup schema, its export and its validated restore are deferred until the database schema is frozen."
+    },
+    {
+      "id": "plan-pdf-leaves-the-phone",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "The free plan prints as a PDF and shares as text with the assumptions, the cut count and the kerf arithmetic on the page, so a fabricator can hand the plan to a colleague without buying anything.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#12-competitor-comparison",
+        "finding": "Cutter (100K+ installs, 3.3 rating), Kerfo and CutLedger all list PDF or spreadsheet output, so a free plan PDF is the baseline a paid tier may remove a footer from but never remove."
+      },
+      "status": "deferred",
+      "deferredReason": "Nothing is built at scaffold time: the PDF renderer and the text share are deferred until the plan screen produces a stable result."
+    },
+    {
+      "id": "parts-arrive-from-the-drawing",
+      "weight": "supporting",
+      "jobStage": "before",
+      "depthFamily": "data_in",
+      "promise": "A part list arrives from the user's own material ? pasted from a drawing note or imported from a spreadsheet ? instead of being retyped row by row, with invalid rows named rather than silently dropped.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#21-in-scope-for-the-first-serious-release",
+        "finding": "CutList Optimizer holds 1M+ installs and lists CSV import and export, and the brief's scope requires parts entry, duplication and CSV or text import, so a planner without an import path makes the shop retype a drawing."
+      },
+      "status": "deferred",
+      "deferredReason": "Nothing is built at scaffold time: the paste parser and the CSV import are deferred until the part model exists."
+    },
+    {
+      "id": "bulk-part-edit",
+      "weight": "supporting",
+      "jobStage": "before",
+      "depthFamily": "bulk",
+      "promise": "Selecting several parts changes quantity, material or removal in one action, so a twenty-row drawing is corrected in one pass rather than twenty.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "docs/research/2026-10-02-user-review-depth-signals.md#2-the-extras-users-name-most-often",
+        "finding": "Bulk operations are ranked among the measured extras users ask for after export and search, and a part list is the place where a row-by-row correction costs the most time."
+      },
+      "status": "deferred",
+      "deferredReason": "Nothing is built at scaffold time: selection mode and the bulk actions are deferred until the parts list is stable."
+    },
+    {
+      "id": "label-identifies-the-remnant",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "Every reusable remnant can print a QR label carrying its identity, so the piece on the rack can be found by scanning it instead of by measuring it again.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#12-competitor-comparison",
+        "finding": "The glass-and-acrylic optimiser lists QR or barcode labels with a remnant rack, and the brief puts labels in Pro, so the difference between a rack and a pile is whether the label can be printed and scanned back."
+      },
+      "status": "deferred",
+      "deferredReason": "Nothing is built at scaffold time: the label renderer and the in-app scanner are deferred until the piece identity and the PDF path exist."
+    },
+    {
+      "id": "ticket-resumes-after-a-death",
+      "weight": "supporting",
+      "jobStage": "during",
+      "depthFamily": "durability",
+      "promise": "A cut ticket interrupted by a dead battery or an Android kill reopens on the same bar and the same step, so the operator does not restart a job because the screen went dark.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "docs/research/2026-10-02-user-review-depth-signals.md#2-the-extras-users-name-most-often",
+        "finding": "Durability of in-progress work is the family the depth research ranks beside export, and a cutting station is exactly where a process death happens at the worst moment."
+      },
+      "status": "deferred",
+      "deferredReason": "Nothing is built at scaffold time: the saved execution state is deferred until the ticket model and its persistence exist."
+    },
+    {
+      "id": "stale-plan-is-visible",
+      "weight": "supporting",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "Editing a part, a stock record or the kerf marks an existing plan stale and blocks execution until it is recalculated, with the reason shown, so nobody cuts from numbers the app no longer stands behind.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#103-required-error-states",
+        "finding": "The brief's required error states name a stale plan and a reconciliation blocked because inventory changed since the snapshot, so staleness is a correctness requirement it states rather than polish this plan invented."
+      },
+      "status": "deferred",
+      "deferredReason": "Nothing is built at scaffold time: the plan snapshot and its invalidation are deferred until both the job and the ledger write through one repository."
+    },
+    {
+      "id": "works-with-no-signal",
+      "weight": "supporting",
+      "jobStage": "during",
+      "depthFamily": "trust",
+      "promise": "Planning, the ledger, the ticket and the reports work with no network at all and with no account, and the app says so plainly instead of showing a spinner it cannot satisfy.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#13-proposed-market-position",
+        "finding": "2 of the 5 Android listings in the snapshot ? Sawvy (one-time Pro, no account) and Kerfo (local, offline projects) ? advertise offline operation, so this is expected behaviour on the shelf and its absence would be a defect."
+      },
+      "status": "deferred",
+      "deferredReason": "Nothing is built at scaffold time: the offline guarantee is deferred until every read and write path is local and a no-network session has been exercised."
+    },
+    {
+      "id": "stocktake-counts-the-rack",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "bulk",
+      "promise": "Stocktake walks the rack once, lets the user correct several pieces in one pass, and posts the differences as explained movements instead of silently overwriting balances.",
+      "evidence": {
+        "strength": "ON RECORD",
+        "source": "apps/2026-10-26-barstock/docs/2026-10-23-barstock-cut-planner.md#21-in-scope-for-the-first-serious-release",
+        "finding": "The owner put stocktake mode in v1 on 2026-10-26 (OD-005), and a movement ledger is only trustworthy if the physical count can be reconciled in bulk while keeping the reason."
+      },
+      "status": "deferred",
+      "deferredReason": "Nothing is built at scaffold time: the stocktake walk and its difference postings are deferred until the ledger and piece model exist."
+    }
+  ],
+  "jobCoverage": {
+    "before": { "claimId": "parts-arrive-from-the-drawing" },
+    "during": { "claimId": "plans-against-real-stock" },
+    "after": { "claimId": "offcut-returns-to-the-next-job" }
+  }
+}

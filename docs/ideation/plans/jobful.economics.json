@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "archetype": "purchase_led_single_unlock",
+  "payingUser": "A one-person contractor or tradesperson - handyman, electrician, painter, landscaper, installer - who prices and bills their own jobs with no office staff.",
+  "paidUnit": "One permanent unlock of the whole ledger: unlimited jobs and clients, receipt photos per job, the PDF invoice and the CSV tax pack, with no ads and no further upsell.",
+  "priceUsd": 14.99,
+  "momentOfPayment": "After the user has priced and closed two or three real jobs for free, at the moment the free job limit stops them mid-season and they need the invoice or the tax CSV.",
+  "distinctnessSentence": "A job-costing ledger that turns an estimate into a job, books every receipt and hour against it, and shows that job's live profit, with the whole book owned after one purchase, working offline with no account, and exporting an accountant-ready CSV plus a PDF invoice.",
+  "evidenceRef": "docs/ideation/2026-12-12-job-costing-ledger.md#the-revenue-arithmetic-with-the-division-shown",
+  "day1RevenuePath": "The slot is listed against job costing, contractor invoice and receipt expense queries where Joist, Invoice Simple and Smart Receipts declare subscriptions; the first solo trades install it from those queries, close a few jobs for free, hit the free limit, and the first unlock arrives through the billing capability this plan requires.",
+  "killCriteria": { "windowDays": 90, "minInstalls": 1500, "minRevenueUsd": 200 },
+  "assumptionsUnverified": [
+    "Install-to-purchase conversion is assumed at 2 percent with the 1 to 3 percent band from docs/monetization-strategy.md section 4, which is itself unverified; no slot in this repository has measured a real conversion.",
+    "That one-person trades will pay 14.99 once for a ledger rather than keep a spreadsheet is unverified; the shelf shows pay-once apps priced 19.99 to 69 but their install counts were not measured.",
+    "The 15 percent Play fee, a 2 percent refund allowance and a 2 percent currency allowance are plan assumptions, not measurements of this developer account; at a 30 percent fee net per sale falls to about 9.89 dollars and the monthly sales needed rise from 248 to 304.",
+    "Whether the audience tolerates a one-time price at all is inferred from its complaints about subscriptions, not from a measured willingness to pay.",
+    "The sample of coded reviews comes from aggregator pages read this session, and each is a modest sample read as direction, not precision."
+  ]
+}

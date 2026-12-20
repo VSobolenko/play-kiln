@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "slot": "herpwright-reptile-log",
+  "reconRef": "docs/ideation/2026-12-12-herpwright-reptile-log.md#job-shape",
+  "jobCoverage": {
+    "before": { "claimId": "import-existing-collection" },
+    "during": { "claimId": "record-each-animal" },
+    "after": { "claimId": "vet-ready-export" }
+  },
+  "claims": [
+    {
+      "id": "import-existing-collection",
+      "weight": "core",
+      "jobStage": "before",
+      "depthFamily": "data_in",
+      "promise": "A keeper can bring an existing collection in from a spreadsheet or another app's export instead of retyping it: import CSV, TSV or pasted text, map its columns onto feeding, shed, weight and hatch fields, and review what was matched before it is committed.",
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-herpwright-reptile-log.md#demand-evidence", "finding": "Reptile Scan advertises Excel and PDF export of its data, HerpFolio imports CSV, TSV and SpreadsheetML, and 2 of the 8 sampled shelf products offer any import at all." },
+      "status": "deferred",
+      "deferredReason": "No importer exists yet; resolve when a test maps a header row and a messy date column onto the ledger model and rejects an unmapped column."
+    },
+    {
+      "id": "record-each-animal",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "One tap at the enclosure logs a feeding, shed, weight or health note per animal, and the app computes the next feed date from that animal's own interval and last meal rather than a global schedule.",
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-herpwright-reptile-log.md#demand-evidence", "finding": "Reptile Buddy, rated 3.8 from 340 reviews, shows animals dropping out of the list in its reviews, and a RepTool review asks for feeding tracking as good as weight tracking, so the middle of the job is the part incumbents get wrong." },
+      "status": "deferred",
+      "deferredReason": "No ledger screen exists; resolve when a test computes the next feed date from an animal's interval and last meal and shows it in the animal list."
+    },
+    {
+      "id": "vet-ready-export",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "The record leaves the phone as a one-page vet PDF and a sale card through Android's share sheet, so a vet or a buyer receives the weight curve, shed and feeding intervals and treatment history rather than a screenshot.",
+      "comparison": { "incumbent": "dk.centic.reptilescanner", "limitation": "A paid user reported being locked out of a lifetime account with no way back into the record.", "source": "docs/ideation/2026-12-12-herpwright-reptile-log.md#demand-evidence" },
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-herpwright-reptile-log.md#demand-evidence", "finding": "Reptile Scan, the most reviewed incumbent at 221 reviews, has a 2026-09-15 review from a paid user locked out of a lifetime account, and ReptiCare's export is a free-tier PDF while its cloud sync is the paid part." },
+      "status": "deferred",
+      "deferredReason": "No PDF writer or share sheet exists; resolve when instrumentation verifies ACTION_SEND with a FileProvider URI carrying a generated PDF."
+    },
+    {
+      "id": "crash-safe-backup",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "durability",
+      "promise": "Every write is journaled and the keeper is prompted to export a restorable backup, so a crash or a lost phone cannot destroy years of records the way the incumbents' users report.",
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-herpwright-reptile-log.md#demand-evidence", "finding": "Two incumbents' reviews report lost years of data (Reptile Buddy, 2025-02-18) or being locked out of a paid account (Reptile Scan, 2026-09-15), and ReptiCare charges 5.99 dollars a month for the sync that would prevent it." },
+      "status": "deferred",
+      "deferredReason": "No journaled write path or backup exists; resolve when a process-kill test restores the ledger from an exported file."
+    }
+  ]
+}

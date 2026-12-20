@@ -99,6 +99,12 @@ the wedge will convert                       UNVERIFIED  no priced comparable fo
 | No paid-provider key or SDK in the shipped client; a server-side environment is admissible when its cost and permission are stated | `.cursor/rules/client-secrets.mdc`, `.cursor/rules/ideation-gate.mdc` |
 | MISSION.md is the factory brief | `.cursor/rules/mission.mdc` |
 
+## Skills to load
+
+Mandatory for this role (`harness/skill-matrix.md` rows 1 and 16): `context-layers`, plus
+`play-billing-one-time-unlock` when the proposed archetype is a purchase. Read them before pricing;
+the matrix is the source.
+
 ## What would make this role's work refusable
 
 A reading carrying a number whose `source` is unnamed, an `observedAt` in the future, or an

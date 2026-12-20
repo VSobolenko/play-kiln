@@ -232,6 +232,11 @@ contract is `.cursor/rules/parallel-execution.mdc`, and it also states the two h
 subagent never sees this conversation, and subagents cannot talk to each other, so the orchestrator
 routes and the filesystem is the only bus.
 
+**The stage-to-skill mapping is `harness/skill-matrix.md`.** It names each stage's role, its
+mandatory skills and the proof the stage loaded them, and a dispatch brief names those skills
+because a subagent never sees this conversation: a skill the brief does not name is a skill it
+cannot read. The matrix is the single source; do not restate it in a brief or a card.
+
 **A rule that cannot load is not a rule.** Four rules under `.cursor/rules/` carried no YAML
 frontmatter and were therefore attached to no context at all — including `parallel-execution.mdc`
 itself, which is why the discipline above had to be asked for repeatedly, and `authorization.mdc`'s
@@ -339,7 +344,6 @@ store/privacy.md
 store/data-safety.md
 store/review-notes.md
 store/release-notes.md
-store/console-answers.md
 store/graphics.md
 store/checklist.md
 store/assets/icon-512.png
@@ -398,8 +402,8 @@ languages declared on the listing, so a single-language listing over a multi-lan
 legitimate and needs no "fix".
 
 `listing.json.contactEmail` must be the developer account's monitored address,
-`v.sobolenko.vs@gmail.com` — defined once as `DEFAULT_CONTACT_EMAIL` in
-`scripts/store/model.py` and applied as the default for every new slot, so no pack
+`v.sobolenko.vs@gmail.com` — defined once as `contactEmail` in `scripts/lib/play-assets.json`, read as
+`DEFAULT_CONTACT_EMAIL` by `scripts/store/model.py` and applied as the default for every new slot, so no pack
 ships the generator's `support@example.com`. It is a public support address, not a
 secret, and does not belong in `.env`. `privacyPolicyUrl` is published by the
 factory rather than obtained from the owner: it must be a real public HTTPS URL,
@@ -541,16 +545,21 @@ the removed `applicationVariants` API.
 
 ```text
 AGENTS.md                         L1 contract for Cursor and Codex
+FACTORY.md                        the root manifest: the factory's goal and the autonomous contour's policy
 MISSION.md                        Russian human-facing factory brief
 DESIGN.md                         L1 visual guidance
 .cursor/                          commands, rules, hooks, MCP, and Cursor agents
 .agents/skills/                   shared and official Android skills
 .codex/agents/                    Codex-compatible agent roles
+.claude/agents/                   Claude-compatible agent role adapters (read by scripts/core/harness.mjs)
 .kiln/                            gitignored worker state, prompts, logs, and ledgers
 openspec/                         factory specs and per-slot changes
 harness/                          protocols, ambition, surface map, and lessons
 harness/codex-workers.md          the Codex worker channel runbook
 harness/copilot-workers.md        the GitHub Copilot CLI worker channel runbook
+harness/autonomy/                 the autonomous contour: three role cards, the memory, and the rules
+harness/autonomy/memory/          lessons.jsonl and decisions.jsonl, committed between runs
+scripts/run-autonomy.mjs          the contour's orchestrator: setup -> writer -> checker -> gate, round after round
 apps/<date>-<slug>/               isolated Android projects
 scaffold/android-compose/         new-slot template
 registry/apps.json                slot registry

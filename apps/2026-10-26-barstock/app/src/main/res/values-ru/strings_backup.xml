@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Русская копия строк резервного копирования.
+
+    Формулировки с числами построены как «заказов: N», а не «N заказов»: русское склонение после
+    числительного зависит от самого числа, и такая запись читается верно при любом счёте — так же
+    уже написаны существующие `settings_restore_done` и `settings_pro_not_owned`.
+-->
+<resources>
+
+    <string name="settings_backup_header">Блокнот и резервная копия</string>
+    <string name="settings_backup_never">Никогда</string>
+    <string name="settings_backup_writing">Сохраняю файл…</string>
+    <string name="settings_backup_written">Сохранено строк: %1$d.</string>
+    <string name="settings_backup_nothing">В блокноте пока нет записей, поэтому выбранный файл — пустая копия.</string>
+    <string name="settings_backup_write_failed">Файл копии не записан. В блокноте ничего не изменилось.</string>
+
+    <string name="settings_restore_hint">Один JSON-файл блокнота заменяет то, что сейчас на телефоне.</string>
+    <string name="settings_restore_scope">Все заказы, планы, заготовки и движения склада на этом телефоне будут заменены тем, что есть в файле. Отменить это нельзя.</string>
+    <string name="settings_restore_reading">Читаю файл копии…</string>
+    <string name="settings_restore_writing">Заменяю блокнот…</string>
+    <string name="settings_restore_confirm_action">Заменить блокнот</string>
+    <string name="settings_restore_file_date">Копия сделана</string>
+    <string name="settings_restore_file_counts">В файле</string>
+    <string name="settings_restore_phone_counts">Сейчас на телефоне</string>
+    <string name="settings_restore_counts_value">заказы: %1$d · материалы: %2$d · движения: %3$d</string>
+    <string name="settings_restore_export_first">Сначала сохранить текущий блокнот</string>
+    <string name="settings_restore_done_counts">Восстановлено — заказов: %1$d, материалов: %2$d, движений: %3$d.</string>
+
+    <string name="settings_restore_failed_unreadable">Не удалось прочитать файл, поэтому блокнот не изменён.</string>
+    <string name="settings_restore_failed_too_large">Файл больше 256 МБ, поэтому блокнот не изменён.</string>
+    <string name="settings_restore_failed_version">Эта копия создана более новой версией BarStock (формат %1$d; это приложение читает формат %2$d). Обновите BarStock и повторите восстановление. Ваш блокнот не изменён.</string>
+    <string name="settings_restore_failed_malformed">Копия повреждена в поле %1$s, поэтому блокнот не изменён.</string>
+    <string name="settings_restore_failed_inconsistent">Копия не сходится в поле %1$s (проблем: %2$d), поэтому блокнот не изменён.</string>
+
+</resources>

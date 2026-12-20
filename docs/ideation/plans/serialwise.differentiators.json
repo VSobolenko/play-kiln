@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "slot": "serialwise",
+  "reconRef": "docs/ideation/2026-12-12-serialwise-appliance-claim-vault.md#demand-evidence-labelled",
+  "jobCoverage": {
+    "before": { "claimId": "capture-receipt-and-plate" },
+    "during": { "claimId": "appliance-record" },
+    "after": { "claimId": "claim-pack" }
+  },
+  "claims": [
+    {
+      "id": "capture-receipt-and-plate",
+      "weight": "core",
+      "jobStage": "before",
+      "depthFamily": "data_in",
+      "promise": "Import a receipt scan or a data-plate photo in two taps, from the picker or the camera, and keep the original image attached to the appliance.",
+      "evidence": { "strength": "INFERRED", "source": "docs/ideation/2026-12-12-serialwise-appliance-claim-vault.md#demand-evidence-labelled", "finding": "Every incumbent requires the user to type the serial; none of the shelf's listings advertises reading the plate." },
+      "status": "deferred",
+      "deferredReason": "No importer or OCR path exists; the promise resolves when PickVisualMedia and the camera both attach an image to an appliance record in a fixture."
+    },
+    {
+      "id": "appliance-record",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "One card per appliance: brand, model, serial, install date, room, price paid, warranty end, filter sizes and service history.",
+      "evidence": { "strength": "ON RECORD", "source": "docs/ideation/2026-12-12-serialwise-appliance-claim-vault.md#demand-evidence-labelled", "finding": "HearthLog and Hearthfile both ship equipment records, so the middle is table stakes, not the wedge." },
+      "status": "deferred",
+      "deferredReason": "No appliance store exists; the promise resolves when a record round-trips through the database with every listed field."
+    },
+    {
+      "id": "filter-schedule",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "reminder",
+      "promise": "A per-appliance interval clock that reminds locally when a filter or service is due, anchored to the date the job was last done.",
+      "evidence": { "strength": "ON RECORD", "source": "docs/ideation/2026-12-12-serialwise-appliance-claim-vault.md#demand-evidence-labelled", "finding": "HearthLog's Premium sells reminders; the free tier of the shelf keeps the clock visible but thin." },
+      "status": "deferred",
+      "deferredReason": "No scheduler exists; the promise resolves when a WorkManager reminder fires off a stored last-done date in a fixture."
+    },
+    {
+      "id": "find-anything",
+      "weight": "supporting",
+      "jobStage": "during",
+      "depthFamily": "find",
+      "promise": "Search by room, brand, serial fragment or receipt text and land on the appliance in one query.",
+      "evidence": { "strength": "ON RECORD", "source": "docs/ideation/2026-12-12-serialwise-appliance-claim-vault.md#demand-evidence-labelled", "finding": "Paperkeep's own pitch is finding a document months later in five seconds; the same need applies to home records." },
+      "status": "deferred",
+      "deferredReason": "No search exists; the promise resolves when one query matches a room, a brand and a serial fragment in a fixture."
+    },
+    {
+      "id": "warranty-clock",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "reminder",
+      "promise": "A visible countdown per warranty that warns before it expires, so a failing appliance is reported while it is still covered.",
+      "evidence": { "strength": "ON RECORD", "source": "docs/ideation/2026-12-12-serialwise-appliance-claim-vault.md#demand-evidence-labelled", "finding": "Paperkeep sends warranty reminders 30 days ahead; HearthLog shows a warranty countdown." },
+      "status": "deferred",
+      "deferredReason": "No warranty dates are stored yet; the promise resolves when an expiring warranty produces a notification 30 days before its end date in a fixture."
+    },
+    {
+      "id": "claim-pack",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "Export a claim-ready PDF pack: appliance facts, serial numbers, service history and the embedded receipt scans, ready to send to an insurer or repairer.",
+      "evidence": { "strength": "INFERRED", "source": "docs/ideation/2026-12-12-serialwise-appliance-claim-vault.md#demand-evidence-labelled", "finding": "The shelf sells exports, but HearthLog gates PDFs with photos behind a yearly subscription and no incumbent advertises a claim-first pack." },
+      "status": "deferred",
+      "deferredReason": "No PDF composer exists; the promise resolves when a generated pack contains the serial, the history and an embedded receipt image, and leaves through ACTION_SEND."
+    },
+    {
+      "id": "never-lose-it",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "durability",
+      "promise": "Autosave plus a one-file backup and restore, so a lost phone does not lose the home's records.",
+      "evidence": { "strength": "ON RECORD", "source": "docs/ideation/2026-12-12-serialwise-appliance-claim-vault.md#demand-evidence-labelled", "finding": "Centriq shut down on 2026-01-31 and orphaned users' PDFs and receipts; local export is the durability answer." },
+      "status": "deferred",
+      "deferredReason": "No backup format exists; the promise resolves when a backup restores every appliance and receipt on a cleared install in a fixture."
+    }
+  ]
+}

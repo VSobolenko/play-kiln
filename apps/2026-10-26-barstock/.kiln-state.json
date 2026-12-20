@@ -1,0 +1,17 @@
+{
+  "slug": "barstock",
+  "applicationId": "com.gexetr.barstock",
+  "appName": "BarStock: Cut Planner",
+  "idea": "Offline cut planner and stock ledger for small fabrication shops: plan cuts against the bars and offcuts actually on the rack, run a numbered cut ticket at the saw, reconcile what was cut, and reuse labelled remnants in the next job. One-time unlock, no account, no ads.",
+  "createdAt": "2026-10-26T16:19:09.288Z",
+  "scaffoldVersion": "android-compose-v1",
+  "status": "scaffolded",
+  "economics": {
+    "archetype": "purchase_led_single_unlock",
+    "priceUsd": 19.99
+  },
+  "differentiators": {
+    "promises": 13,
+    "core": 5
+  }
+}

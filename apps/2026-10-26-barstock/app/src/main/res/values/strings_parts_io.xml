@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The parts list's two handoffs: a spreadsheet in, and one bulk edit over a selection.
+
+    Kept out of values/strings.xml so the two flows that `job-workbook` adds can be read together
+    (FR-JOB-009 / FR-JOB-010). Every key here exists in values-ru/strings_parts_io.xml.
+-->
+<resources>
+
+    <!-- The CSV import: the action, then the preview that precedes every write. -->
+    <string name="parts_import_action">Import parts</string>
+    <string name="parts_import_preview_title">Import preview</string>
+    <string name="parts_import_preview_lead">Nothing is added until you confirm. The rows that pass are appended after the parts already on this job; nothing is replaced or reordered.</string>
+    <string name="parts_import_columns_title">Columns read, in this order</string>
+    <string name="parts_import_columns_body">1 label · 2 material · 3 length · 4 quantity</string>
+    <string name="parts_import_columns_extra">Cells after the fourth are not read: a row carrying them is refused rather than trimmed.</string>
+    <string name="parts_import_header_ignored">Ignored header columns: %1$s</string>
+    <string name="parts_import_no_header">No header row: every line is read as a part.</string>
+    <string name="parts_import_rows_title">Rows to append: %1$d</string>
+    <string name="parts_import_row_detail">%1$s · %2$s × %3$d</string>
+    <string name="parts_import_rows_empty">No row in this file can be appended.</string>
+    <string name="parts_import_refused_title">Refused rows: %1$d</string>
+    <string name="parts_import_refused_line">Line %1$d — %2$s</string>
+    <string name="parts_import_refused_row">“%1$s” — %2$s</string>
+    <string name="parts_import_refused_raw">In the file: “%1$s”</string>
+
+    <!-- One sentence per refusal reason; a new reason is a new key, never a typed sentence. -->
+    <string name="parts_import_reason_empty_file">The file is empty.</string>
+    <string name="parts_import_reason_header">The header does not have four columns, so the column order is unknown.</string>
+    <string name="parts_import_reason_columns">The row does not have exactly four cells — usually an unquoted comma inside a label.</string>
+    <string name="parts_import_reason_label">The label is blank.</string>
+    <string name="parts_import_reason_material">The material cell is blank.</string>
+    <string name="parts_import_reason_length">The length cell is blank.</string>
+    <string name="parts_import_reason_length_format">The length is not written the way this app reads it. A comma as the decimal mark is not accepted.</string>
+    <string name="parts_import_reason_length_zero">The length is zero or negative.</string>
+    <string name="parts_import_reason_length_long">The length is longer than 60 ft.</string>
+    <string name="parts_import_reason_length_range">The length is outside the range this app stores.</string>
+    <string name="parts_import_reason_quantity">The quantity is not a whole number.</string>
+    <string name="parts_import_reason_quantity_range">The quantity must be a whole number from 1 to 999.</string>
+    <string name="parts_import_reason_material_unknown">“%1$s” matches no material spec on this device.</string>
+    <string name="parts_import_reason_material_ambiguous">“%1$s” matches more than one material spec.</string>
+    <string name="parts_import_reason_save">The list refused this row; nothing was changed for it.</string>
+
+    <!-- Warnings: they never block the import, and nothing is merged or renamed. -->
+    <string name="parts_import_duplicate_labels">These labels appear twice, on this job or in the file: %1$s. Both rows are kept; nothing is merged or renamed.</string>
+    <string name="parts_import_duplicate_rows">Rows that repeat an earlier row: %1$d. Both are kept.</string>
+
+    <!-- The limits refuse the whole commit; they never truncate. -->
+    <string name="parts_import_limit_rows">This import would make %1$d part rows; the limit is %2$d. Nothing is added.</string>
+    <string name="parts_import_limit_instances">This import would make %1$d pieces; the limit is %2$d. Nothing is added.</string>
+    <string name="parts_import_blocked">Remove rows from the file and import again.</string>
+    <string name="parts_import_confirm">Append to list: %1$d</string>
+
+    <!-- The commit's result, and the three ways a file can fail before the preview. -->
+    <string name="parts_import_commit_done">Rows appended: %1$d.</string>
+    <string name="parts_import_commit_partial">Appended %1$d of %2$d rows.</string>
+    <string name="parts_import_commit_refused">“%1$s” was not saved: %2$s</string>
+    <string name="parts_import_problem_unreadable">The file could not be read. Pick it again, or copy it to this device and retry.</string>
+    <string name="parts_import_problem_encoding">The file is not UTF-8. Export or save it as UTF-8 and import it again — read as it is, accented and Cyrillic text would arrive corrupted.</string>
+    <string name="parts_import_problem_write">Nothing was added: the import was refused as one whole step. Try again.</string>
+
+    <!-- The bulk edit over a selection. Free: the Pro line in annex A §A.10 covers CSV and templates. -->
+    <string name="parts_bulk_select">Select</string>
+    <string name="parts_bulk_select_all">Select all</string>
+    <string name="parts_bulk_selected_count">Selected: %1$d</string>
+    <string name="parts_bulk_actions_title">Act on the selected parts</string>
+    <string name="parts_bulk_hint_select">Tick the parts you need — a row or its box — then one action applies to all of them.</string>
+    <string name="parts_bulk_row_selected">Selected</string>
+    <string name="parts_bulk_row_not_selected">Not selected</string>
+    <string name="parts_bulk_row_toggle">Select this part</string>
+    <string name="parts_bulk_row_long_press">Select several parts</string>
+    <string name="parts_bulk_set_quantity">Set quantity</string>
+    <string name="parts_bulk_set_material">Set material</string>
+    <string name="parts_bulk_delete">Delete selected</string>
+    <string name="parts_bulk_quantity_title">Quantity for %1$d parts</string>
+    <string name="parts_bulk_quantity_body">Every selected part gets this quantity. Labels, materials and lengths stay as they are.</string>
+    <string name="parts_bulk_material_title">Material for %1$d parts</string>
+    <string name="parts_bulk_material_body">Every selected part is cut from the material you choose. Lengths and quantities stay as they are.</string>
+    <string name="parts_bulk_delete_title">Remove %1$d parts?</string>
+    <string name="parts_bulk_delete_body">The selected rows are removed from this job. A plan made before this change needs recalculating.</string>
+    <string name="parts_bulk_result_quantity">Quantity set on %1$d of %2$d parts.</string>
+    <string name="parts_bulk_result_material">Material set on %1$d of %2$d parts.</string>
+    <string name="parts_bulk_result_delete">Removed %1$d of %2$d parts.</string>
+
+</resources>

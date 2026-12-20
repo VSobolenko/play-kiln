@@ -669,7 +669,7 @@ found to have "limited efficacy".
 | 15 | The licence of any **deployable artefact** behind the ParaLeafNet and RTR_Lite_MobileNetV2 papers (§2.4). Papers were read; artefacts were not found. | UNVERIFIED |
 | 16 | Disease-**stage** sensitivity (early vs late symptoms) for any model. Not measured in any source read, and it is exactly what an early-warning product needs. | UNVERIFIED |
 | 17 | The **EdenLibrary** dataset licence (referenced by the Wiley study as a field-image source). | Not read |
-| 18 | Whether an **official Android skill covers on-device ML / model deployment.** Checked: `.agents/skills/android-official/` contains no ML, LiteRT, TFLite, or model-deployment skill (its 10 skills are AGP 9 upgrade, Android CLI, credentials, Compose adaptive, Navigation 3, R8 analyzer, Play policy insights, Intent security, edge-to-edge, testing). The Android skills MCP returned no on-device-ML skill for this query either — closest were `appfunctions` (device-ai) and `camera1-to-camerax`. **So there is no official skill to follow; the primary sources above were used instead.** | Checked — none exists |
+| 18 | Whether an **official Android skill covers on-device ML / model deployment.** Checked: `.agents/skills/android-official/` (now `.cursor/skills/vendor/android/`) contains no ML, LiteRT, TFLite, or model-deployment skill (its 10 skills are AGP 9 upgrade, Android CLI, credentials, Compose adaptive, Navigation 3, R8 analyzer, Play policy insights, Intent security, edge-to-edge, testing). The Android skills MCP returned no on-device-ML skill for this query either — closest were `appfunctions` (device-ai) and `camera1-to-camerax`. **So there is no official skill to follow; the primary sources above were used instead.** | Checked — none exists |
 
 ---
 
@@ -724,7 +724,7 @@ and compliance contracts), [`./2026-09-23-deepseek-api.md`](./2026-09-23-deepsee
 ceiling, §5.1–5.3 key/proxy requirement, §6.4 `K` table, §8 UNVERIFIED register),
 `../../.cursor/rules/verification-discipline.mdc`,
 `../../.cursor/rules/security-secrets.mdc`,
-`.agents/skills/android-official/` (checked for an on-device-ML skill — none found).
+`.agents/skills/android-official/` (now `.cursor/skills/vendor/android/`; checked for an on-device-ML skill — none found).
 
 ---
 

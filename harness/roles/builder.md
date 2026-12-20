@@ -99,6 +99,15 @@ the wedge will convert                       UNVERIFIED  no priced comparable fo
 | Every defect that already cost this factory time, with the sensor that stops it recurring, is read before repeating a mistake | `harness/lessons.md` |
 | MISSION.md is the factory brief | `.cursor/rules/mission.mdc` |
 
+## Skills to load
+
+Mandatory for this role (`harness/skill-matrix.md` rows 4–9): `android-compose-slot`,
+`android-architecture`, `compose-quality`, `test-driven-development`, `executing-plans`; add
+`adaptive`, `navigation-3`, `edge-to-edge`, `android-accessibility`, `anti-ui-slop`,
+`premium-frontend-ui` for UI work, `android-room-schema-and-migration` for Room,
+`play-billing-one-time-unlock` for billing, and `camerax-mlkit-qr-scan` for camera/QR work. The
+matrix is the source; read the row for the task before starting.
+
 ## What would make this role's work refusable
 
 An app whose screens are stock library components on the default background; a `store/studio.json`

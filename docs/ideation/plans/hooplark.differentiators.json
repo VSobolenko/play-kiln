@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "slot": "hooplark",
+  "reconRef": "docs/ideation/2026-12-12-hooplark.md#demand-evidence-labelled",
+  "jobCoverage": {
+    "before": { "claimId": "import-your-chart" },
+    "during": { "claimId": "mark-stitches-on-the-chart" },
+    "after": { "claimId": "export-progress-sheet" }
+  },
+  "claims": [
+    {
+      "id": "import-your-chart",
+      "weight": "core",
+      "jobStage": "before",
+      "depthFamily": "data_in",
+      "promise": "A chart comes in from a PDF file, a photo of a book page or an image, and is parsed into a grid with its symbols and palette so nothing is retyped.",
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-hooplark.md#demand-evidence-labelled", "finding": "apppricer's 4,986 reviews of Markup R-XP complain that PDFs import blurry, so import quality is the measured weak point of the shelf." },
+      "status": "deferred",
+      "deferredReason": "No chart parser exists; resolve when a fixture PDF becomes a grid with the expected symbol count through ACTION_OPEN_DOCUMENT."
+    },
+    {
+      "id": "mark-stitches-on-the-chart",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "The stitcher marks stitches on the chart itself - a tap fills one, a drag fills a run - and the remaining count per symbol and per section updates as they go.",
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-hooplark.md#demand-evidence-labelled", "finding": "Pattern Keeper, the paying leader at 319K+ downloads, is built on exactly this marking loop." },
+      "status": "deferred",
+      "deferredReason": "No chart surface exists; resolve when a test marks a run and the per-symbol remaining counts match the fixture."
+    },
+    {
+      "id": "special-stitches-marked-properly",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "Backstitch, French knots and fractional stitches are their own markable layers with their own symbols, not lost in the ordinary grid.",
+      "comparison": { "incumbent": "app.patternkeeper.android", "limitation": "Its own FAQ says backstitch is unsupported.", "source": "docs/ideation/2026-12-12-hooplark.md#demand-evidence-labelled" },
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-hooplark.md#demand-evidence-labelled", "finding": "Pattern Keeper, at 319K+ downloads, says in its own FAQ that backstitch is unsupported, and Markup R-XP (4.6 stars over 785 reviews) draws the complaint that it does not support backstitch or knots." },
+      "status": "deferred",
+      "deferredReason": "No special-stitch layers exist; resolve when a fixture chart with a backstitch line and a knot marks each independently of the cross grid."
+    },
+    {
+      "id": "find-your-threads",
+      "weight": "supporting",
+      "jobStage": "during",
+      "depthFamily": "find",
+      "promise": "A floss card lists every symbol in the chart with its colour, its count and what remains, and a symbol can be searched to jump to its stitches.",
+      "evidence": { "strength": "INFERRED", "source": "docs/ideation/2026-12-12-hooplark.md#demand-evidence-labelled", "finding": "Every chart carries a symbol-to-floss legend, and the shelf's apps all expose some form of it; a stitcher holding 40 symbols needs the lookup." },
+      "status": "deferred",
+      "deferredReason": "No floss card exists; resolve when a search for one symbol returns its stitches in a fixture."
+    },
+    {
+      "id": "export-progress-sheet",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "Progress leaves the phone as a PDF sheet or a data file through the share sheet, so a stitcher can print it or hand a chart to a friend.",
+      "evidence": { "strength": "INFERRED", "source": "docs/ideation/2026-12-12-hooplark.md#demand-evidence-labelled", "finding": "The shelf's apps advertise export or sync; no reviewed listing advertises a printable progress sheet." },
+      "status": "deferred",
+      "deferredReason": "No PDF writer or share path exists; resolve when instrumentation observes ACTION_SEND with a FileProvider URI."
+    },
+    {
+      "id": "never-lose-your-progress",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "durability",
+      "promise": "Every mark is saved as it is made and the whole library backs up to one restorable file, so months of work cannot vanish with the phone.",
+      "evidence": { "strength": "INFERRED", "source": "docs/ideation/2026-12-12-hooplark.md#demand-evidence-labelled", "finding": "A chart is worked over months; the shelf's leading app has no advertised backup, so the risk is the job's own length." },
+      "status": "deferred",
+      "deferredReason": "No autosave or backup path exists; resolve when a process kill mid-mark restores every mark from the backup file."
+    }
+  ]
+}

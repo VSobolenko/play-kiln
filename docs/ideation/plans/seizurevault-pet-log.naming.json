@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "slot": "seizurevault-pet-log",
+  "reconRef": "docs/ideation/2026-12-12-seizurevault-pet-log.md#name",
+  "title": "SeizureVault: Dog Diary",
+  "slug": "seizurevault-pet-log",
+  "applicationId": "com.gexetr.seizurevaultpetlog",
+  "archetype": "compound",
+  "candidates": [
+    { "name": "SeizureVault: Dog Diary", "archetype": "carrier_job_noun", "score": 87.5, "dimensions": { "jobFit": 4.5, "searchability": 4.5, "distinctiveness": 4.0, "radioTest": 4.5, "uniqueness": 4.0, "lengthFit": 4.5, "localeSurvival": 4.0 }, "why": "The searched word plus the vault promise that answers the incumbent's measured data-loss complaints." },
+    { "name": "PawLedger", "archetype": "compound", "score": 76, "dimensions": { "jobFit": 3.5, "searchability": 3.0, "distinctiveness": 4.0, "radioTest": 4.5, "uniqueness": 3.5, "lengthFit": 5.0, "localeSurvival": 3.5 }, "why": "Friendly and easy to say, but it drops the seizure word a user actually types." },
+    { "name": "EpiTrail", "archetype": "coined", "score": 74, "dimensions": { "jobFit": 3.5, "searchability": 3.5, "distinctiveness": 4.5, "radioTest": 4.0, "uniqueness": 4.0, "lengthFit": 5.0, "localeSurvival": 3.5 }, "why": "Short and ownable, but epi reads as EpiPen to many owners and the trail says nothing about safety." },
+    { "name": "Clusterline", "archetype": "coined", "score": 71, "dimensions": { "jobFit": 4.0, "searchability": 3.0, "distinctiveness": 4.5, "radioTest": 3.5, "uniqueness": 4.0, "lengthFit": 5.0, "localeSurvival": 3.0 }, "why": "Distinctive and meaningful to an epilepsy parent, but opaque to a first-time owner." },
+    { "name": "Pet Seizure Tracker", "archetype": "descriptive", "score": 60, "dimensions": { "jobFit": 5.0, "searchability": 5.0, "distinctiveness": 1.5, "radioTest": 5.0, "uniqueness": 1.5, "lengthFit": 4.5, "localeSurvival": 3.0 }, "why": "Clear and searchable, but it is the head term of a shelf and carries no ownable brand." },
+    { "name": "Seizure Tracker", "archetype": "descriptive", "score": 30, "dimensions": { "jobFit": 5.0, "searchability": 5.0, "distinctiveness": 1.0, "radioTest": 5.0, "uniqueness": 1.0, "lengthFit": 5.0, "localeSurvival": 2.5 }, "why": "Negative control: the category phrase a new listing cannot take from the incumbent, giving the user nothing to prefer." }
+  ],
+  "rejected": [
+    { "name": "EpiKeeper", "reason": "An iOS app named EpiKeeper: Auto-Injector Log already ships, and Play's Impersonation policy forbids trading on another app's name." },
+    { "name": "PawLedger", "reason": "It loses the seizure term that anchors the name to demand, scoring 76 against the chosen 87.5." }
+  ],
+  "searchPhrases": ["dog seizure tracker", "seizure diary for dogs", "epilepsy dog log"],
+  "audience": "Owners of dogs with epilepsy or recurrent seizures who keep a diary their veterinarian reads.",
+  "rationale": "The carrier joins the word owners search with the durability promise the rated incumbent fails on, and the job noun says who it is for without spending the field on the category head term.",
+  "collisionCheck": "UNVERIFIED - no exact-title Play search or trademark screen was run for SeizureVault; clearance needs Google Play, USPTO, EUIPO/TMview, WIPO and the ru register, class 9, and a clean Play search is not clearance.",
+  "localisationCheck": "INFERRED - SeizureVault: Dog Diary is 25 characters and SeizureVault: дневник is 21, both inside Play's 30-character cap with at least 5 characters to spare.",
+  "evidence": "docs/ideation/2026-12-12-seizurevault-pet-log.md#name",
+  "localizedTitles": { "en-US": "SeizureVault: Dog Diary", "ru-RU": "SeizureVault: дневник" },
+  "scoringRubric": {
+    "scale": "0-5 per dimension, weighted",
+    "weights": { "jobFit": 20, "searchability": 15, "distinctiveness": 15, "radioTest": 15, "uniqueness": 15, "lengthFit": 10, "localeSurvival": 10 },
+    "floor": "chosen >= 70 with no dimension below 2.5; a hard collision check outranks the score"
+  },
+  "assumptionsUnverified": [
+    "SeizureVault has not been cleared against existing Play titles or class-9 marks.",
+    "The misspelling risk of 'seizure' may hurt the radio test in practice."
+  ]
+}

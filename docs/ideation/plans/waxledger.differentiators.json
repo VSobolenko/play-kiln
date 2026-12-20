@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "slot": "waxledger",
+  "reconRef": "docs/ideation/2026-12-12-waxledger.md#job-shape-before--during--after",
+  "jobCoverage": {
+    "before": { "claimId": "id-scan-before-act" },
+    "during": { "claimId": "journal-the-act" },
+    "after": { "claimId": "export-pdf-csv" }
+  },
+  "claims": [
+    {
+      "id": "id-scan-before-act",
+      "weight": "core",
+      "jobStage": "before",
+      "depthFamily": "data_in",
+      "promise": "The signer's ID is captured at the table with the camera or a barcode scan, so the identity evidence is the document and not a retyped name.",
+      "evidence": { "strength": "INFERRED", "source": "docs/ideation/2026-12-12-waxledger.md#demand-evidence", "finding": "Inferred from the journal's purpose - identity evidence is what a notarial journal records - and from the shelf's journals advertising the statutory fields; no statute was read in this session." },
+      "status": "deferred",
+      "deferredReason": "No slot is built; camera capture and barcode parsing are the slot's work."
+    },
+    {
+      "id": "journal-the-act",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "Each act is recorded in sequence with the fields the notary's state requires, filled from a per-state rule set rather than a generic form.",
+      "comparison": { "incumbent": "com.fujitsu.ru.gdc.notaryact", "limitation": "The journal is cloud-first and its users report entries disappearing.", "source": "docs/ideation/2026-12-12-waxledger.md#demand-evidence" },
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-waxledger.md#demand-evidence", "finding": "NotaryAct at 10K+ installs and 4.4 stars and Notary eJournal at 5K+ and 4.6 stars both advertise state-specific journal formats, so the shelf proves the job is the journal itself." },
+      "status": "deferred",
+      "deferredReason": "No slot is built; the entry form and the state rules are the slot's work."
+    },
+    {
+      "id": "one-time-purchase",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "The complete journal is unlocked once for 7.99 dollars with no subscription, instead of a monthly rent.",
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-waxledger.md#demand-evidence", "finding": "The leaders rent: NotaryAct at 4.99 a month, 49.99 or 99.99 a year, and Sealbook starts a subscription after 2 entries." },
+      "status": "deferred",
+      "deferredReason": "No slot is built; the unified purchase path is the slot's work."
+    },
+    {
+      "id": "offline-custody",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "durability",
+      "promise": "Every entry is stored on the device first and never leaves it unless the notary exports or backs it up, so a cloud sync cannot delete the record.",
+      "comparison": { "incumbent": "com.fujitsu.ru.gdc.notaryact", "limitation": "A Play reviewer reports the cloud-first journal deleting pending entries.", "source": "docs/ideation/2026-12-12-waxledger.md#demand-evidence" },
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-waxledger.md#demand-evidence", "finding": "A NotaryAct reviewer reports it 'deleted my 17 pending entries', which is the failure local-first storage answers." },
+      "status": "deferred",
+      "deferredReason": "No slot is built; local-first storage plus encrypted backup is the slot's work."
+    },
+    {
+      "id": "export-pdf-csv",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "The whole journal exports as a dated PDF and a CSV through the system document picker, so a court, an auditor or the authority can be handed the record.",
+      "comparison": { "incumbent": "com.fujitsu.ru.gdc.notaryact", "limitation": "Full journal management is subscription-bound, so the export is behind the rent.", "source": "notaryact.com/pricing" },
+      "evidence": { "strength": "MEASURED", "source": "docs/ideation/2026-12-12-waxledger.md#demand-evidence", "finding": "The rated leaders at 5K+ and 10K+ installs rent at 4.99 a month or 49.99 to 99.99 a year, US Notary Journal sells a 29 dollar web-only journal, and no rated leader advertises a free one-time full export." },
+      "status": "deferred",
+      "deferredReason": "No slot is built; the PDF/CSV writers are the slot's work."
+    }
+  ]
+}

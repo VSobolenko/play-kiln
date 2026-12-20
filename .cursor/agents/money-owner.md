@@ -19,3 +19,9 @@ Adapter settings, and nothing more:
   and its own reports.
 - Contracts it cites, not restates: `docs/monetization-owner.md` (the reading contract),
   `docs/slot-economics.md` (the plan), `docs/monetization-strategy.md` (the spectrum).
+
+## Skills to load
+
+Mandatory for this role (`harness/skill-matrix.md` rows 1 and 16): `context-layers`, plus
+`play-billing-one-time-unlock` when the proposed archetype is a purchase. Read them before pricing;
+the matrix is the source.

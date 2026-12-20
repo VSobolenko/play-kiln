@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "archetype": "purchase_led_single_unlock",
+  "payingUser": "A home cross-stitcher working medium-to-large charts who already buys patterns and floss, and whose current tool is paper plus a highlighter or a subscription app.",
+  "paidUnit": "One permanent unlock of the chart companion: unlimited imported charts, the full stitch-marking set including backstitch, knots and fractional stitches, and the progress export.",
+  "priceUsd": 6.99,
+  "momentOfPayment": "After a first chart is imported and half a section is marked, when the user needs a second chart or the progress sheet.",
+  "distinctnessSentence": "A cross-stitch chart companion that turns paper, book and scanned charts into a tracked digital chart with backstitch, French knots and fractional stitches marked properly, bought once instead of rented yearly.",
+  "evidenceRef": "docs/ideation/2026-12-12-hooplark.md#demand-evidence-labelled",
+  "day1RevenuePath": "Listed against the cross-stitch, stitch-chart and pattern-tracking queries where Pattern Keeper at ~$9 once and Markup R-XP at 14.99 a year already sell; the stitcher imports a chart, marks half a section, and the unlock arrives through the billing capability this plan requires.",
+  "killCriteria": { "windowDays": 60, "minInstalls": 2000, "minRevenueUsd": 150 },
+  "assumptionsUnverified": [
+    "Install-to-sale conversion is assumed at 2 percent; no slot in this repository has measured a real conversion rate.",
+    "Chart parsing quality is unverified: blurry PDFs and symbol recognition have not been tested on a real chart.",
+    "That stitchers will pay 6.99 once rather than 14.99 a year is inferred from the subscription complaints, not from a measured price test.",
+    "The 15 percent Play fee is a plan assumption, not a measurement of this developer account."
+  ]
+}

@@ -39,7 +39,7 @@ object GradeMath {
         return when (cell.kind) {
             GradeKind.EXEMPT -> null
             GradeKind.MISSING -> if (missingCountsAsZero) 0.0 else null
-            GradeKind.SCORE -> if (assignment.points > 0.0) {
+            GradeKind.SCORE -> if (assignment.points.isFinite() && assignment.points > 0.0 && cell.points.isFinite()) {
                 cell.points / assignment.points * 100.0
             } else {
                 // An assignment worth nothing cannot express a percentage. Report nothing rather
@@ -129,7 +129,7 @@ object GradeMath {
 
     fun studentAverage(classroom: Classroom, studentId: String): StudentAverage {
         val outcomes = classroom.categories.map { categoryOutcome(classroom, it, studentId) }
-        val usable = outcomes.filter { it.average != null }
+        val usable = outcomes.filter { it.average != null && it.average.isFinite() }
 
         if (usable.isEmpty()) {
             return StudentAverage(
@@ -143,12 +143,12 @@ object GradeMath {
             )
         }
 
-        val totalWeight = usable.sumOf { if (it.weight > 0.0) it.weight else 0.0 }
+        val totalWeight = usable.sumOf { if (it.weight.isFinite() && it.weight > 0.0) it.weight else 0.0 }
         val fellBack = totalWeight <= 0.0
         val weighted = if (fellBack) {
             usable.sumOf { it.average!! } / usable.size
         } else {
-            usable.sumOf { (if (it.weight > 0.0) it.weight else 0.0) * it.average!! } / totalWeight
+            usable.sumOf { (if (it.weight.isFinite() && it.weight > 0.0) it.weight else 0.0) * it.average!! } / totalWeight
         }
 
         return StudentAverage(
@@ -184,5 +184,9 @@ object GradeMath {
 
     /** The letter for a percentage, or `null` when the teacher has defined no scale. */
     fun letterFor(percent: Double, scale: List<GradeBand>): String? =
-        scale.sortedByDescending { it.minPercent }.firstOrNull { percent >= it.minPercent }?.letter
+        if (!percent.isFinite()) null
+        else scale.filter { it.minPercent.isFinite() }
+            .sortedByDescending { it.minPercent }
+            .firstOrNull { percent >= it.minPercent }
+            ?.letter
 }

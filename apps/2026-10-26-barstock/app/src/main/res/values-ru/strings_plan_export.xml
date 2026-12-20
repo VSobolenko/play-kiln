@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Русская версия `values/strings_plan_export.xml`. Набор ключей совпадает с английским один в один:
+    строка без перевода — это не «мелкий недочёт», а выпадающий из языка экран.
+-->
+<resources>
+
+    <!-- ============================================================ Слова самого экрана -->
+    <!-- Заголовок панели и подписи двух кнопок уже есть в `strings.xml` (`plan_export_title`,
+         `plan_share_pdf`, `plan_share_text`) и читаются оттуда, чтобы экран плана и сам документ
+         не разошлись в двух названиях одного действия. -->
+    <string name="plan_export_body">Весь план на бумаге: допущения, каждый хлыст с резами, потери на пропил и подрезку торцов, а также детали, которые не влезли. PDF и текстовая отправка бесплатны; в платной версии отличается только нижняя строка.</string>
+    <string name="plan_export_working">Готовим файл…</string>
+    <string name="plan_export_share_chooser">Отправить карту раскроя</string>
+    <string name="plan_export_pdf_file_name">Карта раскроя %1$s</string>
+    <string name="plan_export_pdf_saved">PDF сохранён.</string>
+    <string name="plan_export_pdf_failed">PDF не сохранён — файл не удалось записать. В плане ничего не изменилось.</string>
+    <string name="plan_export_share_unavailable">На этом телефоне нет приложения, которое примет текст, поэтому ничего не отправлено.</string>
+    <string name="plan_export_integrity_mismatch">Сохранённый план противоречит сам себе (%1$s: %2$d против %3$d), поэтому ничего не выгружено. Пересчитайте план.</string>
+    <string name="plan_export_plan_unreadable">Сохранённый план не удалось прочитать заново. Пересчитайте план и выгрузите его снова.</string>
+    <string name="plan_export_unplaced_not_stored">Деталей, которые не влезли: %1$d. В сохранённой версии есть только их число, без списка, поэтому здесь ничего не перечислено. Пересчитайте план, чтобы они попали в документ.</string>
+
+    <!-- ============================================================ Шапка документа -->
+    <string name="plan_export_report_title">Карта раскроя</string>
+    <string name="plan_export_report_shop">Мастерская</string>
+    <string name="plan_export_report_job">Заказ</string>
+    <string name="plan_export_report_reference">Номер</string>
+    <string name="plan_export_report_customer">Заказчик</string>
+    <string name="plan_export_report_generated">Сформировано</string>
+    <string name="plan_export_report_revision">Версия</string>
+    <string name="plan_export_report_engine">Движок</string>
+    <string name="plan_export_report_input">Отпечаток исходных данных</string>
+    <string name="plan_export_report_solver">Решатель</string>
+    <string name="plan_export_report_objective">Цель</string>
+
+    <!-- ============================================================ Единицы и точность -->
+    <string name="plan_export_report_units">Все размеры в %1$s, точность отображения — %2$s.</string>
+    <string name="plan_export_report_unit_inch">дюймах</string>
+    <string name="plan_export_report_unit_millimetre">миллиметрах</string>
+    <string name="plan_export_report_precision_decimal_inch">0.001 дюйма</string>
+    <string name="plan_export_report_precision_decimal_millimetre">0.001 мм</string>
+    <!-- Пробел в начале — часть шаблона: он приклеивается прямо к отформатированной длине, поэтому
+         записан как \u0020: aapt обрезает «сырые» пробелы в начале строкового ресурса. -->
+    <string name="plan_export_report_not_exact">\u0020(точнее, чем %1$s)</string>
+    <string name="plan_export_report_not_exact_note">%1$s показано десятичной дробью: в формате %2$s это значение не выражается.</string>
+
+    <!-- ============================================================ Пометка о цене -->
+    <string name="plan_export_report_cost_comparable">Стоимость материала: сравнение возможно.</string>
+    <string name="plan_export_report_cost_missing">Стоимость материала: сравнить нельзя — ни у одной позиции к покупке нет цены.</string>
+    <string name="plan_export_report_cost_incomparable">Стоимость материала: сравнить нельзя — цена есть только у части позиций к покупке.</string>
+
+    <!-- ============================================================ Допущения -->
+    <string name="plan_export_report_assumptions">Допущения</string>
+    <string name="plan_export_report_zero_kerf">Пропил равен нулю: план считает, что станок не снимает материал. Если это не так, задайте пропил в настройках.</string>
+
+    <!-- ============================================================ Итоги -->
+    <string name="plan_export_report_totals">Итоги</string>
+    <string name="plan_export_report_requested">Заказано деталей</string>
+    <string name="plan_export_report_placed">Размещено деталей</string>
+    <string name="plan_export_report_unplaced_count">Не размещено деталей</string>
+    <string name="plan_export_report_existing_bars">Хлыстов со склада</string>
+    <string name="plan_export_report_existing_length">Израсходовано со склада</string>
+    <string name="plan_export_report_purchase_bars">Хлыстов к закупке</string>
+    <string name="plan_export_report_purchase_length">Длина к закупке</string>
+    <string name="plan_export_report_purchase_cost">Стоимость закупки</string>
+    <string name="plan_export_report_part_length">Длина деталей</string>
+    <string name="plan_export_report_kerf_loss">Потери на пропил</string>
+    <string name="plan_export_report_trim_loss">Потери на подрезку торцов</string>
+    <string name="plan_export_report_predicted_remainder">Прогноз остатка</string>
+    <string name="plan_export_report_reusable_count">Остатков в дело</string>
+    <string name="plan_export_report_reusable_length">Длина остатков в дело</string>
+    <string name="plan_export_report_scrap">Прогноз отходов</string>
+
+    <!-- ============================================================ Детали, которые не влезли -->
+    <string name="plan_export_report_no_unplaced">Все детали размещены.</string>
+    <string name="plan_export_report_unplaced_columns">Деталь · Материал · Длина · Кол-во · Причина</string>
+    <string name="plan_export_report_unplaced_line">%1$s · %2$s · %3$s · ×%4$d · %5$s</string>
+    <string name="plan_export_report_blocked_by">Занято: %1$s</string>
+    <string name="plan_export_report_reason_short">На эту деталь не хватает материала.</string>
+
+    <!-- ============================================================ Раздел на каждый хлыст -->
+    <string name="plan_export_report_bars">Хлысты</string>
+    <string name="plan_export_report_no_bars">Ни одного хлыста спланировать не удалось.</string>
+    <string name="plan_export_report_same_spec">Тот же материал</string>
+    <string name="plan_export_report_shared_group">Общая группа %1$s</string>
+    <string name="plan_export_report_cut_number">Рез</string>
+    <string name="plan_export_report_cut_part">Деталь</string>
+    <string name="plan_export_report_cut_length">Длина</string>
+    <string name="plan_export_report_bar_summary">%1$s всего, резов: %2$d, остаток %3$s</string>
+    <string name="plan_export_report_bar_remainder">Остаток</string>
+    <string name="plan_export_report_bar_length">Длина хлыста</string>
+    <string name="plan_export_report_bar_trim">Подрезка</string>
+    <string name="plan_export_report_bar_kerf">Пропил</string>
+
+    <!-- ============================================================ Закрытие и подвал -->
+    <string name="plan_export_report_closing">Перед резкой</string>
+    <string name="plan_export_report_note">Запись планирования. Перед резкой проверьте фактический материал, размеры, ширину пропила и настройку станка.</string>
+    <string name="plan_export_report_free_footer">Сделано в BarStock Free. Полный отчёт, этикетки и резервная копия блокнота — в Pro.</string>
+    <string name="plan_export_report_page">Страница %1$d из %2$d</string>
+    <string name="plan_export_report_engine_line">Движок %1$s</string>
+    <string name="plan_export_report_input_line">Исходные данные %1$s</string>
+
+</resources>

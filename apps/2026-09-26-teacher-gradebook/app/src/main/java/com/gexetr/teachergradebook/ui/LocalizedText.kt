@@ -5,8 +5,6 @@ import androidx.annotation.PluralsRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.pluralStringResource
 import com.gexetr.teachergradebook.R
-import com.gexetr.teachergradebook.data.DocumentFailure
-import com.gexetr.teachergradebook.data.DocumentStoreException
 import com.gexetr.teachergradebook.domain.BackupRejection
 import com.gexetr.teachergradebook.domain.CsvLabels
 import com.gexetr.teachergradebook.domain.EditRejection
@@ -89,14 +87,6 @@ fun csvLabels(context: Context, rule: RoundingRule): CsvLabels = CsvLabels(
 fun rosterSkipReasonText(context: Context, reason: RosterSkipReason): String = when (reason) {
     RosterSkipReason.NoNameInFirstColumn -> context.getString(R.string.import_no_name_first_column)
 }
-
-fun documentFailureText(context: Context, throwable: Throwable): String? =
-    (throwable as? DocumentStoreException)?.let { failure ->
-        when (failure.reason) {
-            DocumentFailure.CouldNotOpen -> context.getString(R.string.document_could_not_open)
-            DocumentFailure.CouldNotOpenForWriting -> context.getString(R.string.document_could_not_open_for_writing)
-        }
-    }
 
 private fun trimNumber(value: Double): String =
     if (value % 1.0 == 0.0) value.toLong().toString() else value.toString()

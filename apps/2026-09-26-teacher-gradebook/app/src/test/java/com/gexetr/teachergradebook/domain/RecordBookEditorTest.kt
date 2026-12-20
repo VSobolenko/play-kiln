@@ -135,6 +135,14 @@ class RecordBookEditorTest {
     }
 
     @Test
+    fun `non-finite category weights are refused rather than persisted`() {
+        val book = ok(RecordBookEditor.addClass(RecordBookEditor.createBook(), classId, "Physics 2"))
+
+        assertEquals(EditRejection.CategoryWeightNotPositive, rejected(RecordBookEditor.addCategory(book, classId, "c", "CW", Double.POSITIVE_INFINITY)))
+        assertEquals(EditRejection.CategoryWeightNotPositive, rejected(RecordBookEditor.addCategory(book, classId, "c", "CW", Double.NaN)))
+    }
+
+    @Test
     fun `a non-positive points value is refused rather than stored`() {
         val book = ok(
             RecordBookEditor.addCategory(
@@ -150,6 +158,15 @@ class RecordBookEditorTest {
         assertEquals(EditRejection.AssignmentPointsNotPositive, rejected(RecordBookEditor.addAssignment(book, classId, "as", "cat", "Quiz", -5.0)))
         assertEquals(EditRejection.CategoryGone, rejected(RecordBookEditor.addAssignment(book, classId, "as", "nope", "Quiz", 10.0)))
         assertEquals(1, ok(RecordBookEditor.addAssignment(book, classId, "as", "cat", "Quiz", 10.0)).classes.single().assignments.size)
+    }
+
+    @Test
+    fun `non-finite assignment and score points are refused rather than persisted`() {
+        val book = populatedBook()
+
+        assertEquals(EditRejection.AssignmentPointsNotPositive, rejected(RecordBookEditor.addAssignment(book, classId, "as2", "cat", "Quiz 2", Double.POSITIVE_INFINITY)))
+        assertEquals(EditRejection.EarnedPointsNegative, rejected(RecordBookEditor.setGrade(book, classId, "st", "as", GradeKind.SCORE, Double.POSITIVE_INFINITY)))
+        assertEquals(EditRejection.EarnedPointsNegative, rejected(RecordBookEditor.setGrade(book, classId, "st", "as", GradeKind.SCORE, Double.NaN)))
     }
 
     @Test

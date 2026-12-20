@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "slot": "serialwise",
+  "reconRef": "docs/ideation/2026-12-12-serialwise-appliance-claim-vault.md#naming",
+  "title": "Serialwise: Home Records",
+  "slug": "serialwise",
+  "applicationId": "com.gexetr.serialwise",
+  "archetype": "carrier_job_noun",
+  "candidates": [
+    {
+      "name": "Serialwise: Home Records",
+      "archetype": "carrier_job_noun",
+      "score": 84.5,
+      "dimensions": { "jobFit": 4.5, "searchability": 4.0, "distinctiveness": 4.0, "radioTest": 4.5, "uniqueness": 4.0, "lengthFit": 4.5, "localeSurvival": 4.0 },
+      "why": "Serial + -wise names the vault's unit (the serial plate) and the job noun keeps the home-records query; 24 characters leaves 6 of slack."
+    },
+    {
+      "name": "Serialwise",
+      "archetype": "coined",
+      "score": 81.5,
+      "dimensions": { "jobFit": 4.0, "searchability": 3.0, "distinctiveness": 4.5, "radioTest": 5.0, "uniqueness": 4.0, "lengthFit": 5.0, "localeSurvival": 4.0 },
+      "why": "The same carrier without a job noun: cleaner radio test, weaker search hook."
+    },
+    {
+      "name": "Homestead Ledger",
+      "archetype": "compound",
+      "score": 74,
+      "dimensions": { "jobFit": 4.0, "searchability": 3.5, "distinctiveness": 4.0, "radioTest": 4.5, "uniqueness": 3.0, "lengthFit": 5.0, "localeSurvival": 3.5 },
+      "why": "Warm and clear, but reads as accounting and echoes other open -ledger proposals."
+    },
+    {
+      "name": "Hearthwright",
+      "archetype": "metaphorical",
+      "score": 71,
+      "dimensions": { "jobFit": 3.5, "searchability": 2.5, "distinctiveness": 4.5, "radioTest": 3.0, "uniqueness": 3.5, "lengthFit": 5.0, "localeSurvival": 3.0 },
+      "why": "Distinctive, but wright/rite is a radio-test trap and hearth echoes HearthLog and Hearthfile already on the shelf."
+    },
+    {
+      "name": "Claimpack",
+      "archetype": "compound",
+      "score": 68,
+      "dimensions": { "jobFit": 3.5, "searchability": 3.5, "distinctiveness": 4.0, "radioTest": 4.5, "uniqueness": 3.5, "lengthFit": 5.0, "localeSurvival": 3.0 },
+      "why": "Names only the after stage; the app is also the record and the clock."
+    },
+    {
+      "name": "Warranty Warden",
+      "archetype": "descriptive",
+      "score": 63,
+      "dimensions": { "jobFit": 4.0, "searchability": 4.0, "distinctiveness": 3.0, "radioTest": 3.0, "uniqueness": 2.5, "lengthFit": 4.5, "localeSurvival": 3.0 },
+      "why": "Keyword-led alliteration, indistinguishable from the shelf and hard to spell after hearing once."
+    },
+    {
+      "name": "Home Maintenance",
+      "archetype": "descriptive",
+      "score": 28,
+      "dimensions": { "jobFit": 5.0, "searchability": 5.0, "distinctiveness": 1.0, "radioTest": 5.0, "uniqueness": 1.0, "lengthFit": 5.0, "localeSurvival": 2.0 },
+      "why": "Negative control: the bare category phrase every incumbent already uses."
+    }
+  ],
+  "rejected": [
+    { "name": "Home Maintenance", "reason": "Bare category noun already carried by multiple measured incumbents." },
+    { "name": "Warranty Warden", "reason": "Keyword-led and a radio-test failure; it describes the shelf rather than the product." },
+    { "name": "Hearthwright", "reason": "Hearth echoes two incumbents on the shelf and wright/rite fails the radio test." },
+    { "name": "Claimpack", "reason": "Names only the after stage; the record and the clock are the rest of the job." }
+  ],
+  "searchPhrases": ["home maintenance tracker", "warranty tracker", "appliance serial number record"],
+  "audience": "Owner-occupiers and landlords with many appliances who have needed a receipt and could not find it, and anyone filing an insurance claim.",
+  "rationale": "MEASURED - the shelf leads with HouseBook, Find my stuff, HomeZada and HearthLog; Serialwise avoids each as a head title while Home Records keeps the job query.",
+  "collisionCheck": "UNVERIFIED - no Play search or trademark screen for Serialwise was run; Paperkeep, HearthLog, Hearthfile, Coffer and Upkeep are taken on this shelf (ON RECORD).",
+  "localisationCheck": "INFERRED - en title \"Serialwise: Home Records\" is 24 characters (6 slack under Play's 30); ru \"Serialwise: учёт дома\" is 21 characters with slack.",
+  "evidence": "docs/ideation/2026-12-12-serialwise-appliance-claim-vault.md#naming",
+  "localizedTitles": { "en-US": "Serialwise: Home Records", "ru-RU": "Serialwise: учёт дома" },
+  "scoringRubric": {
+    "scale": "0-5 per dimension, weighted",
+    "weights": { "jobFit": 20, "searchability": 15, "distinctiveness": 15, "radioTest": 15, "uniqueness": 15, "lengthFit": 10, "localeSurvival": 10 },
+    "floor": "chosen >= 70 with no dimension below 2.5; a hard collision check outranks the score"
+  },
+  "assumptionsUnverified": [
+    "Serialwise has not been searched in trademark registers or a dedicated Play collision screen.",
+    "The 6-character slack at en-US depends on the final subtitle; a longer job noun would overflow."
+  ]
+}

@@ -157,14 +157,14 @@ are the ones the Compose accessibility guidance and `uiux.a11y` require
 once and lets `uiux.a11y` measure it. The M3 list/switch/radio vocabulary is the published pattern
 for a settings list (<https://m3.material.io/components/switch/overview>), and the settings route is
 an ordinary key on the same back stack the host owns, so predictive back pops it like any other
-destination (`.agents/skills/android-official/navigation-navigation-3/SKILL.md`; the list also has to
-clear the system bars, `.agents/skills/android-official/system-edge-to-edge/SKILL.md`).
+destination (`.cursor/skills/vendor/android/navigation/navigation-3/SKILL.md`; the list also has to
+clear the system bars, `.cursor/skills/vendor/android/system/edge-to-edge/SKILL.md`).
 
 ## How it is verified
 
 ```bash
 node scripts/verify.mjs                 # the invariants group runs settingsFixtures() and settingsProjectChecks()
-node scripts/verify.mjs --slot <slug>   # adds the ui group: the seven settings.* checks for one slot
+node scripts/verify.mjs --slot <slug>   # adds the ui group: seven slot checks and the documented row
 
 # the sensor on its own, in the shape a reviewer can paste
 node --input-type=module -e "import('./scripts/core/settings.mjs').then(m=>console.log(JSON.stringify(m.settingsFindings('apps/<slot>'),null,2)))"

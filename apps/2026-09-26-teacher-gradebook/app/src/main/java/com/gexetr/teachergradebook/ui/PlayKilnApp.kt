@@ -23,9 +23,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
+import com.gexetr.teachergradebook.PlayKilnApplication
 import com.gexetr.teachergradebook.R
-import com.gexetr.teachergradebook.data.ReportLabels
-import com.gexetr.teachergradebook.data.ReportPdf
 import com.gexetr.teachergradebook.domain.LimitReason
 import com.gexetr.teachergradebook.monetization.PlayKilnContainer
 import com.gexetr.teachergradebook.monetization.UnlockMessage
@@ -109,13 +108,7 @@ fun PlayKilnApp(container: PlayKilnContainer) {
     val snackbarHostState = remember { SnackbarHostState() }
 
     val recordBook: RecordBookViewModel = viewModel(
-        factory = RecordBookViewModel.factory(
-            repository = container.recordBookRepository,
-            // The unlock question is answered from the one place that knows the answer: the billing
-            // entitlement. A copy kept in the ViewModel could drift, and a drifted copy either gives
-            // away a paid feature or refuses one the teacher already bought.
-            entitlements = { container.entitlements.state.value.unlocked },
-        ),
+        factory = container.recordBookFactory(),
     )
     val state by recordBook.state.collectAsStateWithLifecycle()
     val unlock by container.entitlements.state.collectAsStateWithLifecycle()
@@ -255,12 +248,10 @@ fun PlayKilnApp(container: PlayKilnContainer) {
             return
         }
         if (!recordBook.requestExport()) return
-        // The renderer cannot read resources, so the words are resolved here, once per export.
-        val labels = ReportLabels.from(context, classroom.rounding)
         val bytes = if (studentId == null) {
-            ReportPdf.classReport(classroom, labels)
+            container.reports.classReport(context, classroom)
         } else {
-            ReportPdf.studentReport(classroom, studentId, labels)
+            container.reports.studentReport(context, classroom, studentId)
         }
         pendingBytes = PendingBytes(bytes) { written ->
             say(context.getString(R.string.app_wrote_file, written))
@@ -472,7 +463,7 @@ private fun importSummaryText(context: Context, summary: RecordBookEvent.ImportS
  * is what `"unknown reason"` was there to guarantee.
  */
 private fun Throwable.describe(context: Context): String =
-    documentFailureText(context, this)
+    (context.applicationContext as PlayKilnApplication).container.reports.documentFailureText(context, this)
         ?: message?.takeIf { it.isNotBlank() }
         ?: context.getString(R.string.app_error_unknown_reason)
 

@@ -46,6 +46,16 @@ function directories(relativePath) {
   return entries(relativePath).filter((entry) => entry.isDirectory()).map((entry) => entry.name)
 }
 
+/** Every `SKILL.md` under `relativePath`, recursively, as paths relative to the repository root. */
+function skillFilesUnder(relativePath, acc = []) {
+  for (const entry of entries(relativePath)) {
+    const child = `${relativePath}/${entry.name}`
+    if (entry.isDirectory()) skillFilesUnder(child, acc)
+    else if (entry.isFile() && entry.name === 'SKILL.md') acc.push(child)
+  }
+  return acc
+}
+
 function joinNames(names) {
   return names.length > 0 ? names.join(', ') : '(none)'
 }
@@ -124,10 +134,7 @@ line('INFO', `Cursor skills (${cursorSkillDirectories.length}): ${joinNames(curs
 for (const skill of cursorSkillDirectories) {
   if (!cursorSkillManifests.includes(skill)) line('WARN', `.cursor/skills/${skill}/SKILL.md is missing`)
 }
-const officialSkillDirectories = directories('.agents/skills/android-official')
-const officialSkills = officialSkillDirectories.filter((name) =>
-  existsSync(join(root, '.agents', 'skills', 'android-official', name, 'SKILL.md'))
-)
+const officialSkills = skillFilesUnder('.cursor/skills/vendor/android')
 line('INFO', `Android official vendored skills: ${officialSkills.length}`)
 
 section('OpenSpec')

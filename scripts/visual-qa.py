@@ -162,7 +162,7 @@ def theme_dir(slot: Path) -> Path:
 def input_files(root: Path, slot: Path) -> list[Path]:
     """Every file whose content a measurement in this tool depends on."""
     store = slot / "store"
-    files = [root / "scripts" / "store-studio.py", root / "scripts" / "render.py",
+    files = [root / "scripts" / "store-studio.py", root / "scripts" / "store" / "render.py",
              root / "scripts" / "lib" / "play-assets.mjs",
              store / "studio.json", store / "journey.json", store / "listing.json"]
     files += sorted((store / "captures" / "raw").glob("*.png"))

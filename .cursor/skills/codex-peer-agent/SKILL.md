@@ -28,6 +28,17 @@ Codex is a full agent harness on a different model family. In PlayKiln it is a
 - `codex` — start session (`prompt`, optional `sandbox`, `developer-instructions`)
 - `codex-reply` — continue with `threadId`
 
+## Long tasks
+
+The MCP `codex` tool is for **short dialogue only**; long MCP requests time out.
+Every long Codex task goes through the durable runner, backgrounded:
+
+```bash
+node scripts/codex-run.mjs run --id <id> --prompt-file <path>
+```
+
+`status`, `last`, `log`, `list` and `resume` cover the rest of the worker's lifecycle.
+
 ## Good peer splits
 
 | Codex | Cursor |

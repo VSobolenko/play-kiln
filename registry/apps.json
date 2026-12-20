@@ -123,6 +123,21 @@
       "status": "scaffolded",
       "createdAt": "2026-10-21T18:24:57.369Z",
       "updatedAt": "2026-10-21T18:24:57.369Z"
+    },
+    {
+      "id": "barstock",
+      "dir": "apps/2026-10-26-barstock",
+      "name": "BarStock: Cut Planner",
+      "applicationId": "com.gexetr.barstock",
+      "idea": "Offline cut planner and stock ledger for small fabrication shops: plan cuts against the bars and offcuts actually on the rack, run a numbered cut ticket at the saw, reconcile what was cut, and reuse labelled remnants in the next job. One-time unlock, no account, no ads.",
+      "archetype": "purchase_led_single_unlock",
+      "promises": 13,
+      "status": "killed",
+      "createdAt": "2026-10-26T16:19:09.288Z",
+      "updatedAt": "2026-12-12T08:32:38.328Z",
+      "killedAt": "2026-12-12T08:32:38.328Z",
+      "killReason": "Owner 2026-12-12: полный провал, закрываем. Потратили кучу времени на приложение раскроя/дерева, которое никому не нужно. Релиз не утверждается.",
+      "killVerdict": "NO-DATA"
     }
   ]
 }
