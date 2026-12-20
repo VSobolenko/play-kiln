@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "appName": "Eave: Home Maintenance",
+  "slug": "eave-home-maintenance",
+  "applicationId": "com.gexetr.eavehomemaintenance",
+  "idea": "Offline home equipment service-record ledger for homeowners: custom assets, nameplate photos, service timeline, local due-date reminders, PDF/CSV export, import and backup — one-time $6.99 unlock, no account, no ads.",
+  "defaultLocale": "en-US",
+  "category": "HOUSE_AND_HOME",
+  "tags": [
+    "home maintenance",
+    "homeowner",
+    "appliance log",
+    "service record",
+    "offline",
+    "reminders"
+  ],
+  "contactEmail": "v.sobolenko.vs@gmail.com",
+  "privacyPolicyUrl": "https://telegra.ph/Eave-Home-Maintenance--privacy-policy-12-16",
+  "locales": {
+    "en-US": {
+      "title": "Eave: Home Maintenance",
+      "shortDescription": "Offline home maintenance log: assets, photos, reminders, PDF/CSV.",
+      "fullDescription": "Eave is an offline service-record ledger for the house you actually live in. It keeps every appliance and home system — including custom types such as a fridge water filter, freezer, sump pump, water softener, septic system, well, roof, gutters or generator — together with its make, model, serial number, install date and warranty end.\n\nWhat you can do\n• Add any asset by hand and record its nameplate with a photo from the camera or your gallery.\n• Log each service, repair, filter change or inspection with the date, cost, vendor, note and an optional receipt photo.\n• Read a per-asset service timeline that shows the whole history of the equipment in one place.\n• Set recurring intervals — a fridge water filter every six months, a boiler service every year — and get local reminders when a task or a warranty date is coming due.\n• Export a clean PDF service-history report or a CSV of every asset and entry, then share it through Android or save it to a folder you choose.\n• Import existing records from CSV or pasted text, and save or restore a full JSON backup through the system file picker.\n• Undo a deletion or an edit when a finger slips.\n\nPrivate and offline\n• Your ledger and the photos you attach stay in the app's private storage on this phone. The app has no account, no sign-in, no server, no analytics and no ads.\n• Nameplate and receipt photos are taken with the camera or picked from your gallery and remain on the device. Reminders are scheduled locally with no remote push.\n• There is nothing to subscribe to and nothing to log in to.\n\nPricing\n• Free: one asset with its service timeline.\n• One-time $6.99 purchase (product eave_unlock): unlimited assets, nameplate and receipt photos, recurring and warranty due-date reminders, and PDF and CSV export. The purchase is permanent and does not renew.\n\nHave a wish or hit something that got in your way? Tell us in a Play review — we read those notes.",
+      "screenshotCaptions": [
+        "Every asset in one ledger",
+        "Add any system or appliance",
+        "Photograph the nameplate",
+        "Log service on a timeline",
+        "Local due-date reminders",
+        "Export a PDF or CSV history"
+      ],
+      "featureBullets": [
+        "Custom assets: fridge water filter, sump pump, septic, roof, gutters and more",
+        "Nameplate and receipt photos taken with the camera or picked from the gallery",
+        "Service timeline with date, cost, vendor, note and receipt",
+        "Local due-date and warranty reminders with no account or server",
+        "PDF and CSV export through Android share or the system file picker"
+      ]
+    },
+    "ru-RU": {
+      "title": "Eave: Журнал дома",
+      "shortDescription": "Офлайн-журнал обслуживания дома: техника, фото, напоминания, PDF/CSV.",
+      "fullDescription": "Eave — офлайн-журнал обслуживания дома, в котором вы действительно живёте. Приложение хранит каждую единицу техники и домашнюю систему — включая свои типы вроде фильтра холодильника, морозильника, дренажного насоса, умягчителя воды, септика, скважины, крыши, водостоков или генератора — вместе с маркой, моделью, серийным номером, датой установки и окончанием гарантии.\n\nЧто можно делать\n• Добавлять любую технику вручную и фотографировать её шильдик камерой или выбирать фото из галереи.\n• Записывать каждое обслуживание, ремонт, замену фильтра или осмотр: дата, стоимость, мастер, заметка и фото чека.\n• Смотреть историю обслуживания по каждой единице техники в одном месте.\n• Задавать периодичность — фильтр холодильника раз в шесть месяцев, обслуживание котла раз в год — и получать локальные напоминания о задаче или окончании гарантии.\n• Выгружать аккуратный отчёт об обслуживании в PDF или таблицу CSV со всей техникой и записями, отправлять его через Android или сохранять в выбранную папку.\n• Импортировать прежние записи из CSV или вставленного текста, а также сохранять и восстанавливать полную резервную копию JSON через системный выбор файла.\n• Отменять удаление или правку, если палец промахнулся.\n\nПриватность и офлайн\n• Журнал и прикреплённые фото хранятся только в приватном хранилище приложения на этом телефоне. В приложении нет аккаунта, входа, сервера, аналитики и рекламы.\n• Фото шильдиков и чеков делаются камерой или выбираются из галереи и остаются на устройстве. Напоминания планируются локально, без удалённых рассылок.\n• Подписок нет, входить никуда не нужно.\n\nЦена\n• Бесплатно: одна единица техники и её история обслуживания.\n• Разовая покупка за $6.99 (товар eave_unlock): безлимит техники, фото шильдиков и чеков, повторяющиеся напоминания и напоминания об окончании гарантии, экспорт в PDF и CSV. Покупка постоянная и не продлевается.\n\nЕсть пожелание или что-то мешает? Напишите об этом в отзыве Play — мы читаем.",
+      "screenshotCaptions": [
+        "Вся техника в одном журнале",
+        "Добавьте любую систему",
+        "Сфотографируйте шильдик",
+        "История обслуживания",
+        "Локальные напоминания",
+        "Экспорт истории в PDF и CSV"
+      ],
+      "featureBullets": [
+        "Свои типы техники: фильтр холодильника, дренажный насос, септик, крыша, водостоки и другое",
+        "Фото шильдиков и чеков камерой или из галереи",
+        "История обслуживания с датой, стоимостью, мастером и заметкой",
+        "Локальные напоминания о сроках и гарантии без аккаунта и сервера",
+        "Экспорт в PDF и CSV через Android или системный выбор файла"
+      ]
+    }
+  },
+  "dataSafety": {
+    "collectsData": true,
+    "reason": "The app's own code collects, transmits and shares nothing: the ledger, service entries and attached photos stay in the app's private storage, and there is no account, analytics, advertising or developer server. The one bundled SDK is Google Play Billing, which transmits purchase data to Google Play so the one-time eave_unlock purchase can be completed and restored; the developer receives no copy. That is why the Play form carries a Financial info → Purchase history row.",
+    "dataTypes": [
+      {
+        "type": "Financial info",
+        "purpose": "App functionality",
+        "shared": false,
+        "optional": false,
+        "notes": "Purchase history: the product ID eave_unlock the user bought and its entitlement state, processed by the bundled Google Play Billing Library so the one-time unlock can be completed and restored. Payment instruments are handled entirely by Google Play and never reach the app. The developer has no server and receives no copy."
+      }
+    ],
+    "thirdPartySdks": [
+      {
+        "name": "Google Play Billing Library",
+        "version": "9.1.0",
+        "policyUrl": "https://developer.android.com/google/play/billing"
+      }
+    ],
+    "encryptedInTransit": true,
+    "hasAccountDeletion": false
+  },
+  "permissions": [
+    {
+      "name": "android.permission.CAMERA",
+      "why": "Requested at runtime only when the user taps to photograph a nameplate or a receipt. The photo is captured by the system camera into the app's private storage; denying the permission leaves the rest of the app, including the gallery picker, usable."
+    },
+    {
+      "name": "android.permission.POST_NOTIFICATIONS",
+      "why": "Android 13+ only. Used solely for local due-date and warranty notifications scheduled on the device with WorkManager and NotificationChannel; no remote push and no server. Denying it disables reminders and nothing else."
+    }
+  ],
+  "ads": {
+    "containsAds": false,
+    "reason": "No advertising SDK is present; the app ships no ads on any screen and declares no advertising ID permission."
+  },
+  "contentRating": {
+    "questionnaire": "notes",
+    "targetAudience": "adults-only"
+  },
+  "graphicsSource": {
+    "iconGlyph": "mark-eave",
+    "brandColor": "#10171F",
+    "accentColor": "#3BB3A0"
+  },
+  "capabilityCompliance": {
+    "enabled": [
+      "billing"
+    ],
+    "requiresConsent": false,
+    "requiresPurchaseAuthority": false,
+    "purchaseAuthority": null
+  }
+}

@@ -526,6 +526,27 @@ BARSTOCK: tuple[dict, ...] = (
     plate("ink", (dp(63), dp(64)), (dp(3.5), dp(4.5)), 0.0),
 )
 
+# mark-eave — Eave: Home Maintenance: a broad gabled eave roof in verdigris over a limewash
+# house outline that keeps a service tick inside its walls. Built from the declared bold stroke
+# only: no filled plate carries the tick, so flattening the mark to one ink colour for the Android
+# 13+ monochrome mask leaves the roof, the house and the tick as three separate strokes rather than
+# one merged silhouette. The roof overhangs the house walls on both sides. The tick is centred in
+# the interior with more than a regular stroke's clearance to every wall, so the counter stays an
+# open feature at 48dp rather than a narrow channel. The whole mark is lifted 0.010 above the
+# geometric centre so the silhouette centroid balances on the optical anchor (0.5,0.5), while the
+# bounding box remains inside the grid tolerance. Silhouette spans x=[0.2616,0.7384],
+# y=[0.2616,0.7184]; outermost ink reaches 0.2595 of the canvas inside the 0.2870 circle keyline.
+_EAVE_ROOF_POINTS = ((0.285, 0.445), (0.500, 0.285), (0.715, 0.445))
+_EAVE_HOUSE_POINTS = ((0.365, 0.695), (0.365, 0.465), (0.635, 0.465),
+                      (0.635, 0.695), (0.365, 0.695))
+_EAVE_TICK_POINTS = ((0.4473, 0.573), (0.480, 0.614), (0.5527, 0.546))
+
+EAVE: tuple[dict, ...] = (
+    stroke("amber", _EAVE_ROOF_POINTS, "bold"),
+    stroke("paper", _EAVE_HOUSE_POINTS, "bold"),
+    stroke("amber", _EAVE_TICK_POINTS, "bold"),
+)
+
 MARK_REGISTRY: dict[str, dict] = {
     "pipe": {"primitives": PIPE, "keyline": "circle",
              "note": "a pipe cross-section measured across its bore"},
@@ -548,6 +569,8 @@ MARK_REGISTRY: dict[str, dict] = {
     "mark-barstock": {"primitives": BARSTOCK, "keyline": "circle",
                       "note": "a length of bar stock face-on: one cut notch in its top edge and "
                               "a measured tick rule beneath it"},
+    "mark-eave": {"primitives": EAVE, "keyline": "circle",
+                  "note": "a gabled eave roof over a house outline carrying a service tick"},
 }
 DEFAULT_MARK = "pipe"
 

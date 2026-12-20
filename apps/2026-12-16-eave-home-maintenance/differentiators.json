@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "slot": "eave-home-maintenance",
+  "reconRef": "apps/2026-12-16-eave-home-maintenance/docs/2026-12-16-eave-home-maintenance.md#promise-contract",
+  "jobCoverage": {
+    "before": {
+      "claimId": "bring-home-inventory-in"
+    },
+    "during": {
+      "claimId": "log-service-and-warranty"
+    },
+    "after": {
+      "claimId": "share-home-history"
+    }
+  },
+  "claims": [
+    {
+      "id": "bring-home-inventory-in",
+      "weight": "core",
+      "jobStage": "before",
+      "depthFamily": "data_in",
+      "promise": "The owner brings the house they already live in: add any appliance or home system as a custom asset — fridge water filter, freezer, sump pump, water softener, septic, well, roof, gutters, generator — with make, model, serial, install date, warranty end and a nameplate photo taken through the system camera or picked from the gallery, and import existing service records from a CSV or pasted text.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "apps/2026-12-16-eave-home-maintenance/docs/2026-12-16-eave-home-maintenance.md#market-evidence",
+        "finding": "Housed (3.6 stars, 18 reviews, 1K+ installs) has a sampled 1-star review saying only A/C, water heater, furnace, heat pump, boiler and air handler can be added and a fridge water filter reminder is impossible; Homer (3.3 stars, 248 reviews, 50K+ installs) has a sampled 2-star review saying adding brands and serial numbers is easy sometimes and impossible others."
+      },
+      "comparison": {
+        "incumbent": "com.local.housed",
+        "limitation": "A sampled 1-star review reports the asset picker is fixed to six HVAC and water-heater types, so a fridge water filter or other home system cannot be tracked or reminded at 1K+ installs and 3.6 stars.",
+        "source": "apps/2026-12-16-eave-home-maintenance/docs/2026-12-16-eave-home-maintenance.md#market-evidence"
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/eavehomemaintenance/ui/asset/AssetEditScreen.kt",
+        "symbol": "TakePicture",
+        "assertion": "AssetEditScreen launches ActivityResultContracts.TakePicture and PickVisualMedia for nameplate photos and exposes custom asset fields; ExportScreen opens CSV/paste import through ActivityResultContracts.OpenDocument."
+      }
+    },
+    {
+      "id": "log-service-and-warranty",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "The owner logs a service, repair, filter change or inspection in a few taps — date, cost, vendor, note, receipt photo and warranty end — against any asset, edits with undo for a mistyped entry, and sees a per-asset service timeline.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "apps/2026-12-16-eave-home-maintenance/docs/2026-12-16-eave-home-maintenance.md#market-evidence",
+        "finding": "HomeBeacon (4.2 stars, 5 reviews, 100+ installs) has sampled 1-star reviews reporting a forced account whose network request fails and hides all data; Homer (3.3 stars, 248 reviews, 50K+ installs) has sampled critical reviews calling the interface cluttered and hard to use."
+      },
+      "comparison": {
+        "incumbent": "com.mengarellieng.hms",
+        "limitation": "Sampled 1-star reviews report a forced account and a network failure that prevents adding a home on a 4.2-star, 100+ install app, so the record is not usable offline.",
+        "source": "apps/2026-12-16-eave-home-maintenance/docs/2026-12-16-eave-home-maintenance.md#market-evidence"
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/eavehomemaintenance/ui/entry/EntryEditViewModel.kt",
+        "symbol": "undoSave",
+        "assertion": "EntryEditViewModel saves and deletes service entries locally with undo snapshots (undoSave/undoDelete); EntryEditScreen attaches a receipt photo via TakePicture/PickVisualMedia and AssetScreen renders the per-asset service spine."
+      }
+    },
+    {
+      "id": "due-date-reminders",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "reminder",
+      "promise": "The owner sets a recurring interval per asset or task — a fridge water filter every six months, a boiler service every year, a warranty expiry date — and gets a local notification when it is due, without creating an account or connecting to a server.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "apps/2026-12-16-eave-home-maintenance/docs/2026-12-16-eave-home-maintenance.md#market-evidence",
+        "finding": "Housed (3.6 stars, 18 reviews, 1K+ installs) has a sampled 1-star review saying a six-month fridge water filter reminder cannot be set because only six fixed appliance types exist; HomeBeacon (4.2 stars, 5 reviews, 100+ installs) has sampled 1-star reviews reporting account creation fails when the network is down."
+      },
+      "comparison": {
+        "incumbent": "com.local.housed",
+        "limitation": "A sampled 1-star review reports the fridge filter reminder is impossible because the asset list is fixed to six types, at 1K+ installs and 3.6 stars.",
+        "source": "apps/2026-12-16-eave-home-maintenance/docs/2026-12-16-eave-home-maintenance.md#market-evidence"
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/eavehomemaintenance/data/ReminderScheduler.kt",
+        "symbol": "NotificationChannel",
+        "assertion": "ReminderScheduler declares the eave_due_reminders NotificationChannel, enqueues unique local WorkManager work, and RemindersScreen checks notifications with NotificationManagerCompat; interval/warranty due dates are computed in DueDates.kt."
+      }
+    },
+    {
+      "id": "share-home-history",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "The owner exports a clean home service history as a PDF for a home sale, warranty claim or technician visit and as a CSV of every asset and service entry, sharing it through Android share or saving it to a chosen folder with the receipt photos referenced, so the record can leave the phone.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "apps/2026-12-16-eave-home-maintenance/docs/2026-12-16-eave-home-maintenance.md#market-evidence",
+        "finding": "The sampled critical reviews of Homer, Housed and HomeBeacon describe blocked logging and account failures but no measured export handoff; HomeUp (50+ installs, unrated) and the home-inspection punch-list shelf (paid BuildReport Pro at $4.99 with 1,000+ installs) show home records are paid for when they produce a document someone else can read."
+      },
+      "comparison": {
+        "incumbent": "com.local.housed",
+        "limitation": "Housed carries 1.6 stars below Homer at 1K+ installs and its sampled reviews describe record gaps, with no documented shareable service-history handoff.",
+        "source": "apps/2026-12-16-eave-home-maintenance/docs/2026-12-16-eave-home-maintenance.md#market-evidence"
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/eavehomemaintenance/ui/export/ExportScreen.kt",
+        "symbol": "ACTION_SEND",
+        "assertion": "ExportScreen shares a FileProvider URI through Intent.ACTION_SEND and saves through ActivityResultContracts.CreateDocument; PdfExporter builds the PDF with platform PdfDocument and Csv.export writes CSV."
+      }
+    },
+    {
+      "id": "local-backup-undo",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "durability",
+      "promise": "Every home, asset and service entry stays on the phone with undo for a deleted or mistyped entry, Android backup rules and a manual JSON backup saved through the system file picker and restored on a new phone.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "apps/2026-12-16-eave-home-maintenance/docs/2026-12-16-eave-home-maintenance.md#market-evidence",
+        "finding": "HomeBeacon (4.2 stars, 5 reviews, 100+ installs) has sampled 1-star reviews saying a network failure during account sign-up blocks all access to the home record; a phone-local ledger with backup is the durability answer to that failure."
+      },
+      "comparison": {
+        "incumbent": "com.mengarellieng.hms",
+        "limitation": "Sampled 1-star reviews report network-dependent account creation blocking access to the record on a 4.2-star, 100+ install app.",
+        "source": "apps/2026-12-16-eave-home-maintenance/docs/2026-12-16-eave-home-maintenance.md#market-evidence"
+      },
+      "status": "shipped",
+      "proof": {
+        "type": "code",
+        "ref": "app/src/main/java/com/gexetr/eavehomemaintenance/ui/export/ExportScreen.kt",
+        "symbol": "rememberSaveable",
+        "assertion": "ExportScreen saves and restores JSON backups through SAF OpenDocument/CreateDocument and BackupCodec; LedgerStore persists the local ledger atomically, EntryEditViewModel keeps undo, and AndroidManifest declares dataExtractionRules and fullBackupContent."
+      }
+    }
+  ]
+}

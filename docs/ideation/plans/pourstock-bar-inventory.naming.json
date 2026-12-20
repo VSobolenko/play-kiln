@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "slot": "pourstock-bar-inventory",
+  "reconRef": "docs/ideation/2026-12-16-pourstock-bar-inventory.md#naming",
+  "title": "PourStock: Bar Inventory",
+  "slug": "pourstock-bar-inventory",
+  "applicationId": "com.gexetr.pourstockbarinventory",
+  "archetype": "carrier_job_noun",
+  "candidates": [
+    {
+      "name": "PourStock: Bar Inventory",
+      "archetype": "carrier_job_noun",
+      "score": 90,
+      "dimensions": {
+        "jobFit": 4.5,
+        "searchability": 4.5,
+        "distinctiveness": 4.5,
+        "radioTest": 5.0,
+        "uniqueness": 4.0,
+        "lengthFit": 4.5,
+        "localeSurvival": 4.5
+      },
+      "why": "PourStock names the pour-and-stock job while Bar Inventory carries the measured search phrase; the title is 24 characters with one obvious spelling and no shelf title uses PourStock."
+    },
+    {
+      "name": "PourLedger",
+      "archetype": "compound",
+      "score": 84.5,
+      "dimensions": {
+        "jobFit": 4.5,
+        "searchability": 3.5,
+        "distinctiveness": 4.5,
+        "radioTest": 4.5,
+        "uniqueness": 4.0,
+        "lengthFit": 5.0,
+        "localeSurvival": 3.5
+      },
+      "why": "It reads as a pouring ledger and is easy to spell aloud, but as a standalone compound it drops the explicit Bar Inventory job phrase from the store title."
+    },
+    {
+      "name": "BottleCount",
+      "archetype": "descriptive",
+      "score": 77.5,
+      "dimensions": {
+        "jobFit": 4.0,
+        "searchability": 4.0,
+        "distinctiveness": 3.0,
+        "radioTest": 5.0,
+        "uniqueness": 2.5,
+        "lengthFit": 5.0,
+        "localeSurvival": 4.0
+      },
+      "why": "It states the counting action plainly and passes the radio test, but it is too descriptive to create brand or trademark headroom and does not say bar inventory."
+    },
+    {
+      "name": "LastCall",
+      "archetype": "evocative",
+      "score": 72.5,
+      "dimensions": {
+        "jobFit": 3.0,
+        "searchability": 2.5,
+        "distinctiveness": 4.5,
+        "radioTest": 4.5,
+        "uniqueness": 3.5,
+        "lengthFit": 5.0,
+        "localeSurvival": 3.0
+      },
+      "why": "It evokes the bar trade clearly, but Last Call describes end of service rather than stock counting and carries no searchable inventory job noun."
+    },
+    {
+      "name": "Bar Inventory",
+      "archetype": "descriptive",
+      "score": 67.5,
+      "dimensions": {
+        "jobFit": 3.5,
+        "searchability": 4.0,
+        "distinctiveness": 2.5,
+        "radioTest": 4.5,
+        "uniqueness": 2.5,
+        "lengthFit": 4.0,
+        "localeSurvival": 2.5
+      },
+      "why": "Negative control: the generic category phrase spends Play's strongest ranking field on the head term the category leader and shelf already own, with no distinctiveness."
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Bar Inventory",
+      "reason": "Negative control and generic category phrase that collides with the shelf head term and offers no brand distinctiveness."
+    },
+    {
+      "name": "BottleCount",
+      "reason": "Rejected because it is a descriptive action with weak distinctiveness and trademark headroom and does not name bar inventory."
+    },
+    {
+      "name": "LastCall",
+      "reason": "Rejected because the evocative bar phrase says end of service rather than stock counting and weakens searchability."
+    },
+    {
+      "name": "PourLedger",
+      "reason": "Rejected because the compact compound drops the explicit Bar Inventory job phrase that anchors the measured shelf search."
+    }
+  ],
+  "searchPhrases": [
+    "bar inventory app",
+    "bar inventory count",
+    "bar stock count"
+  ],
+  "audience": "Independent bar owners, bar managers and head bartenders who count bottles after closing and need a phone-first variance and restock report.",
+  "rationale": "MEASURED shelf context: the bar inventory result set is headed by Partender (4.1 stars, 342 reviews, 100K+), Backbar (3.3 stars, 105 reviews, 10K+), and Bar Patrol (2.2 stars, 36 reviews, 5K+), with 5 of 8 enriched cards unrated. PourStock pairs an ownable two-syllable pouring carrier with the explicit job noun Bar Inventory to hold both search intent and distinctiveness.",
+  "collisionCheck": "UNVERIFIED: no Play title search for the exact candidate and no trademark register search were executed. Before the owner approves a slot, search Google Play, USPTO, EUIPO/TMview, WIPO and the Russian national register for PourStock and close variants in class 9. A clean search is not legal clearance.",
+  "localisationCheck": "INFERRED: en-US \"PourStock: Bar Inventory\" is 24 characters, leaving 6 characters of slack under Play's 30-character cap; ru-RU \"PourStock: Учёт бара\" is 20 characters, leaving 10 characters of slack. Whether Russian-speaking bar managers discover the Latin carrier is unmeasured and needs a native-language review.",
+  "evidence": "docs/ideation/2026-12-16-pourstock-bar-inventory.md#naming",
+  "localizedTitles": {
+    "en-US": "PourStock: Bar Inventory",
+    "ru-RU": "PourStock: Учёт бара"
+  },
+  "scoringRubric": {
+    "scale": "0-5 per dimension, weighted",
+    "weights": {
+      "jobFit": 20,
+      "searchability": 15,
+      "distinctiveness": 15,
+      "radioTest": 15,
+      "uniqueness": 15,
+      "lengthFit": 10,
+      "localeSurvival": 10
+    },
+    "floor": "chosen >= 70 with no dimension below 2.5; a hard check outranks the score"
+  },
+  "assumptionsUnverified": [
+    "PourStock may collide with an existing Play title or class-9 trademark because no title or trademark search was executed.",
+    "The Latin carrier may not be the most discoverable Russian-locale choice even with the localized job noun.",
+    "Russian 'Учёт бара' may not be the exact phrase Russian-speaking bar managers search for stock taking."
+  ]
+}

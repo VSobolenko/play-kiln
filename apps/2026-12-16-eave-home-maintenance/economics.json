@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "archetype": "purchase_led_single_unlock",
+  "payingUser": "A homeowner who keeps service, filter, warranty and repair records for the house's appliances and systems and wants an offline phone ledger instead of a forced account or a paper folder.",
+  "paidUnit": "A permanent one-time unlock for unlimited homes and custom assets, recurring filter and service due-date reminders, warranty and service history, PDF/CSV service-history export and manual backup/restore.",
+  "priceUsd": 6.99,
+  "momentOfPayment": "After the owner adds their first home with up to four assets and logs one service entry for free, when adding a fifth asset, setting a recurring filter reminder, or exporting the home service history as a PDF or CSV.",
+  "distinctnessSentence": "Eave keeps every appliance and home system, including any custom type such as a fridge water filter, sump pump, water softener, septic or well, with its nameplate photo, serial, warranty end and recurring service due dates on the phone without an account, and hands a buyer, technician or warranty desk a clean PDF or CSV service history.",
+  "evidenceRef": "apps/2026-12-16-eave-home-maintenance/docs/2026-12-16-eave-home-maintenance.md#market-evidence",
+  "day1RevenuePath": "Search discovery on the measured home maintenance tracker and appliance maintenance log shelf, where the 50K+ incumbent Homer sits at 3.3 stars and 1K+ Housed sits at 3.6 stars, brings free-trial users who add one home and four assets; they buy the $6.99 permanent unlock when adding a fifth asset, setting a recurring filter reminder, or exporting the PDF or CSV service history.",
+  "killCriteria": {
+    "windowDays": 60,
+    "minInstalls": 400,
+    "minRevenueUsd": 200
+  },
+  "assumptionsUnverified": [
+    "That a homeowner will pay 6.99 US dollars one-time for a local upkeep ledger rather than use a free spreadsheet, a paper folder or the free tier of Homer, Housed or a chore app.",
+    "That 34 net sales per month are reachable at 400+ installs within sixty days with no paid acquisition channel; the shelf exposes installs, ratings and price badges, not conversion or churn data.",
+    "That the measured complaints about fixed appliance lists and missing filter reminders on Housed and forced account failures on HomeBeacon represent enough of the shelf to convert upon install.",
+    "That buyers, technicians and warranty desks will accept a PDF or CSV service history as a useful handoff often enough to be a purchase trigger.",
+    "That the Eave title and mark do not collide with an existing Play title or a class-9 trademark; no Play title search or trademark register search was executed."
+  ]
+}

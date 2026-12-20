@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "slot": "pourstock-bar-inventory",
+  "reconRef": "docs/ideation/2026-12-16-pourstock-bar-inventory.md#promise-contract",
+  "jobCoverage": {
+    "before": { "claimId": "import-bottle-library" },
+    "during": { "claimId": "count-bottles-by-level" },
+    "after": { "claimId": "variance-and-order-export" }
+  },
+  "claims": [
+    {
+      "id": "import-bottle-library",
+      "weight": "core",
+      "jobStage": "before",
+      "depthFamily": "data_in",
+      "promise": "The bar manager can import the bar's existing bottle list and unit costs from a CSV file or pasted spreadsheet text, or start from an editable bottle template, instead of retyping every bottle into a supplier portal or scanning barcodes with dedicated hardware.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "docs/ideation/2026-12-16-pourstock-bar-inventory.md#market-evidence",
+        "finding": "On the bar inventory shelf Barcode Inventory Management (2.7 stars, 10K+ installs) has a sampled 1-star review saying 'No product import/export to csv', and Inventory Management by Zure (4.1 stars, 10K+) has a sampled 1-star review saying it is 'Very focussed on the use of bar codes and related hardware and software'."
+      },
+      "comparison": {
+        "incumbent": "com.scangine.barcodeinventorymanagement",
+        "limitation": "Sampled 1-star review reports no product import/export to CSV and a barcode scanner that fails to focus, so the bar cannot start from its existing bottle list without manual re-entry.",
+        "source": "docs/ideation/2026-12-16-pourstock-bar-inventory.md#market-evidence"
+      },
+      "status": "deferred",
+      "deferredReason": "The CSV/clipboard importer, bottle model and editable template do not exist yet; implementation must prove ACTION_OPEN_DOCUMENT or ClipboardManager in the shipped artifact."
+    },
+    {
+      "id": "count-bottles-by-level",
+      "weight": "core",
+      "jobStage": "during",
+      "depthFamily": "core_operation",
+      "promise": "The manager counts each bottle in a searchable list by choosing a discrete fill level (full, three-quarter, half, quarter, empty) with one tap and undo, seeing the line's on-hand value update from the bottle's cost and size, without a connected scale or barcode scanner.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "docs/ideation/2026-12-16-pourstock-bar-inventory.md#market-evidence",
+        "finding": "The 100K+ Partender leader is rated 4.1 stars over 342 reviews while Backbar (10K+, 105 reviews) is 3.3 stars and Bar Patrol (5K+, 36 reviews) is 2.2 stars; sampled reviews on the weak incumbents report a second full inventory's totals 'way off' and a '$60 a month' fee with 'shoddy backend servers'."
+      },
+      "comparison": {
+        "incumbent": "com.backbar",
+        "limitation": "Sampled 2-star review says totals for some items were way off after a second full inventory on a 3.3-star, 10K+ app.",
+        "source": "docs/ideation/2026-12-16-pourstock-bar-inventory.md#market-evidence"
+      },
+      "status": "deferred",
+      "deferredReason": "The bottle list, discrete fill-level control, on-hand valuation and undo history do not exist until the slot is built."
+    },
+    {
+      "id": "variance-and-order-export",
+      "weight": "core",
+      "jobStage": "after",
+      "depthFamily": "data_out",
+      "promise": "The manager compares the current count against the previous count and recipe usage to see usage variance and pour cost per bottle or category, then shares a PDF or CSV variance sheet and a restock order list through Android share and saves a copy to a chosen folder.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "docs/ideation/2026-12-16-pourstock-bar-inventory.md#market-evidence",
+        "finding": "Bar Patrol (2.2 stars, 36 reviews, 5K+) has a sampled 1-star review citing a '$60 a month' fee and 'shoddy backend servers', and Backbar (3.3 stars, 105 reviews, 10K+) has a sampled 2-star review citing wrong totals after a full inventory; 5 of the 8 enriched bar-inventory cards are unrated, leaving the count-to-report handoff weak on the reachable pocket."
+      },
+      "comparison": {
+        "incumbent": "com.barpatrol.mobile",
+        "limitation": "Sampled 1-star review reports a $60/month fee and shoddy backend servers, so a bar that wants a local variance and order report is tied to an account-bound service.",
+        "source": "docs/ideation/2026-12-16-pourstock-bar-inventory.md#market-evidence"
+      },
+      "status": "deferred",
+      "deferredReason": "The variance and pour-cost engine, PDF/CSV composer, FileProvider and ACTION_SEND handoff do not exist until the slot is built."
+    },
+    {
+      "id": "local-ledger-durability",
+      "weight": "supporting",
+      "jobStage": "after",
+      "depthFamily": "durability",
+      "promise": "The bar's bottle library, counts, recipes and variance history stay on the phone with Android backup and restore rules, an undoable count step and a manual backup file, so a lost connection or mistapped level does not erase months of stock history.",
+      "evidence": {
+        "strength": "MEASURED",
+        "source": "docs/ideation/2026-12-16-pourstock-bar-inventory.md#market-evidence",
+        "finding": "Bar Patrol (2.2 stars, 5K+) has a sampled 1-star review classified data-loss citing shoddy backend servers and switching away, and a 3.6-star 100K+ inventory app has a sampled 1-star review saying 'everything is good except no offline. you have to have a connection to be able to use this program.'"
+      },
+      "comparison": {
+        "incumbent": "com.barpatrol.mobile",
+        "limitation": "Sampled 1-star review reports server problems and switching away from the 2.2-star, 5K+ app; data durability depends on its backend.",
+        "source": "docs/ideation/2026-12-16-pourstock-bar-inventory.md#market-evidence"
+      },
+      "status": "deferred",
+      "deferredReason": "Local persistence, backup/restore rules, undo state and the manual backup file do not exist yet; implementation must prove dataExtractionRules or fullBackupContent."
+    }
+  ]
+}

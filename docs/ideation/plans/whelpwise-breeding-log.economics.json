@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "archetype": "purchase_led_single_unlock",
+  "payingUser": "A small-scale or hobby dog breeder who raises one to a few litters a year and keeps whelping, weight, deworming, vaccination and buyer records for each puppy.",
+  "paidUnit": "A permanent one-time unlock for unlimited dogs, litters and puppies, whelping and growth records, care reminders, per-puppy handover PDF/CSV export and restorable backup.",
+  "priceUsd": 12.99,
+  "momentOfPayment": "After the breeder creates one dog and logs a first litter for free, when adding a second litter or puppy beyond the free cap, enabling care reminders, exporting a puppy handover record, or taking a backup.",
+  "distinctnessSentence": "WhelpWise runs a whole litter offline on one phone from mating date to puppy pickup with a per-puppy whelping and weight timeline, deworming and vaccination reminders, a shared PDF/CSV puppy handover record and a restorable backup, without a paywalled notebook, forced account or spreadsheet.",
+  "evidenceRef": "docs/ideation/2026-12-16-whelpwise-breeding-log.md#market-evidence",
+  "day1RevenuePath": "The listing targets the measured dog breeding record shelf where two 10K+ incumbents sit at 3.0 and 3.9 stars and a 1K+ app at 3.2 stars; a breeder logs one litter free and buys the 12.99 US dollar permanent unlock when adding a second litter, enabling reminders, or exporting the puppy handover record.",
+  "killCriteria": {
+    "windowDays": 60,
+    "minInstalls": 400,
+    "minRevenueUsd": 250
+  },
+  "assumptionsUnverified": [
+    "That dog breeders will pay 12.99 US dollars one-time for an offline litter ledger instead of a spreadsheet or the free tier of Breedera or Puppy-Center.",
+    "That 23 net sales per month are reachable at 400+ installs in sixty days with no paid acquisition channel; the shelf shows install badges and declared IAP, not conversion or revenue.",
+    "That the 10K+ weak incumbents convert on a subscription or account paywall that a one-time local unlock can displace; their exact pricing model beyond the 21.44 US dollar review quote is unmeasured.",
+    "That the WhelpWise title and mark do not collide with an existing Play title or class-9 trademark; no title or trademark register search was run."
+  ]
+}

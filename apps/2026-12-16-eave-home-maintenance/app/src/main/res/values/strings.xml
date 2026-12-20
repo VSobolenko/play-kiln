@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="true">Eave: Home Maintenance</string>
+    <string name="settings_title" translatable="true">Settings</string>
+    <string name="about_title" translatable="true">About this app</string>
+    <string name="action_cancel" translatable="true">Cancel</string>
+
+    <!-- In-app privacy policy. The URL lives only in the default locale; it is opened from
+         AboutScreen via LocalUriHandler. The factory's privacy publisher replaces the placeholder. -->
+    <string name="privacy_policy_url" translatable="false">https://telegra.ph/Eave-Home-Maintenance--privacy-policy-12-16</string>
+
+    <!-- App shell (wide-window placeholder for the list-detail layout). -->
+    <string name="eave_detail_placeholder" translatable="true">Choose a section to open its details here.</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance_header" translatable="true">Appearance</string>
+    <string name="settings_theme_supporting" translatable="true">Choose how Eave looks on this phone.</string>
+    <string name="settings_theme_system" translatable="true">Follow system</string>
+    <string name="settings_theme_light" translatable="true">Light</string>
+    <string name="settings_theme_dark" translatable="true">Dark</string>
+    <string name="settings_language_header" translatable="true">Language</string>
+    <string name="settings_language_title" translatable="true">App language</string>
+    <string name="settings_language_summary" translatable="true">Choose the language used inside the app.</string>
+    <string name="settings_language_system" translatable="true">System default</string>
+    <string name="settings_behaviour_header" translatable="true">Behaviour</string>
+    <string name="settings_haptics_title" translatable="true">Haptic feedback</string>
+    <string name="settings_haptics_summary" translatable="true">Vibrate on key actions like saving or deleting.</string>
+    <string name="settings_confirm_delete_title" translatable="true">Confirm before deleting</string>
+    <string name="settings_confirm_delete_summary" translatable="true">Ask before removing an asset, service entry or reminder.</string>
+    <string name="settings_due_soon_title" translatable="true">Due-soon window</string>
+    <string name="settings_due_soon_summary" translatable="true">How early a service task is marked due soon.</string>
+    <string name="settings_due_soon_option_7" translatable="true">7 days</string>
+    <string name="settings_due_soon_option_14" translatable="true">14 days</string>
+    <string name="settings_due_soon_option_30" translatable="true">30 days</string>
+    <string name="settings_due_soon_days_value" translatable="true">%1$d days</string>
+    <string name="settings_about_header" translatable="true">About</string>
+    <string name="settings_rate_title" translatable="true">Rate app</string>
+    <string name="settings_rate_summary" translatable="true">Tell others how Eave works for you.</string>
+
+    <!-- About -->
+    <string name="about_tagline" translatable="true">A quiet ledger for the equipment that keeps a home running.</string>
+    <string name="about_description" translatable="true">Eave records every appliance, filter, roof and fixture in one place, with its service history and next due dates. Everything stays on this phone: no account, no server. One purchase unlocks the full ledger.</string>
+    <string name="about_what_heading" translatable="true">What Eave records</string>
+    <string name="about_feature_assets_title" translatable="true">Custom assets</string>
+    <string name="about_feature_assets_body" translatable="true">Track any appliance or part with make, model, serial, install date and warranty end.</string>
+    <string name="about_feature_history_title" translatable="true">Service timeline</string>
+    <string name="about_feature_history_body" translatable="true">Log each service visit with date, cost, vendor, note and an optional receipt photo.</string>
+    <string name="about_feature_reminders_title" translatable="true">Local reminders</string>
+    <string name="about_feature_reminders_body" translatable="true">Repeating intervals and due dates warn you before the next service is overdue.</string>
+    <string name="about_feature_export_title" translatable="true">Export and backup</string>
+    <string name="about_feature_export_body" translatable="true">Share a PDF or CSV history, and keep a JSON backup of the whole ledger.</string>
+    <string name="about_privacy_title" translatable="true">Your data stays on this phone</string>
+    <string name="about_privacy_body" translatable="true">Eave works offline. Your ledger, photos and reminders are stored only on this device and are never sent to a server.</string>
+    <string name="about_privacy_policy_action" translatable="true">Privacy policy</string>
+    <string name="about_version" translatable="true">Version %1$s</string>
+
+    <!-- Export, import and backup -->
+    <string name="export_title" translatable="true">Export &amp; backup</string>
+    <string name="export_intro" translatable="true">Take your service history off the phone or bring existing records in.</string>
+    <string name="export_stat_assets" translatable="true">Assets</string>
+    <string name="export_stat_entries" translatable="true">Service entries</string>
+    <string name="export_stat_reminders" translatable="true">Reminders</string>
+    <string name="export_working" translatable="true">Working…</string>
+    <string name="export_locked_title" translatable="true">Unlock PDF and CSV export</string>
+    <string name="export_locked_body" translatable="true">Saving and sharing your service history as a PDF or CSV is part of the one-time unlock. Import and backup work without it.</string>
+    <string name="export_locked_action" translatable="true">Open unlock</string>
+    <string name="export_section_share" translatable="true">Share a document</string>
+    <string name="export_pdf_title" translatable="true">Service history PDF</string>
+    <string name="export_pdf_summary" translatable="true">A printable record of your home, assets, service entries and due dates.</string>
+    <string name="export_pdf_save" translatable="true">Save PDF</string>
+    <string name="export_pdf_share" translatable="true">Share PDF</string>
+    <string name="export_csv_title" translatable="true">Service history CSV</string>
+    <string name="export_csv_summary" translatable="true">A spreadsheet file you can edit or hand to a technician.</string>
+    <string name="export_csv_save" translatable="true">Save CSV</string>
+    <string name="export_csv_share" translatable="true">Share CSV</string>
+    <string name="export_share_chooser_pdf" translatable="true">Share service history PDF</string>
+    <string name="export_share_chooser_csv" translatable="true">Share service history CSV</string>
+    <string name="export_section_import" translatable="true">Bring records in</string>
+    <string name="export_import_csv_title" translatable="true">Import a CSV file</string>
+    <string name="export_import_csv_summary" translatable="true">Bring assets and service entries from a spreadsheet or another home app.</string>
+    <string name="export_import_csv_action" translatable="true">Choose CSV file</string>
+    <string name="export_import_paste_title" translatable="true">Paste lines of text</string>
+    <string name="export_import_paste_summary" translatable="true">Add assets from one line each, with fields separated by pipes, tabs or commas.</string>
+    <string name="export_import_paste_action" translatable="true">Paste text</string>
+    <string name="export_import_home_csv" translatable="true">Imported from CSV</string>
+    <string name="export_import_home_text" translatable="true">Imported from text</string>
+    <string name="export_section_backup" translatable="true">Backup &amp; restore</string>
+    <string name="export_backup_title" translatable="true">Save a JSON backup</string>
+    <string name="export_backup_summary" translatable="true">Keep every home, asset, service entry and reminder in one file.</string>
+    <string name="export_backup_action" translatable="true">Save backup</string>
+    <string name="export_restore_title" translatable="true">Restore from backup</string>
+    <string name="export_restore_summary" translatable="true">Merge a backup file into the ledger on this phone.</string>
+    <string name="export_restore_action" translatable="true">Choose backup</string>
+    <string name="export_save_pdf_done" translatable="true">PDF saved.</string>
+    <string name="export_save_csv_done" translatable="true">CSV saved.</string>
+    <string name="export_backup_saved" translatable="true">Backup saved.</string>
+    <string name="export_backup_restored" translatable="true">Backup merged into your ledger.</string>
+    <string name="export_backup_invalid" translatable="true">That file is not a readable Eave backup.</string>
+    <string name="export_error_read" translatable="true">Could not read that file.</string>
+    <string name="export_error_write" translatable="true">Could not save the file.</string>
+    <string name="export_error_share" translatable="true">No app is available to share this file.</string>
+    <string name="export_import_confirm_title" translatable="true">Import records?</string>
+    <string name="export_import_nothing_title" translatable="true">Nothing could be imported</string>
+    <string name="export_import_nothing_body" translatable="true">No asset rows could be read from that input.</string>
+    <string name="export_import_confirm_summary" translatable="true">%1$d assets and %2$d service entries found. %3$d rows skipped.</string>
+    <string name="export_import_confirm_summary_clean" translatable="true">%1$d assets and %2$d service entries found.</string>
+    <string name="export_import_skipped_header" translatable="true">Skipped rows</string>
+    <string name="export_import_action" translatable="true">Import</string>
+    <string name="export_import_done" translatable="true">%1$d assets and %2$d service entries added.</string>
+    <string name="export_import_done_skipped" translatable="true">%1$d assets and %2$d service entries added; %3$d rows skipped.</string>
+    <string name="export_close_action" translatable="true">Close</string>
+    <string name="export_restore_confirm_title" translatable="true">Restore this backup?</string>
+    <string name="export_restore_confirm_body" translatable="true">This merges %1$d homes, %2$d assets and %3$d service entries from the backup into your current ledger.</string>
+    <string name="export_restore_confirm_action" translatable="true">Merge backup</string>
+    <string name="export_paste_dialog_title" translatable="true">Paste asset lines</string>
+    <string name="export_paste_dialog_hint" translatable="true">One asset per line. Example: Boiler | Vaillant | ecoTEC | 2019-05-12 | 12</string>
+    <string name="export_paste_field_label" translatable="true">Asset lines</string>
+    <string name="export_paste_confirm" translatable="true">Parse lines</string>
+
+    <!-- One-time unlock -->
+    <string name="unlock_title" translatable="true">Unlock Eave</string>
+    <string name="unlock_hero_kicker" translatable="true">One-time purchase</string>
+    <string name="unlock_hero_title" translatable="true">Unlock the full ledger</string>
+    <string name="unlock_hero_body" translatable="true">Pay once and keep every asset, photo, reminder and export on this phone. No subscription, no account.</string>
+    <string name="unlock_feature_assets_title" translatable="true">Unlimited assets</string>
+    <string name="unlock_feature_assets_body" translatable="true">Track every appliance, filter, roof and fixture in your home.</string>
+    <string name="unlock_feature_photos_title" translatable="true">Nameplate and receipt photos</string>
+    <string name="unlock_feature_photos_body" translatable="true">Attach photos of nameplates, receipts and service slips to your records.</string>
+    <string name="unlock_feature_reminders_title" translatable="true">Local due-date reminders</string>
+    <string name="unlock_feature_reminders_body" translatable="true">Get a nudge before each service interval falls due.</string>
+    <string name="unlock_feature_export_title" translatable="true">PDF and CSV export</string>
+    <string name="unlock_feature_export_body" translatable="true">Save or share a printable history and a spreadsheet copy.</string>
+    <string name="unlock_price_label" translatable="true">One-time price</string>
+    <string name="unlock_price_fallback" translatable="true">$6.99</string>
+    <string name="unlock_price_note" translatable="true">One-time payment. Not a subscription.</string>
+    <string name="unlock_purchase_action" translatable="true">Purchase for %1$s</string>
+    <string name="unlock_restore_action" translatable="true">Restore purchase</string>
+    <string name="unlock_busy" translatable="true">Contacting Google Play…</string>
+    <string name="unlock_status_unavailable" translatable="true">Google Play is not available on this device right now. Try again when the store is reachable.</string>
+    <string name="unlock_owned_title" translatable="true">Eave is unlocked</string>
+    <string name="unlock_owned_body" translatable="true">Everything is available on this device. Thank you for supporting a small offline app.</string>
+    <string name="unlock_message_purchased" translatable="true">Purchase complete. Eave is unlocked.</string>
+    <string name="unlock_message_restored" translatable="true">Purchase restored. Eave is unlocked.</string>
+    <string name="unlock_message_nothing_to_restore" translatable="true">No previous purchase was found for this Google account.</string>
+    <string name="unlock_message_purchase_failed" translatable="true">The purchase did not complete. Check Google Play and try again.</string>
+    <string name="unlock_message_restore_failed" translatable="true">No purchase could be restored from Google Play.</string>
+    <string name="unlock_dismiss_action" translatable="true">Dismiss</string>
+</resources>

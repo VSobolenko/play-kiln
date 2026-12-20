@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="true">Eave: Home Maintenance</string>
+    <string name="settings_title" translatable="true">Настройки</string>
+    <string name="about_title" translatable="true">Об этом приложении</string>
+    <string name="action_cancel" translatable="true">Отмена</string>
+
+    <!-- App shell (wide-window placeholder for the list-detail layout). -->
+    <string name="eave_detail_placeholder" translatable="true">Выберите раздел, чтобы открыть его детали здесь.</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance_header" translatable="true">Внешний вид</string>
+    <string name="settings_theme_supporting" translatable="true">Выберите, как Eave выглядит на этом телефоне.</string>
+    <string name="settings_theme_system" translatable="true">Как в системе</string>
+    <string name="settings_theme_light" translatable="true">Светлая</string>
+    <string name="settings_theme_dark" translatable="true">Тёмная</string>
+    <string name="settings_language_header" translatable="true">Язык</string>
+    <string name="settings_language_title" translatable="true">Язык приложения</string>
+    <string name="settings_language_summary" translatable="true">Выберите язык, который используется в приложении.</string>
+    <string name="settings_language_system" translatable="true">Как в системе</string>
+    <string name="settings_behaviour_header" translatable="true">Поведение</string>
+    <string name="settings_haptics_title" translatable="true">Виброотклик</string>
+    <string name="settings_haptics_summary" translatable="true">Вибрировать при важных действиях: сохранении и удалении.</string>
+    <string name="settings_confirm_delete_title" translatable="true">Подтверждать удаление</string>
+    <string name="settings_confirm_delete_summary" translatable="true">Спрашивать перед удалением актива, записи обслуживания или напоминания.</string>
+    <string name="settings_due_soon_title" translatable="true">Окно «скоро срок»</string>
+    <string name="settings_due_soon_summary" translatable="true">За сколько дней задача обслуживания помечается как «скоро срок».</string>
+    <string name="settings_due_soon_option_7" translatable="true">7 дней</string>
+    <string name="settings_due_soon_option_14" translatable="true">14 дней</string>
+    <string name="settings_due_soon_option_30" translatable="true">30 дней</string>
+    <string name="settings_due_soon_days_value" translatable="true">%1$d дн.</string>
+    <string name="settings_about_header" translatable="true">О приложении</string>
+    <string name="settings_rate_title" translatable="true">Оценить приложение</string>
+    <string name="settings_rate_summary" translatable="true">Расскажите другим, как работает Eave.</string>
+
+    <!-- About -->
+    <string name="about_tagline" translatable="true">Тихий журнал для техники, которая поддерживает дом в порядке.</string>
+    <string name="about_description" translatable="true">Eave записывает каждый прибор, фильтр, крышу и узел в одном месте, вместе с историей обслуживания и следующими сроками. Всё остаётся на этом телефоне: без аккаунта и без сервера. Одна покупка открывает весь журнал.</string>
+    <string name="about_what_heading" translatable="true">Что записывает Eave</string>
+    <string name="about_feature_assets_title" translatable="true">Свои активы</string>
+    <string name="about_feature_assets_body" translatable="true">Учитывайте любой прибор или узел: марка, модель, серийный номер, дата установки и конец гарантии.</string>
+    <string name="about_feature_history_title" translatable="true">История обслуживания</string>
+    <string name="about_feature_history_body" translatable="true">Записывайте каждый визит: дата, стоимость, мастер, заметка и фото чека.</string>
+    <string name="about_feature_reminders_title" translatable="true">Локальные напоминания</string>
+    <string name="about_feature_reminders_body" translatable="true">Интервалы и сроки предупреждают заранее, прежде чем обслуживание станет просроченным.</string>
+    <string name="about_feature_export_title" translatable="true">Экспорт и копия</string>
+    <string name="about_feature_export_body" translatable="true">Делитесь историей в PDF или CSV и храните JSON-копию всего журнала.</string>
+    <string name="about_privacy_title" translatable="true">Ваши данные остаются на телефоне</string>
+    <string name="about_privacy_body" translatable="true">Eave работает без сети. Журнал, фото и напоминания хранятся только на этом устройстве и никогда не отправляются на сервер.</string>
+    <string name="about_privacy_policy_action" translatable="true">Политика конфиденциальности</string>
+    <string name="about_version" translatable="true">Версия %1$s</string>
+
+    <!-- Export, import and backup -->
+    <string name="export_title" translatable="true">Экспорт и копия</string>
+    <string name="export_intro" translatable="true">Перенесите историю обслуживания с телефона или добавьте существующие записи.</string>
+    <string name="export_stat_assets" translatable="true">Активы</string>
+    <string name="export_stat_entries" translatable="true">Записи обслуживания</string>
+    <string name="export_stat_reminders" translatable="true">Напоминания</string>
+    <string name="export_working" translatable="true">Выполняется…</string>
+    <string name="export_locked_title" translatable="true">Откройте экспорт PDF и CSV</string>
+    <string name="export_locked_body" translatable="true">Сохранение и отправка истории обслуживания в PDF или CSV входят в разовую покупку. Импорт и резервная копия доступны без неё.</string>
+    <string name="export_locked_action" translatable="true">Открыть разблокировку</string>
+    <string name="export_section_share" translatable="true">Поделиться документом</string>
+    <string name="export_pdf_title" translatable="true">История обслуживания в PDF</string>
+    <string name="export_pdf_summary" translatable="true">Печатная запись о доме, активах, обслуживании и сроках.</string>
+    <string name="export_pdf_save" translatable="true">Сохранить PDF</string>
+    <string name="export_pdf_share" translatable="true">Поделиться PDF</string>
+    <string name="export_csv_title" translatable="true">История обслуживания в CSV</string>
+    <string name="export_csv_summary" translatable="true">Табличный файл, который можно править или передать мастеру.</string>
+    <string name="export_csv_save" translatable="true">Сохранить CSV</string>
+    <string name="export_csv_share" translatable="true">Поделиться CSV</string>
+    <string name="export_share_chooser_pdf" translatable="true">Отправить историю в PDF</string>
+    <string name="export_share_chooser_csv" translatable="true">Отправить историю в CSV</string>
+    <string name="export_section_import" translatable="true">Добавить записи</string>
+    <string name="export_import_csv_title" translatable="true">Импорт файла CSV</string>
+    <string name="export_import_csv_summary" translatable="true">Перенесите активы и обслуживание из таблицы или другого приложения.</string>
+    <string name="export_import_csv_action" translatable="true">Выбрать файл CSV</string>
+    <string name="export_import_paste_title" translatable="true">Вставить строки текста</string>
+    <string name="export_import_paste_summary" translatable="true">Добавляйте активы по одному в строке, поля через вертикальную черту, табуляцию или запятую.</string>
+    <string name="export_import_paste_action" translatable="true">Вставить текст</string>
+    <string name="export_import_home_csv" translatable="true">Импорт из CSV</string>
+    <string name="export_import_home_text" translatable="true">Импорт из текста</string>
+    <string name="export_section_backup" translatable="true">Копия и восстановление</string>
+    <string name="export_backup_title" translatable="true">Сохранить JSON-копию</string>
+    <string name="export_backup_summary" translatable="true">Храните все дома, активы, обслуживание и напоминания в одном файле.</string>
+    <string name="export_backup_action" translatable="true">Сохранить копию</string>
+    <string name="export_restore_title" translatable="true">Восстановить из копии</string>
+    <string name="export_restore_summary" translatable="true">Объедините файл копии с журналом на этом телефоне.</string>
+    <string name="export_restore_action" translatable="true">Выбрать копию</string>
+    <string name="export_save_pdf_done" translatable="true">PDF сохранён.</string>
+    <string name="export_save_csv_done" translatable="true">CSV сохранён.</string>
+    <string name="export_backup_saved" translatable="true">Копия сохранена.</string>
+    <string name="export_backup_restored" translatable="true">Копия объединена с журналом.</string>
+    <string name="export_backup_invalid" translatable="true">Этот файл не является читаемой копией Eave.</string>
+    <string name="export_error_read" translatable="true">Не удалось прочитать этот файл.</string>
+    <string name="export_error_write" translatable="true">Не удалось сохранить файл.</string>
+    <string name="export_error_share" translatable="true">Нет приложения, чтобы поделиться этим файлом.</string>
+    <string name="export_import_confirm_title" translatable="true">Импортировать записи?</string>
+    <string name="export_import_nothing_title" translatable="true">Ничего не удалось импортировать</string>
+    <string name="export_import_nothing_body" translatable="true">В этих данных не найдено строк с активами.</string>
+    <string name="export_import_confirm_summary" translatable="true">Найдено активов: %1$d, записей обслуживания: %2$d. Пропущено строк: %3$d.</string>
+    <string name="export_import_confirm_summary_clean" translatable="true">Найдено активов: %1$d, записей обслуживания: %2$d.</string>
+    <string name="export_import_skipped_header" translatable="true">Пропущенные строки</string>
+    <string name="export_import_action" translatable="true">Импортировать</string>
+    <string name="export_import_done" translatable="true">Добавлено активов: %1$d, записей обслуживания: %2$d.</string>
+    <string name="export_import_done_skipped" translatable="true">Добавлено активов: %1$d, записей обслуживания: %2$d; пропущено строк: %3$d.</string>
+    <string name="export_close_action" translatable="true">Закрыть</string>
+    <string name="export_restore_confirm_title" translatable="true">Восстановить эту копию?</string>
+    <string name="export_restore_confirm_body" translatable="true">Будут объединены с текущим журналом: домов — %1$d, активов — %2$d, записей обслуживания — %3$d.</string>
+    <string name="export_restore_confirm_action" translatable="true">Объединить копию</string>
+    <string name="export_paste_dialog_title" translatable="true">Вставьте строки активов</string>
+    <string name="export_paste_dialog_hint" translatable="true">По одному активу в строке. Пример: Котёл | Vaillant | ecoTEC | 2019-05-12 | 12</string>
+    <string name="export_paste_field_label" translatable="true">Строки активов</string>
+    <string name="export_paste_confirm" translatable="true">Разобрать строки</string>
+
+    <!-- One-time unlock -->
+    <string name="unlock_title" translatable="true">Разблокировать Eave</string>
+    <string name="unlock_hero_kicker" translatable="true">Разовая покупка</string>
+    <string name="unlock_hero_title" translatable="true">Откройте весь журнал</string>
+    <string name="unlock_hero_body" translatable="true">Заплатите один раз и храните все активы, фото, напоминания и экспорт на этом телефоне. Без подписки и аккаунта.</string>
+    <string name="unlock_feature_assets_title" translatable="true">Без лимита активов</string>
+    <string name="unlock_feature_assets_body" translatable="true">Учитывайте все приборы, фильтры, крышу и узлы в доме.</string>
+    <string name="unlock_feature_photos_title" translatable="true">Фото табличек и чеков</string>
+    <string name="unlock_feature_photos_body" translatable="true">Прикрепляйте фото шильдиков, чеков и актов к записям.</string>
+    <string name="unlock_feature_reminders_title" translatable="true">Локальные напоминания</string>
+    <string name="unlock_feature_reminders_body" translatable="true">Получайте подсказку до наступления срока обслуживания.</string>
+    <string name="unlock_feature_export_title" translatable="true">Экспорт PDF и CSV</string>
+    <string name="unlock_feature_export_body" translatable="true">Сохраняйте и отправляйте печатную историю и табличную копию.</string>
+    <string name="unlock_price_label" translatable="true">Разовая цена</string>
+    <string name="unlock_price_fallback" translatable="true">$6.99</string>
+    <string name="unlock_price_note" translatable="true">Разовая оплата. Не подписка.</string>
+    <string name="unlock_purchase_action" translatable="true">Купить за %1$s</string>
+    <string name="unlock_restore_action" translatable="true">Восстановить покупку</string>
+    <string name="unlock_busy" translatable="true">Связываемся с Google Play…</string>
+    <string name="unlock_status_unavailable" translatable="true">Google Play сейчас недоступен на этом устройстве. Повторите попытку, когда магазин будет доступен.</string>
+    <string name="unlock_owned_title" translatable="true">Eave разблокирован</string>
+    <string name="unlock_owned_body" translatable="true">Всё доступно на этом устройстве. Спасибо за поддержку небольшого офлайн-приложения.</string>
+    <string name="unlock_message_purchased" translatable="true">Покупка завершена. Eave разблокирован.</string>
+    <string name="unlock_message_restored" translatable="true">Покупка восстановлена. Eave разблокирован.</string>
+    <string name="unlock_message_nothing_to_restore" translatable="true">Среди покупок этого аккаунта Google ничего не найдено.</string>
+    <string name="unlock_message_purchase_failed" translatable="true">Покупка не завершена. Проверьте Google Play и повторите попытку.</string>
+    <string name="unlock_message_restore_failed" translatable="true">Не удалось восстановить покупку из Google Play.</string>
+    <string name="unlock_dismiss_action" translatable="true">Закрыть</string>
+</resources>

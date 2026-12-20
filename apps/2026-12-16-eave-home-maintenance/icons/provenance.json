@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "sets": [
+    {
+      "library": "Lucide",
+      "version": "1.93.0",
+      "spdx": "ISC",
+      "sourceUrl": "https://github.com/lucide-icons/lucide/tree/1.93.0",
+      "licenceFile": "icons/LICENSES/ISC.txt",
+      "attribution": null,
+      "fetchedAt": "2026-12-16",
+      "fetchedBy": "agent",
+      "icons": [
+        {
+          "name": "arrow-left",
+          "file": "app/src/main/res/drawable/ic_back.xml",
+          "sha256": "b6de976a8f419ac090c059d40378e64a3cc419875996c2c94c994e7fd41f5352",
+          "sourcePath": "icons/arrow-left.svg"
+        },
+        {
+          "name": "plus",
+          "file": "app/src/main/res/drawable/ic_add.xml",
+          "sha256": "b12d4f6b815ad227e3fd7fa27b7f010e49a30a226c7a8ee107d33e33ce8d89ff",
+          "sourcePath": "icons/plus.svg"
+        },
+        {
+          "name": "trash",
+          "file": "app/src/main/res/drawable/ic_delete.xml",
+          "sha256": "45a2748d93c611751c8bd61c916938dcb8ae67a62b8718888b8111f5195d0bb2",
+          "sourcePath": "icons/trash.svg"
+        },
+        {
+          "name": "settings",
+          "file": "app/src/main/res/drawable/ic_settings.xml",
+          "sha256": "832989bc367d55f52e7dbcdaa9931f98c6fc7c89aac0555fbbc030bd3f72b3c4",
+          "sourcePath": "icons/settings.svg"
+        },
+        {
+          "name": "info",
+          "file": "app/src/main/res/drawable/ic_info.xml",
+          "sha256": "9f8a441832569179d75bbe04a9b298f7cb8263c76952542c168324347c5e3596",
+          "sourcePath": "icons/info.svg"
+        },
+        {
+          "name": "camera",
+          "file": "app/src/main/res/drawable/ic_camera.xml",
+          "sha256": "6ba06ab19eee34fd778fb43d174f18e90ec6be24fe91bc9da53d34b2cc49342a",
+          "sourcePath": "icons/camera.svg"
+        },
+        {
+          "name": "images",
+          "file": "app/src/main/res/drawable/ic_gallery.xml",
+          "sha256": "5b1cbcbf0dbf737b99520d6b64a69ec2e89ded5099cfcc168359894bc658bfaf",
+          "sourcePath": "icons/images.svg"
+        },
+        {
+          "name": "share-2",
+          "file": "app/src/main/res/drawable/ic_share.xml",
+          "sha256": "d465ddc55e886ed695d99b5d4ea4e8c6e3657447b4a833e304b61aa50ca8c13f",
+          "sourcePath": "icons/share-2.svg"
+        },
+        {
+          "name": "download",
+          "file": "app/src/main/res/drawable/ic_export.xml",
+          "sha256": "41cc670b30462969e0b0fbfbe9b77adbba49d78154fbba955dd2214ea80e5a50",
+          "sourcePath": "icons/download.svg"
+        },
+        {
+          "name": "upload",
+          "file": "app/src/main/res/drawable/ic_import.xml",
+          "sha256": "fc9bd7c4f6fec1662af81e8a525cfa9cd7d7f3ab37e48f951c25877d20211994",
+          "sourcePath": "icons/upload.svg"
+        },
+        {
+          "name": "bell",
+          "file": "app/src/main/res/drawable/ic_reminder.xml",
+          "sha256": "cb528f161c126ba5c140b95755f0957d0c377b961d4320cbb3ff3d2093c4adbb",
+          "sourcePath": "icons/bell.svg"
+        },
+        {
+          "name": "search",
+          "file": "app/src/main/res/drawable/ic_search.xml",
+          "sha256": "8188d50ecf759e1f1e23453e885f8e0af07e2ec3028d6a18316efaab701b5773",
+          "sourcePath": "icons/search.svg"
+        },
+        {
+          "name": "pencil",
+          "file": "app/src/main/res/drawable/ic_edit.xml",
+          "sha256": "261e7ccb46cffaaa7288bc540664841e48e137c5aaa4450f581603f765daca3c",
+          "sourcePath": "icons/pencil.svg"
+        },
+        {
+          "name": "check",
+          "file": "app/src/main/res/drawable/ic_check.xml",
+          "sha256": "e618423adb7e769ebb7229920425a76b5fc30c7850c30eece93d0816c2c2bafc",
+          "sourcePath": "icons/check.svg"
+        },
+        {
+          "name": "house",
+          "file": "app/src/main/res/drawable/ic_home.xml",
+          "sha256": "599a378e432f0f91dde088c7c0d0da34e7520b2146a295c68349ab3212069043",
+          "sourcePath": "icons/house.svg"
+        },
+        {
+          "name": "wrench",
+          "file": "app/src/main/res/drawable/ic_wrench.xml",
+          "sha256": "f8ec148884d74eb3d385313066aa85fe687bc47d92c3bdf95d795a1059740c90",
+          "sourcePath": "icons/wrench.svg"
+        },
+        {
+          "name": "clock-arrow-up",
+          "file": "app/src/main/res/drawable/ic_history.xml",
+          "sha256": "9d4213f9d842793821a6641cd7116ac278914d7efbc60076e1b6342a3649ba6c",
+          "sourcePath": "icons/clock-arrow-up.svg"
+        },
+        {
+          "name": "lock",
+          "file": "app/src/main/res/drawable/ic_lock.xml",
+          "sha256": "e9bb293426d85992146bcdbaf0b6f61fe48a4e2407a4877c8eed5c7f80b4ee39",
+          "sourcePath": "icons/lock.svg"
+        },
+        {
+          "name": "chevron-right",
+          "file": "app/src/main/res/drawable/ic_chevron_right.xml",
+          "sha256": "41ee35c5d1bf11b9e0405e105a6ef79dfb09ade199a2bb5b058d6254f5b82ac0",
+          "sourcePath": "icons/chevron-right.svg"
+        },
+        {
+          "name": "image",
+          "file": "app/src/main/res/drawable/ic_photo.xml",
+          "sha256": "a236a797db360ba76859b6943ecdf0f7c67a147dd4f131aea82ec2fcf7c955d1",
+          "sourcePath": "icons/image.svg"
+        }
+      ]
+    }
+  ]
+}

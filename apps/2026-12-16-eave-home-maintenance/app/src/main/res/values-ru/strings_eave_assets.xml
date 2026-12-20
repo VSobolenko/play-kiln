@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notification channel and shared actions -->
+    <string name="reminder_warranty_label" translatable="true">Напоминания об обслуживании и гарантии</string>
+    <string name="assets_undo" translatable="true">Отменить</string>
+    <string name="assets_back" translatable="true">Назад</string>
+    <string name="assets_unlock_action" translatable="true">Открыть</string>
+
+    <!-- Due status labels -->
+    <string name="due_status_none" translatable="true">Без графика</string>
+    <string name="due_status_scheduled" translatable="true">Запланировано</string>
+    <string name="due_status_due_soon" translatable="true">Скоро срок</string>
+    <string name="due_status_overdue" translatable="true">Просрочено</string>
+    <string name="due_status_warranty" translatable="true">Гарантия: %1$s</string>
+
+    <!-- Asset detail -->
+    <string name="asset_detail_title_fallback" translatable="true">Оборудование</string>
+    <string name="asset_detail_edit" translatable="true">Изменить оборудование</string>
+    <string name="asset_detail_delete" translatable="true">Удалить оборудование</string>
+    <string name="asset_detail_delete_confirm_title" translatable="true">Удалить это оборудование?</string>
+    <string name="asset_detail_delete_confirm_body" translatable="true">Его записи об обслуживании и напоминания будут удалены. Сразу после этого можно отменить действие.</string>
+    <string name="asset_detail_delete_confirm_action" translatable="true">Удалить</string>
+    <string name="asset_detail_deleted_snackbar" translatable="true">Оборудование удалено</string>
+    <string name="asset_detail_restored_snackbar" translatable="true">Оборудование восстановлено</string>
+    <string name="asset_detail_deleted_title" translatable="true">Оборудование удалено</string>
+    <string name="asset_detail_deleted_body" translatable="true">Записи об обслуживании тоже удалены. Отмените действие, чтобы вернуть оборудование в точности как было.</string>
+    <string name="asset_detail_missing_title" translatable="true">Оборудование не найдено</string>
+    <string name="asset_detail_missing_body" translatable="true">Этого оборудования больше нет в вашем журнале.</string>
+    <string name="asset_detail_go_back" translatable="true">Назад</string>
+    <string name="asset_detail_add_entry" translatable="true">Добавить запись об обслуживании</string>
+    <string name="asset_detail_service_history" translatable="true">История обслуживания</string>
+    <string name="asset_detail_empty_title" translatable="true">Записей об обслуживании пока нет</string>
+    <string name="asset_detail_empty_body" translatable="true">Записывайте ремонты, замену фильтров и осмотры, чтобы следующий мастер видел, что уже сделано.</string>
+    <string name="asset_detail_details_header" translatable="true">Сведения об оборудовании</string>
+    <string name="asset_detail_type_label" translatable="true">Тип</string>
+    <string name="asset_detail_make_label" translatable="true">Производитель</string>
+    <string name="asset_detail_model_label" translatable="true">Модель</string>
+    <string name="asset_detail_serial_label" translatable="true">Серийный номер</string>
+    <string name="asset_detail_installed_label" translatable="true">Установлено</string>
+    <string name="asset_detail_warranty_label" translatable="true">Гарантия до</string>
+    <string name="asset_detail_not_set" translatable="true">Не указано</string>
+    <string name="asset_detail_stat_entries" translatable="true">Записей</string>
+    <string name="asset_detail_stat_entries_value" translatable="true">%1$d</string>
+    <string name="asset_detail_stat_next_due" translatable="true">Следующий срок</string>
+    <string name="asset_detail_stat_next_due_none" translatable="true">Нет</string>
+    <string name="asset_detail_photos_header" translatable="true">Фото шильдика</string>
+    <string name="asset_detail_photos_empty" translatable="true">Фото шильдика пока нет</string>
+    <string name="asset_detail_photo_content_description" translatable="true">Фото шильдика %1$d</string>
+    <string name="asset_detail_photo_fullscreen_description" translatable="true">Фото шильдика увеличено</string>
+    <string name="asset_detail_close_photo" translatable="true">Закрыть фото</string>
+    <string name="asset_detail_free_entry_note" translatable="true">Записи об обслуживании бесплатны. Напоминания, фото и экспорт открываются разовой покупкой.</string>
+    <string name="asset_detail_unlock_action" translatable="true">Открыть напоминания и экспорт</string>
+
+    <!-- Asset edit -->
+    <string name="asset_edit_title_add" translatable="true">Добавить оборудование</string>
+    <string name="asset_edit_title_edit" translatable="true">Изменить оборудование</string>
+    <string name="asset_edit_save" translatable="true">Сохранить оборудование</string>
+    <string name="asset_edit_name_label" translatable="true">Название</string>
+    <string name="asset_edit_name_placeholder" translatable="true">Холодильник на кухне</string>
+    <string name="asset_edit_name_required" translatable="true">Укажите название</string>
+    <string name="asset_edit_type_label" translatable="true">Тип</string>
+    <string name="asset_edit_type_placeholder" translatable="true">Холодильник, насос, крыша</string>
+    <string name="asset_edit_type_chips_header" translatable="true">Быстрый выбор</string>
+    <string name="asset_edit_make_label" translatable="true">Производитель</string>
+    <string name="asset_edit_model_label" translatable="true">Модель</string>
+    <string name="asset_edit_serial_label" translatable="true">Серийный номер</string>
+    <string name="asset_edit_install_date_label" translatable="true">Дата установки (ГГГГ-ММ-ДД)</string>
+    <string name="asset_edit_warranty_end_label" translatable="true">Гарантия до (ГГГГ-ММ-ДД)</string>
+    <string name="asset_edit_date_invalid" translatable="true">Используйте формат даты ГГГГ-ММ-ДД</string>
+    <string name="asset_edit_photos_header" translatable="true">Фото шильдика</string>
+    <string name="asset_edit_take_photo" translatable="true">Сделать фото</string>
+    <string name="asset_edit_pick_gallery" translatable="true">Выбрать из галереи</string>
+    <string name="asset_edit_photo_remove" translatable="true">Удалить фото</string>
+    <string name="asset_edit_photo_content_description" translatable="true">Фото шильдика %1$d</string>
+    <string name="asset_edit_photos_locked" translatable="true">Фото шильдика входят в разовую покупку.</string>
+    <string name="asset_edit_photo_error" translatable="true">Не удалось добавить фото. Попробуйте снова.</string>
+    <string name="asset_edit_intervals_header" translatable="true">Интервалы обслуживания</string>
+    <string name="asset_edit_intervals_empty" translatable="true">Интервалов пока нет. Добавьте один, чтобы запланировать напоминание.</string>
+    <string name="asset_edit_interval_task_label" translatable="true">Задача</string>
+    <string name="asset_edit_interval_task_placeholder" translatable="true">Заменить фильтр воды</string>
+    <string name="asset_edit_interval_task_required" translatable="true">Опишите задачу</string>
+    <string name="asset_edit_interval_months_label" translatable="true">Каждые N месяцев</string>
+    <string name="asset_edit_interval_months_chip" translatable="true">%1$d мес.</string>
+    <string name="asset_edit_interval_months_invalid" translatable="true">Укажите целое число месяцев от 1 до 120</string>
+    <string name="asset_edit_interval_last_done_label" translatable="true">Последний раз (ГГГГ-ММ-ДД)</string>
+    <string name="asset_edit_interval_add" translatable="true">Добавить интервал</string>
+    <string name="asset_edit_interval_remove" translatable="true">Удалить интервал</string>
+    <string name="asset_edit_intervals_locked" translatable="true">Напоминания входят в разовую покупку. Существующие интервалы остаются без изменений.</string>
+    <string name="asset_edit_paywall_title" translatable="true">Бесплатно доступно одно оборудование</string>
+    <string name="asset_edit_paywall_body" translatable="true">Откройте один раз и ведите неограниченное число объектов, фото шильдиков и чеков, напоминания и экспорт.</string>
+    <string name="asset_edit_paywall_action" translatable="true">Открыть без ограничений</string>
+    <string name="asset_edit_default_home_label" translatable="true">Мой дом</string>
+    <string name="asset_type_fridge" translatable="true">Холодильник</string>
+    <string name="asset_type_freezer" translatable="true">Морозильник</string>
+    <string name="asset_type_hvac" translatable="true">Климат-контроль</string>
+    <string name="asset_type_water_heater" translatable="true">Водонагреватель</string>
+    <string name="asset_type_sump_pump" translatable="true">Дренажный насос</string>
+    <string name="asset_type_water_softener" translatable="true">Умягчитель воды</string>
+    <string name="asset_type_septic" translatable="true">Септик</string>
+    <string name="asset_type_well" translatable="true">Скважина</string>
+    <string name="asset_type_roof" translatable="true">Кровля</string>
+    <string name="asset_type_gutters" translatable="true">Водостоки</string>
+    <string name="asset_type_generator" translatable="true">Генератор</string>
+
+    <!-- Entry edit -->
+    <string name="entry_edit_title_add" translatable="true">Новая запись об обслуживании</string>
+    <string name="entry_edit_title_edit" translatable="true">Изменить запись об обслуживании</string>
+    <string name="entry_edit_save" translatable="true">Сохранить запись</string>
+    <string name="entry_edit_for_asset" translatable="true">Оборудование: %1$s</string>
+    <string name="entry_edit_date_label" translatable="true">Дата (ГГГГ-ММ-ДД)</string>
+    <string name="entry_edit_date_required" translatable="true">Укажите дату</string>
+    <string name="entry_edit_date_invalid" translatable="true">Используйте формат даты ГГГГ-ММ-ДД</string>
+    <string name="entry_edit_kind_label" translatable="true">Вид работ</string>
+    <string name="entry_edit_cost_label" translatable="true">Стоимость (необязательно)</string>
+    <string name="entry_edit_cost_invalid" translatable="true">Укажите стоимость от 0</string>
+    <string name="entry_edit_vendor_label" translatable="true">Подрядчик или мастер</string>
+    <string name="entry_edit_note_label" translatable="true">Заметки</string>
+    <string name="entry_edit_note_placeholder" translatable="true">Что сделано, какие детали заменены, показания</string>
+    <string name="entry_edit_receipt_header" translatable="true">Фото чека</string>
+    <string name="entry_edit_receipt_take" translatable="true">Сфотографировать чек</string>
+    <string name="entry_edit_receipt_pick" translatable="true">Выбрать чек из галереи</string>
+    <string name="entry_edit_receipt_remove" translatable="true">Удалить фото чека</string>
+    <string name="entry_edit_receipt_content_description" translatable="true">Фото чека</string>
+    <string name="entry_edit_receipt_locked" translatable="true">Фото чеков входят в разовую покупку.</string>
+    <string name="entry_edit_receipt_error" translatable="true">Не удалось добавить фото. Попробуйте снова.</string>
+    <string name="entry_edit_delete" translatable="true">Удалить запись</string>
+    <string name="entry_edit_delete_confirm_title" translatable="true">Удалить эту запись?</string>
+    <string name="entry_edit_delete_confirm_body" translatable="true">Сразу после этого можно отменить действие. Остальное не удаляется.</string>
+    <string name="entry_edit_delete_confirm_action" translatable="true">Удалить</string>
+    <string name="entry_edit_saved" translatable="true">Запись сохранена</string>
+    <string name="entry_edit_deleted" translatable="true">Запись удалена</string>
+    <string name="entry_edit_asset_missing" translatable="true">Оборудование не найдено</string>
+    <string name="entry_edit_asset_missing_body" translatable="true">Откройте оборудование снова из вашего журнала.</string>
+
+    <!-- Reminders -->
+    <string name="reminders_title" translatable="true">Напоминания</string>
+    <string name="reminders_locked_title" translatable="true">Напоминания открываются покупкой</string>
+    <string name="reminders_locked_body" translatable="true">Откройте один раз, чтобы планировать локальные напоминания о сроках для каждого объекта и интервала, добавлять фото и выгружать журнал.</string>
+    <string name="reminders_unlock_action" translatable="true">Открыть напоминания</string>
+    <string name="reminders_notifications_header" translatable="true">Уведомления</string>
+    <string name="reminders_notifications_on" translatable="true">Уведомления разрешены, поэтому сроки могут напоминать о себе на этом устройстве.</string>
+    <string name="reminders_notifications_off" translatable="true">Разрешите уведомления, чтобы сроки напоминали о себе. Напоминания остаются на этом устройстве.</string>
+    <string name="reminders_notifications_enable" translatable="true">Разрешить уведомления</string>
+    <string name="reminders_section_overdue" translatable="true">Просрочено</string>
+    <string name="reminders_section_due_soon" translatable="true">Скоро срок</string>
+    <string name="reminders_section_scheduled" translatable="true">Запланировано</string>
+    <string name="reminders_section_warranty" translatable="true">Гарантия</string>
+    <string name="reminders_empty_title" translatable="true">Напоминаний пока нет</string>
+    <string name="reminders_empty_body" translatable="true">Добавьте интервал обслуживания или дату окончания гарантии у оборудования, и сроки появятся здесь.</string>
+    <string name="reminders_empty_action" translatable="true">Назад</string>
+    <string name="reminders_due_on" translatable="true">Срок: %1$s</string>
+    <string name="reminders_no_date" translatable="true">Дата не задана</string>
+    <string name="reminders_warranty_badge" translatable="true">Гарантия</string>
+    <string name="reminders_open_asset" translatable="true">Открыть оборудование</string>
+</resources>

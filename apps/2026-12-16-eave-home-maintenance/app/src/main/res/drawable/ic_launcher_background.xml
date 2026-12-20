@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eave slot launcher field, authored in phase 1 from store/studio.json roles:
+     linear ramp ink (#10171F) -> ink_lift (#333C46) at 315 degrees. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:angle="315"
+                android:endColor="#333C46"
+                android:startColor="#10171F"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+</vector>

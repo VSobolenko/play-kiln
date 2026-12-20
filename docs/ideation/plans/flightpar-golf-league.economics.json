@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "archetype": "purchase_led_single_unlock",
+  "payingUser": "A volunteer league secretary or commissioner who runs a small weekly golf league season for a workplace, church, club or neighborhood group.",
+  "paidUnit": "A permanent one-time unlock for unlimited league seasons, members, weekly score cards, league-defined handicap and points standings, dues ledger, backup and results export.",
+  "priceUsd": 9.99,
+  "momentOfPayment": "After the secretary sets up one league and enters the first weekly score card for free, when starting week two, adding more players, tracking dues, or sharing the weekly results sheet.",
+  "distinctnessSentence": "FlightPar runs a full weekly golf league season offline on one phone with roster import from a CSV or clipboard, automatic league-defined handicap and points standings, a dues ledger, and a shareable weekly results sheet, without a league website or member accounts.",
+  "evidenceRef": "docs/ideation/2026-12-16-flightpar-golf-league.md#market-evidence",
+  "day1RevenuePath": "The listing targets the measured golf league organizer shelf where 10K+ league apps sit at 2.7-3.9 stars; the secretary enters one weekly card for free and buys the $9.99 permanent unlock when saving week two or sharing the weekly results sheet.",
+  "killCriteria": {
+    "windowDays": 60,
+    "minInstalls": 300,
+    "minRevenueUsd": 200
+  },
+  "assumptionsUnverified": [
+    "That a volunteer golf league secretary will pay 9.99 US dollars one-time for an offline phone-first season ledger instead of using a free spreadsheet or a league website.",
+    "That 24 net sales per month are reachable at 300+ installs in sixty days without a paid acquisition channel; the shelf shows badges and installs, not conversion data.",
+    "That the measured league-defined handicap and points rules cover enough real leagues without a live multi-phone member scoring backend.",
+    "That the FlightPar title and mark do not collide with an existing Play title or class-9 trademark; no title or trademark register search was run."
+  ]
+}
