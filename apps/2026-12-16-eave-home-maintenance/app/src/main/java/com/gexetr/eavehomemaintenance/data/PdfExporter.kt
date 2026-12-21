@@ -8,6 +8,7 @@ import android.graphics.pdf.PdfDocument
 import com.gexetr.eavehomemaintenance.domain.Asset
 import com.gexetr.eavehomemaintenance.domain.DueDates
 import com.gexetr.eavehomemaintenance.domain.Ledger
+import com.gexetr.eavehomemaintenance.domain.PdfExportService
 import com.gexetr.eavehomemaintenance.domain.ServiceEntry
 import com.gexetr.eavehomemaintenance.domain.ServiceKind
 import java.io.File
@@ -25,18 +26,11 @@ import java.util.Locale
  * that asset's service history lines. Long text wraps and pages break automatically; every page
  * carries a page-number footer. An empty ledger still produces a valid cover page.
  */
-object PdfExporter {
+class PdfExporter(context: Context) : PdfExportService {
 
-    private const val PAGE_WIDTH = 595
-    private const val PAGE_HEIGHT = 842
-    private const val MARGIN = 40f
-    private const val CONTENT_BOTTOM = PAGE_HEIGHT - 56f
-    private const val CONTENT_WIDTH = PAGE_WIDTH - 2 * MARGIN
-    private const val FOOTER_BASELINE = PAGE_HEIGHT - 24f
-    private const val TITLE = "Eave — Home Maintenance"
+    private val appContext = context.applicationContext ?: context
 
-    fun write(context: Context, ledger: Ledger, homeId: String? = null): File {
-        val appContext = context.applicationContext ?: context
+    override fun write(ledger: Ledger, homeId: String?): File {
         val assets = if (homeId == null) {
             ledger.assets
         } else {
@@ -244,5 +238,15 @@ object PdfExporter {
         }
         if (current.isNotEmpty()) lines += current.toString()
         return if (lines.isEmpty()) listOf("") else lines
+    }
+
+    private companion object {
+        const val PAGE_WIDTH = 595
+        const val PAGE_HEIGHT = 842
+        const val MARGIN = 40f
+        const val CONTENT_BOTTOM = PAGE_HEIGHT - 56f
+        const val CONTENT_WIDTH = PAGE_WIDTH - 2 * MARGIN
+        const val FOOTER_BASELINE = PAGE_HEIGHT - 24f
+        const val TITLE = "Eave — Home Maintenance"
     }
 }

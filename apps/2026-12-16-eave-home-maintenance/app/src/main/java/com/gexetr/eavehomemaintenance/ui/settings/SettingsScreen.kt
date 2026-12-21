@@ -48,9 +48,9 @@ import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gexetr.eavehomemaintenance.R
-import com.gexetr.eavehomemaintenance.data.AppSettings
-import com.gexetr.eavehomemaintenance.data.ReviewPromptStore
-import com.gexetr.eavehomemaintenance.data.ThemeMode
+import com.gexetr.eavehomemaintenance.domain.AppSettings
+import com.gexetr.eavehomemaintenance.domain.ThemeMode
+import com.gexetr.eavehomemaintenance.ui.LocalAppContainer
 import com.gexetr.eavehomemaintenance.ui.components.EaveTopBar
 import com.gexetr.eavehomemaintenance.ui.review.InAppReview
 import com.gexetr.eavehomemaintenance.ui.theme.PlayKilnTheme
@@ -64,9 +64,15 @@ import org.xmlpull.v1.XmlPullParser
 fun SettingsRoute(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: SettingsViewModel = viewModel(factory = SettingsViewModel.factory(LocalContext.current)),
+    viewModel: SettingsViewModel = viewModel(
+        factory = SettingsViewModel.factory(LocalAppContainer.current.settings),
+    ),
 ) {
     val settings by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val activity = remember(context) { context.findActivity() }
+    val coroutineScope = rememberCoroutineScope()
+    val reviewPrompter = LocalAppContainer.current.reviewPrompter
     SettingsScreen(
         settings = settings,
         onBack = onBack,
@@ -74,6 +80,15 @@ fun SettingsRoute(
         onHapticsChange = viewModel::setHapticsEnabled,
         onConfirmBeforeDeleteChange = viewModel::setConfirmBeforeDelete,
         onDueSoonDaysChange = viewModel::setDueSoonDays,
+        onRateApp = {
+            if (activity != null) {
+                InAppReview.requestReviewFromSettings(
+                    activity = activity,
+                    prompter = reviewPrompter,
+                    scope = coroutineScope,
+                )
+            }
+        },
         modifier = modifier,
     )
 }
@@ -98,12 +113,10 @@ fun SettingsScreen(
     onHapticsChange: (Boolean) -> Unit,
     onConfirmBeforeDeleteChange: (Boolean) -> Unit,
     onDueSoonDaysChange: (Int) -> Unit,
+    onRateApp: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val activity = remember(context) { context.findActivity() }
-    val coroutineScope = rememberCoroutineScope()
-    val reviewStore = remember(context) { ReviewPromptStore(context) }
     var languagePickerOpen by rememberSaveable { mutableStateOf(false) }
     var dueSoonPickerOpen by rememberSaveable { mutableStateOf(false) }
 
@@ -184,15 +197,7 @@ fun SettingsScreen(
                 ActionRow(
                     title = stringResource(R.string.settings_rate_title),
                     supporting = stringResource(R.string.settings_rate_summary),
-                    onClick = {
-                        if (activity != null) {
-                            InAppReview.requestReviewFromSettings(
-                                activity = activity,
-                                store = reviewStore,
-                                scope = coroutineScope,
-                            )
-                        }
-                    },
+                    onClick = onRateApp,
                 )
             }
         }
@@ -541,6 +546,7 @@ private fun SettingsScreenLightPreview() {
             onHapticsChange = {},
             onConfirmBeforeDeleteChange = {},
             onDueSoonDaysChange = {},
+            onRateApp = {},
         )
     }
 }
@@ -561,6 +567,7 @@ private fun SettingsScreenDarkPreview() {
             onHapticsChange = {},
             onConfirmBeforeDeleteChange = {},
             onDueSoonDaysChange = {},
+            onRateApp = {},
         )
     }
 }

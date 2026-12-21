@@ -5,7 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import com.gexetr.eavehomemaintenance.data.ReviewPromptStore
+import com.gexetr.eavehomemaintenance.domain.ReviewPrompter
 import com.google.android.gms.tasks.Task
 import com.google.android.play.core.review.ReviewManagerFactory
 import kotlinx.coroutines.CoroutineScope
@@ -27,25 +27,25 @@ import kotlin.coroutines.resume
 object InAppReview {
     fun maybeSoftPromptAfterSuccess(
         activity: Activity,
-        store: ReviewPromptStore,
+        prompter: ReviewPrompter,
         scope: CoroutineScope,
     ) {
         scope.launch {
-            if (!store.shouldSoftPrompt()) return@launch
+            if (!prompter.shouldSoftPrompt()) return@launch
             launchReviewFlow(activity)
-            store.markPrompted()
+            prompter.markPrompted()
             // Soft prompt: do not bounce the user to the store when Play declines the dialog.
         }
     }
 
     fun requestReviewFromSettings(
         activity: Activity,
-        store: ReviewPromptStore,
+        prompter: ReviewPrompter,
         scope: CoroutineScope,
     ) {
         scope.launch {
             val started = launchReviewFlow(activity)
-            store.markPrompted()
+            prompter.markPrompted()
             if (!started) {
                 withContext(Dispatchers.Main) {
                     openPlayStoreListing(activity)

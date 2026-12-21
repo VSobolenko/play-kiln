@@ -67,11 +67,12 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gexetr.eavehomemaintenance.R
-import com.gexetr.eavehomemaintenance.data.PhotoStore
 import com.gexetr.eavehomemaintenance.domain.Asset
 import com.gexetr.eavehomemaintenance.domain.DueStatus
+import com.gexetr.eavehomemaintenance.domain.PhotoRepository
 import com.gexetr.eavehomemaintenance.domain.ServiceEntry
 import com.gexetr.eavehomemaintenance.domain.ServiceKind
+import com.gexetr.eavehomemaintenance.ui.LocalAppContainer
 import com.gexetr.eavehomemaintenance.ui.components.EaveTopBar
 import com.gexetr.eavehomemaintenance.ui.components.EmptyState
 import com.gexetr.eavehomemaintenance.ui.components.PillTone
@@ -82,7 +83,7 @@ import com.gexetr.eavehomemaintenance.ui.theme.PlayKilnTheme
 
 /** Loads an app-private photo ref into an ImageBitmap, or null when the file is absent/unreadable. */
 @Composable
-internal fun rememberStoredPhoto(ref: String?, photoStore: PhotoStore?): ImageBitmap? {
+internal fun rememberStoredPhoto(ref: String?, photoStore: PhotoRepository?): ImageBitmap? {
     return remember(ref, photoStore) {
         if (ref == null || photoStore == null) {
             null
@@ -125,13 +126,18 @@ fun AssetRoute(
     onOpenUnlock: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
+    val container = LocalAppContainer.current
     val viewModel: AssetViewModel = viewModel(
         key = "asset-$assetId",
-        factory = AssetViewModel.factory(context, assetId),
+        factory = AssetViewModel.factory(
+            assetId = assetId,
+            ledger = container.ledger,
+            reminders = container.reminders,
+            settings = container.settings,
+        ),
     )
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val photoStore = remember(context) { PhotoStore(context.applicationContext) }
+    val photoStore = container.photos
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -174,13 +180,14 @@ fun AssetScreen(
     onMessageConsumed: () -> Unit,
     onOpenUnlock: () -> Unit,
     modifier: Modifier = Modifier,
-    photoStore: PhotoStore? = null,
+    photoStore: PhotoRepository? = null,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     var fullscreenRef by rememberSaveable { mutableStateOf<String?>(null) }
     val asset = state.asset
     val deletedSnackbar = stringResource(R.string.asset_detail_deleted_snackbar)
     val restoredSnackbar = stringResource(R.string.asset_detail_restored_snackbar)
+    val saveFailedSnackbar = stringResource(R.string.save_failed)
     val undoLabel = stringResource(R.string.assets_undo)
 
     LaunchedEffect(state.message) {
@@ -199,6 +206,10 @@ fun AssetScreen(
             }
             AssetDetailMessage.RESTORED -> {
                 snackbarHostState.showSnackbar(message = restoredSnackbar)
+                onMessageConsumed()
+            }
+            AssetDetailMessage.SAVE_FAILED -> {
+                snackbarHostState.showSnackbar(message = saveFailedSnackbar)
                 onMessageConsumed()
             }
             null -> Unit
@@ -371,7 +382,7 @@ private fun AssetDetailContent(
     asset: Asset,
     state: AssetDetailUiState,
     isUnlocked: Boolean,
-    photoStore: PhotoStore?,
+    photoStore: PhotoRepository?,
     onAddEntry: () -> Unit,
     onEditEntry: (ServiceEntry) -> Unit,
     onOpenUnlock: () -> Unit,
@@ -584,7 +595,7 @@ private fun DetailRow(label: String, value: String) {
 @Composable
 private fun AssetPhotos(
     photoRefs: List<String>,
-    photoStore: PhotoStore?,
+    photoStore: PhotoRepository?,
     onPhotoClick: (String) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

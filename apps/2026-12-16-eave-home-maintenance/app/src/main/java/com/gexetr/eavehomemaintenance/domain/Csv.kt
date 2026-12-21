@@ -74,6 +74,7 @@ object Csv {
     }
 
     /** RFC 4180 field escaping: quote when the field contains comma, quote or line break. */
+    /** Quotes a value only when RFC 4180 requires it (comma, quote or line break). */
     private fun escape(value: String): String {
         val needsQuotes = value.any { it == ',' || it == '"' || it == '\r' || it == '\n' }
         if (!needsQuotes) return value

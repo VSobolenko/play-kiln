@@ -413,14 +413,22 @@ object ImportParser {
             }
             when (ch) {
                 '"' -> {
-                    inQuotes = true
-                    fieldStart = true
+                    // Only a quote at the very start of a field opens a quoted field. A quote
+                    // appearing later in an unquoted field is literal data, not syntax; treating
+                    // it as an opening quote would swallow the rest of the file.
+                    if (field.isEmpty() && !fieldStart) {
+                        inQuotes = true
+                        fieldStart = true
+                    } else {
+                        field.append(ch)
+                        fieldStart = true
+                    }
                     i++
                 }
                 ',' -> {
                     fields.add(field.toString())
                     field.setLength(0)
-                    fieldStart = true
+                    fieldStart = false
                     i++
                 }
                 '\r' -> {

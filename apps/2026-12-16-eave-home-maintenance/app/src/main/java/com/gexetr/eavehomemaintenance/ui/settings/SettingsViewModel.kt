@@ -1,13 +1,11 @@
 package com.gexetr.eavehomemaintenance.ui.settings
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.gexetr.eavehomemaintenance.data.AppSettings
-import com.gexetr.eavehomemaintenance.data.DataStoreSettingsStore
-import com.gexetr.eavehomemaintenance.data.SettingsStore
-import com.gexetr.eavehomemaintenance.data.ThemeMode
+import com.gexetr.eavehomemaintenance.domain.AppSettings
+import com.gexetr.eavehomemaintenance.domain.SettingsStore
+import com.gexetr.eavehomemaintenance.domain.ThemeMode
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -50,19 +48,16 @@ class SettingsViewModel(private val store: SettingsStore) : ViewModel() {
 
     companion object {
         /**
-         * Builds the ViewModel with the app's real store.
+         * Builds the ViewModel against the container's domain contract.
          *
-         * The application context is taken here rather than remembered in the composition: a DataStore
-         * instance is per file, not per composition, and holding an Activity context in it would be a
-         * leak. It also keeps `DataStore` out of the screen, so the screen has nothing to reach past.
+         * The store is supplied by the composition root, so the screen and ViewModel never name the
+         * data implementation and a preview or test can supply an in-memory store.
          */
-        fun factory(context: Context): ViewModelProvider.Factory {
-            val applicationContext = context.applicationContext
-            return object : ViewModelProvider.Factory {
+        fun factory(store: SettingsStore): ViewModelProvider.Factory =
+            object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                    SettingsViewModel(DataStoreSettingsStore(applicationContext)) as T
+                    SettingsViewModel(store) as T
             }
-        }
     }
 }

@@ -1,6 +1,6 @@
 package com.gexetr.eavehomemaintenance.ui.home
 
-import com.gexetr.eavehomemaintenance.data.AppSettings
+import com.gexetr.eavehomemaintenance.domain.AppSettings
 import com.gexetr.eavehomemaintenance.domain.Asset
 import com.gexetr.eavehomemaintenance.domain.DueStatus
 import com.gexetr.eavehomemaintenance.domain.Home
@@ -180,16 +180,12 @@ class HomeViewModelTest {
 
     @Test
     fun assetLimitIsReachedAtFreeTierMaximum() {
-        val three = (1..3).map { index ->
-            Asset(id = "a$index", homeId = "h", name = "Asset $index", typeLabel = "Type")
-        }
-        val four = three + Asset(id = "a4", homeId = "h", name = "Asset 4", typeLabel = "Type")
-
         assertFalse(
-            buildHomeUiState(Ledger(assets = three), AppSettings(), today).assetLimitReached,
+            buildHomeUiState(Ledger(), AppSettings(), today).assetLimitReached,
         )
+        val one = listOf(Asset(id = "a1", homeId = "h", name = "Asset 1", typeLabel = "Type"))
         assertTrue(
-            buildHomeUiState(Ledger(assets = four), AppSettings(), today).assetLimitReached,
+            buildHomeUiState(Ledger(assets = one), AppSettings(), today).assetLimitReached,
         )
     }
 

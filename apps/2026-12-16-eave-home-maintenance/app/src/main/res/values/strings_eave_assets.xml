@@ -55,6 +55,7 @@
     <string name="asset_edit_title_add" translatable="true">Add asset</string>
     <string name="asset_edit_title_edit" translatable="true">Edit asset</string>
     <string name="asset_edit_save" translatable="true">Save asset</string>
+    <string name="save_failed" translatable="true">Could not save changes. Please try again.</string>
     <string name="asset_edit_name_label" translatable="true">Name</string>
     <string name="asset_edit_name_placeholder" translatable="true">Kitchen fridge</string>
     <string name="asset_edit_name_required" translatable="true">Name is required</string>
@@ -129,6 +130,7 @@
     <string name="entry_edit_delete_confirm_action" translatable="true">Delete</string>
     <string name="entry_edit_saved" translatable="true">Entry saved</string>
     <string name="entry_edit_deleted" translatable="true">Entry deleted</string>
+    <string name="entry_edit_restored" translatable="true">Entry restored</string>
     <string name="entry_edit_asset_missing" translatable="true">Asset not found</string>
     <string name="entry_edit_asset_missing_body" translatable="true">Open the asset again from your ledger.</string>
 

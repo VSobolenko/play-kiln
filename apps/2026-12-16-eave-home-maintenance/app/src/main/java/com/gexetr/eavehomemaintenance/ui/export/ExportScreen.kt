@@ -42,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -50,6 +51,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gexetr.eavehomemaintenance.R
 import com.gexetr.eavehomemaintenance.domain.ImportResult
+import com.gexetr.eavehomemaintenance.ui.LocalAppContainer
 import com.gexetr.eavehomemaintenance.ui.components.EaveCardShape
 import com.gexetr.eavehomemaintenance.ui.components.EaveTopBar
 import com.gexetr.eavehomemaintenance.ui.components.PillTone
@@ -67,9 +69,17 @@ fun ExportRoute(
     isUnlocked: Boolean,
     onOpenUnlock: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: ExportViewModel = viewModel(factory = ExportViewModel.factory(LocalContext.current)),
+    viewModel: ExportViewModel = viewModel(
+        factory = ExportViewModel.factory(
+            context = LocalContext.current,
+            ledger = LocalAppContainer.current.ledger,
+            reminders = LocalAppContainer.current.reminders,
+            pdf = LocalAppContainer.current.pdfExport,
+        ),
+    ),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val ledger by viewModel.ledger.collectAsStateWithLifecycle()
     val working by viewModel.working.collectAsStateWithLifecycle()
@@ -110,23 +120,23 @@ fun ExportRoute(
     LaunchedEffect(event) {
         val current = event ?: return@LaunchedEffect
         val message = when (current) {
-            ExportEvent.PdfSaved -> context.getString(R.string.export_save_pdf_done)
-            ExportEvent.CsvSaved -> context.getString(R.string.export_save_csv_done)
-            ExportEvent.BackupSaved -> context.getString(R.string.export_backup_saved)
-            ExportEvent.BackupRestored -> context.getString(R.string.export_backup_restored)
-            ExportEvent.BackupInvalid -> context.getString(R.string.export_backup_invalid)
-            ExportEvent.ErrorRead -> context.getString(R.string.export_error_read)
-            ExportEvent.ErrorWrite -> context.getString(R.string.export_error_write)
-            ExportEvent.ErrorShare -> context.getString(R.string.export_error_share)
+            ExportEvent.PdfSaved -> resources.getString(R.string.export_save_pdf_done)
+            ExportEvent.CsvSaved -> resources.getString(R.string.export_save_csv_done)
+            ExportEvent.BackupSaved -> resources.getString(R.string.export_backup_saved)
+            ExportEvent.BackupRestored -> resources.getString(R.string.export_backup_restored)
+            ExportEvent.BackupInvalid -> resources.getString(R.string.export_backup_invalid)
+            ExportEvent.ErrorRead -> resources.getString(R.string.export_error_read)
+            ExportEvent.ErrorWrite -> resources.getString(R.string.export_error_write)
+            ExportEvent.ErrorShare -> resources.getString(R.string.export_error_share)
             is ExportEvent.Imported -> if (current.skipped > 0) {
-                context.getString(
+                resources.getString(
                     R.string.export_import_done_skipped,
                     current.assets,
                     current.entries,
                     current.skipped,
                 )
             } else {
-                context.getString(R.string.export_import_done, current.assets, current.entries)
+                resources.getString(R.string.export_import_done, current.assets, current.entries)
             }
         }
         snackbarHostState.showSnackbar(message)
@@ -136,7 +146,7 @@ fun ExportRoute(
     val sharePdf: () -> Unit = {
         scope.launch {
             val file = viewModel.pdfForShare() ?: return@launch
-            val title = context.getString(R.string.export_share_chooser_pdf)
+            val title = resources.getString(R.string.export_share_chooser_pdf)
             if (!shareFile(context, file, "application/pdf", title)) {
                 viewModel.reportShareError()
             }
@@ -145,7 +155,7 @@ fun ExportRoute(
     val shareCsv: () -> Unit = {
         scope.launch {
             val file = viewModel.csvForShare() ?: return@launch
-            val title = context.getString(R.string.export_share_chooser_csv)
+            val title = resources.getString(R.string.export_share_chooser_csv)
             if (!shareFile(context, file, "text/csv", title)) {
                 viewModel.reportShareError()
             }

@@ -29,7 +29,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.gexetr.eavehomemaintenance.R
-import com.gexetr.eavehomemaintenance.data.BillingRepository
+import com.gexetr.eavehomemaintenance.domain.BillingService
 import com.gexetr.eavehomemaintenance.ui.about.AboutScreen
 import com.gexetr.eavehomemaintenance.ui.asset.AssetEditRoute
 import com.gexetr.eavehomemaintenance.ui.asset.AssetRoute
@@ -39,6 +39,8 @@ import com.gexetr.eavehomemaintenance.ui.home.HomeRoute
 import com.gexetr.eavehomemaintenance.ui.reminders.RemindersRoute
 import com.gexetr.eavehomemaintenance.ui.settings.SettingsRoute
 import com.gexetr.eavehomemaintenance.ui.unlock.UnlockRoute
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
 /**
@@ -90,11 +92,11 @@ private data object SettingsDestination : NavKey
 /**
  * The app shell.
  *
- * One shared [BillingRepository] is created here and owned by the shell, so every screen observes
- * the same entitlement and the Play connection is opened once for the process's composition. The
- * repository is shut down when the shell leaves composition; `BillingRepository.initialize` is
- * itself idempotent, so a configuration-change recreation reconnects safely and refreshes the
- * localized price.
+ * One shared [BillingService] is created from the composition root and owned by the shell, so every
+ * screen observes the same entitlement and the Play connection is opened once for the process's
+ * composition. The service is shut down when the shell leaves composition; `initialize` is itself
+ * idempotent, so a configuration-change recreation reconnects safely and refreshes the localized
+ * price.
  *
  * The list-detail strategy is what makes the form factor matter. Below its own breakpoint a
  * destination fills the window exactly as it always did; above it, Home stays in the leading pane
@@ -109,17 +111,19 @@ private data object SettingsDestination : NavKey
 @Composable
 fun PlayKilnApp(hapticsEnabled: Boolean = false) {
     val context = LocalContext.current
-    val applicationContext = context.applicationContext ?: context
-    val billing = remember(applicationContext) {
-        BillingRepository(
-            context = applicationContext,
-            activityProvider = { context.findActivity() },
-        )
+    val appContainer = LocalAppContainer.current
+    val billing: BillingService = remember(appContainer, context) {
+        appContainer.newBilling { context.findActivity() }
     }
     val isUnlocked by billing.isUnlocked.collectAsStateWithLifecycle()
 
     LaunchedEffect(billing) {
         billing.initialize()
+    }
+    LaunchedEffect(appContainer) {
+        withContext(Dispatchers.IO) {
+            runCatching { appContainer.photos.cleanupOrphans(appContainer.ledger.load()) }
+        }
     }
     DisposableEffect(billing) {
         onDispose { billing.shutdown() }

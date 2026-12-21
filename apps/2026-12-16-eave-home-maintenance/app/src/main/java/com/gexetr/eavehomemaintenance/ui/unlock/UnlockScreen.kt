@@ -33,21 +33,21 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gexetr.capability.core.CapabilityAvailability
 import com.gexetr.eavehomemaintenance.R
-import com.gexetr.eavehomemaintenance.data.BillingRepository
+import com.gexetr.eavehomemaintenance.domain.BillingService
 import com.gexetr.eavehomemaintenance.ui.components.BrandMark
 import com.gexetr.eavehomemaintenance.ui.components.EaveCardShape
 import com.gexetr.eavehomemaintenance.ui.components.EaveTopBar
 import com.gexetr.eavehomemaintenance.ui.theme.PlayKilnTheme
 
 /**
- * The one-time unlock route. The shell passes its shared [BillingRepository] so this screen and the
+ * The one-time unlock route. The shell passes its shared [BillingService] so this screen and the
  * rest of the app observe the same entitlement.
  */
 @Composable
 fun UnlockRoute(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    billing: BillingRepository? = null,
+    billing: BillingService? = null,
     viewModel: UnlockViewModel = viewModel(factory = UnlockViewModel.factory(billing)),
 ) {
     val isUnlocked by viewModel.isUnlocked.collectAsStateWithLifecycle()

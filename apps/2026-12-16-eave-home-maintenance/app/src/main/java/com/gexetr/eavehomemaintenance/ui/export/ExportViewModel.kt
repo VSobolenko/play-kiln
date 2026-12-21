@@ -6,16 +6,17 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.gexetr.eavehomemaintenance.R
-import com.gexetr.eavehomemaintenance.data.LedgerStore
-import com.gexetr.eavehomemaintenance.data.PdfExporter
-import com.gexetr.eavehomemaintenance.data.ReminderScheduler
 import com.gexetr.eavehomemaintenance.domain.BackupCodec
 import com.gexetr.eavehomemaintenance.domain.Csv
 import com.gexetr.eavehomemaintenance.domain.ImportParser
 import com.gexetr.eavehomemaintenance.domain.ImportResult
 import com.gexetr.eavehomemaintenance.domain.Ledger
+import com.gexetr.eavehomemaintenance.domain.LedgerRepository
+import com.gexetr.eavehomemaintenance.domain.PdfExportService
+import com.gexetr.eavehomemaintenance.domain.ReminderSchedulerService
 import java.io.File
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -49,11 +50,13 @@ sealed interface ExportEvent {
  */
 class ExportViewModel(
     context: Context,
+    private val ledgerStore: LedgerRepository,
+    private val reminderScheduler: ReminderSchedulerService,
+    private val pdfExportService: PdfExportService,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val appContext: Context = context.applicationContext ?: context
-    private val store = LedgerStore(appContext)
-    private val reminderScheduler = ReminderScheduler(appContext)
 
     private val _ledger = MutableStateFlow(Ledger())
     val ledger: StateFlow<Ledger> = _ledger.asStateFlow()
@@ -79,7 +82,7 @@ class ExportViewModel(
 
     fun reload() {
         viewModelScope.launch {
-            val loaded = attempt { withContext(Dispatchers.IO) { store.load() } }
+            val loaded = attempt { withContext(ioDispatcher) { ledgerStore.load() } }
             loaded.onSuccess { _ledger.value = it }
         }
     }
@@ -89,9 +92,9 @@ class ExportViewModel(
         viewModelScope.launch {
             _working.value = true
             val result = attempt {
-                withContext(Dispatchers.IO) {
-                    val ledger = store.load()
-                    val file = PdfExporter.write(appContext, ledger)
+                withContext(ioDispatcher) {
+                    val ledger = ledgerStore.load()
+                    val file = pdfExportService.write(ledger)
                     val stream = appContext.contentResolver.openOutputStream(uri)
                         ?: throw IllegalStateException()
                     stream.use { output ->
@@ -110,8 +113,8 @@ class ExportViewModel(
         viewModelScope.launch {
             _working.value = true
             val result = attempt {
-                withContext(Dispatchers.IO) {
-                    val ledger = store.load()
+                withContext(ioDispatcher) {
+                    val ledger = ledgerStore.load()
                     val csv = Csv.export(ledger)
                     val stream = appContext.contentResolver.openOutputStream(uri)
                         ?: throw IllegalStateException()
@@ -128,8 +131,8 @@ class ExportViewModel(
         viewModelScope.launch {
             _working.value = true
             val result = attempt {
-                withContext(Dispatchers.IO) {
-                    val ledger = store.load()
+                withContext(ioDispatcher) {
+                    val ledger = ledgerStore.load()
                     val text = BackupCodec.encode(ledger)
                     val stream = appContext.contentResolver.openOutputStream(uri)
                         ?: throw IllegalStateException()
@@ -145,9 +148,9 @@ class ExportViewModel(
     suspend fun pdfForShare(): File? {
         _working.value = true
         return try {
-            withContext(Dispatchers.IO) {
-                val ledger = store.load()
-                PdfExporter.write(appContext, ledger)
+            withContext(ioDispatcher) {
+                val ledger = ledgerStore.load()
+                pdfExportService.write(ledger)
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -163,10 +166,10 @@ class ExportViewModel(
     suspend fun csvForShare(): File? {
         _working.value = true
         return try {
-            withContext(Dispatchers.IO) {
+            withContext(ioDispatcher) {
                 val directory = File(appContext.cacheDir, EXPORT_DIRECTORY)
                 if (!directory.exists()) directory.mkdirs()
-                val ledger = store.load()
+                val ledger = ledgerStore.load()
                 val file = File(directory, SHARE_CSV_NAME)
                 file.writeText(Csv.export(ledger), Charsets.UTF_8)
                 file
@@ -186,7 +189,7 @@ class ExportViewModel(
         viewModelScope.launch {
             _working.value = true
             val result = attempt {
-                withContext(Dispatchers.IO) {
+                withContext(ioDispatcher) {
                     val stream = appContext.contentResolver.openInputStream(uri)
                         ?: throw IllegalStateException()
                     stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
@@ -233,14 +236,14 @@ class ExportViewModel(
         viewModelScope.launch {
             _working.value = true
             val saveResult = attempt {
-                withContext(Dispatchers.IO) {
-                    val current = store.load()
+                withContext(ioDispatcher) {
+                    val current = ledgerStore.load()
                     val updated = current.copy(
                         homes = current.homes + home,
                         assets = current.assets + result.assets,
                         entries = current.entries + result.entries,
                     )
-                    store.save(updated)
+                    ledgerStore.save(updated)
                     reminderScheduler.sync(updated)
                     updated
                 }
@@ -273,7 +276,7 @@ class ExportViewModel(
         viewModelScope.launch {
             _working.value = true
             val read = attempt {
-                withContext(Dispatchers.IO) {
+                withContext(ioDispatcher) {
                     val stream = appContext.contentResolver.openInputStream(uri)
                         ?: throw IllegalStateException()
                     stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
@@ -301,10 +304,10 @@ class ExportViewModel(
         viewModelScope.launch {
             _working.value = true
             val saveResult = attempt {
-                withContext(Dispatchers.IO) {
-                    val current = store.load()
+                withContext(ioDispatcher) {
+                    val current = ledgerStore.load()
                     val merged = BackupCodec.merge(current, incoming)
-                    store.save(merged)
+                    ledgerStore.save(merged)
                     reminderScheduler.sync(merged)
                     merged
                 }
@@ -346,13 +349,15 @@ class ExportViewModel(
         const val SHARE_CSV_NAME: String = "eave-service-history.csv"
         const val BACKUP_FILE_NAME: String = "eave-home-backup.json"
 
-        fun factory(context: Context): ViewModelProvider.Factory {
-            val applicationContext = context.applicationContext
-            return object : ViewModelProvider.Factory {
-                @Suppress("UNCHECKED_CAST")
-                override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                    ExportViewModel(applicationContext) as T
-            }
+        fun factory(
+            context: Context,
+            ledger: LedgerRepository,
+            reminders: ReminderSchedulerService,
+            pdf: PdfExportService,
+        ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T =
+                ExportViewModel(context, ledger, reminders, pdf) as T
         }
     }
 }

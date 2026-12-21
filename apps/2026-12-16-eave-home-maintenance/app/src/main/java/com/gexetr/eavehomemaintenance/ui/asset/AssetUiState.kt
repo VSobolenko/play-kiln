@@ -30,6 +30,7 @@ data class AssetDetailUiState(
 enum class AssetDetailMessage {
     DELETED,
     RESTORED,
+    SAVE_FAILED,
 }
 
 /** One editable interval row in the add/edit asset form. */
@@ -63,6 +64,8 @@ data class AssetEditUiState(
     val installDateError: Boolean = false,
     val warrantyEndError: Boolean = false,
     val photoError: Boolean = false,
+    val saving: Boolean = false,
+    val saveError: Boolean = false,
     val savedAssetId: String? = null,
 )
 

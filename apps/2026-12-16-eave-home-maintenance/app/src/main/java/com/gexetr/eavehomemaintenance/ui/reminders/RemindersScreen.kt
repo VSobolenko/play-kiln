@@ -51,6 +51,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gexetr.eavehomemaintenance.R
 import com.gexetr.eavehomemaintenance.domain.DueStatus
 import com.gexetr.eavehomemaintenance.domain.DueTask
+import com.gexetr.eavehomemaintenance.ui.LocalAppContainer
 import com.gexetr.eavehomemaintenance.ui.asset.dueStatusLabel
 import com.gexetr.eavehomemaintenance.ui.asset.dueStatusTone
 import com.gexetr.eavehomemaintenance.ui.components.EaveTopBar
@@ -79,7 +80,14 @@ fun RemindersRoute(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val viewModel: RemindersViewModel = viewModel(factory = RemindersViewModel.factory(context))
+    val container = LocalAppContainer.current
+    val viewModel: RemindersViewModel = viewModel(
+        factory = RemindersViewModel.factory(
+            ledger = container.ledger,
+            reminders = container.reminders,
+            settings = container.settings,
+        ),
+    )
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var permissionGranted by remember { mutableStateOf(notificationsAllowed(context)) }
 

@@ -5,9 +5,13 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.gexetr.eavehomemaintenance.di.AppContainer
+import com.gexetr.eavehomemaintenance.ui.LocalAppContainer
 import com.gexetr.eavehomemaintenance.ui.PlayKilnApp
 import com.gexetr.eavehomemaintenance.ui.settings.SettingsViewModel
 import com.gexetr.eavehomemaintenance.ui.theme.PlayKilnTheme
@@ -31,15 +35,19 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val appContext = applicationContext
+            val container = remember { AppContainer(appContext) }
             val settingsViewModel: SettingsViewModel =
-                viewModel(factory = SettingsViewModel.factory(applicationContext))
+                viewModel(factory = SettingsViewModel.factory(container.settings))
             val settings by settingsViewModel.state.collectAsStateWithLifecycle()
             val systemInDarkTheme = isSystemInDarkTheme()
 
-            PlayKilnTheme(
-                darkTheme = settings.themeMode.isDark(systemInDarkTheme),
-            ) {
-                PlayKilnApp(hapticsEnabled = settings.hapticsEnabled)
+            CompositionLocalProvider(LocalAppContainer provides container) {
+                PlayKilnTheme(
+                    darkTheme = settings.themeMode.isDark(systemInDarkTheme),
+                ) {
+                    PlayKilnApp(hapticsEnabled = settings.hapticsEnabled)
+                }
             }
         }
     }

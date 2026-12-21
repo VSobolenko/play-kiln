@@ -42,11 +42,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -60,14 +58,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gexetr.eavehomemaintenance.R
-import com.gexetr.eavehomemaintenance.data.PhotoStore
+import com.gexetr.eavehomemaintenance.domain.PhotoRepository
 import com.gexetr.eavehomemaintenance.domain.ServiceKind
+import com.gexetr.eavehomemaintenance.ui.LocalAppContainer
 import com.gexetr.eavehomemaintenance.ui.asset.rememberStoredPhoto
 import com.gexetr.eavehomemaintenance.ui.components.EaveTopBar
 import com.gexetr.eavehomemaintenance.ui.components.EmptyState
 import com.gexetr.eavehomemaintenance.ui.components.serviceKindLabel
 import com.gexetr.eavehomemaintenance.ui.theme.PlayKilnTheme
-import kotlinx.coroutines.launch
 
 @Composable
 fun EntryEditRoute(
@@ -78,13 +76,21 @@ fun EntryEditRoute(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
+    val container = LocalAppContainer.current
     val viewModel: EntryEditViewModel = viewModel(
         key = "entry-edit-$assetId-${entryId ?: "new"}",
-        factory = EntryEditViewModel.factory(context, assetId, entryId, isUnlocked),
+        factory = EntryEditViewModel.factory(
+            assetId = assetId,
+            entryId = entryId,
+            isUnlocked = isUnlocked,
+            ledger = container.ledger,
+            photos = container.photos,
+            reminders = container.reminders,
+            settingsStore = container.settings,
+        ),
     )
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val photoStore = remember(context) { PhotoStore(context.applicationContext) }
+    val photoStore = container.photos
 
     val cameraLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicture(),
@@ -128,6 +134,7 @@ fun EntryEditRoute(
         onDismissDelete = viewModel::dismissDeleteConfirm,
         onDeleteConfirm = viewModel::delete,
         onUndoDelete = viewModel::undoDelete,
+        onMessageConsumed = viewModel::messageConsumed,
         onOpenUnlock = onOpenUnlock,
         modifier = modifier,
     )
@@ -147,22 +154,55 @@ fun EntryEditScreen(
     onTakeReceiptPhoto: () -> Unit,
     onPickReceipt: () -> Unit,
     onRemoveReceipt: () -> Unit,
-    onSave: () -> Boolean,
-    onUndoSave: () -> Boolean,
+    onSave: () -> Unit,
+    onUndoSave: () -> Unit,
     onRequestDelete: () -> Unit,
     onDismissDelete: () -> Unit,
-    onDeleteConfirm: () -> Boolean,
-    onUndoDelete: () -> Boolean,
+    onDeleteConfirm: () -> Unit,
+    onUndoDelete: () -> Unit,
+    onMessageConsumed: () -> Unit,
     onOpenUnlock: () -> Unit,
     modifier: Modifier = Modifier,
-    photoStore: PhotoStore? = null,
+    photoStore: PhotoRepository? = null,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
-    var busy by remember { mutableStateOf(false) }
     val undoLabel = stringResource(R.string.assets_undo)
     val savedLabel = stringResource(R.string.entry_edit_saved)
     val deletedLabel = stringResource(R.string.entry_edit_deleted)
+    val restoredLabel = stringResource(R.string.entry_edit_restored)
+    val saveFailedLabel = stringResource(R.string.save_failed)
+
+    LaunchedEffect(state.message) {
+        when (state.message) {
+            EntryEditMessage.SAVED -> {
+                val result = snackbarHostState.showSnackbar(
+                    message = savedLabel,
+                    actionLabel = undoLabel,
+                    duration = SnackbarDuration.Short,
+                )
+                onMessageConsumed()
+                if (result == SnackbarResult.ActionPerformed) onUndoSave() else onBack()
+            }
+            EntryEditMessage.DELETED -> {
+                val result = snackbarHostState.showSnackbar(
+                    message = deletedLabel,
+                    actionLabel = undoLabel,
+                    duration = SnackbarDuration.Short,
+                )
+                onMessageConsumed()
+                if (result == SnackbarResult.ActionPerformed) onUndoDelete() else onBack()
+            }
+            EntryEditMessage.RESTORED -> {
+                snackbarHostState.showSnackbar(message = restoredLabel)
+                onMessageConsumed()
+            }
+            EntryEditMessage.SAVE_FAILED -> {
+                snackbarHostState.showSnackbar(message = saveFailedLabel)
+                onMessageConsumed()
+            }
+            null -> Unit
+        }
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -180,7 +220,7 @@ fun EntryEditScreen(
                     if (state.entryId != null && !state.assetMissing) {
                         IconButton(
                             onClick = onRequestDelete,
-                            enabled = !busy,
+                            enabled = !state.busy,
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_delete),
@@ -258,7 +298,6 @@ fun EntryEditScreen(
                                         stringResource(R.string.entry_edit_date_required)
                                     EntryDateError.INVALID ->
                                         stringResource(R.string.entry_edit_date_invalid)
-                                    null -> ""
                                 }
                                 Text(
                                     text = errorText,
@@ -342,25 +381,8 @@ fun EntryEditScreen(
                     )
 
                     Button(
-                        onClick = {
-                            if (busy) return@Button
-                            if (!onSave()) return@Button
-                            busy = true
-                            scope.launch {
-                                val result = snackbarHostState.showSnackbar(
-                                    message = savedLabel,
-                                    actionLabel = undoLabel,
-                                    duration = SnackbarDuration.Short,
-                                )
-                                if (result == SnackbarResult.ActionPerformed) {
-                                    onUndoSave()
-                                } else {
-                                    onBack()
-                                }
-                                busy = false
-                            }
-                        },
-                        enabled = !busy && state.loaded,
+                        onClick = onSave,
+                        enabled = !state.busy && state.loaded,
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp),
@@ -373,7 +395,7 @@ fun EntryEditScreen(
                     if (state.entryId != null) {
                         OutlinedButton(
                             onClick = onRequestDelete,
-                            enabled = !busy,
+                            enabled = !state.busy,
                             colors = ButtonDefaults.outlinedButtonColors(
                                 contentColor = MaterialTheme.colorScheme.error,
                             ),
@@ -399,26 +421,8 @@ fun EntryEditScreen(
             text = { Text(stringResource(R.string.entry_edit_delete_confirm_body)) },
             confirmButton = {
                 TextButton(
-                    onClick = {
-                        val deleted = onDeleteConfirm()
-                        if (deleted && !busy) {
-                            busy = true
-                            scope.launch {
-                                val result = snackbarHostState.showSnackbar(
-                                    message = deletedLabel,
-                                    actionLabel = undoLabel,
-                                    duration = SnackbarDuration.Short,
-                                )
-                                if (result == SnackbarResult.ActionPerformed) {
-                                    onUndoDelete()
-                                } else {
-                                    onBack()
-                                }
-                                busy = false
-                            }
-                        }
-                    },
-                    enabled = !busy,
+                    onClick = onDeleteConfirm,
+                    enabled = !state.busy,
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
                     Text(
@@ -444,7 +448,7 @@ private fun ReceiptSection(
     receiptRef: String?,
     receiptError: Boolean,
     isUnlocked: Boolean,
-    photoStore: PhotoStore?,
+    photoStore: PhotoRepository?,
     onTakeReceiptPhoto: () -> Unit,
     onPickReceipt: () -> Unit,
     onRemoveReceipt: () -> Unit,
@@ -583,12 +587,13 @@ private fun EntryEditLightPreview() {
             onTakeReceiptPhoto = {},
             onPickReceipt = {},
             onRemoveReceipt = {},
-            onSave = { true },
-            onUndoSave = { true },
+            onSave = {},
+            onUndoSave = {},
             onRequestDelete = {},
             onDismissDelete = {},
-            onDeleteConfirm = { true },
-            onUndoDelete = { true },
+            onDeleteConfirm = {},
+            onUndoDelete = {},
+            onMessageConsumed = {},
             onOpenUnlock = {},
         )
     }
@@ -624,12 +629,13 @@ private fun EntryEditDarkPreview() {
             onTakeReceiptPhoto = {},
             onPickReceipt = {},
             onRemoveReceipt = {},
-            onSave = { false },
-            onUndoSave = { true },
+            onSave = {},
+            onUndoSave = {},
             onRequestDelete = {},
             onDismissDelete = {},
-            onDeleteConfirm = { true },
-            onUndoDelete = { true },
+            onDeleteConfirm = {},
+            onUndoDelete = {},
+            onMessageConsumed = {},
             onOpenUnlock = {},
         )
     }

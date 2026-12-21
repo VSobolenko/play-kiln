@@ -1,26 +1,28 @@
 package com.gexetr.eavehomemaintenance.ui.reminders
 
-import android.content.Context
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.gexetr.eavehomemaintenance.data.AppSettings
-import com.gexetr.eavehomemaintenance.data.DataStoreSettingsStore
-import com.gexetr.eavehomemaintenance.data.LedgerStore
-import com.gexetr.eavehomemaintenance.data.ReminderScheduler
-import com.gexetr.eavehomemaintenance.data.SettingsStore
+import com.gexetr.eavehomemaintenance.domain.AppSettings
 import com.gexetr.eavehomemaintenance.domain.DueDates
 import com.gexetr.eavehomemaintenance.domain.DueStatus
 import com.gexetr.eavehomemaintenance.domain.DueTask
 import com.gexetr.eavehomemaintenance.domain.Ledger
+import com.gexetr.eavehomemaintenance.domain.LedgerRepository
+import com.gexetr.eavehomemaintenance.domain.ReminderSchedulerService
+import com.gexetr.eavehomemaintenance.domain.SettingsStore
 import java.time.LocalDate
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Immutable
 data class ReminderRow(
@@ -52,13 +54,16 @@ data class RemindersUiState(
  * Builds the reminders screen's grouped list from the ledger using [DueDates.tasks] and keeps the
  * OS alarm schedule in sync with it. Sections: overdue, due soon, scheduled (with warranty tasks
  * given their own watch section), all ordered by due date.
+ *
+ * Ledger reads and WorkManager syncs run on the IO dispatcher; only the state publication happens
+ * on the main thread.
  */
 class RemindersViewModel(
-    private val context: Context,
-    private val ledgerStore: LedgerStore,
-    private val reminderScheduler: ReminderScheduler,
+    private val ledgerStore: LedgerRepository,
+    private val reminderScheduler: ReminderSchedulerService,
     private val settingsStore: SettingsStore,
     private val today: () -> LocalDate = { LocalDate.now() },
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(RemindersUiState())
@@ -66,9 +71,10 @@ class RemindersViewModel(
 
     private var settings = AppSettings()
     private var ledger: Ledger = Ledger()
+    private var reloadJob: Job? = null
 
     init {
-        runCatching { ReminderScheduler.ensureChannel(context) }
+        ensureChannelAsync()
         reload()
         viewModelScope.launch {
             settingsStore.settings.collect { current ->
@@ -79,40 +85,53 @@ class RemindersViewModel(
         syncReminders()
     }
 
-    /** Recomputes the list from disk; called on resume so sibling edits appear. */
+    private fun ensureChannelAsync() {
+        viewModelScope.launch(ioDispatcher) {
+            runCatching { reminderScheduler.ensureChannel() }
+        }
+    }
+
+    /** Recomputes the list from disk off the main thread; called on resume so sibling edits appear. */
     fun reload() {
-        val loaded = ledgerStore.load()
-        ledger = loaded
-        val now = today()
-        val dueSoonDays = settings.dueSoonDays
-        val tasks = DueDates.tasks(loaded, now, dueSoonDays).map { task ->
-            ReminderRow(task = task, status = DueDates.status(task.dueDate, now, dueSoonDays))
-        }
-        val overdue = tasks.filter { it.status == DueStatus.OVERDUE }
-        val dueSoon = tasks.filter { it.status == DueStatus.DUE_SOON }
-        val scheduled = tasks.filter {
-            !it.task.isWarranty && (it.status == DueStatus.SCHEDULED || it.status == DueStatus.NONE)
-        }
-        val warranty = tasks.filter {
-            it.task.isWarranty && it.status != DueStatus.OVERDUE && it.status != DueStatus.DUE_SOON
-        }
-        val sections = buildList {
-            if (overdue.isNotEmpty()) add(ReminderSection(ReminderSectionKind.OVERDUE, overdue))
-            if (dueSoon.isNotEmpty()) add(ReminderSection(ReminderSectionKind.DUE_SOON, dueSoon))
-            if (scheduled.isNotEmpty()) add(ReminderSection(ReminderSectionKind.SCHEDULED, scheduled))
-            if (warranty.isNotEmpty()) add(ReminderSection(ReminderSectionKind.WARRANTY, warranty))
-        }
-        val total = overdue.size + dueSoon.size + scheduled.size + warranty.size
-        _uiState.update {
-            it.copy(loaded = true, sections = sections, totalTasks = total)
+        reloadJob?.cancel()
+        reloadJob = viewModelScope.launch {
+            val loaded = withContext(ioDispatcher) { ledgerStore.load() }
+            ledger = loaded
+            val now = today()
+            val dueSoonDays = settings.dueSoonDays
+            val tasks = DueDates.tasks(loaded, now, dueSoonDays).map { task ->
+                ReminderRow(task = task, status = DueDates.status(task.dueDate, now, dueSoonDays))
+            }
+            val overdue = tasks.filter { it.status == DueStatus.OVERDUE }
+            val dueSoon = tasks.filter { it.status == DueStatus.DUE_SOON }
+            val scheduled = tasks.filter {
+                !it.task.isWarranty && (it.status == DueStatus.SCHEDULED || it.status == DueStatus.NONE)
+            }
+            val warranty = tasks.filter {
+                it.task.isWarranty && it.status != DueStatus.OVERDUE && it.status != DueStatus.DUE_SOON
+            }
+            val sections = buildList {
+                if (overdue.isNotEmpty()) add(ReminderSection(ReminderSectionKind.OVERDUE, overdue))
+                if (dueSoon.isNotEmpty()) add(ReminderSection(ReminderSectionKind.DUE_SOON, dueSoon))
+                if (scheduled.isNotEmpty()) add(ReminderSection(ReminderSectionKind.SCHEDULED, scheduled))
+                if (warranty.isNotEmpty()) add(ReminderSection(ReminderSectionKind.WARRANTY, warranty))
+            }
+            val total = overdue.size + dueSoon.size + scheduled.size + warranty.size
+            _uiState.update {
+                it.copy(loaded = true, sections = sections, totalTasks = total)
+            }
         }
     }
 
     /** Ensures the notification channel and re-syncs scheduled alarms from the current ledger. */
     fun syncReminders() {
-        runCatching { ReminderScheduler.ensureChannel(context) }
-        runCatching { reminderScheduler.sync(ledgerStore.load(), today()) }
-        reload()
+        ensureChannelAsync()
+        viewModelScope.launch {
+            withContext(ioDispatcher) {
+                runCatching { reminderScheduler.sync(ledgerStore.load(), today()) }
+            }
+            reload()
+        }
     }
 
     fun onResume() {
@@ -120,18 +139,17 @@ class RemindersViewModel(
     }
 
     companion object {
-        fun factory(context: Context): ViewModelProvider.Factory {
-            val appContext = context.applicationContext
-            return object : ViewModelProvider.Factory {
-                @Suppress("UNCHECKED_CAST")
-                override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                    RemindersViewModel(
-                        context = appContext,
-                        ledgerStore = LedgerStore(appContext),
-                        reminderScheduler = ReminderScheduler(appContext),
-                        settingsStore = DataStoreSettingsStore(appContext),
-                    ) as T
-            }
+        fun factory(
+            ledger: LedgerRepository,
+            reminders: ReminderSchedulerService,
+            settings: SettingsStore,
+        ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = RemindersViewModel(
+                ledgerStore = ledger,
+                reminderScheduler = reminders,
+                settingsStore = settings,
+            ) as T
         }
     }
 }

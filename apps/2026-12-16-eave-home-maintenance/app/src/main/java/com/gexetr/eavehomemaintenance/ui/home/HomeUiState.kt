@@ -1,15 +1,13 @@
 package com.gexetr.eavehomemaintenance.ui.home
 
 import androidx.compose.runtime.Immutable
-import com.gexetr.eavehomemaintenance.data.AppSettings
+import com.gexetr.eavehomemaintenance.domain.AppSettings
 import com.gexetr.eavehomemaintenance.domain.DueDates
 import com.gexetr.eavehomemaintenance.domain.DueStatus
 import com.gexetr.eavehomemaintenance.domain.DueTask
 import com.gexetr.eavehomemaintenance.domain.Ledger
+import com.gexetr.eavehomemaintenance.ui.asset.FreeTierLimits
 import java.time.LocalDate
-
-/** How many assets the free tier allows before the unlock is required. */
-const val FREE_TIER_ASSET_LIMIT: Int = 4
 
 /** Transient user-facing messages the home screen can show in its snackbar. */
 enum class HomeMessage {
@@ -99,7 +97,7 @@ fun buildHomeUiState(
         dueSoonCount = dueSoonCount,
         entriesCount = ledger.entries.size,
         dueSoonDays = settings.dueSoonDays,
-        assetLimitReached = ledger.assets.size >= FREE_TIER_ASSET_LIMIT,
+        assetLimitReached = ledger.assets.size >= FreeTierLimits.MAX_FREE_ASSETS,
         snackbarMessage = null,
     )
 }

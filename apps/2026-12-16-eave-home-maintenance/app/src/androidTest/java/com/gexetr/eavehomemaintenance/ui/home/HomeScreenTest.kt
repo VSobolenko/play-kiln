@@ -98,7 +98,7 @@ class HomeScreenTest {
         composeRule.setContent {
             PlayKilnTheme(darkTheme = false) {
                 HomeScreen(
-                    state = sampleState(assetCount = 4, assetLimitReached = true),
+                    state = sampleState(assetCount = 1, assetLimitReached = true),
                     isUnlocked = false,
                     hapticsEnabled = false,
                     onOpenAsset = {},

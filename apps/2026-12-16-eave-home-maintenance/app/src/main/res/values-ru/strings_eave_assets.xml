@@ -55,6 +55,7 @@
     <string name="asset_edit_title_add" translatable="true">Добавить оборудование</string>
     <string name="asset_edit_title_edit" translatable="true">Изменить оборудование</string>
     <string name="asset_edit_save" translatable="true">Сохранить оборудование</string>
+    <string name="save_failed" translatable="true">Не удалось сохранить изменения. Попробуйте ещё раз.</string>
     <string name="asset_edit_name_label" translatable="true">Название</string>
     <string name="asset_edit_name_placeholder" translatable="true">Холодильник на кухне</string>
     <string name="asset_edit_name_required" translatable="true">Укажите название</string>
@@ -129,6 +130,7 @@
     <string name="entry_edit_delete_confirm_action" translatable="true">Удалить</string>
     <string name="entry_edit_saved" translatable="true">Запись сохранена</string>
     <string name="entry_edit_deleted" translatable="true">Запись удалена</string>
+    <string name="entry_edit_restored" translatable="true">Запись восстановлена</string>
     <string name="entry_edit_asset_missing" translatable="true">Оборудование не найдено</string>
     <string name="entry_edit_asset_missing_body" translatable="true">Откройте оборудование снова из вашего журнала.</string>
 

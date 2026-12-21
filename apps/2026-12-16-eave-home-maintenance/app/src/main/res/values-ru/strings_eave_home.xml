@@ -55,7 +55,7 @@
     <string name="home_add_first_asset" translatable="true">Добавить первый объект</string>
     <string name="home_add_asset" translatable="true">Добавить объект</string>
 
-    <string name="home_free_limit_short" translatable="true">Бесплатный план включает до 4 объектов.</string>
-    <string name="home_free_limit_notice" translatable="true">Бесплатный план включает до 4 объектов. Однократная покупка открывает без ограничений оборудование, напоминания и экспорт в PDF и CSV.</string>
-    <string name="home_message_asset_limit" translatable="true">Бесплатный план включает до 4 объектов. Откройте полную версию, чтобы добавить больше.</string>
+    <string name="home_free_limit_short" translatable="true">Бесплатный план включает один объект.</string>
+    <string name="home_free_limit_notice" translatable="true">Бесплатный план включает один объект с историей обслуживания. Однократная покупка открывает без ограничений оборудование, напоминания и экспорт в PDF и CSV.</string>
+    <string name="home_message_asset_limit" translatable="true">Бесплатный план включает один объект. Откройте полную версию, чтобы добавить больше.</string>
 </resources>

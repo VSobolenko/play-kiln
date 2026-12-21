@@ -8,6 +8,11 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.CAMERA" />
 
+    <!-- The camera is optional: capture is a convenience, never a requirement for any screen. -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
     <!-- Factory policy: request the fewest permissions possible, never export a component
          without a reason, and never enable cleartext traffic.
 

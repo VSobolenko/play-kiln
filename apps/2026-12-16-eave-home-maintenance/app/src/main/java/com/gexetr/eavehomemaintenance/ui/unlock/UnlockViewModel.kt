@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.gexetr.capability.billing.ProductKey
 import com.gexetr.capability.core.CapabilityAvailability
 import com.gexetr.capability.core.PlayKilnResult
-import com.gexetr.eavehomemaintenance.data.BillingRepository
+import com.gexetr.eavehomemaintenance.domain.BillingService
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,7 +31,7 @@ sealed interface UnlockMessage {
  * because a purchase was attempted.
  */
 class UnlockViewModel(
-    private val billing: BillingRepository?,
+    private val billing: BillingService?,
 ) : ViewModel() {
 
     private val _busy = MutableStateFlow(false)
@@ -53,6 +53,7 @@ class UnlockViewModel(
         }
         viewModelScope.launch {
             _busy.value = true
+            runCatching { repository.initialize() }
             val result = repository.purchaseUnlock()
             _busy.value = false
             _message.value = when (result) {
@@ -76,6 +77,7 @@ class UnlockViewModel(
         }
         viewModelScope.launch {
             _busy.value = true
+            runCatching { repository.initialize() }
             val result = repository.restore()
             _busy.value = false
             _message.value = when (result) {
@@ -96,9 +98,9 @@ class UnlockViewModel(
     }
 
     companion object {
-        private val UnlockProductKey: ProductKey = ProductKey(BillingRepository.PRODUCT_ID)
+        private val UnlockProductKey: ProductKey = BillingService.UNLOCK_PRODUCT_KEY
 
-        fun factory(billing: BillingRepository?): ViewModelProvider.Factory =
+        fun factory(billing: BillingService?): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T =

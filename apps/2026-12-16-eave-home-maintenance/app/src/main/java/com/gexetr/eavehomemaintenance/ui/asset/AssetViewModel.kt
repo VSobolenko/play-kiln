@@ -1,38 +1,42 @@
 package com.gexetr.eavehomemaintenance.ui.asset
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.gexetr.eavehomemaintenance.data.AppSettings
-import com.gexetr.eavehomemaintenance.data.DataStoreSettingsStore
-import com.gexetr.eavehomemaintenance.data.LedgerStore
-import com.gexetr.eavehomemaintenance.data.ReminderScheduler
-import com.gexetr.eavehomemaintenance.data.SettingsStore
+import com.gexetr.eavehomemaintenance.domain.AppSettings
 import com.gexetr.eavehomemaintenance.domain.Asset
 import com.gexetr.eavehomemaintenance.domain.DueDates
 import com.gexetr.eavehomemaintenance.domain.DueStatus
+import com.gexetr.eavehomemaintenance.domain.LedgerRepository
+import com.gexetr.eavehomemaintenance.domain.ReminderSchedulerService
 import com.gexetr.eavehomemaintenance.domain.ServiceEntry
+import com.gexetr.eavehomemaintenance.domain.SettingsStore
 import java.time.LocalDate
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
- * Holds the asset detail screen's readings and performs its mutations against [LedgerStore].
+ * Holds the asset detail screen's readings and performs its mutations against [LedgerRepository].
  *
- * Every write reloads the ledger from disk, replaces only the affected rows, saves, and then
- * re-runs [ReminderScheduler.sync] so pending alarms match the stored ledger. Deleting keeps an
- * in-memory undo snapshot of the asset and its entries so the snackbar's Undo restores them exactly.
+ * Every write reloads the latest ledger under the store's lock, replaces only the affected rows,
+ * saves, and then re-runs the reminder scheduler so pending alarms match the stored ledger. Deleting
+ * keeps an in-memory undo snapshot of the asset and its entries so the snackbar's Undo restores them
+ * exactly. Disk I/O and reminder sync happen on the IO dispatcher; state updates happen on main.
  */
 class AssetViewModel(
     private val assetId: String,
-    private val ledgerStore: LedgerStore,
-    private val reminderScheduler: ReminderScheduler,
+    private val ledgerStore: LedgerRepository,
+    private val reminderScheduler: ReminderSchedulerService,
     private val settingsStore: SettingsStore,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AssetDetailUiState())
@@ -41,6 +45,7 @@ class AssetViewModel(
     private var settings = AppSettings()
     private var undoAsset: Asset? = null
     private var undoEntries: List<ServiceEntry> = emptyList()
+    private var refreshJob: Job? = null
 
     init {
         refreshFromStore()
@@ -58,28 +63,42 @@ class AssetViewModel(
     }
 
     private fun refreshFromStore() {
-        val ledger = ledgerStore.load()
-        val asset = ledger.assets.firstOrNull { it.id == assetId }
-        val entries = ledger.entries
-            .filter { it.assetId == assetId }
-            .sortedWith(compareByDescending<ServiceEntry> { it.date }.thenByDescending { it.id })
-        val today = LocalDate.now()
-        val dueSoonDays = settings.dueSoonDays
-        val tasks = DueDates.tasks(ledger, today, dueSoonDays)
-        val nextTask = tasks
-            .filter { it.assetId == assetId && !it.isWarranty && it.dueDate != null }
-            .minByOrNull { it.dueDate ?: LocalDate.MAX }
-        val warrantyDate = DueDates.parseDate(asset?.warrantyEnd)
-        _uiState.update { current ->
-            current.copy(
-                loaded = true,
-                asset = asset,
-                entries = entries,
-                nextDueTask = nextTask,
-                nextDueStatus = DueDates.status(nextTask?.dueDate, today, dueSoonDays),
-                warrantyStatus = DueDates.status(warrantyDate, today, dueSoonDays),
-                confirmBeforeDelete = settings.confirmBeforeDelete,
-            )
+        refreshJob?.cancel()
+        refreshJob = viewModelScope.launch {
+            val data = withContext(ioDispatcher) {
+                val ledger = ledgerStore.load()
+                val asset = ledger.assets.firstOrNull { it.id == assetId }
+                val entries = ledger.entries
+                    .filter { it.assetId == assetId }
+                    .sortedWith(compareByDescending<ServiceEntry> { it.date }.thenByDescending { it.id })
+                val today = LocalDate.now()
+                val dueSoonDays = settings.dueSoonDays
+                val tasks = DueDates.tasks(ledger, today, dueSoonDays)
+                val nextTask = tasks
+                    .filter { it.assetId == assetId && !it.isWarranty && it.dueDate != null }
+                    .minByOrNull { it.dueDate ?: LocalDate.MAX }
+                val warrantyDate = DueDates.parseDate(asset?.warrantyEnd)
+                RefreshedAsset(
+                    asset = asset,
+                    entries = entries,
+                    nextTask = nextTask,
+                    today = today,
+                    dueSoonDays = dueSoonDays,
+                    warrantyDate = warrantyDate,
+                )
+            }
+            val dueSoonDays = data.dueSoonDays
+            _uiState.update { current ->
+                current.copy(
+                    loaded = true,
+                    asset = data.asset,
+                    entries = data.entries,
+                    nextDueTask = data.nextTask,
+                    nextDueStatus = DueDates.status(data.nextTask?.dueDate, data.today, dueSoonDays),
+                    warrantyStatus = DueDates.status(data.warrantyDate, data.today, dueSoonDays),
+                    confirmBeforeDelete = settings.confirmBeforeDelete,
+                )
+            }
         }
     }
 
@@ -104,28 +123,58 @@ class AssetViewModel(
 
     /** Deletes the asset, its service entries, and lets the reminder sync cancel its alarms. */
     fun deleteAsset(targetId: String) {
-        val ledger = ledgerStore.load()
-        val asset = ledger.assets.firstOrNull { it.id == targetId } ?: return
-        val entries = ledger.entries.filter { it.assetId == targetId }
-        undoAsset = asset
-        undoEntries = entries
-        val updated = ledger.copy(
-            assets = ledger.assets.filterNot { it.id == targetId },
-            entries = ledger.entries.filterNot { it.assetId == targetId },
-        )
-        ledgerStore.save(updated)
-        reminderScheduler.sync(updated)
-        _uiState.update {
-            it.copy(
-                asset = null,
-                entries = emptyList(),
-                nextDueTask = null,
-                nextDueStatus = DueStatus.NONE,
-                warrantyStatus = DueStatus.NONE,
-                showDeleteConfirm = false,
-                canUndoDelete = true,
-                message = AssetDetailMessage.DELETED,
-                loaded = true,
+        viewModelScope.launch {
+            val result = withContext(ioDispatcher) {
+                runCatching {
+                    var snapshotAsset: Asset? = null
+                    var snapshotEntries: List<ServiceEntry> = emptyList()
+                    val updated = ledgerStore.update { ledger ->
+                        val asset = ledger.assets.firstOrNull { it.id == targetId }
+                            ?: return@update ledger
+                        snapshotAsset = asset
+                        snapshotEntries = ledger.entries.filter { it.assetId == targetId }
+                        ledger.copy(
+                            assets = ledger.assets.filterNot { it.id == targetId },
+                            entries = ledger.entries.filterNot { it.assetId == targetId },
+                        )
+                    }
+                    val asset = snapshotAsset
+                    if (asset != null) {
+                        reminderScheduler.sync(updated)
+                        asset to snapshotEntries
+                    } else {
+                        null
+                    }
+                }
+            }
+            result.fold(
+                onSuccess = { deleted ->
+                    if (deleted != null) {
+                        undoAsset = deleted.first
+                        undoEntries = deleted.second
+                        _uiState.update {
+                            it.copy(
+                                asset = null,
+                                entries = emptyList(),
+                                nextDueTask = null,
+                                nextDueStatus = DueStatus.NONE,
+                                warrantyStatus = DueStatus.NONE,
+                                showDeleteConfirm = false,
+                                canUndoDelete = true,
+                                message = AssetDetailMessage.DELETED,
+                                loaded = true,
+                            )
+                        }
+                    }
+                },
+                onFailure = {
+                    _uiState.update {
+                        it.copy(
+                            showDeleteConfirm = false,
+                            message = AssetDetailMessage.SAVE_FAILED,
+                        )
+                    }
+                },
             )
         }
     }
@@ -133,53 +182,86 @@ class AssetViewModel(
     /** Restores the last deleted asset and its entries; the save is then synced to reminders. */
     fun undoDelete() {
         val asset = undoAsset ?: return
-        val ledger = ledgerStore.load()
-        val existingEntryIds = ledger.entries.map { it.id }.toSet()
-        val updated = ledger.copy(
-            assets = ledger.assets.filterNot { it.id == asset.id } + asset,
-            entries = ledger.entries + undoEntries.filterNot { it.id in existingEntryIds },
-        )
-        ledgerStore.save(updated)
-        reminderScheduler.sync(updated)
-        undoAsset = null
-        undoEntries = emptyList()
-        _uiState.update {
-            it.copy(
-                showDeleteConfirm = false,
-                canUndoDelete = false,
-                message = AssetDetailMessage.RESTORED,
-            )
+        val entries = undoEntries
+        viewModelScope.launch {
+            val ok = withContext(ioDispatcher) {
+                runCatching {
+                    val updated = ledgerStore.update { ledger ->
+                        val existingEntryIds = ledger.entries.map { it.id }.toSet()
+                        ledger.copy(
+                            assets = ledger.assets.filterNot { it.id == asset.id } + asset,
+                            entries = ledger.entries + entries.filterNot { it.id in existingEntryIds },
+                        )
+                    }
+                    reminderScheduler.sync(updated)
+                    true
+                }.getOrDefault(false)
+            }
+            if (ok) {
+                undoAsset = null
+                undoEntries = emptyList()
+                _uiState.update {
+                    it.copy(
+                        showDeleteConfirm = false,
+                        canUndoDelete = false,
+                        message = AssetDetailMessage.RESTORED,
+                    )
+                }
+                refreshFromStore()
+            } else {
+                _uiState.update { it.copy(message = AssetDetailMessage.SAVE_FAILED) }
+            }
         }
-        refreshFromStore()
     }
 
     /** Re-inserts one service entry if it is no longer in the ledger (used by undo affordances). */
     fun restoreEntry(entry: ServiceEntry) {
-        val ledger = ledgerStore.load()
-        if (ledger.entries.any { it.id == entry.id }) return
-        val updated = ledger.copy(entries = ledger.entries + entry)
-        ledgerStore.save(updated)
-        reminderScheduler.sync(updated)
-        refreshFromStore()
+        viewModelScope.launch {
+            val ok = withContext(ioDispatcher) {
+                runCatching {
+                    val updated = ledgerStore.update { ledger ->
+                        if (ledger.entries.any { it.id == entry.id }) ledger
+                        else ledger.copy(entries = ledger.entries + entry)
+                    }
+                    reminderScheduler.sync(updated)
+                    true
+                }.getOrDefault(false)
+            }
+            if (ok) {
+                refreshFromStore()
+            } else {
+                _uiState.update { it.copy(message = AssetDetailMessage.SAVE_FAILED) }
+            }
+        }
     }
 
     fun messageConsumed() {
         _uiState.update { it.copy(message = null) }
     }
 
+    private data class RefreshedAsset(
+        val asset: Asset?,
+        val entries: List<ServiceEntry>,
+        val nextTask: com.gexetr.eavehomemaintenance.domain.DueTask?,
+        val today: LocalDate,
+        val dueSoonDays: Int,
+        val warrantyDate: LocalDate?,
+    )
+
     companion object {
-        fun factory(context: Context, assetId: String): ViewModelProvider.Factory {
-            val appContext = context.applicationContext
-            return object : ViewModelProvider.Factory {
-                @Suppress("UNCHECKED_CAST")
-                override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                    AssetViewModel(
-                        assetId = assetId,
-                        ledgerStore = LedgerStore(appContext),
-                        reminderScheduler = ReminderScheduler(appContext),
-                        settingsStore = DataStoreSettingsStore(appContext),
-                    ) as T
-            }
+        fun factory(
+            assetId: String,
+            ledger: LedgerRepository,
+            reminders: ReminderSchedulerService,
+            settings: SettingsStore,
+        ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = AssetViewModel(
+                assetId = assetId,
+                ledgerStore = ledger,
+                reminderScheduler = reminders,
+                settingsStore = settings,
+            ) as T
         }
     }
 }

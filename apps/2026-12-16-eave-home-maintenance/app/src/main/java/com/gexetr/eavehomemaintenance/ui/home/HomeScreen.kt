@@ -63,6 +63,8 @@ import com.gexetr.eavehomemaintenance.R
 import com.gexetr.eavehomemaintenance.domain.DueDates
 import com.gexetr.eavehomemaintenance.domain.DueStatus
 import com.gexetr.eavehomemaintenance.domain.DueTask
+import com.gexetr.eavehomemaintenance.ui.LocalAppContainer
+import com.gexetr.eavehomemaintenance.ui.asset.FreeTierLimits
 import com.gexetr.eavehomemaintenance.ui.components.BrandMark
 import com.gexetr.eavehomemaintenance.ui.components.DueStatusPill
 import com.gexetr.eavehomemaintenance.ui.components.EaveCardShape
@@ -91,7 +93,12 @@ fun HomeRoute(
     isUnlocked: Boolean,
     hapticsEnabled: Boolean,
     modifier: Modifier = Modifier,
-    viewModel: HomeViewModel = viewModel(factory = HomeViewModel.factory(LocalContext.current)),
+    viewModel: HomeViewModel = viewModel(
+        factory = HomeViewModel.factory(
+            ledger = LocalAppContainer.current.ledger,
+            settingsStore = LocalAppContainer.current.settings,
+        ),
+    ),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -144,7 +151,7 @@ fun HomeScreen(
         // The haptics preference changes what the app does at the primary action, not just how it
         // looks; reading it here keeps Settings honest.
         if (hapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-        if (!isUnlocked && state.assets.size >= FREE_TIER_ASSET_LIMIT) {
+        if (!isUnlocked && state.assets.size >= FreeTierLimits.MAX_FREE_ASSETS) {
             onOpenUnlock()
         } else {
             onAddAsset()

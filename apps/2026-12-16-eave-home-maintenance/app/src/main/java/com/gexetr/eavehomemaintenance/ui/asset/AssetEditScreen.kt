@@ -53,7 +53,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gexetr.eavehomemaintenance.R
-import com.gexetr.eavehomemaintenance.data.PhotoStore
+import com.gexetr.eavehomemaintenance.domain.PhotoRepository
+import com.gexetr.eavehomemaintenance.ui.LocalAppContainer
 import com.gexetr.eavehomemaintenance.ui.components.EaveTopBar
 import com.gexetr.eavehomemaintenance.ui.components.EmptyState
 import com.gexetr.eavehomemaintenance.ui.theme.PlayKilnTheme
@@ -67,13 +68,19 @@ fun AssetEditRoute(
     onOpenUnlock: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
+    val container = LocalAppContainer.current
     val viewModel: AssetEditViewModel = viewModel(
         key = "asset-edit-${assetId ?: "new"}",
-        factory = AssetEditViewModel.factory(context, assetId, isUnlocked),
+        factory = AssetEditViewModel.factory(
+            assetId = assetId,
+            isUnlocked = isUnlocked,
+            ledger = container.ledger,
+            photos = container.photos,
+            reminders = container.reminders,
+        ),
     )
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val photoStore = remember(context) { PhotoStore(context.applicationContext) }
+    val photoStore = container.photos
 
     val cameraLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicture(),
@@ -156,7 +163,7 @@ fun AssetEditScreen(
     onSave: (defaultHomeLabel: String) -> Unit,
     onOpenUnlock: () -> Unit,
     modifier: Modifier = Modifier,
-    photoStore: PhotoStore? = null,
+    photoStore: PhotoRepository? = null,
 ) {
     val defaultHomeLabel = stringResource(R.string.asset_edit_default_home_label)
     val typeSuggestions = listOf(
@@ -358,9 +365,16 @@ fun AssetEditScreen(
                     onOpenUnlock = onOpenUnlock,
                 )
 
+                if (state.saveError) {
+                    Text(
+                        text = stringResource(R.string.save_failed),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
                 Button(
                     onClick = { onSave(defaultHomeLabel) },
-                    enabled = state.loaded,
+                    enabled = state.loaded && !state.saving,
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp),
@@ -389,7 +403,7 @@ private fun PhotosSection(
     photoRefs: List<String>,
     photoError: Boolean,
     isUnlocked: Boolean,
-    photoStore: PhotoStore?,
+    photoStore: PhotoRepository?,
     onTakePhoto: () -> Unit,
     onPickGallery: () -> Unit,
     onRemovePhoto: (String) -> Unit,

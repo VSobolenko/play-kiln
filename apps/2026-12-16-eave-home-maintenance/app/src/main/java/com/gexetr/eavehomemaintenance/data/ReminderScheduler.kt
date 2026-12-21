@@ -21,6 +21,7 @@ import com.gexetr.eavehomemaintenance.MainActivity
 import com.gexetr.eavehomemaintenance.R
 import com.gexetr.eavehomemaintenance.domain.DueDates
 import com.gexetr.eavehomemaintenance.domain.Ledger
+import com.gexetr.eavehomemaintenance.domain.ReminderSchedulerService
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -38,12 +39,16 @@ import java.util.Locale
  * today/overdue) and carries everything [ReminderWorker] needs to post the notification, so the
  * worker never has to read the ledger or reach a network. No exact-alarm permission is used.
  */
-class ReminderScheduler(private val context: Context) {
+class ReminderScheduler(private val context: Context) : ReminderSchedulerService {
 
     private val appContext: Context = context.applicationContext ?: context
 
+    override fun ensureChannel() {
+        ensureChannel(appContext)
+    }
+
     /** Schedules one reminder, replacing any previously queued work under the same reminder id. */
-    fun schedule(
+    override fun schedule(
         reminderId: String,
         assetId: String,
         assetName: String,
@@ -70,7 +75,7 @@ class ReminderScheduler(private val context: Context) {
     }
 
     /** Cancels the queued reminder for [reminderId]. */
-    fun cancel(reminderId: String) {
+    override fun cancel(reminderId: String) {
         WorkManager.getInstance(appContext).cancelUniqueWork(uniqueWorkName(reminderId))
     }
 
@@ -79,7 +84,7 @@ class ReminderScheduler(private val context: Context) {
      * due date and every asset with a future-or-today warranty end is scheduled, and stale work
      * from earlier ledgers is cancelled first.
      */
-    fun sync(ledger: Ledger, today: LocalDate = LocalDate.now()) {
+    override fun sync(ledger: Ledger, today: LocalDate) {
         ensureChannel(appContext)
         WorkManager.getInstance(appContext).cancelAllWorkByTag(TAG)
         for (asset in ledger.assets) {

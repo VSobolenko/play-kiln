@@ -58,7 +58,7 @@
     <string name="home_add_first_asset" translatable="true">Add your first asset</string>
     <string name="home_add_asset" translatable="true">Add asset</string>
 
-    <string name="home_free_limit_short" translatable="true">Free plan includes up to 4 assets.</string>
-    <string name="home_free_limit_notice" translatable="true">Free plan includes up to 4 assets. Unlock once for unlimited equipment, reminders, PDF and CSV export.</string>
-    <string name="home_message_asset_limit" translatable="true">Free plan includes up to 4 assets. Unlock to add more.</string>
+    <string name="home_free_limit_short" translatable="true">Free plan includes one asset.</string>
+    <string name="home_free_limit_notice" translatable="true">Free plan includes one asset with its service timeline. Unlock once for unlimited equipment, reminders, PDF and CSV export.</string>
+    <string name="home_message_asset_limit" translatable="true">Free plan includes one asset. Unlock to add more.</string>
 </resources>
