@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regression suite for finished-product store-copy tone (release notes + listing descriptions).
 
-The defect this exists against: packs shipped "First release…" / "Первый выпуск…" while the factory
+The defect this exists against: packs shipped "First release…" / "Первый выпуск…" while the Dark Factory
 claims a finished product, and nothing failed the pack.  Ban list and prompts live in
 ``scripts/store/model.py``; ``scripts/store/validate.py`` emits ``release-notes:tone`` and
 ``listing:tone`` FAIL rows.  This suite proves the sensor can fail, then restores it.

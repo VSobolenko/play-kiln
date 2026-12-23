@@ -73,7 +73,7 @@ Grow into feature modules only when the OpenSpec design says so.
 - The Material default purple seed or dynamic colour as the app's look
 - Hardcoded user-facing prose (`Text("…")`, `contentDescription = "…"`)
 - Commit keystores or real `google-services.json`
-- Copy the factory harness into the slot
+- Copy the Dark Factory harness into the slot
 - Ship without Data safety / privacy drafts in `store/`
 
 ## Where the detail lives

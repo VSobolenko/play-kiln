@@ -3,7 +3,7 @@
 Sellers on marketplaces (WB, Ozon, Avito, Vinted, eBay, Etsy, Poshmark, Depop, Mercari and others) need
 every item photographed, cut out, set on a fitting background, checked against the marketplace's own
 image rules and exported, many times a day. The leaders (Photoroom, Pixelcut, the WB editor) sell this as
-a monthly subscription, and their own users complain about three things the factory can answer: no plain
+a monthly subscription, and their own users complain about three things the Dark Factory can answer: no plain
 edits (rotate, crop, exposure), a "look" that cannot be reapplied weeks later, and a credit charged when
 the result is empty (**ON RECORD**, Reddit threads read 2026-10-12). Resellers add a second job the
 leaders do not serve end to end: group the photos per item, read the scale, SKU and ruler, write the
@@ -29,7 +29,7 @@ does the whole seller photo job:
 - **Batch, saved Looks, SKU grouping, scale/SKU/ruler reading, listing text in six languages, a shoot
   coach, a searchable library, reminders, backup.**
 - **Generative studio** (relight, expand, eraser, upscale, recolour, ghost mannequin, virtual model).
-- **Server:** the factory's first `PurchaseAuthority`. The server confirms Play purchases, holds the
+- **Server:** the Dark Factory's first `PurchaseAuthority`. The server confirms Play purchases, holds the
   authoritative credit ledger, calls fal.ai with a key that exists only on the server, and enforces cost
   caps and image retention limits.
 - Six interface languages: en, ru, de, fr, es, pt-BR.

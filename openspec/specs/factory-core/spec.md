@@ -1,7 +1,7 @@
 # factory-core Specification
 
 ## Purpose
-Defines the deterministic surface of the factory: the facts a program can settle without reading
+Defines the deterministic surface of the Dark Factory: the facts a program can settle without reading
 prose, the single command that settles them, and the budget that keeps that surface from growing
 back into the harness this change exists to remove.
 
@@ -9,7 +9,7 @@ back into the harness this change exists to remove.
 
 ### Requirement: One entry point runs every fact check
 
-The factory SHALL provide exactly one verification entry point that runs every fact check the core
+The Dark Factory SHALL provide exactly one verification entry point that runs every fact check the core
 owns, in one process, and prints one row per fact with an explicit verdict. The verdict vocabulary
 SHALL distinguish `PASS`, `FAIL`, `SKIP` and `UNVERIFIED`, and `UNVERIFIED` SHALL never be printed
 as `PASS`. The entry point SHALL NOT invoke another verification script or another test suite: it
@@ -209,7 +209,7 @@ disk describes a previous run SHALL report `UNVERIFIED` rather than a pass.
 
 ### Requirement: Published package identity is stable
 
-A slot's `applicationId` SHALL match the factory namespace rule, and once a slot is recorded as
+A slot's `applicationId` SHALL match the Dark Factory namespace rule, and once a slot is recorded as
 published its `applicationId` SHALL NOT change. The namespace rule SHALL be defined in exactly one
 module and imported by every program that needs it.
 
@@ -250,14 +250,14 @@ a secret and SHALL NOT be read from a credential file.
 
 ### Requirement: A slot's lifecycle state is recorded
 
-The factory SHALL record each slot's lifecycle state, and the vocabulary SHALL include at least: a
+The Dark Factory SHALL record each slot's lifecycle state, and the vocabulary SHALL include at least: a
 scaffolded state, a published state meaning a release exists on Play, and an earning state meaning a
 dated post-ship reading exists. A kill SHALL require a stated reason, and SHALL be refused for a
 slot that meets its own declared criteria unless explicitly forced.
 
 #### Scenario: A shipped app is distinguishable from a scaffolded one
 
-- **WHEN** the factory status is printed for the portfolio
+- **WHEN** the Dark Factory status is printed for the portfolio
 - **THEN** each slot's state is shown, and a slot with a release on Play is not shown as merely
   scaffolded
 

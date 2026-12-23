@@ -8,7 +8,7 @@ provider, switch providers, and put a chat screen in an Android app. A nominal
 input-cost markup is a pricing hypothesis, not a moat.
 
 The existing `Fulfillment.SERVER_COST` billing seam is also **not yet an advantage**.
-It is useful factory infrastructure: its code requires a `PurchaseAuthority` before
+It is useful Dark Factory infrastructure: its code requires a `PurchaseAuthority` before
 it grants a server-cost pack, and it distinguishes an authoritative balance from a
 device cache. But the repository deliberately ships no authority implementation,
 so no real slot has yet demonstrated purchase verification, credit settlement, or
@@ -34,7 +34,7 @@ Things that might become scarce, but are not scarce merely because we say they a
 
 **Honest current conclusion:** no genuinely scarce AI advantage has been evidenced
 for PlayKiln yet. The key is commodity access; the tested billing primitives and the
-factory's niche discipline are capabilities to validate, not proven moats. A future
+Dark Factory's niche discipline are capabilities to validate, not proven moats. A future
 slot earns a stronger claim only with evidence that a particular workflow is used,
 valued, and harder to replace than generic prompting.
 
@@ -52,7 +52,7 @@ valued, and harder to replace than generic prompting.
    prohibits multiple apps with highly similar functionality, content, and user
    experience, and says apps should provide value through unique content or
    services. [Spam policy](https://support.google.com/googleplay/android-developer/answer/9899034?hl=en)
-   This is directly relevant to a factory: changing the prompt, theme, or niche
+   This is directly relevant to a Dark Factory: changing the prompt, theme, or niche
    label around the same AI screen is not evidence of a distinct product.
 3. If a slot sends a user's prompt, uploaded material, or other personal/sensitive
    user data to a third-party inference provider, the developer remains responsible
@@ -73,7 +73,7 @@ valued, and harder to replace than generic prompting.
 
 ### Clarification and unverified boundary
 
-`AGENTS.md` correctly forbids a "thin AI chat wrapper" as a factory rule. I did
+`AGENTS.md` correctly forbids a "thin AI chat wrapper" as a Dark Factory rule. I did
 **not** verify an official Play page that uses that exact phrase or categorically
 bans every API-wrapper app. The verified policy basis is the broader requirement for
 unique value, non-repetitive content, and adequate functionality. Treat a generic
@@ -172,13 +172,13 @@ Fit: a viable monetization and build/compliance shape.
 ```
 
 Do not infer demand from a broad prompt such as "AI [profession]" or from low
-competitor count. The factory's measured warning is that mostly unrated competitors
+competitor count. The Dark Factory's measured warning is that mostly unrated competitors
 are a dead zone, not a vacancy. A proven parent category plus a weak, specific
 workflow is the starting hypothesis to test.
 
 Dead-on-arrival shapes are generic chat, generic summarisation, "ask AI anything,"
 and a portfolio of prompt variations with the same interaction and output. They
-fail the factory's distinctness standard, give users no reason to choose this app
+fail the Dark Factory's distinctness standard, give users no reason to choose this app
 over a general model, and are exposed to Play's repetitive-content/limited-value
 assessment. This is a product and distribution conclusion; no revenue or rejection
 rate is claimed.

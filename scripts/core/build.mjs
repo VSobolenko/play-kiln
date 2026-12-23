@@ -56,7 +56,7 @@ export const ALLOWED_PACKAGE_ROOTS = Object.freeze([
   // `"META-INF/services/com.sun.source.util.Plugin"` is preceded by a slash and the sweep never saw
   // it, but the *comment* documenting that exclude read as a package declaration and failed two
   // rows — `build.namespaceSweep` and the repo-wide leg of `build.fixtures`. `com.sun` is not a
-  // namespace this factory ever shipped under, so the finding was the sweep's false positive rather
+  // namespace this Dark Factory ever shipped under, so the finding was the sweep's false positive rather
   // than a leftover; a JDK root is the same kind of occurrence the roots above already are.
   'com.sun',
   'com.squareup', // OkHttp is a third-party library root, not a leftover.
@@ -276,7 +276,7 @@ export function checkToolchainPins() {
 // `apps/<slot>/docs/` is excluded: those files are the slot's cut-out archive (proposals, domain
 // memos) and cite competitor `com.*` packages by design. They lived under root `docs/` before the
 // 2026-10-04 cut-out rule moved them, and root `docs/` is outside `SWEEP_ROOTS` — sweeping them
-// after the move would punish the archive for the same prose the factory already accepted.
+// after the move would punish the archive for the same prose the Dark Factory already accepted.
 const SWEEP_ROOTS = [
   { root: 'apps', plainEscapedOnly: false },
   { root: 'scaffold', plainEscapedOnly: false },
@@ -288,8 +288,8 @@ const isSlotDocsPath = (file) => /^apps\/[^/]+\/docs\//.test(relPath(file))
 
 // Files whose package-shaped tokens are sensor data rather than a declaration. A suite's synthetic
 // path (the reserved example domain, reverse-DNS'd) and its banned-vendor coordinate name no package
-// this factory ships: they are the fixture a sensor is calibrated against, and the client-secrets
-// rule downgrades a documented placeholder for the same reason. The factory's own *former* prefix is
+// this Dark Factory ships: they are the fixture a sensor is calibrated against, and the client-secrets
+// rule downgrades a documented placeholder for the same reason. The Dark Factory's own *former* prefix is
 // the same kind of occurrence — it survives only inside a suite's leftover-reference probe,
 // which is the sensor for the rename this sweep exists to catch, so deleting the mention would
 // delete the check. Findings here are notes, never dropped: the same token in a shipping artifact or
@@ -358,7 +358,7 @@ export function checkNamespaceSweep() {
 // The copy filter and the text pass
 // ---------------------------------------------------------------------------------------------
 
-/** The names ledger §16.2 requires a recursive copy to exclude, plus the factory's own additions. */
+/** The names ledger §16.2 requires a recursive copy to exclude, plus the Dark Factory's own additions. */
 export const EXCLUSION_PROBES = Object.freeze([
   'app/build/outputs/logs/manifest-merger-report.txt', 'gradle/.gradle/8.0/checksums', '.kotlin/sessions/x',
   '.idea/workspace.xml', 'app/.cxx/Debug/x', 'dist/app-release.apk', 'captures/raw/phone-01.png',
@@ -502,10 +502,10 @@ export function checkCopyFilter() {
 
 const IDENTITY_DIR_PATTERN = /^(\d{4}-\d{2}-\d{2})-([a-z0-9][a-z0-9-]*)$/
 
-/** Paths a slot must never carry: the factory's own configuration, which stays at the root. */
+/** Paths a slot must never carry: the Dark Factory's own configuration, which stays at the root. */
 const EMBEDDED_FACTORY_CONFIG = Object.freeze([
-  ['.cursor', 'the Cursor rules, commands and hooks belong to the factory at the repository root'],
-  ['.agents', 'shared agent skills belong to the factory at the repository root'],
+  ['.cursor', 'the Cursor rules, commands and hooks belong to the Dark Factory at the repository root'],
+  ['.agents', 'shared agent skills belong to the Dark Factory at the repository root'],
   ['openspec', 'a slot records its own change under the root openspec/changes/, not inside itself'],
   ['harness', 'the harness stays at the repository root so slots cannot fork it']
 ])
@@ -546,7 +546,7 @@ export function checkIdentityFrozen(slotDir) {
       if (existsSync(path.join(slotDir, embedded))) problems.push(`the slot embeds ${embedded}/ — ${why}`)
     }
     if (problems.length > 0) return fail('slot.identity', problems.join('; '))
-    return pass('slot.identity', `${name} declares ${declared ? declared[1] : '<none>'} and carries no factory configuration`)
+    return pass('slot.identity', `${name} declares ${declared ? declared[1] : '<none>'} and carries no Dark Factory configuration`)
   })
 }
 
@@ -601,7 +601,7 @@ export function checkBuildConfig(slotDir) {
 
 /** The build facts that need a slot. The project-wide ones are the three checks above. */
 // ---------------------------------------------------------------------------------------------
-// The owner's machine is not the factory's scratch space
+// The owner's machine is not the Dark Factory's scratch space
 // ---------------------------------------------------------------------------------------------
 
 /**

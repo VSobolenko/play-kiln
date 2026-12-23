@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The one implementation of the colour maths the factory had copied into two modules.
+"""The one implementation of the colour maths the Dark Factory had copied into two modules.
 
 ``sRGB -> linear -> WCAG relative luminance -> contrast ratio`` and the ``#RRGGBB`` string form
 were byte-for-byte duplicates in ``scripts/visual-qa.py`` and ``scripts/lib/icon_qa.py``. That is

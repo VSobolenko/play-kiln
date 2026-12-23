@@ -72,7 +72,7 @@ be helpful.
 
 **Temp hygiene.** The runner always passes `--disallow-temp-dir`, and it builds the child
 environment through `scratchEnv()` from `scripts/lib/scratch.mjs`, the one module that decides where
-a factory process writes temporary files. Copilot must not write to the system temp directory; see
+a Dark Factory process writes temporary files. Copilot must not write to the system temp directory; see
 `.cursor/rules/workspace-hygiene.mdc`. Nothing in the channel names `os.tmpdir()`.
 
 **No Copilot MCP server.** Do not add a `copilot` entry to `.cursor/mcp.json`. Nothing observed

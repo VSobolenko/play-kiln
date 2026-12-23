@@ -1,8 +1,10 @@
 # `docs/ideation/` — the open proposal queue
 
 This directory is where an idea exists **before** it is allowed to become a slot. It is not
-documentation for an existing app. A file here is a proposal awaiting the owner's decision, and the
-owner is the reader.
+documentation for an existing app. PlayKiln is a **Dark Factory** — an autonomous Android / Google
+Play app Dark Factory whose `/forge` loop recons by measurement and, once self-sufficient, runs without a
+human stop. A file here is a proposal; while the process is being tuned, the owner confirms it at
+**temporary debug checkpoint 1**, and at that debug stop he is the reader.
 
 **After scaffold, the proposal leaves this directory.** The proposal markdown and
 `plans/<slug>.*` move into `apps/<slot>/docs/` so a later cut-out of the app takes its own history
@@ -35,7 +37,10 @@ So the order is fixed and is not negotiable:
    This prints `SKIP` for the capability pairing, because the capabilities are not enabled until
    the slot exists. The gate's schema checks are not skipped, and a `BLOCKED` verdict means the
    recipe is not proposable yet.
-3. **The owner picks one.** Only the owner chooses; the factory does not start an idea on its own.
+3. **Temporary debug checkpoint 1 — the owner confirms one.** The Dark Factory's `/forge`
+   recon picks a topic by measurement on its own; while the process is being tuned, that pick is
+   confirmed at temporary debug checkpoint 1 before anything is scaffolded. The checkpoint is a
+   debug feature kept while the Dark Factory is tuned and will be removed once it proves self-sufficient.
 4. **Scaffold.** Run the `new-slot.mjs` command the proposal records. It writes the validated plan
    verbatim to the slot root as `economics.json`, and the slot's `capabilities.json` must enable
    what the archetype needs (`billing` for the `purchase_led_*` archetypes, `ads` for
@@ -43,12 +48,12 @@ So the order is fixed and is not negotiable:
    promise `deferred` — see the next section.
 5. **Move the proposal into the slot.** Copy or `git mv` the proposal markdown and
    `plans/<slug>.*` into `apps/<slot>/docs/`, and re-point any `evidenceRef` / `reconRef` /
-   `evidence.source` fields in the slot contracts at the new path (or at factory-wide
+   `evidence.source` fields in the slot contracts at the new path (or at Dark Factory-wide
    `docs/research/` evidence that remains at root). The queue under this directory must not keep a
    leftover for a living slug — `ideas.orphanPlans` fails it.
-6. **Promote factory-wide evidence.** Market methodology that other slots may reuse stays under
+6. **Promote Dark Factory-wide evidence.** Market methodology that other slots may reuse stays under
    `docs/research/`. Domain memos that are useless without this app move into `apps/<slot>/docs/`
-   with the proposal. See the factory-improvement section of `2026-09-26-five-recipes.md` for why a
+   with the proposal. See the Dark Factory-improvement section of `2026-09-26-five-recipes.md` for why a
    plan that cites only a method record is a weaker link.
 
 ## The rule: a proposal must also state why the app can win
@@ -108,7 +113,8 @@ home-screen widget 0, media playback 0, while the phone has all of them. The omi
 **structural, not a preference**: no recon contract had a field for a device capability, so a scout
 had nowhere to write "this job needs the camera" even if it wanted to, and the answer arrived as a
 silence that reads exactly like a decision. This is that field. It does not decide how far to open
-the surface — that stays the owner's choice at checkpoint 1 — it makes the current answer *declared*.
+the surface — that stays the owner's choice at temporary debug checkpoint 1 — it makes the current
+answer *declared*.
 
 Every proposal carries a **`## Device capabilities`** section answering `used` or `not used` for each
 of twelve capabilities. It is a declaration, not a tally, and the load-bearing part is the
@@ -151,7 +157,7 @@ reports a proposal with no declaration, a capability left unanswered, a `used` l
 or no loss, and a declaration that contradicts the document's own permissions prose or omits the
 manifest permission a used capability needs. What it cannot read is in the module's own comment — it
 cannot tell whether the named API is the right one, or whether the job would really miss it; that is
-the owner's question at checkpoint 1.
+the owner's question at temporary debug checkpoint 1.
 
 ## What a proposal must contain
 
@@ -160,7 +166,7 @@ An idea reaches the owner as a proposal, never as a started slot
 
 - Category and job, stated as one sentence.
 - The paying user, what exactly is bought, the price, and the moment of payment.
-- The archetype, the capability it needs, and **which archetypes were considered and rejected, with the revenue reason for each**. No archetype is the factory's default, all four are first-class, and `subscription` is banned outright — see `.cursor/rules/ideation-gate.mdc` § "There is no house monetization, and subscriptions are banned".
+- The archetype, the capability it needs, and **which archetypes were considered and rejected, with the revenue reason for each**. No archetype is the Dark Factory's default, all four are first-class, and `subscription` is banned outright — see `.cursor/rules/ideation-gate.mdc` § "There is no house monetization, and subscriptions are banned".
 - The reasons the app can win, as a promise contract: each one a sentence, with its recon evidence
   and strength label, and its weight (`core` or `supporting`). At least three promises, at least two
   of them `core`.

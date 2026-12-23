@@ -4,14 +4,14 @@
  * Why this exists: `economics.json` has carried numeric `killCriteria` since the money gate was
  * written, and nothing ever evaluated them. A repo-wide search for a reader of `minInstalls` /
  * `minRevenueUsd` found the schema, the documents and one test fixture — so the one stage
- * `AGENTS.md` calls the factory's product ("revenue, not green gates") had no program behind it.
+ * `AGENTS.md` calls the Dark Factory's product ("revenue, not green gates") had no program behind it.
  * The prior-art review reached the same conclusion from the other side
  * (`docs/research/2026-09-29-app-factory-prior-art.md` §2.6, change B4): every portfolio source is
  * unanimous that a portfolio is only a system when the attempts that miss are killed on a clock.
  *
  * This module is the contract for the reading that clock is measured against. It parses
  * `apps/<slot>/store/outcomes.json` and turns those readings plus the slot's own `killCriteria`
- * into one verdict. Play Console is the source of truth for every number here and the factory has
+ * into one verdict. Play Console is the source of truth for every number here and the Dark Factory has
  * no revenue API yet, so a reading is hand-recorded today. That is exactly why a reading must carry
  * `observedAt` and `source`: without them an unmeasured claim would read as an optimistic one, and
  * the repository's rule is that an unmeasured claim is `UNVERIFIED`, never optimistic.
@@ -308,7 +308,7 @@ export function findSlotCreatedAt(registryJson, { slug = null, slotDirRelative =
  * is tested before the window — a slot that reaches its numbers on day 5 must not be reported
  * `TOO-EARLY` merely because its window is still open. `TOO-EARLY` and `MISSED` are separated
  * strictly by the elapsed window, and an empty reading list is always `NO-DATA`, never `MISSED`: the
- * factory has no evidence either way, and a portfolio rule that kills on missing data would kill
+ * Dark Factory has no evidence either way, and a portfolio rule that kills on missing data would kill
  * every new slot on the day it shipped.
  *
  * The window epoch is the **first reading** once there are two or more, and the registry

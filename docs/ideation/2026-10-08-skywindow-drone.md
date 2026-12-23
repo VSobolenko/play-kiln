@@ -50,7 +50,7 @@ The advisory never says a flight is legally authorised and always asks the pilot
 
 `purchase_only_no_ads` is rejected because a paid-only listing has no free current-day result to prove the forecast-to-window value before purchase. INFERRED (the proposed first-dollar path): the single unlock is the lower-friction revenue test.
 
-Subscriptions are banned by the factory contract. ON RECORD (`docs/slot-economics.md#subscription-is-banned`): no subscription option is proposed.
+Subscriptions are banned by the Dark Factory contract. ON RECORD (`docs/slot-economics.md#subscription-is-banned`): no subscription option is proposed.
 
 ## Promise contract
 

@@ -6,7 +6,7 @@ alwaysApply: true
 # Build speed discipline
 
 PlayKiln ships many apps in a row, so the inner loop — edit, build, verify — is the
-factory's real throughput limit. A slow loop is not a nuisance; it is the reason a
+Dark Factory's real throughput limit. A slow loop is not a nuisance; it is the reason a
 one-line fix costs an hour. Each rule below exists because a measured defect made
 the loop slower than it needed to be.
 

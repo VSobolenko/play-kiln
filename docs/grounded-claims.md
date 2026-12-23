@@ -1,6 +1,6 @@
 # The grounded-claims duty
 
-Every factual sentence the factory produces carries the evidence that makes it true, and every
+Every factual sentence the Dark Factory produces carries the evidence that makes it true, and every
 recommendation names the alternative it rejected. The normative rule is
 `.cursor/rules/grounded-claims.mdc`; this document is the human-facing contract for it — why it exists,
 what the labels demand, how a claim ledger is carried and rejected, and, stated plainly, what the one
@@ -11,7 +11,7 @@ sensor can and cannot check.
 The owner's report, recorded 2026-10-02, after reading the work of nearly two slots: a scout said a
 market pocket was good, the UI/UX work said the design was good, and **neither answered with facts**.
 Each had answered from memory and presented the memory as a finding. That is the defect this rule
-stops, and it is the factory's most expensive one precisely because it is invisible — a confident
+stops, and it is the Dark Factory's most expensive one precisely because it is invisible — a confident
 sentence and a measured one look identical in a report, and only one of them is worth acting on.
 
 The vocabulary was already here: `docs/ideation/README.md` prices a demand reading as `MEASURED`,
@@ -105,6 +105,6 @@ Every card a worker is dispatched in names the rule, and the sensor requires it:
 - `.cursor/rules/grounded-claims.mdc` — the normative rule: the labels, what is banned, the ledger.
 - `harness/dual-agent.md` — the worker lifecycle and acceptance gate the ledger is read at.
 - `.cursor/rules/parallel-execution.mdc` — the dispatch contract that states the duty in every brief.
-- `docs/research/measured-facts.json` — the measured-fact ledger: what the factory believes about the
+- `docs/research/measured-facts.json` — the measured-fact ledger: what the Dark Factory believes about the
   world, when it was measured, and the program that enforces it.
 - `docs/ideation/README.md` — where the labels are used to price an idea's demand evidence.

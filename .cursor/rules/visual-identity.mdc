@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Every app must look like itself
 
-The factory's differentiator is design, not code. A correct app that looks like an unstyled
+The Dark Factory's differentiator is design, not code. A correct app that looks like an unstyled
 Material demo is a failed recipe even when every gate is green: nothing about it is worth
 installing, and nothing about it is worth paying for. The owner's instruction, recorded
 2026-09-26 while reviewing `apps/2026-09-26-teacher-gradebook`: an app must be unique and
@@ -15,7 +15,7 @@ own pronounced style.
 The record: `apps/2026-09-25-pipe-sizing` shipped a working app whose store pack was rendered by
 the generic renderer, with an icon and screenshots that had nothing to do with the product. The
 studio (`store/studio.json` → `scripts/store-studio.py`) and this rule exist because that is the
-failure mode: the factory has to make an app's visual identity a **build input**, not a thing that
+failure mode: the Dark Factory has to make an app's visual identity a **build input**, not a thing that
 gets decorated on at the end if time allows. `apps/2026-09-26-teacher-gradebook` is the reference
 implementation — deep indigo with amber reserved for work that needs attention, a slot-owned
 mark, hero panels with real stats, a section strip, and an icon that reads at 48dp.
@@ -60,7 +60,7 @@ A slot is not styled until all of these are true.
   (`docs/icon-provenance.md`), tinted from the theme and carrying no colour of its own. Hand-drawing
   these as Compose `Canvas` or path primitives is the defect, not the virtue: a set drawn by one
   agent from primitives is not competing with a set drawn by a professional team, and the owner's
-  instruction, recorded 2026-10-02, is that the factory go online and take a ready-made,
+  instruction, recorded 2026-10-02, is that the Dark Factory go online and take a ready-made,
   well-chosen set instead. A glyph whose meaning the app itself defines (a domain noun the set
   cannot honestly express) stays slot-owned and is drawn in the library's stroke weight and grid; a
   library icon is never bent to mean something it does not.

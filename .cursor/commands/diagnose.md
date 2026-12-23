@@ -13,4 +13,4 @@ When builds, agents, or MCP misbehave — do not randomly edit.
 2. Follow `.agents/skills/diagnosing-superpowers/SKILL.md`
 3. If Android toolchain suspected: DroidAgentKit `android_doctor` / `npx -y @droidagentkit/launcher doctor`
 4. Record root cause in `.superpowers/sdd/<slug>/diagnose.md` or `harness/lessons.md`
-5. If the same failure will recur → `/improve-harness` (feed the factory)
+5. If the same failure will recur → `/improve-harness` (feed the Dark Factory)

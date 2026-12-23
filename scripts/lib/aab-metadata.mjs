@@ -4,7 +4,7 @@
 // SHIPPED ARTIFACT, not about the build script that produced it. Every AAB carries
 // `BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb` — a protobuf listing every
 // maven coordinate (group, name, version) that went into the build, and that file is exactly what
-// the console reads when it decides to send the notice. The factory had been building these for
+// the console reads when it decides to send the notice. The Dark Factory had been building these for
 // weeks and had never opened one: it enforced freshness by regexing `app/build.gradle.kts` for a
 // `constraints { }` block, which is a *proxy* for the artifact and a weak one. On 2026-10-08 Play
 // flagged `2026-10-02-laneset` for `androidx.fragment:fragment:1.1.0` while the source-level gate
@@ -21,7 +21,7 @@
 //   AppDependencies { repeated Library libraries = 1; ... }
 //   Library         { MavenLibrary maven_library = 1; ... }
 //   MavenLibrary    { string group = 1; string name = 2; string version = 5; }
-// The version really is field 5 and not 3 — verified against coordinates whose values the factory
+// The version really is field 5 and not 3 — verified against coordinates whose values the Dark Factory
 // already pins (Kotlin 2.3.21, Compose BOM 2026.09.00). Fields 2/3/4 of the top-level message are
 // per-file digests, the module name and the maven repositories; the library list is field 1 alone.
 

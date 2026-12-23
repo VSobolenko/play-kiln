@@ -5,7 +5,7 @@ alwaysApply: true
 
 # The objective is revenue, not novelty
 
-The factory's objective function is **expected revenue**: how much this slot will earn, how soon, from
+The Dark Factory's objective function is **expected revenue**: how much this slot will earn, how soon, from
 whom. Every other property of an idea — novelty, elegance, how interesting it is to build, whether the
 category is "untouched" — is an input to that estimate or it is noise.
 
@@ -17,7 +17,7 @@ not"* — **that is not the rule, and it was never the rule.**
 
 ## "A competitor exists" is evidence of demand, not a reason to refuse
 
-This is the correction that matters most, because the factory had it backwards and it cost the last
+This is the correction that matters most, because the Dark Factory had it backwards and it cost the last
 recon its credibility.
 
 - **An occupied shelf is a good sign.** Money on display is the only cheap proof that a market pays.
@@ -25,7 +25,7 @@ recon its credibility.
   someone earns there; an empty shelf is evidence of nothing and is usually empty for a reason.
 - **The question is never "is it empty?" but "what wedge do we have, and will it pay?"** A weak
   mid-tier (3.4★ at $19.99, 3.8★ at $3.99) is a *reachable pocket* — that is where a slot goes.
-- **Doing the same job as an existing app, but better, is a legitimate factory recipe.** So is a
+- **Doing the same job as an existing app, but better, is a legitimate Dark Factory recipe.** So is a
   narrower audience, a country, a sub-workflow, or a capability the leader does not have.
 
 **A rejection needs a revenue reason, not a novelty reason.** "This category is crowded" is not a
@@ -40,14 +40,14 @@ policy forbids *apps that merely provide the same experience as other apps alrea
 enforcement escalates to **account termination, which removes every app in the catalogue**
 (`docs/monetization-strategy.md` §1.2). That is not a taste constraint; it is the whole portfolio.
 
-It is also far narrower than the factory was treating it. The policy targets two distinct things:
+It is also far narrower than the Dark Factory was treating it. The policy targets two distinct things:
 
 - **Mere reproduction of someone else's app** — prevented by a genuine capability or angle. The
   policy's own lever is *functionality and content*, never naming or colour: *a rename plus a new
   palette is the pattern to avoid; a new capability is not.*
 - **Internal near-duplicates** — several of our own slots with highly similar functionality, content
   and experience. **This is the enforceable half and the one to police**, because it is observable in
-  our own catalogue and it is the failure a factory drifts into by default.
+  our own catalogue and it is the failure a Dark Factory drifts into by default.
 
 So the rule is not "find an empty category". It is: **enter a paying category with a wedge that is
 real in functionality or content, and never ship two slots that one sentence can describe.**
@@ -64,13 +64,13 @@ real in functionality or content, and never ship two slots that one sentence can
 - **Never refuse an idea for being similar to something on Play.** Refuse it for having no wedge, no
   demand reading, no price anyone would pay, or for duplicating *our own* catalogue.
 
-# The factory is not the market
+# The Dark Factory is not the market
 
-The factory's own output is **never evidence about the market, and never a subject for recon.**
+The Dark Factory's own output is **never evidence about the market, and never a subject for recon.**
 
-The record: on 2026-10-01 a recon run reported on an app the factory had built, reading a slot in
+The record: on 2026-10-01 a recon run reported on an app the Dark Factory had built, reading a slot in
 development as though its incompleteness were a finding about a product. The owner's instruction was
-blunt, and the reasoning is the whole rule: *the factory should not even know what it has produced.
+blunt, and the reasoning is the whole rule: *the Dark Factory should not even know what it has produced.
 It is autonomous. Why is it looking at what we tried? That should not even reach its context.*
 
 `apps/<date>-<slug>/` holds **experiments in every stage at once** — scaffolded, in development,
@@ -78,7 +78,7 @@ killed with a reason, published. A scaffolded slot is not a product; a killed sl
 verdict; a slot mid-build is not a defect report. Judging one produces a sentence that is about this
 repository and is dressed as a sentence about demand.
 
-## What recon may read of the factory's own output, and nothing else
+## What recon may read of the Dark Factory's own output, and nothing else
 
 Exactly one thing, and only for one question:
 
@@ -90,7 +90,7 @@ Exactly one thing, and only for one question:
 and they are how a killed slot's post-mortem reached a scout's report. **Never** the slot trees
 themselves: recon does not open `apps/**` at all, does not count their screens, does not compare
 their features, and does not report on their completeness. If a proposal's reasoning needs a slot's
-contents, the reasoning is about the factory and not about demand, and it is wrong.
+contents, the reasoning is about the Dark Factory and not about demand, and it is wrong.
 
 The same boundary holds in development, for the reason `AGENTS.md` already gives: *slots never depend
 on each other*. A slot is built from its own approved plan, its own promise contract and the shared
@@ -122,10 +122,10 @@ instruction — because an agent with no instruction and a directory it can read
 
 When the owner gives an example, it illustrates a **shape** — how big, how simple, how offline, how
 fast to build. It is never a statement of what to build. Treating an example as a strategy is the
-factory's first commercial failure.
+Dark Factory's first commercial failure.
 
 The record: `docs/reviews/2026-09-26-slot-1-economics-postmortem.md`. The owner once said a
-calculator would be a fine small offline tool. The factory turned that into an
+calculator would be a fine small offline tool. The Dark Factory turned that into an
 "occupational calculation tools" archetype, selected a niche on it, and shipped
 `apps/2026-09-25-pipe-sizing` — a gas pipe sizing workbook with `capabilities.json` of
 `{"schemaVersion": 1, "enabled": []}`, meaning **no billing, no ads, and no way to earn anything**.
@@ -177,7 +177,7 @@ pay up front", say so out loud and justify it against that.
 
 # There is no house monetization, and subscriptions are banned
 
-Two owner instructions, recorded 2026-10-01, that the factory had been getting wrong.
+Two owner instructions, recorded 2026-10-01, that the Dark Factory had been getting wrong.
 
 **No archetype is a default.** *Our goal is simply to earn. Whether it is ads, a one-time purchase or
 a repeat purchase is another question — that depends on the app, the audience and the product.* All
@@ -224,14 +224,14 @@ consumable purchases.
 The owner's instruction, recorded **2026-10-08**, is binding: build time is never a reason to
 refuse, rank down, narrow, deprioritise or kill an idea. An idea is judged by its **revenue
 arithmetic alone** — expected earning, with the division shown — never by how long it takes to build.
-A large build is not a defect: the factory will spend days on a slot when the revenue case supports
+A large build is not a defect: the Dark Factory will spend days on a slot when the revenue case supports
 it, and *"this will take 200 hours"* must never appear as a refusal reason, a ranking input or a
 kill reason. A proposal still gives the owner a build estimate, clearly labelled as an estimate, as
 information for the owner's decision; it is never a gate.
 
 - **The chosen shape narrows the surface, never the job.** Infrastructure is admissible, not a
   refusal, ranking or narrowing criterion. The owner's 2026-10-08 instruction records that the
-  factory may write a server or use a cloud service, an account/backend, ML that needs a server, or a
+  Dark Factory may write a server or use a cloud service, an account/backend, ML that needs a server, or a
   paid API — and, in his words of the same day, **may call a free public one**: a weather feed or a
   schedule source is a legitimate way to solve the job's problem, and finding one is a scout's work,
   not a defect. Each such proposal states its service cost in the revenue arithmetic, whether it is
@@ -272,7 +272,7 @@ information for the owner's decision; it is never a gate.
 
 # Games are a legitimate proposal, not a priority
 
-The factory is **not limited to productivity tools**: a game is a legitimate proposal when its
+The Dark Factory is **not limited to productivity tools**: a game is a legitimate proposal when its
 economics work, and the owner's instruction, recorded 2026-10-02, is *«мы не ограничены»* — we are
 not limited. Games are neither forbidden nor prioritised — the same wedge sentence, the same revenue
 arithmetic and the same gates decide — and a game is not a shortcut around the utility-shaped rules.

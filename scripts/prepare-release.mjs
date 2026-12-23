@@ -271,7 +271,7 @@ function runCli() {
   try {
     const slotDir = resolveSlotDir(slug)
     // The release phase begins here, and only after the owner has approved the revision.
-    // Building, signing and staging artifacts is the irreversible half of the factory: a
+    // Building, signing and staging artifacts is the irreversible half of the Dark Factory: a
     // signed APK binds the app's permanent identity, so it must not run on a revision the
     // owner has not seen. `--skip-build` is gated too — staging stale artifacts is still a
     // release action.

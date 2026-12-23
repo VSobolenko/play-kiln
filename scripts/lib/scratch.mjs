@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Where a factory-spawned process is allowed to write temporary files.
+ * Where a Dark Factory-spawned process is allowed to write temporary files.
  *
  * Why this module exists
  * ----------------------
@@ -8,7 +8,7 @@
  * working sets, `workerMain` jars, incremental caches. By default every one of
  * them lands in the machine's system temp directory (`%TEMP%` on Windows,
  * `$TMPDIR` elsewhere), outside the repository. The owner's instruction on
- * 2026-10-01 is unambiguous: a factory process may make as much mess as it likes
+ * 2026-10-01 is unambiguous: a Dark Factory process may make as much mess as it likes
  * **inside the project**, and must not write into the system at all — the
  * previous behaviour filled the user's temp directory and slowed the machine.
  *
@@ -42,7 +42,7 @@ import { fileURLToPath } from 'node:url'
 /** Repository root, derived from this file's own location (`scripts/lib/scratch.mjs`). */
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 
-/** The one directory a factory process may treat as scratch. Gitignored with all of `.kiln/`. */
+/** The one directory a Dark Factory process may treat as scratch. Gitignored with all of `.kiln/`. */
 export const SCRATCH_DIR = path.join(ROOT, '.kiln', 'scratch')
 
 // Created at import time, so `SCRATCH_DIR` is always a usable parent for `mkdtempSync` and every

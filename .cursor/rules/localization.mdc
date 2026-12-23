@@ -35,7 +35,7 @@ Measured 2026-09-30, so nobody re-argues the wrong gap:
   with the identity and the promise list, before the UI is styled: the first screen is written
   against resources from its first commit, and at least one language besides the default exists in
   `res/values-<locale>/` before the slot is called done. A slot that ships monolingual has not
-  deferred a task, it has chosen a different product than the one the factory produces.
+  deferred a task, it has chosen a different product than the one the Dark Factory produces.
 - **Every user-facing string is a resource.** No prose literal reaches a composable:
   `Text("Starter action complete")` is a string that no translator can reach and no pseudolocale can
   stretch. `stringResource(R.string.…)` is the only route. Accessibility text counts — a
@@ -108,7 +108,7 @@ node --input-type=module -e "import('./scripts/core/localization.mjs').then(m=>c
 - `locale.placeholder` — a declared tree is a translation, not a copy or a sentinel.
 - `locale.hardcoded` — no user-facing prose is compiled into a composable.
 - `locale.pseudolocale` — no pseudolocale is declared or shipped.
-- `locale.scaffold.multilingual` / `locale.scaffold.hardcoded` — the **factory's** half:
+- `locale.scaffold.multilingual` / `locale.scaffold.hardcoded` — the **Dark Factory's** half:
   `scaffold/android-compose/` must carry the shape, or every slot created from it is born wrong.
   These are red until the scaffold ships a second language, deliberately: a check whose own false
   green was its first observation is the failure mode this repository retired.

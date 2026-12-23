@@ -236,7 +236,7 @@ def section_rules(kit, out: dict) -> dict:
     # screenshot field's inline text (`Скриншоты для смартфона` / `... семидюймовых планшетов` /
     # `... 10-дюймового планшета`, "каждая сторона ..."). These are the check's expectation - a
     # check that cannot state what it expects cannot fail - and NOT a second source of truth for
-    # what the factory renders: `SCREEN_TARGETS`/`SCREENSHOT_LIMITS`/`SCREENSHOT_ASPECT_RATIOS` in
+    # what the Dark Factory renders: `SCREEN_TARGETS`/`SCREENSHOT_LIMITS`/`SCREENSHOT_ASPECT_RATIOS` in
     # render.py remain that.
     console_windows = {"phone": (320, 3840), "tablet-7": (320, 3840), "tablet-10": (1080, 7680)}
     aspects = kit.SCREENSHOT_ASPECT_RATIOS
@@ -259,7 +259,7 @@ def section_rules(kit, out: dict) -> dict:
         if not any(width * down == height * across or width * across == height * down
                    for across, down in aspects):
             divergences.append(
-                f"{kind}: factory target {width}x{height} is not "
+                f"{kind}: Dark Factory target {width}x{height} is not "
                 + " or ".join(f"{across}:{down}" for across, down in aspects)
                 + " (the console's aspect rule for every screenshot field)")
 
@@ -284,7 +284,7 @@ def section_rules(kit, out: dict) -> dict:
                            f"{int(mjs['PHONE_SCREENSHOTS']['min'])} but scripts/verify.mjs enforces "
                            "PHONE_SCREENSHOTS.largeFormat.minCount = "
                            f"{int(mjs['PHONE_SCREENSHOTS']['largeFormatMinCount'])}; the two disagree and "
-                           "the gate is the stricter, so 4-8 is the rule the factory ships against")
+                           "the gate is the stricter, so 4-8 is the rule the Dark Factory ships against")
 
     out["rules"] = {"play_assets_mjs": mjs, "render_py": py, "divergences": divergences,
                     "enforced": enforced}
@@ -1569,7 +1569,7 @@ def main() -> int:
         for kind, data in rules["enforced"].items():
             print(f"{kind:9} play-allowed {data['play_assets_min']}-{data['play_assets_max']} "
                   f"gate-lower-bound={data['verify_slot_gate_lower_bound']} "
-                  f"factory target {data['factory_target']}")
+                  f"Dark Factory target {data['factory_target']}")
         print("render limits:", rules["render_py"]["SCREENSHOT_LIMITS"])
         for line in rules["divergences"]:
             print("divergence:", line)

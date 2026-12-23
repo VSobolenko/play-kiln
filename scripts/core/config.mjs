@@ -1,6 +1,6 @@
-// Configuration files the factory depends on, and the rule that keeps them honest.
+// Configuration files the Dark Factory depends on, and the rule that keeps them honest.
 //
-// This module exists because of a measured defect: openspec/config.yaml carried the factory's
+// This module exists because of a measured defect: openspec/config.yaml carried the Dark Factory's
 // `context` and its proposal/tasks rules, and was invalid YAML from the commit that introduced it
 // until 2026-09-30. The OpenSpec CLI printed `Warning: could not parse ... ignoring it` and carried
 // on, so every change in openspec/changes/ was planned without the project's own rules and nothing
@@ -25,7 +25,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fail, guard, pass, ROOT, unverified } from './lib.mjs'
 
-// Every entry here is a file the factory still reads. `scripts/lib/console-form.json` was one until
+// Every entry here is a file the Dark Factory still reads. `scripts/lib/console-form.json` was one until
 // the reduce-factory-to-core change archived it as `docs/play-console-observations.json`, which is a
 // reading no program reads, so listing it here would turn the deletion into a permanent UNVERIFIED
 // row rather than a clean one.
@@ -232,13 +232,13 @@ export function checkConfigFixtures() {
       'rules:',
       '  proposal:',
       '    - A proposal with no revenue mechanism is',
-      '      incomplete, not merely thin: the factory shipped `x` with'
+      '      incomplete, not merely thin: the Dark Factory shipped `x` with'
     ].join('\n')
     const fixed = [
       'rules:',
       '  proposal:',
       "    - 'A proposal with no revenue mechanism is",
-      "      incomplete, not merely thin: the factory shipped `x` with'"
+      "      incomplete, not merely thin: the Dark Factory shipped `x` with'"
     ].join('\n')
 
     const expectProblem = (label, text, needle) => {

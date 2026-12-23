@@ -1,58 +1,76 @@
 # AGENTS.md — PlayKiln
 
-> L1 contract for Cursor and Codex. Read this file before changing the factory or
+> L1 contract for Cursor and Codex. Read this file before changing the Dark Factory or
 > a slot. Cursor-only rules may add detail but may not contradict it.
 
 ## Mission
 
-PlayKiln is a factory that turns one app idea into one isolated, publishable
-Android/Google Play release; it is not a single-product repository. The human-facing
-factory brief is [`MISSION.md`](./MISSION.md) and must be honored in every session.
+**PlayKiln is a Dark Factory** — an autonomous Dark Factory for Android / Google Play apps. The input is
+nothing (a blank brief) or one idea, and the agent runs the whole loop end to end: measured market
+recon → economics / promise / naming contracts → OpenSpec specification → isolated slot →
+Kotlin/Compose implementation → tests and source plus on-device verification → signed APK/AAB,
+store pack and screenshots → `/eval` → Play Console submission and Publish → post-ship outcome
+reading, kill or iterate → lessons in committed memory. The product of this repository is the
+Dark Factory itself; it is not a single-product repository. The Dark Factory identity is stated in
+[`DARK_FACTORY.md`](./DARK_FACTORY.md) and [`FACTORY.md`](./FACTORY.md); the human-facing operator
+brief is [`MISSION.md`](./MISSION.md) and must be honored in every session.
 
-## Factory pipeline
+The loop is designed to run **without a human in the middle**: the autonomous contour
+(`scripts/run-autonomy.mjs`, `harness/autonomy/roles/{setup,writer,checker}.md`,
+`harness/autonomy/memory/*.jsonl`) runs setup → writer → checker rounds and re-runs the gate itself;
+the chat is a control plane that orchestrates and dispatches workers (Codex, GitHub Copilot CLI,
+Cursor subagents); and gates and sensors replace human code review. The three human stop points
+below are **temporary debug checkpoints** kept while the process is being tuned — debug features, to
+be removed once the Dark Factory proves self-sufficient — not the permanent definition of the product.
 
-Two phases, separated by the owner's approval. Phase 1 produces an app the owner can install
-and review, and deliberately produces **no** signed artifacts, no store pack and no screenshots,
-because all of those are wasted work while the app can still change. Phase 2 produces them and
-refuses to run without the approval. The rule is `.cursor/rules/release-gate.mdc`.
+## Dark Factory pipeline
 
-**Two ways in, one pipeline.** `/forge [<brief>]` is the whole factory from one command: recon picks
-the topic by measurement, presents it, and on the owner's approval the same phase-1 stages run and
-then phase 2 — stopping only at the checkpoints below, which are the owner's and are never skipped.
-`/ship <idea>` is the other door, for an idea already in hand. Both enter the identical pipeline and
-stop at the identical gates; `/forge` exists so the owner does not have to run recon and ship as two
-separate commands with a second decision in between. Its contract is
+The Dark Factory loop is one end-to-end run of the stages below. The split between "phase 1" and
+"phase 2" is **temporary debug scaffolding** kept while the process is tuned: it exists to place the
+current debug checkpoints, not to define the permanent Dark Factory. In the loop as it runs today,
+phase 1 produces an app the owner can install and review, and deliberately produces **no** signed
+artifacts, no store pack and no screenshots, because all of those are wasted work while the app can
+still change. Phase 2 produces them and refuses to run without the recorded debug checkpoint
+approval. The rule is `.cursor/rules/release-gate.mdc`.
+
+**Two ways in, one pipeline.** `/forge [<brief>]` is the whole Dark Factory from one command: recon picks
+the topic by measurement, presents it, and after debug checkpoint 1 the same phase-1 stages run and
+then phase 2 — stopping only at the temporary debug checkpoints below, which are enforced today and
+must not be skipped. `/ship <idea>` is the other door, for an idea already in hand. Both enter the
+identical pipeline and stop at the identical gates; `/forge` exists so the owner does not have to run
+recon and ship as two separate commands with a second decision in between. Its contract is
 `.cursor/commands/forge.md` — a chain of the existing stages, never a shortcut past them.
 
-**Phase 1 — development, `/forge` or `/ship <idea>`**
+**Phase 1 — development (temporary debug split), `/forge` or `/ship <idea>`**
 
 | Order | Stage | Owner | Gate or output |
 |---:|---|---|---|
 | 0 | `<idea>` from measured demand | Cursor, per `.cursor/rules/ideation-gate.mdc` | A proposal in `docs/ideation/` with measured demand evidence; never a topic carried over from an example |
-| 0.5 | Economic plan | Cursor + the **money owner** role (`.cursor/agents/money-owner.md`) | `economics.json` passing `scripts/check-economics.mjs`, plus **Human checkpoint 1:** approve the plan and its price |
+| 0.5 | Economic plan | Cursor + the **money owner** role (`.cursor/agents/money-owner.md`) | `economics.json` passing `scripts/check-economics.mjs`, plus **Debug checkpoint 1 (temporary):** approve the plan and its price |
 | 0.6 | Promise contract (recon's reason list) | Cursor | `differentiators.json` passing `scripts/check-differentiators.mjs`, authored from recon **before** the UI, so the reasons the app was chosen cannot be lost during the build; every promise starts `deferred` |
 | 0.7 | Naming contract (recon's derived name) | Cursor | `naming.json` passing `scripts/check-naming.mjs`, authored from recon **before** the UI beside the promise list: a scored field of candidates spanning at least three archetypes, the chosen name at ≥ 70/100, and at least one rejected alternative on the record, so an app cannot be named after its category; `new-slot.mjs` refuses to scaffold without it |
 | 0.8 | Specification (the change the slot is built inside) | Cursor + the **planner** role | An OpenSpec change at `openspec/changes/app-<slug>/` carrying `proposal.md`, `tasks.md` and a delta spec (`specs/<capability>/spec.md`), authored **before** any app code exists and passing `openspec validate app-<slug>`; `new-slot.mjs` refuses to scaffold without it — `.cursor/rules/spec-first.mdc` |
-| 1 | `/ship <idea>` | Cursor | Automatic after approval |
-| 2 | `scripts/new-slot.mjs --economics <path> --differentiators <path> --naming <path> [--spec <change-name>]` | Factory | Automatic isolated `apps/<date>-<slug>/` slot; **refuses to scaffold without a validated plan, promise contract, naming contract and specification**; `--slug` and `--name` are derived from the naming contract when omitted and `--spec` defaults to `app-<slug>` |
+| 1 | `/ship <idea>` | Cursor | Automatic after debug checkpoint 1 |
+| 2 | `scripts/new-slot.mjs --economics <path> --differentiators <path> --naming <path> [--spec <change-name>]` | Dark Factory | Automatic isolated `apps/<date>-<slug>/` slot; **refuses to scaffold without a validated plan, promise contract, naming contract and specification**; `--slug` and `--name` are derived from the naming contract when omitted and `--spec` defaults to `app-<slug>` |
 | 3 | Implement | Codex workers, orchestrated by Cursor | Automatic code, tests, and app behavior; each promise moves from `deferred` to `shipped` with a proof, or to `narrowed`/`dropped` in writing |
-| 4 | Development verification | Factory + Cursor | `scripts/run-slot-tests.mjs --rerun` plus `scripts/verify.mjs --build`, which compiles `assembleDebug` and does not sign; **fails while any promise is still deferred**; a readable diff |
-| 5 | **Human checkpoint 1.5: approve the release** | Human | The agent has already installed the debug APK on the attached phone and exercised every screen, so its observed on-device evidence (device serial, artifact hash, what appeared) is part of the handoff; the owner's act is the **product** decision — whether this is the app to ship — stated in his own words, never a test report the agent failed to produce. Recorded with `scripts/approve-release.mjs --slot <slug> --note "<owner words>"`, bound to a digest of the app's build inputs |
+| 4 | Development verification | Dark Factory + Cursor | `scripts/run-slot-tests.mjs --rerun` plus `scripts/verify.mjs --build`, which compiles `assembleDebug` and does not sign; **fails while any promise is still deferred**; a readable diff |
+| 5 | **Debug checkpoint 1.5 (temporary): approve the release** | Human | The agent has already installed the debug APK on the attached phone and exercised every screen, so its observed on-device evidence (device serial, artifact hash, what appeared) is part of the handoff; the owner's act is the **product** decision — whether this is the app to ship — stated in his own words, never a test report the agent failed to produce. Recorded with `scripts/approve-release.mjs --slot <slug> --note "<owner words>"`, bound to a digest of the app's build inputs |
 
-**Phase 2 — release, `/release <slug>`** — every step below refuses to run without the approval
-from stage 5, and the approval lapses by itself if the app's sources change.
+**Phase 2 — release (temporary debug split), `/release <slug>`** — every step below refuses to run
+without the debug checkpoint 1.5 approval from stage 5, and the approval lapses by itself if the
+app's sources change.
 
 | Order | Stage | Owner | Gate or output |
 |---:|---|---|---|
-| 6 | `scripts/prepare-release.mjs` | Factory | signed APK, signed AAB, and release manifest |
-| 7 | `python scripts/store/render.py` | Factory | complete store pack |
-| 8 | `scripts/media-capture.mjs` | Factory | real-device screenshots, when a device is available |
-| 9 | `scripts/verify.mjs --build` and `/eval` | Factory + Cursor | Objective gates plus an independent verdict; repair until green |
-| 10 | Play Console submission through Publish | Cursor, after **Human checkpoint 2** (publish authorization) | After phase-2 artifacts are ready, the agent asks «may I proceed to publish?»; on the owner's yes, the agent walks `docs/play-publishing-playbook.md` §5.1 end to end — every declaration answer, Data safety / content rating, the release form, save, submit, pre-review check, and Publish. Checkpoint 1.5 (stage 5) authorised the release pipeline; checkpoint 2 authorises the console submission. The owner is yes/no and corrections, not the person who fills Console while the agent watches (owner's decision, recorded 2026-10-04). Tooling assists only, and there are exactly three: store-graphic file inputs, the AAB/APK file chooser, and the **promo-code download** (`Скачать коды` on `.../promotions`) — the agent opens the page, names absolute paths, asks, waits, then continues; at the download it clicks the button **once**, then asks the owner to confirm the browser's save window and waits, never pressing repeatedly. The two first-publication declarations are ticked under the stage-5 approval (owner's decision, recorded 2026-10-03). The protocol is `.cursor/rules/release-gate.mdc` § "Tooling assists". The ladder is a recorded runbook, **not yet code** — no script performs those clicks today |
+| 6 | `scripts/prepare-release.mjs` | Dark Factory | signed APK, signed AAB, and release manifest |
+| 7 | `python scripts/store/render.py` | Dark Factory | complete store pack |
+| 8 | `scripts/media-capture.mjs` | Dark Factory | real-device screenshots, when a device is available |
+| 9 | `scripts/verify.mjs --build` and `/eval` | Dark Factory + Cursor | Objective gates plus an independent verdict; repair until green |
+| 10 | Play Console submission through Publish | Cursor, after **Debug checkpoint 2 (temporary)** (publish authorization) | After phase-2 artifacts are ready, the agent asks «may I proceed to publish?»; on the owner's yes, the agent walks `docs/play-publishing-playbook.md` §5.1 end to end — every declaration answer, Data safety / content rating, the release form, save, submit, pre-review check, and Publish. Debug checkpoint 1.5 (stage 5) authorised the release pipeline; debug checkpoint 2 authorises the console submission. The owner is yes/no and corrections, not the person who fills Console while the agent watches (owner's decision, recorded 2026-10-04). Tooling assists only, and there are exactly three: store-graphic file inputs, the AAB/APK file chooser, and the **promo-code download** (`Скачать коды` on `.../promotions`) — the agent opens the page, names absolute paths, asks, waits, then continues; at the download it clicks the button **once**, then asks the owner to confirm the browser's save window and waits, never pressing repeatedly. The two first-publication declarations are ticked under the stage-5 approval (owner's decision, recorded 2026-10-03). The protocol is `.cursor/rules/release-gate.mdc` § "Tooling assists". The ladder is a recorded runbook, **not yet code** — no script performs those clicks today |
 | 11 | Earn | Human + the **money owner** role | `node scripts/check-outcomes.mjs --slot <slug>` verdicts the plan's own `killCriteria` against a recorded reading from `apps/<slot>/store/outcomes.json`; `NO-DATA` and `TOO-EARLY` are honest states, `MISSED` names the kill command, and `node scripts/kiln-status.mjs --kill <slug> --reason "<why>"` records the decision. A slot that misses its own thresholds is archived, and the archive is a decision with the numbers in it rather than an abandoned directory |
 
 One idea must take one command through this pipeline. Never silently upload, commit
-an edit, or act in the console without the owner's explicit publish yes (checkpoint 2). An
+an edit, or act in the console without the owner's explicit publish yes (debug checkpoint 2). An
 approval is recorded only from the owner's own
 words, never inferred from an agent's confidence, and never recorded to unblock a step. The
 distinction measured on 2026-09-29 and corrected on 2026-10-04: an agent **must** walk the console
@@ -60,7 +78,7 @@ ladder and publish once the owner has said yes — it may not do any of it silen
 initiative, or instead of asking; and it may not hand the console labour back to the owner after
 that yes.
 
-**The factory's product is revenue, not green gates.** Both phases measure form: that the
+**The Dark Factory's product is revenue, not green gates.** The gates measure form: that the
 APK builds, that the store pack is complete and truthfully described, that the assets exist and
 match a recorded build. None of them can tell you whether anyone will pay, and none of them can tell
 you whether the app is still the app recon chose. Stages 0, 0.5, 0.6 and 11 are the money stages, and
@@ -73,7 +91,7 @@ will earn, we build it. We look at absolutely everything; there are no frames.* 
 already has competitors" is evidence of demand, not a reason to refuse**, and "nothing like this
 exists yet" is not a qualification. What a proposal must show is its **wedge in one sentence** — a
 difference in functionality or content — and its **revenue arithmetic**. The one distinctness
-constraint that is real is Play's Spam policy, and it is narrower than the factory was treating it: it
+constraint that is real is Play's Spam policy, and it is narrower than the Dark Factory was treating it: it
 forbids *mere reproduction* of another developer's app and **near-duplicates within our own
 catalogue**, not competing with an incumbent. `.cursor/rules/ideation-gate.mdc` § "The objective is
 revenue, not novelty"; the supply heuristic in `docs/niche-selection.md` §4 is a signal about where to
@@ -81,10 +99,10 @@ look, never a test an idea must pass. A rejection must name a revenue reason.
 
 **The surface is not restricted to what uses no device capability or to offline/local shapes.** A local
 and free capability — the Android Photo Picker, the gallery, the user's own media, the motion sensors,
-the camera — is not a cost and may be the job's own core. A factory-written server, cloud service,
+the camera — is not a cost and may be the job's own core. A Dark Factory-written server, cloud service,
 account/backend, ML that needs a server and a paid API are also admissible: state their service cost
 in the revenue arithmetic, whether it is per-user-per-month or one-off, and how it interacts with the
-price. **So is an external service the factory does not write** — the owner's instruction, recorded
+price. **So is an external service the Dark Factory does not write** — the owner's instruction, recorded
 2026-10-08: a free public feed may simply be used, so a scout that finds a weather or schedule service
 may propose the app it makes possible; only infrastructure whose cost the price cannot carry is
 refused, and that refusal is shown as a division, never as a ban on services by name. With
@@ -93,22 +111,22 @@ subscriptions banned, a recurring per-user cost needs near-zero ongoing cost,
 margin. Every capability still states the permission it needs and what the job loses without it; a
 runtime permission that buys nothing remains a compliance and trust defect, not a money line.
 
-Stage 0 exists because the factory's first real slot inverted it: a topic was inherited from an
+Stage 0 exists because the Dark Factory's first real slot inverted it: a topic was inherited from an
 example, the market was chosen on that inheritance, and the shipped app had
 `capabilities.json` of `{"schemaVersion": 1, "enabled": []}` — no billing, no ads, no revenue
 mechanism — while every gate returned PASS. That post-mortem is
 `docs/reviews/2026-09-26-slot-1-economics-postmortem.md`. The economics contract that now blocks
 it is `docs/slot-economics.md`.
 
-**Recon reads the market, never the factory's own output.** On 2026-10-01 a recon run reported on a
+**Recon reads the market, never the Dark Factory's own output.** On 2026-10-01 a recon run reported on a
 slot that was mid-development, reading an experiment as though its incompleteness were a finding
 about demand. Slots under `apps/` are experiments in every stage at once — scaffolded, in progress,
 killed, published — and none of them is evidence about a market. Recon's only permitted view of the
-factory's own output is the *identity* of the jobs already taken (`id`, `name`, `idea` from
+Dark Factory's own output is the *identity* of the jobs already taken (`id`, `name`, `idea` from
 `registry/apps.json`) plus the killed lists in `docs/research/`; it never opens `apps/**`, never
 inspects a slot and never reports on one. The same boundary holds in development, where `AGENTS.md`'s
 "slots never depend on each other" already forbids building a slot from a sibling's code. Rule:
-`.cursor/rules/ideation-gate.mdc` § "The factory is not the market".
+`.cursor/rules/ideation-gate.mdc` § "The Dark Factory is not the market".
 
 **Recon's reason list is a contract too.** Recon answers two questions, not one: whether an app
 can earn, and *why anyone would install it*. The second answer is a list of promises, and it is the
@@ -150,9 +168,9 @@ contract is `docs/app-depth.md`, and the external evidence is three dated resear
 **textual** — `ACTION_SEND` in a class is not an off-device file at run time — and the CRUD report is a
 **note, never a gate**, because the measured `edit-every-record` row escapes a lexical predicate. What
 this removes is the *unnoticed* partial flow, not a padded contract; the owner judges the app at
-checkpoint 1.
+debug checkpoint 1 (temporary).
 
-**The interface is a build input too, and it was the last thing with nothing behind it.** The factory
+**The interface is a build input too, and it was the last thing with nothing behind it.** The Dark Factory
 had a strong visual-identity contract and no product-UI one, and the owner's review of the first live
 app said exactly that: a pronounced identity that was still crude to use, with no settings surface and
 text that wrapped into a column of two words. Three rules were written from that review on 2026-09-30 —
@@ -181,12 +199,12 @@ reason and refusing one for a slot that meets its own criteria unless `--force`.
 numbers, the price, the paywall and the reading is **the money owner** (`.cursor/agents/money-owner.md`,
 contract in `docs/monetization-owner.md`) — a sibling to the scout, which finds demand, and to the
 visual-identity work, which owns the look. Its rule is that an unmeasured claim is `UNVERIFIED`:
-invented revenue is the defect it exists to prevent, and the factory has no revenue API, so a
+invented revenue is the defect it exists to prevent, and the Dark Factory has no revenue API, so a
 hand-recorded reading with an `observedAt` is the current mechanism and is labelled as such.
 
 Build estimates and elapsed wall-clock readings are recorded for owner transparency. Per the owner's
 2026-10-08 instruction, they are never selection, ranking, narrowing, refusal or kill criteria: an
-idea is judged by revenue arithmetic alone, and the factory spends days on a slot when its revenue
+idea is judged by revenue arithmetic alone, and the Dark Factory spends days on a slot when its revenue
 case supports it.
 
 ## Published namespace
@@ -199,7 +217,7 @@ by `new-slot.mjs`, `verify.mjs`, and `kiln-status.mjs`; do not restate it.
 
 ## Required toolchain
 
-| Component | Factory contract |
+| Component | Dark Factory contract |
 |---|---|
 | Gradle | **9.7.1** |
 | Android Gradle Plugin | **9.4.1** with built-in Kotlin |
@@ -296,7 +314,7 @@ Operator details: [`harness/codex-workers.md`](harness/codex-workers.md) for the
 
 Serial solo work is the exception and needs a reason. The default mode for any task bigger than a
 one-line edit is to split it into bounded roles and run them as workers, because a single agent
-working one step at a time is the slowest possible configuration of this factory and it is also the
+working one step at a time is the slowest possible configuration of this Dark Factory and it is also the
 least verified one: the same head that just wrote the code is the one judging it.
 
 The standing loop, for any slot or harness change:
@@ -372,9 +390,9 @@ the aspect the console states in **every** screenshot field ("Соотношен
 составлять 16:9 или 9:16"), not merely what its Large screens section recommends. That sentence and the
 per-field size windows above were measured live in the RU console on 2026-09-29, from each field's own
 inline strings rather than from the documentation; the two tablet windows genuinely differ
-(320–3840 against 1080–7680) and the targets sit inside both. The factory previously shipped 5:8 tablet
+(320–3840 against 1080–7680) and the targets sit inside both. The Dark Factory previously shipped 5:8 tablet
 canvases (`1200×1920`, `1600×2560`) on the reading that the ratio only affected large-screen surface
-selection. The console did accept a 5:8 upload, but the factory's decision is to satisfy the stated
+selection. The console did accept a 5:8 upload, but the Dark Factory's decision is to satisfy the stated
 prose, because it cannot be refused either — and `screenshot_rule_failures` (`scripts/store/model.py`)
 now asserts the ratio for every kind, so a `max_ratio: None` kind is no longer size-only.
 
@@ -406,7 +424,7 @@ legitimate and needs no "fix".
 `DEFAULT_CONTACT_EMAIL` by `scripts/store/model.py` and applied as the default for every new slot, so no pack
 ships the generator's `support@example.com`. It is a public support address, not a
 secret, and does not belong in `.env`. `privacyPolicyUrl` is published by the
-factory rather than obtained from the owner: it must be a real public HTTPS URL,
+Dark Factory rather than obtained from the owner: it must be a real public HTTPS URL,
 never a reserved-host placeholder. `docs/privacy-policy-hosting.md` is the runbook,
 and the same URL must be openable from inside the app.
 
@@ -420,7 +438,7 @@ Before a slot is `ready`:
   HTTPS URL, and **inside the app**. A slot that declares a `privacyPolicyUrl` must let
   the user open the policy from the app; privacy prose in an About screen is not the
   policy. Only the store URL was ever checked here, and `teacher-gradebook` shipped
-  without the in-app half. The factory publishes the public URL itself, so the owner is
+  without the in-app half. The Dark Factory publishes the public URL itself, so the owner is
   never asked for a host and a reserved-host placeholder never reaches a release: the
   runbook is `docs/privacy-policy-hosting.md`, the gate is `pack.placeholders`.
 - Apps with accounts provide deletion in-app and through an external web resource.
@@ -432,9 +450,9 @@ Before a slot is `ready`:
   are truthful and complete.
 - The two first-publication declarations — **Developer Program Policies** and **US export
   laws** — are ticked by the agent once the release approval is recorded, once per app rather than
-  per release (the approval is the human checkpoint, not the click; owner's decision, recorded
+  per release (the approval is the debug checkpoint, not the click; owner's decision, recorded
   2026-10-03). The export declaration is a certification about encryption the app uses, and
-  every slot uses encryption whether or not it imports crypto code; the factory records the
+  every slot uses encryption whether or not it imports crypto code; the Dark Factory records the
   annual BIS self-classification question as an open obligation rather than settled law.
 - "Collect" in Data safety means **transmitting data off the device**, so an app whose whole
   record stays in local storage declares none of it — but it must not under-declare a bundled
@@ -454,7 +472,7 @@ Before a slot is `ready`:
  of 50,000 Play apps. `scripts/check-client-secrets.mjs` (rule
  `.cursor/rules/client-secrets.mdc`) scans the shipped client for key-shaped literals, paid-provider
  SDKs, direct calls to paid hosts and a keyed `google-services.json`. A slot that wants a paid capability
- must use a server-side environment — factory-written or external — and state its service cost in the
+ must use a server-side environment — Dark Factory-written or external — and state its service cost in the
  revenue arithmetic; it may not carry a client secret. A slot-owned
  `apps/<slot>/client-secrets-exempt.json` may exempt a finding, but each entry needs a reason and a
  decider, and every applied exemption is printed.
@@ -469,7 +487,7 @@ cannot create an app; Data safety can be written from a reviewed CSV).
 
 ## Visual identity
 
-Every slot ships its own pronounced visual identity; the factory's edge is design, not only
+Every slot ships its own pronounced visual identity; the Dark Factory's edge is design, not only
 correctness. A working app that looks like an unstyled Material demo is a failed recipe even when
 every gate is green. The binding rule is `.cursor/rules/visual-identity.mdc` and the human-facing
 summary is [`DESIGN.md`](./DESIGN.md).
@@ -490,18 +508,18 @@ summary is [`DESIGN.md`](./DESIGN.md).
 
 ## Self-learning loop
 
-The factory changes Google Play policy, the Android toolchain and its own harness continuously, so
+The Dark Factory changes Google Play policy, the Android toolchain and its own harness continuously, so
 noticing a change is part of the pipeline rather than an occasional clean-up. Three ledgers carry it,
 each with a program that reads it (contract: [`docs/self-learning.md`](docs/self-learning.md)):
 
 | Ledger | Says | Read by |
 |---|---|---|
-| `docs/research/measured-facts.json` | every external rule the factory encodes, when it was measured, and **which program enforces it** | the `facts.ledger` core check in `scripts/core/facts.mjs`, run by `node scripts/verify.mjs` — a fact naming an enforcing check id that the registry does not declare, or an enforcing script that is not on disk, is a `FAIL`; a fact past its window is reported, and a fact naming nothing is `UNENFORCED`, never a pass |
-| `harness/lessons.md` | every defect that already cost this factory time, with the sensor that stops it recurring | a **readable record, read by the builder**, not a gate: the check that used to assert "a lesson's named sensor still exists" measured that a filename exists, which is not that a check works, and it was retired with `reduce-factory-to-core` |
+| `docs/research/measured-facts.json` | every external rule the Dark Factory encodes, when it was measured, and **which program enforces it** | the `facts.ledger` core check in `scripts/core/facts.mjs`, run by `node scripts/verify.mjs` — a fact naming an enforcing check id that the registry does not declare, or an enforcing script that is not on disk, is a `FAIL`; a fact past its window is reported, and a fact naming nothing is `UNENFORCED`, never a pass |
+| `harness/lessons.md` | every defect that already cost this Dark Factory time, with the sensor that stops it recurring | a **readable record, read by the builder**, not a gate: the check that used to assert "a lesson's named sensor still exists" measured that a filename exists, which is not that a check works, and it was retired with `reduce-factory-to-core` |
 | `scripts/test-*.mjs`, `test-*.py` | the regression suites those sensors live in | run **deliberately**, each named in `docs/factory-checks.md` with its exact command; the checks that must run on every edit are functions in `scripts/core/`, and `node scripts/verify.mjs` runs all of them in one process |
 
 Two rules keep that loop honest, and both were paid for. **A fact with no enforcing program is
-reported as `UNENFORCED`, never as fresh** — the factory follows some of its rules on prose
+reported as `UNENFORCED`, never as fresh** — the Dark Factory follows some of its rules on prose
 alone, and the ledger names which, instead of implying a check exists. **A check that exists and is
 never run cannot be told apart from a check that does not exist**: six suites were written, cited in
 this file as release evidence, and never executed by the one command a session actually runs. The fix
@@ -545,15 +563,15 @@ the removed `applicationVariants` API.
 
 ```text
 AGENTS.md                         L1 contract for Cursor and Codex
-FACTORY.md                        the root manifest: the factory's goal and the autonomous contour's policy
-MISSION.md                        Russian human-facing factory brief
+FACTORY.md                        the root manifest: the Dark Factory's goal and the autonomous contour's policy
+MISSION.md                        Russian human-facing Dark Factory brief
 DESIGN.md                         L1 visual guidance
 .cursor/                          commands, rules, hooks, MCP, and Cursor agents
 .agents/skills/                   shared and official Android skills
 .codex/agents/                    Codex-compatible agent roles
 .claude/agents/                   Claude-compatible agent role adapters (read by scripts/core/harness.mjs)
 .kiln/                            gitignored worker state, prompts, logs, and ledgers
-openspec/                         factory specs and per-slot changes
+openspec/                         Dark Factory specs and per-slot changes
 harness/                          protocols, ambition, surface map, and lessons
 harness/codex-workers.md          the Codex worker channel runbook
 harness/copilot-workers.md        the GitHub Copilot CLI worker channel runbook
@@ -567,7 +585,7 @@ scripts/new-slot.mjs              create a slot (requires a validated --economic
 scripts/lib/namespaces.mjs        single source of truth for `com.gexetr.*`
 scripts/lib/slot-lock.mjs         the per-slot build lease: a second Gradle consumer reports the holder
 scripts/lib/gradle.mjs            the only Gradle route; fails closed when no supported JDK resolves, and hands its child process a scratch-backed environment
-scripts/lib/scratch.mjs           the only module that decides where a factory process may write temporary files (.kiln/scratch, never the system temp)
+scripts/lib/scratch.mjs           the only module that decides where a Dark Factory process may write temporary files (.kiln/scratch, never the system temp)
 scripts/lib/client-secrets.mjs    the detector behind the no-client-side-paid-API rule
 scripts/check-client-secrets.mjs  gate: a key-shaped literal or paid-provider SDK in the shipped client
 scripts/lib/outcomes.mjs          the post-ship reading contract: schema, verdicts, kill instruction
@@ -592,7 +610,7 @@ docs/signing.md                   signing runbook: where the upload key lives, h
 docs/ideation/                    open proposal queue (after scaffold, proposal + plans/<slug>.* move to apps/<slot>/docs/)
 scripts/codex-run.mjs             durable Codex worker runner
 scripts/copilot-run.mjs           durable GitHub Copilot CLI worker runner (a second worker channel)
-scripts/lib/release-approval.mjs  source digest + owner approval: the two-phase gate
+scripts/lib/release-approval.mjs  source digest + owner approval: the temporary debug-checkpoint gate
 scripts/approve-release.mjs       record, check, or revoke the owner's release approval
 scripts/core/                     the checks, as importable functions with inline fixtures
 scripts/core/baseline.mjs         when a new baseline rule applies, and to which slots
@@ -629,12 +647,12 @@ scripts/lib/play-app-detail.mjs   per-app installs, ads, IAP, and price
 scripts/lib/play-reviews.mjs      review-text sensor and the complaint taxonomy
 scripts/test-play-reviews.mjs     offline regression tests for the review sensor
 scripts/verify-reviews-sensor.mjs live validation of the review sensor against Play
-scripts/verify.mjs           objective factory and slot gates
-scripts/kiln-status.mjs           factory health summary
+scripts/verify.mjs           objective Dark Factory and slot gates
+scripts/kiln-status.mjs           Dark Factory health summary
 ```
 
 `.kiln/` is disposable local state and never a source of product secrets. Durable
-factory conventions belong in this file, OpenSpec, or `harness/`.
+Dark Factory conventions belong in this file, OpenSpec, or `harness/`.
 
 ## Verification
 
@@ -645,7 +663,7 @@ node scripts/verify.mjs --slot <slug>                    # the slot's checks; th
 node scripts/verify.mjs --slot <slug> --build            # phase-1 evidence: source checks + assembleDebug
 node scripts/verify.mjs --only invariants,assets         # a subset, for a fast inner loop
 node scripts/verify.mjs --json                           # the same report as JSON
-node scripts/kiln-status.mjs                             # factory health + each slot's phase
+node scripts/kiln-status.mjs                             # Dark Factory health + each slot's phase
 
 # `core.size` compares the measured tree against recorded baselines inside a band, so an ordinary edit
 # does not fail it. `--check` reads and writes nothing; `--record` is the remedy a failure names: it
@@ -722,7 +740,7 @@ and the ones deliberately retired with the reason.
 approval record (`apps/<slot>/release-approval.json`, gitignored) stores the owner's own words, a
 timestamp, and **two** SHA-256 digests: one of the slot's build inputs, and one — `pack-approval.mjs` —
 of the authored pack inputs the owner actually reviewed (`store/listing.json`, `store/journey.json`,
-`store/studio.json`, `store/review-notes.md`). The build-input digest excludes the factory's own
+`store/studio.json`, `store/review-notes.md`). The build-input digest excludes the Dark Factory's own
 records of that revision — `release-approval.json` and `device-verification.json` — because each is
 written and then checked: a record that stores the revision's digest must not be an input to the digest
 it stores. The exclusion list and a reason per name are owned by `.cursor/rules/release-gate.mdc` and
@@ -740,7 +758,7 @@ the owner, never to edit or delete the record.
 Two honest limits, stated rather than implied. First, neither digest covers `scripts/**`,
 `.cursor/rules/**` or this file, so an agent could in principle weaken the check that judges it after
 approval; widening the digest to `scripts/**` would void every slot's approval on every harness
-improvement, which is the opposite of what this factory is, so the boundary is made **auditable**
+improvement, which is the opposite of what this Dark Factory is, so the boundary is made **auditable**
 (one command reports exactly which bytes the owner approved) rather than tamper-proof. The real defence
 is that recorded approvals are read back and the harness changes are reviewed as diffs. Second,
 `approvedBy: 'owner'` is a constant in the record: nothing can distinguish the owner's words from an
@@ -803,11 +821,11 @@ it fails loudly on a class whose pattern no longer matches real phrasing.
 the required evidence is a verified signed release APK, signed release AAB, release
 manifest, a store pack that validates, green slot verification, and `/eval` acceptance.
 
-The core exercises the factory's own checks instead of trusting them by inspection. Every check
+The core exercises the Dark Factory's own checks instead of trusting them by inspection. Every check
 that judges an artifact carries **inline fixtures** — synthetic inputs whose verdict is known — and
 `node scripts/verify.mjs` runs them all in the `invariants` group before any slot is read, so a
 sensor that has stopped being able to fail is visible in the same report as the artifacts it
-judges. When a factory defect is fixed, add a fixture that fails on the old behaviour and confirm
+judges. When a Dark Factory defect is fixed, add a fixture that fails on the old behaviour and confirm
 it fails before the fix — see `.cursor/rules/verification-discipline.mdc`. A fixture that cannot
 fail is not a check: the manner of its failure is part of the change record in
 `openspec/changes/reduce-factory-to-core/measurements.md`.
@@ -821,7 +839,7 @@ fail is not a check: the manner of its failure is part of the change record in
 - Slots never depend on each other; the shared harness remains at repository root.
 - No secret may be committed or printed into a worker prompt or log.
 - Improve the root harness when the same failure recurs across slots.
-- **Never write outside the repository.** A factory-spawned process — a build, a test, a probe, a
+- **Never write outside the repository.** A Dark Factory-spawned process — a build, a test, a probe, a
  download — puts its temporary files under `.kiln/scratch/`, which is gitignored and disposable, and
  writes nothing to the machine's system temp directory (`%TEMP%`/`%TMP%`, `$TMPDIR`) or anywhere else
  outside the project. `scripts/lib/scratch.mjs` is the only module that decides the location;
@@ -830,16 +848,16 @@ fail is not a check: the manner of its failure is part of the change record in
  paid for it and the one limitation (a reused Gradle daemon keeps its original temp until it is
  stopped) are `.cursor/rules/workspace-hygiene.mdc`.
 - Archive or kill failed attempts; do not turn PlayKiln into one product repo.
-- Human approval is mandatory for releasing and for publishing: the stage-5
- approval record is the owner's own words and is never inferred, and checkpoint 2 is a separate
- publish yes («may I proceed to publish?»). What is **not** the owner's labour is pressing the
+- Debug approval is mandatory for releasing and for publishing while the temporary debug checkpoints
+ exist: the stage-5 approval record is the owner's own words and is never inferred, and debug
+ checkpoint 2 is a separate publish yes («may I proceed to publish?»). What is **not** the owner's labour is pressing the
  console's controls — `docs/play-publishing-playbook.md` §5.1 is walked by the agent end to end,
  including Publish, once that yes exists. Tooling assists only, and there are exactly three:
  store-graphic file inputs, the AAB/APK file chooser, and the promo-code download when the sandbox
  cannot set `input[type=file]` or receive a native save window (owner's decision, recorded 2026-10-04).
  The download is clicked **once** before the ask — the agent then waits for the owner to confirm the
  file saved — never pressed repeatedly (owner's instruction, recorded 2026-10-07). The two first-publication attestations are ticked by the agent once
- the stage-5 approval is recorded, because the approval is the product checkpoint and not the click —
+ the stage-5 approval is recorded, because the approval is the product debug checkpoint and not the click —
  the owner's decision, recorded 2026-10-03: «В нашем заводе есть правило, что перед публикацией
  необходимо одобрение владельца. Собственно говоря, в то время и я проверяю проверку всех вот этих
  политик, и только после моего одобрения я говорю разрешить публикацию. Поэтому, если я разрешил

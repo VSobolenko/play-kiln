@@ -9,7 +9,7 @@ The owner's report, recorded 2026-10-02, after nearly two slots: **"we get a raw
 one thing."** His examples are exact. A teacher's gradebook creates, edits and deletes students and
 nothing else. A calculator calculates and nothing else. **"Where is the saving, where is the search,
 where are the engineering functions?"** He is not asking for more features for their own sake: he is
-saying that every app the factory has handed him is technically functional and *still not something a
+saying that every app the Dark Factory has handed him is technically functional and *still not something a
 professional would keep*. His words: *"I want quality apps, and quality matters to me more than the
 feature count."*
 
@@ -31,7 +31,7 @@ and `docs/research/2026-10-02-user-review-depth-signals.md`:
   *"under ~5 % engagement for a month is a removal candidate"* — so depth means the handoffs the job
   actually has, never a settings screen full of switches.
 
-## Why the factory ships partial flow — the mechanism, measured
+## Why the Dark Factory ships partial flow — the mechanism, measured
 
 The scope of a slot **is its promise list**. `differentiators.json` is what the builder is obliged to
 deliver, and every promise must reach `shipped` with a proof. A contract that names only the middle of
@@ -191,7 +191,7 @@ fail here would be a false positive on correct prose. It prints, and the owner r
 claims plus one `ACTION_SEND` satisfies it. What it removes is the *unnoticed* partial flow: the slot
 whose contract never mentioned the handoff, so nobody ever asked whether the job could be finished.
 
-**The honest limit**, in this factory's own terms: a rule that only a document asserts is a rule nobody
+**The honest limit**, in this Dark Factory's own terms: a rule that only a document asserts is a rule nobody
 follows. The normative text is here; the enforcement is `slot.differentiators` under
 `scripts/core/policy.mjs`; and applicability is **derived, not hand-listed**
 (`scripts/core/baseline.mjs`), so the slots that predate this rule carry their findings as a printed

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The factory's verification entry point: every check, one process, one report.
+// The Dark Factory's verification entry point: every check, one process, one report.
 //
 // Usage
 //   node scripts/verify.mjs                      project-wide invariants only

@@ -38,7 +38,7 @@ openspec validate app-<slug>
 
 Expected: `Change 'app-<slug>' is valid`, exit 0.
 
-Then, once the slot exists, the factory reads the same change itself:
+Then, once the slot exists, the Dark Factory reads the same change itself:
 
 ```bash
 node scripts/verify.mjs --slot <slug>   # the policy group includes slot.spec

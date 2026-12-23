@@ -18,7 +18,7 @@
 // absent, each at a `file:line` a fix can be made from. The judgement of whether a layer boundary is
 // drawn in the right place stays with the builder and the owner's review.
 //
-// The source tree is read through the factory's shared primitives rather than re-derived:
+// The source tree is read through the Dark Factory's shared primitives rather than re-derived:
 // `walkSlotFiles` (which knows `build/` must not be descended into), `decodeSource` (the one place a
 // file is decided to be binary) and `blankSpans` (comments and string literals blanked at identical
 // length, so a line number survives and an API named in prose is not a use).

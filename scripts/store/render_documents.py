@@ -443,7 +443,7 @@ def validate_release_notes(
 # The console runbook: this slot's own click-by-click submission document
 # --------------------------------------------------------------------------------------------
 #
-# The factory has one global console reference (`docs/play-console-checklist.md`) and, until now,
+# The Dark Factory has one global console reference (`docs/play-console-checklist.md`) and, until now,
 # every app read it and re-decided every answer from scratch at release time.  This document is the
 # opposite: the sequence of controls, with this slot's answer already in place, so neither an agent
 # nor the owner re-derives anything.  It is deliberately **not** the retired `console-answers.md`,
@@ -453,7 +453,7 @@ def validate_release_notes(
 # it rather than inventing one.
 #
 # The answers that are a property of the **catalogue** rather than of one slot -- the three
-# declarations every factory app answers «no» -- are carried here as DATA, read off the archived
+# declarations every Dark Factory app answers «no» -- are carried here as DATA, read off the archived
 # console reading (`docs/play-console-observations.json`, the `government` / `financial` / `health`
 # declarations' own `whyEn`), which no program reads.  This module is where the document that prints
 # them is written, the same reason `CREDENTIALS_RULES` lives here.
@@ -471,7 +471,7 @@ CATALOGUE_DECLARATIONS: tuple[dict[str, str], ...] = (
         "page": "Контент приложения → Приложения для здоровья",
         "answer": "Нет",
         "reason": (
-            "Factory slots are work tools: they measure no health data and handle no medical "
+            "Dark Factory slots are work tools: they measure no health data and handle no medical "
             "records, so the «no» is a property of the catalogue rather than of this app "
             "(the archived console reading's `health` declaration)."
         ),
@@ -481,7 +481,7 @@ CATALOGUE_DECLARATIONS: tuple[dict[str, str], ...] = (
         "page": "Контент приложения → Финансовые функции",
         "answer": "Нет",
         "reason": (
-            "A factory slot sells at most an in-app unlock and Google Play handles the payment "
+            "A Dark Factory slot sells at most an in-app unlock and Google Play handles the payment "
             "itself, which does not make the app a financial product (the archived console "
             "reading's `financial` declaration)."
         ),
@@ -492,7 +492,7 @@ CATALOGUE_DECLARATIONS: tuple[dict[str, str], ...] = (
         "answer": "Нет",
         "reason": (
             "A «yes» asserts a government affiliation and moves the app into a different review "
-            "path, and this factory ships no such app (the archived console reading's `government` "
+            "path, and this Dark Factory ships no such app (the archived console reading's `government` "
             "declaration)."
         ),
     },
@@ -1495,7 +1495,7 @@ Privacy questions: {listing['contactEmail']}
         if is_placeholder_email(contact)
         else f"- TODO-HUMAN: Confirm `{contact}` is monitored; Play publishes it on the listing."
     )
-    # Hosting is the factory's job, not a question for the owner: `node scripts/publish-privacy.mjs
+    # Hosting is the Dark Factory's job, not a question for the owner: `node scripts/publish-privacy.mjs
     # --slot <slug>` publishes `store/privacy.md` to a public HTTPS URL and records it in
     # `listing.json`. What no program can do is confirm the live page still describes the shipped
     # app after the app changed -- a new SDK, permission or data type can make a previously true
@@ -1669,7 +1669,7 @@ Four screenshots are supplied for both tablet formats. This satisfies the large-
 
     # The checklist used to tell the reader to replace a placeholder contact email and privacy URL
     # and to host the policy themselves -- the very questions the owner is tired of being asked.
-    # The factory now does the hosting: `publish-privacy.mjs` publishes `store/privacy.md` and
+    # The Dark Factory now does the hosting: `publish-privacy.mjs` publishes `store/privacy.md` and
     # records the URL, and the contact email has a real default. Each row below is conditional on
     # the value being real, so it never asserts a defect the pack does not have; the row that knows
     # the URL is real says it is recorded rather than that the publisher ran, and the residual human

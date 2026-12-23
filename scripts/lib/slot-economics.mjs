@@ -2,7 +2,7 @@
  * The slot economics contract: the plan a slot must state before it is allowed to
  * exist, and the capability pairing that gives the plan teeth.
  *
- * Why this exists: the factory's first real product slot shipped with
+ * Why this exists: the Dark Factory's first real product slot shipped with
  * `capabilities.json = {"schemaVersion":1,"enabled":[]}` — no billing, no ads, no
  * revenue mechanism at all — and every existing gate still returned PASS.
  * `docs/monetization-strategy.md` §3.6 already required an archetype before UI
@@ -22,7 +22,7 @@ export const SCHEMA_VERSION = 1
 /** Minimum length of a free-text plan field; a one-word answer is not a plan. */
 export const MIN_PLAN_TEXT_LENGTH = 12
 
-/** The four archetypes the factory offers. `subscription` is banned (owner, 2026-10-01): recurring
+/** The four archetypes the Dark Factory offers. `subscription` is banned (owner, 2026-10-01): recurring
  *  billing needs server-side validation and drags refund, cancellation and grace-period duties into
  *  the slot. Its absence here is the enforcement — see docs/slot-economics.md. */
 export const ARCHETYPES = Object.freeze([
@@ -69,7 +69,7 @@ export const PLACEHOLDER_PATTERNS = Object.freeze([
 ])
 
 /**
- * Where a plan may point for evidence. `docs/research/` holds factory-wide measured
+ * Where a plan may point for evidence. `docs/research/` holds Dark Factory-wide measured
  * facts; `docs/ideation/` holds an open proposal still in the queue; and after scaffold
  * the proposal moves into `apps/<date>-<slug>/docs/`, so that path is accepted too.
  * A plan that cites only a *method* record — as all five plans in
@@ -128,7 +128,7 @@ function validatePlanText(value, errors) {
 function validatePrice(value, errors) {
   const archetype = value.archetype
   // Only ads_led_utility may be free; every other archetype has to name a price it
-  // can collect. A paid archetype at 0 is the "factory with no revenue mechanism"
+  // can collect. A paid archetype at 0 is the "Dark Factory with no revenue mechanism"
   // state restated as a number.
   const adsLed = archetype === 'ads_led_utility'
   if (typeof value.priceUsd !== 'number' || !Number.isFinite(value.priceUsd)) {

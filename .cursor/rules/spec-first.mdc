@@ -40,9 +40,9 @@ built from and none read the one that was absent.
   instance list are stated in `AGENTS.md` ("A change whose capability was killed is archived without
   merging its delta spec") — that half is cited here, not restated, because the CLI only performs the
   merge and the distinction between a completed and a killed change is where the corruption lives.
-- **Harness configuration is the one exception, and it is narrow.** Work on the factory itself —
+- **Harness configuration is the one exception, and it is narrow.** Work on the Dark Factory itself —
   `scripts/**`, `.cursor/**`, `harness/**`, `docs/**`, `scaffold/**`, the registry — is outside the
-  rule, because the factory is not one of its own slots and a change for every harness edit would
+  rule, because the Dark Factory is not one of its own slots and a change for every harness edit would
   make the harness unmaintainable. Nothing else is exempt: not "a small app", not "a prototype", not
   "the change would take as long as the code". A slot that is worth building is worth specifying.
 
@@ -53,8 +53,8 @@ built from and none read the one that was absent.
 - Adding application code to a slot whose change is absent, archived, or has never validated.
 - Treating the change as optional paperwork, or importing the rule's *shape* (a proposal file) while
   leaving `tasks.md` or the delta spec out.
-- Invoking the harness exception for anything under `apps/**`. The exception is for the factory, and
-  `apps/**` is what the factory makes.
+- Invoking the harness exception for anything under `apps/**`. The exception is for the Dark Factory, and
+  `apps/**` is what the Dark Factory makes.
 
 ## How it is verified
 

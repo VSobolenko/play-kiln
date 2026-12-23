@@ -9,7 +9,7 @@
 //     and one vendored tree shipped `license: Complete terms in LICENSE.txt` while no LICENSE file
 //     existed in it. A licence declaration with no licence on disk is a provenance claim about nothing.
 //
-// The skill format facts encoded here are the ones the factory has on record (harness/agent-team-plan.md
+// The skill format facts encoded here are the ones the Dark Factory has on record (harness/agent-team-plan.md
 // § 2.1): frontmatter carries `name` and `description`, the `name` identifies the skill and is the
 // directory it lives in, and a skill with no `description` is unlikely to be auto-selected. That last
 // clause is why an empty file is a *failure* and not a style note: the skill is not merely thin, it is
@@ -17,7 +17,7 @@
 //
 // Three roots are read, and they are not equivalent:
 //
-//   * `.cursor/skills` and `.agents/skills` are the factory's own committed catalogue; a missing one
+//   * `.cursor/skills` and `.agents/skills` are the Dark Factory's own committed catalogue; a missing one
 //     is a FAIL, because the skills it should hold vanished silently.
 //   * `~/.cursor/skills-cursor` belongs to the user's machine. It is read when it exists and reported
 //     as absent otherwise - another machine may not have it, and that is not a defect in this repo.
@@ -296,7 +296,7 @@ function walkSkillFiles(dir, acc = []) {
  * Every skill document in the three roots, read as text, with where each one came from.
  *
  * Paths are reported as `<root>/<relative-to-root>` in `/` separators: repo-relative for the two
- * factory roots, and `~/.cursor/skills-cursor/...` for the user's catalogue, which has no repo
+ * Dark Factory roots, and `~/.cursor/skills-cursor/...` for the user's catalogue, which has no repo
  * relative form and whose absolute path would only be noise on a machine that is not this one.
  *
  * @returns {{ skills: { path: string, text: string, dir: string, root: string, rootRel: string }[], roots: { rel: string, exists: boolean, count: number, required: boolean }[] }}
@@ -348,8 +348,8 @@ export function checkSkills() {
       }
     }
     problems.push(...skillHygieneProblems(skills))
-    // The user catalogue is not the factory's to fix: a licence declaration there is read for
-    // hygiene but not failed for a file the factory cannot commit.
+    // The user catalogue is not the Dark Factory's to fix: a licence declaration there is read for
+    // hygiene but not failed for a file the Dark Factory cannot commit.
     problems.push(...licenceDeclarationProblems(skills.filter((skill) => !skill.rootRel.startsWith('~'))))
     if (problems.length > 0) return fail('harness.skills', problems.join('; '))
     if (skills.length === 0) {
@@ -484,7 +484,7 @@ export function skillsFixtures() {
       expectTrue(Boolean(play), 'play-compliance is in the real tree')
       expectEqual(skillHygieneProblems([play]), [], 'problems for the real play-compliance file')
     }],
-    ['every licence declaration in the factory tree resolves', () => {
+    ['every licence declaration in the Dark Factory tree resolves', () => {
       const { skills } = readSkillDocuments()
       const problems = licenceDeclarationProblems(skills.filter((skill) => !skill.rootRel.startsWith('~')))
       expectEqual(problems, [], 'licence problems')

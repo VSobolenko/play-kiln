@@ -92,7 +92,7 @@ the wedge will convert                       UNVERIFIED  no priced comparable fo
 | The shipped client carries no paid-provider credential, and the check has no pass on an empty tree | `.cursor/rules/client-secrets.mdc` |
 | The `ui` group is evidence too: navigation, adaptive layout, text that can grow, accessible names, the settings surface and the locale set are judged by `file:line` findings, not by opinion | `.cursor/rules/ui-ux-baseline.mdc`, `.cursor/rules/app-settings.mdc`, `.cursor/rules/localization.mdc` |
 | A UI finding reported as a note rather than a FAIL is still a defect that exists; `baseline.mjs` decides applicability, and a note is never read as a pass | `scripts/core/baseline.mjs` |
-| MISSION.md is the factory brief | `.cursor/rules/mission.mdc` |
+| MISSION.md is the Dark Factory brief | `.cursor/rules/mission.mdc` |
 
 ## Skills to load
 

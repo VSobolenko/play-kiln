@@ -93,7 +93,7 @@ including both matching buildDigest and matching APK hash: **123 PASS,
 3 UNVERIFIED, 4 SKIP, zero FAIL**, exit 2, zero subprocesses, 12396 ms.
 The three unverified rows are deliberately unproduced store inventory/media
 and the build not rerun without `--build`; the preceding final-build log
-provides the compilation evidence. This is not an overall factory PASS.
+provides the compilation evidence. This is not an overall Dark Factory PASS.
 An additional `releaseSourceDigest` read at that time still returned the
 full digest above, with `recordMatches: true` and six observations.
 

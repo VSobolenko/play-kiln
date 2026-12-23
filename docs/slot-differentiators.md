@@ -17,7 +17,7 @@ because four were hard and one needed an API it did not want to add, and then ev
 PASS — the APK builds, the store pack is complete, the economics plan parses — and the slot is
 called done.
 
-The factory has no gate that can see that, because every existing gate measures **form**. None of
+The Dark Factory has no gate that can see that, because every existing gate measures **form**. None of
 them knows what the app promised to be. This file is what the app promised to be, and the gate is
 what makes the promise expensive to break.
 

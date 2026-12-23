@@ -3,7 +3,7 @@ package com.gexetr.capability.billing
 /**
  * How the value of a [ConsumablePack] is served once it is spent.
  *
- * This is a property of the app, not a preference: it decides whether the factory may keep the
+ * This is a property of the app, not a preference: it decides whether the Dark Factory may keep the
  * balance on the device.
  */
 enum class Fulfillment {

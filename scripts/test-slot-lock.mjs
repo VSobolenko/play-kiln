@@ -376,7 +376,7 @@ const SLOT_LOCK_MODULE_URL = pathToFileURL(path.join(import.meta.dirname, 'lib',
 {
   const slotDir = sandbox()
   // The wrapper must exist for the call to reach the JDK check; the name is derived, never written
-  // as a literal, so the factory's own "wrappers are invoked only through lib/gradle.mjs" tripwire
+  // as a literal, so the Dark Factory's own "wrappers are invoked only through lib/gradle.mjs" tripwire
   // does not have to be weakened for this test to exist.
   writeFileSync(wrapperFor(slotDir, 'linux'), '#!/bin/sh\nexit 0\n', 'utf8')
 

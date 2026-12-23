@@ -3,7 +3,7 @@
 **Slot:** `apps/2026-10-02-laneset` — **Laneset: Swim Set Builder** — `com.gexetr.laneset` —
 `purchase_led_single_unlock`, one-time price **$9.99**.
 
-Every factual claim below carries the factory's four labels (`.cursor/rules/grounded-claims.mdc`):
+Every factual claim below carries the Dark Factory's four labels (`.cursor/rules/grounded-claims.mdc`):
 **MEASURED** (read or run in this session, with the path or command), **ON RECORD** (a named source
 states it, and this session read that source), **INFERRED**, or **UNVERIFIED** (with the command that
 would decide it). The storefront numbers are **ON RECORD**: they are stated by
@@ -12,7 +12,7 @@ records the commands that produced them in its own §7 claim ledger.
 
 ## Why this slot, why now
 
-This slot is the factory's first **planner/optimiser** — an app whose product is a computation it
+This slot is the Dark Factory's first **planner/optimiser** — an app whose product is a computation it
 performs from the user's own constraints, not a record it keeps. The lane boundary is deliberate: the
 recon screened several shelves whose real job is "log your sessions" and discarded them as notebooks
 (`rowing training plan`, `crop rotation planner`), and selected `swim workout generator` because it is
@@ -28,7 +28,7 @@ built from them:
   them `core`, every one starting `deferred` (stage 0.6).
 - `apps/2026-10-02-laneset/naming.json` — the derived name, slug and applicationId (stage 0.7).
 
-The slot is new and independent. Per `.cursor/rules/ideation-gate.mdc` § "The factory is not the
+The slot is new and independent. Per `.cursor/rules/ideation-gate.mdc` § "The Dark Factory is not the
 market" it is built from its own plan, its own promise contract and the shared harness only — no
 sibling slot's code is read or reused.
 
@@ -130,7 +130,7 @@ scripts/check-economics.mjs --slot laneset`).
   window and inherits the same 3% conversion the target assumes, which is more optimistic than the
   repository's recorded 1.9% median install-to-paid rate (**ON RECORD**, `economics.json`
   `assumptionsUnverified`).
-- **Build estimate:** **6 agent hours** (`economics.json`), in the band of this factory's own recipes
+- **Build estimate:** **6 agent hours** (`economics.json`), in the band of this Dark Factory's own recipes
   (3.5–6). The cost is in authoring the programming rules — pace zones, set shapes per focus,
   equipment recipes — not in the screens.
 
@@ -181,7 +181,7 @@ one. They are stated here so a later reader cannot mistake their absence for an 
   §2.4 row 9).
 - **No learn-to-swim / stroke lessons.** The leader does it, better rated (4.7★, 1,329 reviews)
   (proposal §2.4 row 10).
-- **No watch or wearable sync.** The shelf's handoff is a Garmin/Apple watch ecosystem the factory
+- **No watch or wearable sync.** The shelf's handoff is a Garmin/Apple watch ecosystem the Dark Factory
   does not build; this app is phone-only and its handoff is text and print (proposal §2.6). Stated as
   a real loss for a swimmer who already owns a supported watch.
 - **No account, server, cloud sync, analytics, camera, location, ML or AI surface.** The app is

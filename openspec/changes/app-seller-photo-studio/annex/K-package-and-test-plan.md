@@ -51,7 +51,7 @@ time through the version catalog; none is a beta/alpha — `dependency-freshness
 
 | Dependency | Reason |
 |---|---|
-| Compose BOM 2026.09.00, Material 3, Navigation 3 | UI, back stack (factory toolchain) |
+| Compose BOM 2026.09.00, Material 3, Navigation 3 | UI, back stack (Dark Factory toolchain) |
 | Room + KSP | library, jobs, items (no `kapt`) |
 | DataStore Preferences | settings, wallet cache |
 | WorkManager | batch and resume, constraints (Wi-Fi only, charging) |

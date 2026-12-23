@@ -22,9 +22,9 @@ export const SCREENSHOT_ASPECT_RATIOS = Object.freeze([Object.freeze([16, 9]), O
 
 // Google Play phone screenshot rule: 2-8 images, 320-3840px sides, long side no more than twice the short side.
 //
-// `min` is the LOWEST count the factory accepts, not Play's absolute floor of 2.
+// `min` is the LOWEST count the Dark Factory accepts, not Play's absolute floor of 2.
 // Play's general Requirements section allows as few as 2 phone screenshots, but
-// its large-screen section requires "a minimum of 4 screenshots", and the factory
+// its large-screen section requires "a minimum of 4 screenshots", and the Dark Factory
 // ships 6 (`scripts/store/render.py` -> `SCREEN_TARGETS["phone"]`). Keeping the
 // weaker reading here while `scripts/verify.mjs` enforced 4 meant the library
 // and the gate disagreed; `scripts/store/render.py` is authoritative for this rule.
@@ -194,7 +194,7 @@ export function isValidScreenshot(width, height) {
  *
  * Only `node:zlib` is used on purpose. Shelling out to the pack's Python/Pillow
  * would make the gate fail wherever Pillow is absent, even though the check
- * itself needs no Pillow; the factory's own gate must stay dependency-free.
+ * itself needs no Pillow; the Dark Factory's own gate must stay dependency-free.
  */
 export function pngContentStats(file) {
   try {

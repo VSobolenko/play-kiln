@@ -387,7 +387,7 @@ def default_listing(
         "contactEmail": DEFAULT_CONTACT_EMAIL,
         # A draft seed, and deliberately a reserved-host placeholder: a policy URL cannot be invented
         # and the preflight below requires the field to be a string. It is no longer a question put
-        # to the owner, because the factory hosts the policy itself -- `node scripts/publish-privacy.mjs
+        # to the owner, because the Dark Factory hosts the policy itself -- `node scripts/publish-privacy.mjs
         # --slot <slug>` publishes `store/privacy.md` to a public HTTPS URL (Telegraph; no account, no
         # domain, no deployment) and writes the real value here, updating the same URL on every later
         # edit. A pack that still carries this seed cannot ship: the Node `pack.placeholders` check
@@ -411,7 +411,7 @@ def default_listing(
         "permissions": [],
         "ads": {"containsAds": False},
         # The audience is left empty on purpose, and this is the one seeded field that is deliberately
-        # not a value: the factory can know the field's shape at init time, not the app's audience, so
+        # not a value: the Dark Factory can know the field's shape at init time, not the app's audience, so
         # the checklist prints `TODO-HUMAN` naming the field until the slot's own `listing.json`
         # names a branch. An unmade decision is work rather than a defect in a pack under
         # construction.

@@ -1,12 +1,28 @@
-# FACTORY.md
+# FACTORY.md — PlayKiln, a Dark Factory
 
-> **Цель завода: завод производит качественные приложения для публикации.**
-> The goal of the factory: it produces quality apps for publication.
+> **PlayKiln is a Dark Factory** — an autonomous Dark Factory for Android / Google Play apps.
+> The goal: the Dark Factory turns nothing (a blank brief) or one idea into a published release,
+> without a human in the middle.
+>
+> **Цель тёмной фабрики: выпускать качественные приложения для публикации — автономно.**
+> The goal of the Dark Factory: it produces quality apps for publication.
 
-This is the root manifest of the PlayKiln factory. [`AGENTS.md`](AGENTS.md) is the L1 working
-contract (how the factory is laid out, built and verified); this file states **what the factory is
-for** and **how the autonomous contour that pursues it is staffed**. Every agent in the contour
-reads this file first, then its own role card, then the memory it was handed.
+This is the root manifest of the PlayKiln Dark Factory. The canonical identity document is
+[`DARK_FACTORY.md`](DARK_FACTORY.md). [`AGENTS.md`](AGENTS.md) is the L1 working contract (how the
+Dark Factory is laid out, built and verified); this file states **what the Dark Factory is for** and **how
+the autonomous contour that pursues it is staffed**. Every agent in the contour reads this file
+first, then its own role card, then the memory it was handed.
+
+## The input and the loop
+
+Input is **nothing** (a blank brief, through `/forge`) or a single idea (through `/ship`). From
+there the Dark Factory runs the whole job end to end: measured market recon → economic plan + promise
+contract + naming contract → OpenSpec specification → isolated slot → Kotlin/Compose
+implementation → unit tests + source and on-device verification → signed APK/AAB + store pack +
+screenshots → `/eval` grading → Play Console submission and Publish → post-ship outcome reading,
+kill/iterate, and lessons written to committed memory so the next round starts smarter.
+
+The product of the repository is the Dark Factory itself — an autonomous loop — not any single app.
 
 ## The autonomous contour
 
@@ -47,9 +63,12 @@ the recent lessons, so the next app starts already knowing not to repeat them.
 - **Escalation to the owner exists for exactly two conditions**: the API allowance is gone, or the
   account is banned. Even then the agent writes the proposed remedy and does everything it still
   can; it never waits silently.
-- **The contour does not move git refs, signing keys or Play uploads.** Those remain the owner's by
-  `.cursor/rules/authorization.mdc` and `.cursor/rules/release-gate.mdc`; an agent that needs one
-  records `needsOwner` and continues with the next best action.
+- **Today the contour stops at the temporary debug-stop boundary: it does not move git refs, mint
+  signing keys or upload to Play.** That is a temporary debug stop enforced today by
+  `.cursor/rules/authorization.mdc` and `.cursor/rules/release-gate.mdc` (and by
+  `scripts/approve-release.mjs` / `scripts/lib/release-approval.mjs` for release work), not a
+  permanent limit of the Dark Factory; it is removed once the process proves self-sufficient. Until
+  then, an agent that needs one records `needsOwner` and continues with the next best action.
 
 ## Memory
 
@@ -75,3 +94,15 @@ node scripts/run-autonomy.mjs --resume <run-id>           # continue an interrup
 
 Runtime state lives under `.kiln/autonomy/<run-id>/` (briefs, round artifacts, escalation notes);
 it is disposable. `harness/autonomy/README.md` explains the contour in more detail.
+
+## Honest limits
+
+- **No clean end-to-end autonomous round without the debug stops is recorded yet.** The contour
+  and the loop exist and run, but a full round that also clears signing, store media, publication
+  and post-ship reading with no human stop has not yet been observed and recorded. The three stops
+  (plan, release, publish) are **temporary debug checkpoints**; they remain machine-enforced until
+  the owner removes them once the process is self-sufficient.
+- **A worker's `PASS` is never the verdict.** Only the orchestrator's own re-run of
+  `node scripts/verify.mjs --slot <slug> --build` decides a round.
+- **The memory is committed text and can grow without bound**; prune it deliberately, never
+  silently.

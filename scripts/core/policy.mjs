@@ -372,7 +372,7 @@ export function localeProblems({ baseFiles, localeFiles = {}, dirs = {}, declare
  *
  * `values/` is the fallback for every locale and it has no `values-<lang>/` of its own, so this is
  * the language an untranslated string actually looks like. The listing is where the slot declares
- * it; a listing that is malformed or silent falls back to `en`, which is the factory's default
+ * it; a listing that is malformed or silent falls back to `en`, which is the Dark Factory's default
  * (`scripts/lib/play-assets.json` `locales.default` is `en-US`) rather than a guess.
  */
 export function listingLanguage(file) {

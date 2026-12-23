@@ -56,7 +56,7 @@ function diagnoseDefective(text) {
 
 console.log('=== precision: prose must not be read as a failure ===');
 
-// Verbatim fragments from documents this factory's own workers wrote.
+// Verbatim fragments from documents this Dark Factory's own workers wrote.
 check(
   'a fraud section saying "unauthorized spend attempts" is not AUTH_ERROR',
   diagnose('| Fraud/abuse | Server logs show duplicate grants, unauthorized spend attempts, or cost incurred without an authorized debit. |'),

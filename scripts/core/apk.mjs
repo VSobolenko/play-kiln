@@ -2,7 +2,7 @@
 //
 // Ported from scripts/check-16k.py, which exists because `scripts/prepare-release.mjs` could only
 // ever write `pageSizeReadiness.status = "confirmation-required"` for an app that ships any native
-// library: nothing in the factory read the artifact to confirm the requirement. The Python sensor
+// library: nothing in the Dark Factory read the artifact to confirm the requirement. The Python sensor
 // stays in place until this one is proven equivalent, and its docstrings record the two defects
 // this port must not reintroduce:
 //

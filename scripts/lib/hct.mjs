@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * The factory's ONE implementation of the colour maths a palette gate needs.
+ * The Dark Factory's ONE implementation of the colour maths a palette gate needs.
  *
  * Why this module exists
  * ----------------------

@@ -171,7 +171,7 @@ user interface, and SHALL keep every session and the pace on the device.
 **Honest boundary, recorded rather than glossed.** The promise is *no account and no network in the
 daily path*, not "the app is incapable of using the network". Play Billing's `datatransport` dependency
 contributes network permissions to the merged manifest even when the app declares none — measured on
-the factory's reference slot — so the merged manifest is read from the built artifact and the claim is
+the Dark Factory's reference slot — so the merged manifest is read from the built artifact and the claim is
 corrected if the artifact disagrees.
 
 ### Requirement: The app is bought once, with no subscription and no ads

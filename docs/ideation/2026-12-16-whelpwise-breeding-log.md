@@ -76,14 +76,14 @@ No overlap with the already-queued jobs (teacher gradebook, swim set builder, sw
 | **Sales per month needed** | **23** (`ceil($250 ÷ $11.04) = ceil(22.64) = 23`) |
 | Net at 23 sales/month | `23 × $11.04 = $253.92` |
 
-Before any applicable sales tax/VAT remitted by Play. UNVERIFIED: the account's exact Play fee tier/tax treatment; the 15% assumption follows the factory's existing small-developer arithmetic (`docs/ideation/2026-10-08-framecoach-swing-review.md`) and must be confirmed in Console.
+Before any applicable sales tax/VAT remitted by Play. UNVERIFIED: the account's exact Play fee tier/tax treatment; the 15% assumption follows the Dark Factory's existing small-developer arithmetic (`docs/ideation/2026-10-08-framecoach-swing-review.md`) and must be confirmed in Console.
 
 **Rejected alternatives (revenue terms).**
 
 - **`purchase_led_repeat_sales`** — rejected because a litter ledger is durable local data with no honest recurring consumable to resell; the breeder's records are static after pickup, and adding credits or a server to create repeat sales would invent a cost the $12.99 price cannot fund.
 - **`ads_led_utility`** — rejected because the audience is a small professional/hobby breeder using the app at the whelping box and during critical 8-week care dates, where an ad interrupts the task; the measured weak incumbents monetize with IAP rather than ads alone, and at 10K+ install scale a banner would add negligible revenue while undercutting the trust promise.
 - **`purchase_only_no_ads`** — rejected because paid-upfront has no discovery funnel; the measured shelf's reachable incumbents are free downloads with declared IAP, and no paid comparable with meaningful installs was found. A free-first-litter path tests conversion at the reminder/export moment.
-- **Subscription** — banned outright by factory rule (`.cursor/rules/ideation-gate.mdc`), and recurring entitlement does not fit an offline litter ledger used a few weeks per litter.
+- **Subscription** — banned outright by Dark Factory rule (`.cursor/rules/ideation-gate.mdc`), and recurring entitlement does not fit an offline litter ledger used a few weeks per litter.
 
 ## Demand evidence
 

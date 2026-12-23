@@ -99,7 +99,7 @@ _FACTORY_BASELINE_RE = re.compile(r"FACTORY_BASELINE\s*=\s*'(\d{4}-\d{2}-\d{2})'
 
 
 def factory_baseline() -> str:
-    """The date a factory baseline starts gating newly created slots, from `core/baseline.mjs`."""
+    """The date a Dark Factory baseline starts gating newly created slots, from `core/baseline.mjs`."""
     path = Path(__file__).resolve().parent / "core" / "baseline.mjs"
     match = _FACTORY_BASELINE_RE.search(path.read_text(encoding="utf-8"))
     if match is None:
@@ -274,7 +274,7 @@ def expected_composed_assets(locale_count: int, *, identity_only: bool) -> int:
 # reads it; a run over a multi-locale slot derives its own count from the function above.
 EXPECTED_COMPOSED_ASSETS = expected_composed_assets(1, identity_only=False)
 
-# A capture that is (near) uniform cannot be a photograph of this app's UI. Every gate in the# factory reads dimensions, mode and byte size, which accept a solid colour rectangle of the right
+# A capture that is (near) uniform cannot be a photograph of this app's UI. Every gate in the# Dark Factory reads dimensions, mode and byte size, which accept a solid colour rectangle of the right
 # size - and one was accepted as `en-US/phone-01.png` by both `store-kit --validate-only` and
 # `verify.mjs`. The thresholds sit far below any real screen (the six committed
 # captures carry 1101-1395 distinct colours with a luminance spread of 252), so they reject a blank
@@ -1046,7 +1046,7 @@ def assert_capture_is_plausible(path: Path, image: Image.Image) -> None:
     """Reject a frame that cannot be a screen of this app.
 
     A PNG that is one flat colour has the right dimensions, the right mode and a plausible byte
-    size, so every gate in the factory accepts it. Composing is the cheapest place to stop it.
+    size, so every gate in the Dark Factory accepts it. Composing is the cheapest place to stop it.
     """
     colours = image.getcolors(maxcolors=MIN_CAPTURE_COLOURS + 1)
     distinct = len(colours) if colours is not None else MIN_CAPTURE_COLOURS + 1

@@ -7,7 +7,7 @@ it wrong. Plans are in `docs/ideation/plans/`, one `.economics.json` per recipe,
 against `scripts/check-economics.mjs`.
 
 **What this is not.** It is not a build instruction, and none of these recipes is a slot. The
-factory's first product slot failed commercially with no revenue mechanism at all
+Dark Factory's first product slot failed commercially with no revenue mechanism at all
 (`docs/reviews/2026-09-26-slot-1-economics-postmortem.md`); this document exists so that the next
 slot is chosen on measured demand instead of on an example the owner happened to use to describe a
 shape. No calculators. No unit converters. No generic arithmetic tools.
@@ -33,7 +33,7 @@ All commands were run from the repository root on 2026-09-26. Network access was
 
 | # | Command | Observed result |
 |---|---|---|
-| 1 | `node scripts/kiln-status.mjs` | Exit 1, `VERDICT: NOT READY`. Environment rows all PASS: `node v24.11.1`, JDK 17 via `JAVA_HOME` at `C:\Program Files\Java\jdk-17`, `ANDROID_HOME` at `E:\Programm\Android\SDK`, SDK platform `android-37`, build-tools `36.0.0`, `adb`, `python 3.13.7`, `Pillow 11.3.0`, `keytool` via `JAVA_HOME/bin`, `codex-cli 0.146.0-alpha.3`, MCP `context7`/`playwright`/`codex`/`android-skills`/`droidagentkit`. The failure is entirely in the factory self-test: `FAIL a run that skips the build reports UNVERIFIED` and `FAIL an UNVERIFIED verdict exits 2 (got 1)`. 143 s wall clock. |
+| 1 | `node scripts/kiln-status.mjs` | Exit 1, `VERDICT: NOT READY`. Environment rows all PASS: `node v24.11.1`, JDK 17 via `JAVA_HOME` at `C:\Program Files\Java\jdk-17`, `ANDROID_HOME` at `E:\Programm\Android\SDK`, SDK platform `android-37`, build-tools `36.0.0`, `adb`, `python 3.13.7`, `Pillow 11.3.0`, `keytool` via `JAVA_HOME/bin`, `codex-cli 0.146.0-alpha.3`, MCP `context7`/`playwright`/`codex`/`android-skills`/`droidagentkit`. The failure is entirely in the Dark Factory self-test: `FAIL a run that skips the build reports UNVERIFIED` and `FAIL an UNVERIFIED verdict exits 2 (got 1)`. 143 s wall clock. |
 | 2 | `node scripts/scan-market.mjs --query-set scripts/market-queries.json --concurrency 4` | 17 queries in 4,851 ms: **3 candidate, 6 mixed, 3 fortress, 5 dead-zone, 0 no-results, 0 errored**. Per-query rows quoted in §1.3. |
 | 3 | `node scripts/scan-titles.mjs --query "amateur radio logbook"` | `verdict=mixed guard=on-topic (22/29, share 0.76) visible=29`. Full title list in §3.1. |
 | 4 | `node scripts/scan-titles.mjs --query "scuba dive log"` | `verdict=mixed guard=on-topic (24/30, share 0.80) visible=30`. |
@@ -51,7 +51,7 @@ All commands were run from the repository root on 2026-09-26. Network access was
 | 16 | `node scripts/scan-complaints.mjs --package com.YRH.PackPoint --top 6` | `4.4★ 1M+ reviews=3 critical=3 top=account(1) unclassified=1`. |
 | 17 | `node scripts/check-economics.mjs --economics <each of the five plans>` | All five `VERDICT: PASS`, exit 0, with `SKIP capability pairing is enforced later by node scripts/check-economics.mjs --slot <slug>` and `PASS evidenceRef resolves on disk: docs/research/2026-09-24-market-decision.md`. |
 | 18 | `node scripts/scan-titles.mjs --query "hair color formula app" --query "dog walking client log"` — run as background task `993427` in this session, read from its captured output | Exit 0, 151,796 ms, `2 queries: 2 ok, 0 errored`. `hair color formula app`: `candidate`, guard on-topic 28/30 = 0.93, 30 visible; hand formula-job share 3/30 = 0.10. `dog walking client log`: `candidate`, guard on-topic 20/30 = 0.67, 30 visible; three jobs in one shelf, recorded in §2 with the reason it is not taken. |
-| 19 | `node scripts/kiln-status.mjs` — run as background task `993428` in this session, read from its captured output | Exit 1, 144,389 ms, `VERDICT: NOT READY`. Every harness, scaffold-integrity, scaffold-correctness, environment, Codex, MCP and registry row PASS or INFO; `WARN java on PATH is JDK 24 but the factory builds with JDK 17`; `INFO registry apps: 3; statuses: scaffolded=3`; `INFO Codex worker records: 51`. The only failure is the same factory self-test pair as run #1. This is the second independent confirmation of that failure; my read of its mechanism is in §6.6. |
+| 19 | `node scripts/kiln-status.mjs` — run as background task `993428` in this session, read from its captured output | Exit 1, 144,389 ms, `VERDICT: NOT READY`. Every harness, scaffold-integrity, scaffold-correctness, environment, Codex, MCP and registry row PASS or INFO; `WARN java on PATH is JDK 24 but the factory builds with JDK 17`; `INFO registry apps: 3; statuses: scaffolded=3`; `INFO Codex worker records: 51`. The only failure is the same Dark Factory self-test pair as run #1. This is the second independent confirmation of that failure; my read of its mechanism is in §6.6. |
 
 Every sensor I invoked answered. Nothing in this run was blocked, and no demand claim in this
 document is UNMEASURED because of a sensor failure. There is one honest gap, stated in §1.5.
@@ -150,7 +150,7 @@ assumption that is UNVERIFIED**. This is the single largest uncertainty in the d
 difference between "1,000 installs a month earns $80" and "1,000 installs a month earns $8". The
 commands that would settle it are on Play Console, not in the sensors:
 `scripts/play-upload.mjs` and the Play Developer API can read an app's reports but cannot create an
-app (`docs/research/2026-09-23-google-play-automation-surface.md`), and the factory has never had a
+app (`docs/research/2026-09-23-google-play-automation-surface.md`), and the Dark Factory has never had a
 published app, so the measurement does not exist yet for any slot
 (`docs/reviews/2026-09-26-slot-1-economics-postmortem.md` §6: "No revenue data exists at all").
 
@@ -184,11 +184,11 @@ Rejected along the way, with the reason, so a later session does not redo the wo
 
 | Candidate | Why not |
 |---|---|
-| `mushroom foraging guide` | Strongest row in the whole screen (§1.3), rejected on liability: a wrong identification can kill the user, and Play policy plus common sense treat that as a content-safety problem the factory should not take on. |
+| `mushroom foraging guide` | Strongest row in the whole screen (§1.3), rejected on liability: a wrong identification can kill the user, and Play policy plus common sense treat that as a content-safety problem the Dark Factory should not take on. |
 | `beekeeping log`, `aquarium water log`, `knitting counter` | `dead-zone` verdicts — unrated competitors are evidence of failure, not vacancy (`docs/niche-selection.md`). |
 | `visual schedule autism` | ON RECORD killed, `docs/research/2026-09-24-market-decision.md` §3. |
 | `bolt torque calculator`, `electrician calculator` | Calculators. Burned. |
-| `migraine tracker`, `pet medication reminder` | `mixed` and adjacent to health claims; both would need a medical-claims posture the factory has no appetite for. Not rejected as markets, rejected as *this* factory's next slot. |
+| `migraine tracker`, `pet medication reminder` | `mixed` and adjacent to health claims; both would need a medical-claims posture the Dark Factory has no appetite for. Not rejected as markets, rejected as *this* Dark Factory's next slot. |
 | `baby feeding tracker` | `fortress` (14/16 rated, median 4.75) — the incumbents are good, so there is no wedge. |
 | `language pronunciation practice` | `fortress`, and the strongest entrants are AI-voice products; a thin wrapper risk. |
 | `dog walking client log` | **Measured on 2026-09-26 and deliberately not taken.** `node scripts/scan-titles.mjs --query "dog walking client log"` returned `candidate` at guard 20/30 = 0.67 over 30 visible results, so demand looked real. Hand-classified, the shelf is three jobs at once: the marketplaces (`com.rover.android` 4.5, `com.ionicframework.wagandroid554504` Wag! 4.4, `com.petbacker.android` 4.2), the walker-side client managers (`com.sweetss.timetopet` Time To Pet 3.7, `com.cloudypetcare.petcareapp` 3.8, `com.diddydashboard.android` 3.5, `com.scoutforpets.staff` 3.3, `io.gonative.android.zwnjm` Swifto unrated, `com.sofanaut.dogwalkinghq` unrated, `com.packplan.mobile.app` unrated), and the consumer trackers (`com.doggylogs.android` 4.1, `com.mobikode.dog` DogLog 4.5, `be.foxtastic.dogwalk` Amiko 4.4). **Two reasons not to take it:** it is the same *job* as `dog groomer appointment book`, which is ON RECORD killed (`docs/research/2026-09-24-market-decision.md` §3: "Polluted (3/11) and a fortress underneath: MoeGo 4.3★/309, TapGroom 4.1★/390, DaySmart 3.3★/413, all 10K+") — pet-service provider client bookkeeping, one vertical over — and this shelf shows the same fortress shape, with two marketplace apps at 4.4–4.5. It is recorded here so a later session does not re-derive it. |
@@ -257,7 +257,7 @@ The export failure is the wedge. ADIF is the interchange format every other logg
 and QRZ read (INFERRED from the format's role; I did not measure which downstream programs import
 it).
 
-**The math.** Net per sale at `$4.99`, using the factory's own assumption set
+**The math.** Net per sale at `$4.99`, using the Dark Factory's own assumption set
 (`docs/monetization-strategy.md` §2.2): `F_billing = 0.15`, `F_refund = 0.02`, `F_fx = 0.02`.
 
 ```
@@ -266,7 +266,7 @@ net per sale   = 4.99 × 0.8163 = $4.07
 sales for $1,000/month = 1000 / 4.07 = 245.7 → 246 sales/month (≈ 8.1/day)
 ```
 
-`F_fraud` is excluded here, and this is the one judgement in the arithmetic. The factory's
+`F_fraud` is excluded here, and this is the one judgement in the arithmetic. The Dark Factory's
 `F_fraud = 0.20` default exists for products that grant credit on the client's word before payment
 is confirmed (`docs/monetization-strategy.md` §2.2: "it is the share the app *allows* by granting
 credit on the client's word"). This recipe serves nothing: the unlock is a boolean the slot flips
@@ -710,7 +710,7 @@ Three facts from that table and the title list:
    the query's 30 visible results include roughly 18 unrated apps — a churn signal, per
    `docs/niche-selection.md`, not an opening.
 2. **Paid-up-front is measured dead here.** The paid edition of the leader is `$2.99` with `5K+`
-   installs and **3.1★**, against the free edition's `1M+` and 4.4★. That is the factory's own
+   installs and **3.1★**, against the free edition's `1M+` and 4.4★. That is the Dark Factory's own
    position (`docs/monetization-strategy.md` §4: a paid app is "effectively dead outside ad-hostile
    audiences") reproduced in one category.
 3. **In-app purchase is the norm.** Five of the eight declare IAP, none declare ads, and every one
@@ -809,7 +809,7 @@ holds a `10K+` lifetime bucket. The other four need roughly 7,700–15,400 insta
 UNVERIFIED 2 % conversion. So the honest statement is: **this proposal set does not contain a
 `$1,000/month` slot at plausible install volumes**, and saying so is more useful than adding a sixth
 idea that pretends otherwise. What the set contains is five slots whose combined realistic ceiling is
-a few hundred dollars a month, and whose first purpose is to make the factory measure a purchase at
+a few hundred dollars a month, and whose first purpose is to make the Dark Factory measure a purchase at
 all.
 
 ---
@@ -828,9 +828,9 @@ of the five to build because it needs no camera, no timer, no aggregation, no pe
 server — the whole app is a list, a form, and an ADIF reader and writer.
 
 The reason this is the *right* first slot is not that it will earn the most; it will not. It is that
-it is the cheapest slot that can **teach the factory what a purchase looks like**. Every slot to date
+it is the cheapest slot that can **teach the Dark Factory what a purchase looks like**. Every slot to date
 has been `scaffolded` with `capabilities.json = {"schemaVersion": 1, "enabled": []}`
-(ON RECORD, `docs/reviews/2026-09-26-slot-1-economics-postmortem.md` §6), so the factory has never
+(ON RECORD, `docs/reviews/2026-09-26-slot-1-economics-postmortem.md` §6), so the Dark Factory has never
 observed an install, a purchase, a refund or a conversion rate. Recipe 1 exercises `billing`, ends
 with an honest install-to-sale number, and costs the least to be wrong about.
 
@@ -852,7 +852,7 @@ has to be refused on evidence rather than kept on arithmetic.
 
 Recipe 4 (driving hours) is the second choice and the only genuinely different *monetisation
 experiment*: it is the only recipe that enables `ads`, which no slot has ever done, so it is the only
-one that would measure whether the factory's ad capability works in production. Its downside is
+one that would measure whether the Dark Factory's ad capability works in production. Its downside is
 explicit: an ads-led utility earns on the order of `$130–300/month` at 1,000 installs a month, with
 the ad line larger than the unlock, and its strongest measured complaint is a crashing export, which
 the recipe fixes.
@@ -863,7 +863,7 @@ search, and its repeat-sales model is weakened by a repeat factor near two.
 
 ---
 
-## 6. What the factory should change
+## 6. What the Dark Factory should change
 
 Each proposal names the file it belongs in and the failure it prevents. I did not implement any of
 them: `AGENTS.md`, `.cursor/rules/*`, `scripts/`, and `apps/` are owned by another writer.
@@ -901,7 +901,7 @@ them: `AGENTS.md`, `.cursor/rules/*`, `scripts/`, and `apps/` are owned by anoth
   numbers with intuitions. This document had to be written the long way because no such template
   existed, and a fresh session with no context would not know it was needed.
 
-### 6.3 Measure the slot after it ships, or the factory learns nothing
+### 6.3 Measure the slot after it ships, or the Dark Factory learns nothing
 
 - **Fix.** Create `docs/operations/slot-metrics.md` defining the post-ship capture, and store one
   machine-readable file per slot per month at `apps/<slot>/metrics/<YYYY-MM>.json` with: installs,
@@ -911,7 +911,7 @@ them: `AGENTS.md`, `.cursor/rules/*`, `scripts/`, and `apps/` are owned by anoth
   ON RECORD `docs/research/2026-09-23-google-play-automation-surface.md`) plus Play Console for the
   figures the API does not expose, and add a reader to `scripts/kiln-status.mjs` that prints actual
   revenue per slot beside the plan's `killCriteria` and flags a slot that has missed them.
-- **Failure it prevents.** The factory has never measured a sale
+- **Failure it prevents.** The Dark Factory has never measured a sale
   (`docs/reviews/2026-09-26-slot-1-economics-postmortem.md` §6), so every price in this document
   rests on an UNVERIFIED 2 % conversion. Without this capture, the next ideation document will carry
   the same unverified number, and the kill criteria will remain prose that nothing evaluates.
@@ -959,10 +959,10 @@ them: `AGENTS.md`, `.cursor/rules/*`, `scripts/`, and `apps/` are owned by anoth
   fail is not a check" class from `.cursor/rules/verification-discipline.mdc` in reverse — here the
   check *is* firing, but on the sandbox's own fixture rather than on a real defect — and the second
   independent confirmation means it is no longer dismissible as an in-flight edit. Either way the
-  failure belongs in `harness/lessons.md` with the fix, because a factory that cannot report its own
-  readiness is a factory whose readiness claims need a manual read.
+  failure belongs in `harness/lessons.md` with the fix, because a Dark Factory that cannot report its own
+  readiness is a Dark Factory whose readiness claims need a manual read.
 - **A new WARN appeared in the second run that the first filtered out of my view:**
-  `java on PATH is JDK 24 but the factory builds with JDK 17; a build that skips the pin starts a
+  `java on PATH is JDK 24 but the Dark Factory builds with JDK 17; a build that skips the pin starts a
   second Gradle daemon and rebuilds cold`. This is the measured 2.4 s vs 70.1 s lever from
   `.cursor/rules/build-speed.mdc`, and it is a warning rather than a failure by design. It deserves
   one line in the readiness output that names the environment variable to fix, because the cost of
@@ -984,7 +984,7 @@ them: `AGENTS.md`, `.cursor/rules/*`, `scripts/`, and `apps/` are owned by anoth
 
 1. Network was available and all seventeen commands in §1.1 ran; no claim in this document is
    UNMEASURED because a sensor was blocked. **However, `kiln-status.mjs` returned `VERDICT: NOT
-   READY`** on the factory self-test, while all environment rows passed. I did not investigate
+   READY`** on the Dark Factory self-test, while all environment rows passed. I did not investigate
    whether that is a standing defect or an in-flight edit by another writer.
 2. I did not re-run `scripts/verify-reviews-sensor.mjs` against live Play pages, so I am assuming the
    review sensor's taxonomy still matches live phrasing. ON RECORD, `AGENTS.md` requires that

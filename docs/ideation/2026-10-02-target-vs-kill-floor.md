@@ -1,7 +1,7 @@
 # Target vs kill floor — $1,000/month against the scouts' own thresholds
 
 **What this is.** The money owner's reconciliation of one contradiction the orchestrator found and the
-owner must decide: the factory's planning target is **$1,000/month**, and the four plans now sitting in
+owner must decide: the Dark Factory's planning target is **$1,000/month**, and the four plans now sitting in
 `docs/ideation/plans/` carry kill floors that imply **$67–$300/month**. A slot can pass its own kill
 criterion and still earn a fifteenth of the target. This file answers whether the target is the wrong
 number or the floors are, gives a floor formula, and recomputes each plan.
@@ -66,11 +66,11 @@ number here and must not be scaffolded until they do.
 
 **The verdict, in two halves.**
 
-1. **Yes, $1,000/month is the right *planning* number — keep it.** The factory needs a target to design
+1. **Yes, $1,000/month is the right *planning* number — keep it.** The Dark Factory needs a target to design
    a price and a volume against, it is the only number the repository has, and the alternatives are
    worse: an empty target makes every volume question unanswerable, and a "measured" target cannot be
-   set from this account because the factory has **never observed a single sale** — ON RECORD,
-   `docs/monetization-owner.md:130` (*"The factory has no revenue API yet"*), and every plan's
+   set from this account because the Dark Factory has **never observed a single sale** — ON RECORD,
+   `docs/monetization-owner.md:130` (*"The Dark Factory has no revenue API yet"*), and every plan's
    `assumptionsUnverified` says the install-to-unlock conversion is assumed, never measured. A lower
    target would be exactly as illustrative as this one and would license an even lower floor.
 2. **No, it must not drive a kill floor.** The source calls it *illustrative*,
@@ -78,7 +78,7 @@ number here and must not be scaffolded until they do.
    it**. A kill floor is not the target: it is the line below which continuing is not worth the
    maintenance, and `docs/monetization-owner.md` makes `MISSED` mean *archive the slot*. Setting the
    floor at the target would archive ~82 % of slots at the first window even when the target is
-   eventually reachable — and setting it as low as the plans do (below) means the factory can never
+   eventually reachable — and setting it as low as the plans do (below) means the Dark Factory can never
    kill a slot that cannot reach the target, which makes **the target decorative**. The floor must be
    an explicit *fraction* of the target, written down as a formula.
 
@@ -374,7 +374,7 @@ refuse to scaffold a plan whose floor sits below it — starting with the three 
 | 9 | Leader-winnability ranks part-107 #1, rook #2, tap-to-say #3, rast #4 | ON RECORD | `docs/ideation/2026-10-02-leader-head-to-head-tap-to-say.md` §8 |
 | 10 | tap-to-say's criterion leader is the same job at 4.5★/3,036/500K+, 0 critical of 3 | ON RECORD | `docs/ideation/2026-10-02-leader-head-to-head-tap-to-say.md:343-350` |
 | 11 | part-107's $9.99 willingness-to-pay is UNVERIFIED in its own words | ON RECORD | `docs/ideation/plans/part-107-drills.economics.json` `assumptionsUnverified[0]` |
-| 12 | The factory has no revenue API; readings are hand-recorded; no sale has been observed | ON RECORD | `docs/monetization-owner.md:130`; `docs/ideation/2026-10-02-lane-pricing-worksheet.md` §7.1 |
+| 12 | The Dark Factory has no revenue API; readings are hand-recorded; no sale has been observed | ON RECORD | `docs/monetization-owner.md:130`; `docs/ideation/2026-10-02-lane-pricing-worksheet.md` §7.1 |
 | 13 | The two new lanes have no files | MEASURED | `docs/ideation/2026-10-02-*.md` glob returns 9 files, none advisor/planner/optimiser |
 | 14 | Install floor and revenue floor must be derived together, installs at the optimistic conversion | ON RECORD | `docs/ideation/2026-10-01-pricing-and-archetype-worksheet.md:510-524` |
 | 15 | That `F = 0.30` is the right fraction | **UNVERIFIED** | no measurement; it is the recorded lower anchor applied as a floor. Would be settled by a slot's first reading |

@@ -7,7 +7,7 @@
  * ---------------
  * `docs/market-enrichment-2026-09-23.md` measured the GENERIC niche (`plant disease identifier`)
  * and found it owned by PictureThis at 50M+/800,000 ratings, with 8/8 enriched apps declaring
- * in-app purchases. The factory's next bet is a *different job* inside the same domain — "my tomato
+ * in-app purchases. The Dark Factory's next bet is a *different job* inside the same domain — "my tomato
  * has spots, tell me what to do" — on the theory that the crop-specific question is not already
  * owned. That theory is a hypothesis, so this CLI answers the two questions a ratings-only screen
  * cannot:

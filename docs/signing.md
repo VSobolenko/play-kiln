@@ -1,6 +1,6 @@
 # Signing — where the key lives, how it is made, and the one thing that must not be lost
 
-This is the runbook a builder reads when a slot is ready to sign. It exists because the factory
+This is the runbook a builder reads when a slot is ready to sign. It exists because the Dark Factory
 used to answer the question two ways — the code put keys outside the repository, and the
 `keystore.properties.example` template told a human to create `upload.jks` *inside* the slot — so a
 builder had to stop and ask the owner. Nothing here is a policy of its own: the binding boundary is
@@ -82,7 +82,7 @@ node scripts/sign-release.mjs --slot <slug> --generate
 
 `--generate` **refuses to run without the owner's recorded release approval**
 (`checkReleaseApproval` in `scripts/sign-release.mjs`). That refusal is correct and must not be
-weakened: generating a key is the one irreversible step in the factory — it mints the app's permanent
+weakened: generating a key is the one irreversible step in the Dark Factory — it mints the app's permanent
 identity together with the password that unlocks it — so the approval that `.cursor/rules/release-gate.mdc`
 requires for release work is required here too, and `.cursor/rules/authorization.mdc` is why an agent
 may not create one on its own initiative. If the command refuses, the answer is to ask the owner for
@@ -106,8 +106,8 @@ that holds the password is lost.
 
 ## The upload key versus Google's app-signing key
 
-The factory creates and holds the **upload key**. When the app is enrolled in Play App Signing,
-Google holds the real **app-signing key** and re-signs the artifact the factory uploads, so the factory
+The Dark Factory creates and holds the **upload key**. When the app is enrolled in Play App Signing,
+Google holds the real **app-signing key** and re-signs the artifact the Dark Factory uploads, so the Dark Factory
 proves its identity to Console rather than to the device.
 
 Two facts about the pair are recorded in this repository, in the `keystore.properties.example` text
@@ -118,13 +118,13 @@ The wider distinction — that a **lost upload key is resettable through Console
 app-signing key is not** — is **NEEDS-VERIFICATION**, exactly as
 `docs/play-publishing-playbook.md` §4 states. No source for it exists in this repository, so it is
 recorded here as unverified rather than repeated as settled fact. What this runbook can say without a
-source is the consequence of the factory's own arrangement: the factory only ever holds the upload key,
+source is the consequence of the Dark Factory's own arrangement: the Dark Factory only ever holds the upload key,
 so the durable object *it* must back up is the upload key.
 
 ## How to inspect what exists and its fingerprint
 
 ```bash
-# what the factory would sign with for this slot, and its fingerprint
+# what the Dark Factory would sign with for this slot, and its fingerprint
 node scripts/sign-release.mjs --slot <slug>
 
 # every outside key file, newest last
@@ -136,7 +136,7 @@ rg -n "^storeFile=" apps/ --glob "keystore.properties"
 
 ### Recorded state, 2026-10-02 (MEASURED)
 
-Read by the factory on 2026-10-02, so a later reader can tell what has changed rather than assuming:
+Read by the Dark Factory on 2026-10-02, so a later reader can tell what has changed rather than assuming:
 
 | Key file in `<home>/.playkiln/keystores/` | Slot that points at it | Verdict |
 |---|---|---|
@@ -154,14 +154,14 @@ Two absences, both intentional and neither a defect to fix here:
   decision on 2026-10-02 was to leave it that way.
 - **No backup of the directory is recorded anywhere.** The owner's decision on 2026-10-02 was to keep
   the arrangement as it is and treat § "The backup" as his own act, and the orphan above was reported
-  rather than deleted, because discarding key material is not the factory's decision.
+  rather than deleted, because discarding key material is not the Dark Factory's decision.
 
 `~/.android/debug.keystore` is the Android debug keystore and is not part of this system.
 
 `scripts/prepare-release.mjs` verifies the built release APK's certificate against the configured
 upload certificate and records that fingerprint in `dist/release-manifest.json` as
 `signing.fingerprintSha256` (with `signing.alias`). The human half is the comparison
-`docs/play-publishing-playbook.md` §4 names: compare the factory's printed/recorded SHA-256 with the
+`docs/play-publishing-playbook.md` §4 names: compare the Dark Factory's printed/recorded SHA-256 with the
 expected upload certificate in Play Console before an upload.
 
 ## What is lost if the directory is lost
@@ -170,12 +170,12 @@ The `~/.playkiln/keystores/` directory holds the slot's signing identity, and no
 
 - the sources can be rebuilt and the app can be recompiled, but a signature cannot be regenerated —
   a new key is a **different** app identity, not a repaired one;
-- with Play App Signing, an upload key is the factory's proof of identity for uploads, and losing it
+- with Play App Signing, an upload key is the Dark Factory's proof of identity for uploads, and losing it
   means no further upload under that key until Console resets it;
 - if a slot's key is not an upload key but the signing key itself, losing it ends the app's ability to
   be updated at all.
 
-No gate can see this. Nothing in the factory reads `~/.playkiln/keystores/`, no check can tell a
+No gate can see this. Nothing in the Dark Factory reads `~/.playkiln/keystores/`, no check can tell a
 backed-up key from an unbacked-up one, and the loss is invisible until the next release tries to sign.
 The directory being outside the repository is what makes it safe from a `git clean` and, at the same
 time, what makes it easy to forget.
@@ -197,7 +197,7 @@ Store the copy off this machine — wherever the owner keeps durable material (a
 encrypted archive, an offline copy). Then confirm the copy can be read back, because an unreadable
 backup is the same as none.
 
-**The honest limit.** No program in this factory can prove a backup was made. A check can read
+**The honest limit.** No program in this Dark Factory can prove a backup was made. A check can read
 `~/.playkiln/keystores/` and the slot's config; it cannot see a copy that lives somewhere it is not
 allowed to read, and "there is a backup" is not a fact any file here can assert. The backup is the
 owner's act, and this section exists so the builder tells him instead of assuming it.

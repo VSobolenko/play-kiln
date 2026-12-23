@@ -4,7 +4,7 @@
  *
  * Why this exists
  * ---------------
- * The factory's model is that the main chat orchestrates and the work runs in subagents
+ * The Dark Factory's model is that the main chat orchestrates and the work runs in subagents
  * (`.cursor/rules/parallel-execution.mdc`). A `Task` dispatch is a *blocking* call: the orchestrator
  * does not get control back until the agent returns. When an agent stops producing output and never
  * returns, nothing notices. The orchestrator waits, the turn never ends, and the owner watches a
@@ -32,7 +32,7 @@
  * dead agent are indistinguishable from outside — both have stopped writing. So the word used here is
  * `STALLED`, not `DEAD`, and it means exactly "no output for longer than the threshold". The action
  * is the same either way (re-dispatch its brief, which is why the brief is kept), and a label that
- * claimed knowledge it does not have would be the defect `AGENTS.md` calls the factory's
+ * claimed knowledge it does not have would be the defect `AGENTS.md` calls the Dark Factory's
  * most-recorded failure mode.
  *
  * Precedence, and why it is this order
@@ -136,7 +136,7 @@ export function classifySubagent({ hasTerminal, terminalStatus, idleMs, stallSec
  * Lists the subagent transcript directories this machine could be using, newest activity first.
  *
  * Cursor keeps transcripts outside the repository, under the home directory, so this **reads** a path
- * outside it. That is deliberate and allowed: `.cursor/rules/workspace-hygiene.mdc` forbids factory
+ * outside it. That is deliberate and allowed: `.cursor/rules/workspace-hygiene.mdc` forbids Dark Factory
  * processes from *writing* outside the repository, and this module never writes. It is also the only
  * way to observe an agent the orchestrator dispatched, so refusing to look would mean keeping the
  * defect in exchange for a tidier boundary.
@@ -179,7 +179,7 @@ export function candidateSubagentDirs({ root, homedir, readdir, exists, stat, ov
   for (const parent of parents) push(parent)
 
   // The scan fallback: any project, any chat. It is what makes this work when the derived name is
-  // wrong, which is a Cursor-internal detail and not a contract this factory controls.
+  // wrong, which is a Cursor-internal detail and not a contract this Dark Factory controls.
   const projectsRoot = `${homedir}/.cursor/projects`
   if (exists(projectsRoot)) {
     let projects = []

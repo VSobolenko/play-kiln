@@ -19,7 +19,7 @@ is false, and the gap had to be found rather than assumed. Measured 2026-09-30:
 |---|---|---|
 | `locales_config.xml` agrees with `values-<locale>/` **in both directions** | **COVERED** | `scripts/core/policy.mjs` `localeProblems()` — `locales_config.xml offers '<lang>' but res/values-<lang>/ does not exist…` and `res/<dir>/ exists but locales_config.xml does not declare '<lang>'…`; the same rules in `scripts/check-locales.mjs` lines 247-268 |
 | A translation is **complete**, not merely present | **COVERED** | `localeProblems()` fails per key — `is missing '<key>' (from values/<src>), so it falls back to English`, a stale key `which values/ no longer has`, a format-argument mismatch and a missing plural category. Measured: `node scripts/check-locales.mjs --slot teacher-gradebook` → `PASS locales - 11 translated language(s) x 518 key(s) complete` |
-| A translation is **not a machine placeholder** | **OPEN** | `rg 'en-XA\|ar-XB\|pseudo\|machine.translat\|placeholder' scripts/` finds no locale-shaped sensor. The one plant-marker test, `HomeViewModelTest.shippedCopyCarriesNoScaffoldMarkers` (recorded in `harness/lessons.md`, 2026-09-27), is a slot's own unit test, never a factory check |
+| A translation is **not a machine placeholder** | **OPEN** | `rg 'en-XA\|ar-XB\|pseudo\|machine.translat\|placeholder' scripts/` finds no locale-shaped sensor. The one plant-marker test, `HomeViewModelTest.shippedCopyCarriesNoScaffoldMarkers` (recorded in `harness/lessons.md`, 2026-09-27), is a slot's own unit test, never a Dark Factory check |
 | A slot is **born multilingual** | **OPEN** | `localeProblems()` is explicitly honest about zero additional languages; its own fixture is *"a slot that declares no additional language is reported honestly, not as a defect"*. `scaffold/android-compose/` ships `res/values/` and `<locale android:name="en" />` alone, so every new slot starts monolingual |
 
 The two open gaps are the defect (**born multilingual**) and the trap it leads to (**paste something
@@ -47,7 +47,7 @@ Android's own guidance for the declaration is the per-app language feature, whic
 per supported language (<https://developer.android.com/guide/topics/resources/app-languages>; the
 attribute itself: <https://developer.android.com/reference/android/R.attr#localeConfig>). The platform
 does **not** verify that a declared language has resources — a locale with no `values-<locale>/`
-silently falls back — which is exactly why the factory checks it (in `slot.locales`, not twice).
+silently falls back — which is exactly why the Dark Factory checks it (in `slot.locales`, not twice).
 
 ### 2.2 Every user-facing string is a resource
 
@@ -125,8 +125,8 @@ single-language listing over a multi-language app is legitimate, and Play auto-t
 | `locale.placeholder` | one slot | translation integrity | a value is a sentinel, or the tree is a clone of `values/` |
 | `locale.hardcoded` | one slot | copy extraction | user-facing prose is compiled into a Kotlin literal |
 | `locale.pseudolocale` | one slot | shipped-language hygiene | an `en-XA`/`ar-XB` tag or `values-en-rXA/`-style tree is shipped |
-| `locale.scaffold.multilingual` | **the factory** | the scaffold a new slot is copied from | `scaffold/android-compose/` declares only its default language (red until the scaffold ships a second language) |
-| `locale.scaffold.hardcoded` | **the factory** | the scaffold's copy extraction | the scaffold compiles prose into a composable |
+| `locale.scaffold.multilingual` | **the Dark Factory** | the scaffold a new slot is copied from | `scaffold/android-compose/` declares only its default language (red until the scaffold ships a second language) |
+| `locale.scaffold.hardcoded` | **the Dark Factory** | the scaffold's copy extraction | the scaffold compiles prose into a composable |
 | `slot.locales` *(existing, not this standard's)* | one slot | declaration ⟷ tree agreement, key coverage, format arguments, plural categories | **do not duplicate** |
 
 Applicability is derived by `scripts/core/baseline.mjs`, effective **2026-09-30**: a pipeline proof

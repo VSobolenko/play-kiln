@@ -1,22 +1,22 @@
 ---
-description: Never write outside the repository; a factory process puts its scratch in .kiln/scratch
+description: Never write outside the repository; a Dark Factory process puts its scratch in .kiln/scratch
 alwaysApply: true
 ---
 
 # The system belongs to the owner, the repository belongs to the work
 
 The owner's instruction, recorded 2026-10-01 after a Gradle build filled his machine's temp directory
-and a session took 30 seconds to five minutes to become usable: **a factory process may make as much
+and a session took 30 seconds to five minutes to become usable: **a Dark Factory process may make as much
 mess as it likes inside this project, and must not write into the system outside it at all.** He said
 he will not be watching, and that cleaning up inside the project is not required. The prohibition
 outside it is absolute.
 
 This is a different failure from the ones the rest of `harness/lessons.md` records. Those cost the
-factory time. This one cost the owner's machine, which is not the factory's to spend.
+Dark Factory time. This one cost the owner's machine, which is not the Dark Factory's to spend.
 
 ## The rule
 
-- **Every temporary file a factory-spawned process writes goes to `.kiln/scratch/` in this
+- **Every temporary file a Dark Factory-spawned process writes goes to `.kiln/scratch/` in this
   repository.** It is gitignored with all of `.kiln/`, it is disposable, and deleting it at any
   moment — including mid-build — is always safe. No permission is needed to use it, and none is
   needed to leave it dirty.

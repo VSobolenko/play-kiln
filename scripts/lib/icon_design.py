@@ -3,7 +3,7 @@
 
 Why this module exists
 ----------------------
-The first icons this factory shipped were assembled from a diagonal gradient, two radial glows, a
+The first icons this Dark Factory shipped were assembled from a diagonal gradient, two radial glows, a
 32px drafting grid and a glyph placed by hand-tuned absolute pixel constants (``MARK_SHAPE``,
 ``BOOK_SHAPE``). The owner rejected the result in his own words - "bad and crooked, a naive silly
 thing, not a designed mark" - and the cause is structural rather than a matter of taste: there was
@@ -130,7 +130,7 @@ MIN_REACH_RATIO = 0.75
 # The stroke scale and the negative-space floor
 # --------------------------------------------------------------------------------------
 
-# Two weights, and no others. Declared in px at 512, which is the unit the rest of the factory
+# Two weights, and no others. Declared in px at 512, which is the unit the rest of the Dark Factory
 # speaks: 16px is 3.375dp in the 108dp viewport and 1.5px in a 48dp launcher cell; 24px is 5.0625dp
 # and 2.25px.
 STROKE: dict[str, float] = {
@@ -169,7 +169,7 @@ FIELD_ANDROID_ANGLE = 315
 # (the launcher drew the waterline while the listing icon drew the bare ramp).
 #
 # A slot draws the waterline by declaring the roles it names. `field_overlays` returns nothing to a
-# palette that cannot resolve them all - the factory's earlier slots declare no `lane` - so such a
+# palette that cannot resolve them all - the Dark Factory's earlier slots declare no `lane` - so such a
 # slot keeps the ramp it was designed with rather than half a waterline in a colour it never chose.
 FIELD_OVERLAYS: tuple[dict, ...] = (
     {"role": "lane", "alpha": 0.24,

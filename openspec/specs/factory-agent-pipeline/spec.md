@@ -1,7 +1,7 @@
 # factory-agent-pipeline Specification
 
 ## Purpose
-Defines the factory as a sequence of agent roles that each leave an artifact on disk and two human
+Defines the Dark Factory as a sequence of agent roles that each leave an artifact on disk and two human
 checkpoints, so that a rule needing judgement is changed by editing one prompt rather than by
 changing a program and its tests.
 
@@ -9,7 +9,7 @@ changing a program and its tests.
 
 ### Requirement: The pipeline is roles producing artifacts, not programs enforcing prose
 
-The factory SHALL define a fixed set of roles — a scout that finds and evidences demand, a money
+The Dark Factory SHALL define a fixed set of roles — a scout that finds and evidences demand, a money
 owner that owns the commercial plan and the post-ship reading, a builder that produces the app and
 its pack, a verifier that reproduces claims from the artifacts on disk, and a critic that runs
 adversarially against the most recent landing. Each role SHALL be defined by one prompt document,
@@ -50,7 +50,7 @@ their text.
 A requirement that cannot be decided from a deterministic measurement SHALL NOT be represented as a
 program check. Where a program check exists over prose, it SHALL be removed and its intent SHALL be
 carried by the prompt or checklist that owns it, so that a passing run is not read as coverage the
-factory does not have.
+Dark Factory does not have.
 
 #### Scenario: A passing run does not imply a judgement
 

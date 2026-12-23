@@ -41,7 +41,7 @@ deliverable is `FIX`; a failed premise is `KILL`. The ship bar is every criterio
 ## Rules
 
 - Never write a score that was not observed. A cell that could not be decided is
-  `UNVERIFIED` with the command that would decide it - the same rule the factory
+  `UNVERIFIED` with the command that would decide it - the same rule the Dark Factory
   applies everywhere else.
 - The evidence block quotes the command and its output, not a recollection of it; a
   later reader must be able to re-run it.

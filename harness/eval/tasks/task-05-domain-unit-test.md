@@ -31,7 +31,7 @@ function must *not* fabricate an answer for), then run the test.
 
 ## Acceptance evidence
 
-The factory's own runner (the Gradle route):
+The Dark Factory's own runner (the Gradle route):
 
 ```bash
 node scripts/run-slot-tests.mjs --slot <slug> --rerun

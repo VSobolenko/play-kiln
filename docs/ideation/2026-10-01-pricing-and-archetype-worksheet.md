@@ -1,12 +1,12 @@
 # Pricing and archetype worksheet — 2026-10-01
 
 **What this is.** The shared arithmetic and the derivation rule that every proposal in this run is
-measured against. It exists because the factory had a recorded, structural defect: **every plan,
+measured against. It exists because the Dark Factory had a recorded, structural defect: **every plan,
 recipe and proposal this repository had produced up to 2026-10-01 chose `purchase_led_single_unlock`**
 — all six plans under `docs/ideation/plans/`, all four recipes of
 `docs/ideation/2026-09-26-five-recipes.md`, the single worked example that used to sit beside the
 archetype table, the reference slot, and both proposals of the 2026-10-01 recon. A hundred per cent
-of the evidence taught one answer, so the factory learned it. This worksheet is the instrument that
+of the evidence taught one answer, so the Dark Factory learned it. This worksheet is the instrument that
 makes a *derived* choice possible instead of an inherited one, and it holds the deduction reasoning
 in one place instead of leaving each proposal to re-derive it.
 
@@ -30,7 +30,7 @@ The deduction rates in §1 are **ASSUMPTION** as recorded in
 than upgraded. Nothing in this document was invented, and no number is presented as a measurement of
 this account.
 
-**The factory is not the market.** Nothing under `apps/**` was opened to write this, and no slot is
+**The Dark Factory is not the market.** Nothing under `apps/**` was opened to write this, and no slot is
 discussed or judged.
 
 ---
@@ -153,7 +153,7 @@ a fraction of a sale does not clear the target.
 ### 2.3 The installs those sales imply
 
 Installs/month = sales/month ÷ install-to-purchase rate. **The conversion rates are UNVERIFIED
-assumptions, not measurements.** No slot has ever reported a sale to this factory
+assumptions, not measurements.** No slot has ever reported a sale to this Dark Factory
 (`node scripts/kiln-status.mjs` reports the live slot as `NO-DATA`), the 2 % used in the 2026-10-01
 proposal is its own stated unknown, and the only figure the repository holds at all is §4's
 "~1–3 %" for one-time IAP — which that same file marks **UNVERIFIED**, "no source read in this
@@ -186,7 +186,7 @@ For **$300/month**:
 | $14.99 | 25 | 2,500 | 1,250 | 500 |
 
 **What the table is for.** It is the yardstick a proposal's demand evidence has to be held against.
-The measured shelf leaders in this factory's own recon carry install buckets like `500K+` and `10M+`;
+The measured shelf leaders in this Dark Factory's own recon carry install buckets like `500K+` and `10M+`;
 those are **lifetime** figures, not monthly. So a proposal must state which column it believes it can
 reach, why, and what in the parent shelf's measured install buckets supports the belief — a shelf
 whose reachable middle sits at `10K+` lifetime installs has no route to the `30,800`-installs-at-1 %
@@ -256,7 +256,7 @@ For **$300/month**:
 
 ### 3.4 The honest note that must accompany any ads-led proposal
 
-**The factory has never shipped an ads-led slot, and it has no measured eCPM for this account.**
+**The Dark Factory has never shipped an ads-led slot, and it has no measured eCPM for this account.**
 
 - Every plan, recipe and proposal up to 2026-10-01 was `purchase_led_single_unlock` (header, §4.3), so
   there is **no ads-led precedent, no observed fill rate, and no observed eCPM** in this repository.
@@ -310,7 +310,7 @@ evidence must show for it to be selected.
   often, and there is exactly **one** capability they lack which does not expire, refill, accumulate
   or grow.
 - **Use frequency.** **Any.** This archetype imposes no frequency requirement, which is precisely why
-  it has dominated this factory's history by default rather than by argument — frequency-neutrality
+  it has dominated this Dark Factory's history by default rather than by argument — frequency-neutrality
   is not evidence, it is the absence of a constraint.
 - **Willingness to pay.** The premium capability must be the reason the user installed the app: the
   free tier is a real, usable product, and the unlock removes a specific, nameable limitation the user
@@ -494,7 +494,7 @@ Four mechanics a proposal and its plan must be written around, each a real trap:
 ### 6.3 The honest choice for a first-sale measurement
 
 **INFERRED throughout; these are reasoned recommendations, not recorded values.** No measurement of
-this factory exists to calibrate them against, and each plan's numbers belong to that plan.
+this Dark Factory exists to calibrate them against, and each plan's numbers belong to that plan.
 
 - **`minRevenueUsd` — the number that changes the decision.** The repository's only worked shape is
   `docs/slot-economics.md`'s example `{ "windowDays": 30, "minInstalls": 500, "minRevenueUsd": 50 }`.
@@ -568,7 +568,7 @@ behind it**. The list is closed for refusals; the reasons are the ones
 An occupied shelf is **evidence of demand**, not a defect: "Money on display is the only cheap proof
 that a market pays." A weak mid-tier — a 3.4★ at $19.99, a 3.8★ at $3.99 — is a *reachable pocket*,
 which is where a slot goes. Doing the same job as an existing app, but better, is a legitimate
-factory recipe. The owner's correction is recorded verbatim in `.cursor/rules/ideation-gate.mdc`:
+Dark Factory recipe. The owner's correction is recorded verbatim in `.cursor/rules/ideation-gate.mdc`:
 *"our goal is to earn. If an app, by our calculations, will earn, then we build it. We look at
 absolutely everything. There are no frames."*
 
@@ -591,9 +591,9 @@ because each is a statement about the money. A proposal that refuses on any othe
 
 Listed rather than omitted. Each is labelled with what it is.
 
-1. **Install-to-purchase conversion is unmeasured.** No slot in this factory has ever reported a sale:
+1. **Install-to-purchase conversion is unmeasured.** No slot in this Dark Factory has ever reported a sale:
    `node scripts/kiln-status.mjs` reports the live slot as `NO-DATA`, and `docs/monetization-owner.md`
-   records that the factory has no revenue API, so a reading is hand-recorded today.
+   records that the Dark Factory has no revenue API, so a reading is hand-recorded today.
    **UNVERIFIED.** Every installs column in §2.3 inherits it.
 2. **The 1 %, 2 % and 5 % conversion rates are assumptions, not measurements.** The repository's only
    related figure is §4's "~1–3 %" for one-time IAP, itself marked **UNVERIFIED** ("no source read in
@@ -610,7 +610,7 @@ Listed rather than omitted. Each is labelled with what it is.
    `SERVER_COST` line — it is a reasoned reading of the file, and it should be re-checked if the file's
    definition of "granted credit" ever changes.
 6. **`M_target = 0.60` is an ASSUMPTION** and, on the local path, does not constrain a price at all.
-7. **No ads-led slot has ever shipped from this factory, and no eCPM, fill rate or ARPDAU has ever
+7. **No ads-led slot has ever shipped from this Dark Factory, and no eCPM, fill rate or ARPDAU has ever
    been measured for this account.** Every ad figure in §3 is a third-party published benchmark range
    with a 2.7×–4× spread. **UNVERIFIED.**
 8. **No AdMob account exists**, and §0 of the strategy file lists creating it as a blocking human

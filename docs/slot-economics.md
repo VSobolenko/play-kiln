@@ -10,12 +10,12 @@ is only a convention.
 
 `docs/monetization-strategy.md` §3.6 already required a slot to name its archetype
 before its UI was designed, and §5 item 5 already required numeric kill criteria
-before shipping. Both were prose. The factory's first product slot then shipped with
+before shipping. Both were prose. The Dark Factory's first product slot then shipped with
 `capabilities.json = {"schemaVersion": 1, "enabled": []}` — no billing, no ads, no
 revenue mechanism at all — and every existing gate returned PASS, because no check
 read those two sections. The goal of the portfolio is revenue, so a slot with no
 revenue mechanism is a defect, and a defect that no check can see is not a defect the
-factory can fix.
+Dark Factory can fix.
 
 `economics.json` is that prose made executable. The JSON is the plan; the capability
 pairing below is the part that has teeth.
@@ -63,7 +63,7 @@ containing `example.com`; angle-bracket text such as `<who pays>`; any text cont
 ## Archetypes and the capability each one requires
 
 The four archetypes are the rows of `docs/monetization-strategy.md` §3.6's table other
-than Subscription, which this factory does not ship (see below). This table is the teeth
+than Subscription, which this Dark Factory does not ship (see below). This table is the teeth
 of the gate: an archetype that names a way to earn is not credible while the capability
 that collects the money is disabled.
 
@@ -85,7 +85,7 @@ because an ads-led utility legitimately also sells a one-time "remove ads" unloc
 
 ## Infrastructure cost is part of the arithmetic
 
-A factory-written server, cloud service, account/backend, ML that needs a server, and paid API are
+A Dark Factory-written server, cloud service, account/backend, ML that needs a server, and paid API are
 admissible. They are not reasons to refuse, rank down, or narrow an idea. The owner's 2026-10-08
 instruction reversed the previous offline-only reading: each proposal instead declares the service
 cost in its revenue arithmetic, says whether it is per-user-per-month or one-off, and shows how that
@@ -102,7 +102,7 @@ separate machine-checked key.
 
 ## There is no default archetype — it is derived
 
-**The factory has no house monetization.** All four archetypes are live options on every
+**The Dark Factory has no house monetization.** All four archetypes are live options on every
 proposal, and the revenue model is a *conclusion about this app and this audience*, not a
 starting point. Choosing one because the last slot chose it, or because it is the easiest to
 implement, is the defect this section exists to prevent.
@@ -119,16 +119,16 @@ will not do, there are too many nuances. So a subscription is forbidden. Everyth
 `subscription` is therefore **not in `ARCHETYPES`**, and that absence is the enforcement: a plan
 naming it is rejected by `parseEconomics`, by `requiredCapabilitiesFor`, and by the
 `check-economics.mjs` gate, with no exemption path. It is a ban rather than a deferral for the same
-reason the rest of this factory exists — a subscription is *recurring* revenue, so the entitlement
+reason the rest of this Dark Factory exists — a subscription is *recurring* revenue, so the entitlement
 must be re-established continuously, which means server-side validation plus a renewal, refund,
 cancellation, grace-period and failed-payment lifecycle honoured on a schedule the client does not
 control. **That continuous operational obligation is the owner's reason for banning it** — not a
-prohibition on servers, which this factory may now write, and not a budget limit, which no longer
+prohibition on servers, which this Dark Factory may now write, and not a budget limit, which no longer
 exists. §3.3's three tables remain the analysis of why it was previously only deferred; the decision
 has moved from *deferred* to *out of scope*.
 
 **The list is not closed.** The four archetypes are the shapes whose economics and mechanics this
-factory has actually reasoned about, not the whole space of ways an app can earn. If recon finds a
+Dark Factory has actually reasoned about, not the whole space of ways an app can earn. If recon finds a
 mechanism that is neither a purchase nor ads, the correct move is to bring it as a proposal with its
 arithmetic and its capability pairing and extend `ARCHETYPES` and this document together, rather than
 to bend it into the nearest existing row. A new archetype is added by naming what it requires at
@@ -138,7 +138,7 @@ verify time, so the gate keeps its teeth.
 `docs/ideation/plans/`, all four recipes of `docs/ideation/2026-09-26-five-recipes.md`, the single
 worked example that used to sit beside the table above, `scripts/test-outcomes.mjs`, the reference
 slot, and both proposals of the 2026-10-01 recon — carried `purchase_led_single_unlock`. **A hundred
-per cent of the evidence taught one answer**, and the factory learned it. Stating that there is no
+per cent of the evidence taught one answer**, and the Dark Factory learned it. Stating that there is no
 default is not enough on its own; the examples have to stop being uniform, which is why every
 proposal now has to show the comparison explicitly (below) and the resulting mix is expected to vary
 by slot. Two slots sharing a monetization model for no stated reason is as much a smell as two

@@ -3,7 +3,7 @@
 Independent verification of the recipe `docs/ideation/2026-10-02-niche-real-time-tools.md`
 and `docs/ideation/plans/rast-saz-oud-tuner.*.json`, run 2026-10-02 by a verifier that did not
 write them. Every value below was read **live from Google Play in this session** through the
-factory's own sensors (Node v24.11.1, from `d:\Python\PlayKiln`). Nothing here is a recollection
+Dark Factory's own sensors (Node v24.11.1, from `d:\Python\PlayKiln`). Nothing here is a recollection
 from another file.
 
 Search is signed-out Play. Install counts are Play's rounded buckets; the schema.org twin carries

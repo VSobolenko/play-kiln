@@ -2,15 +2,19 @@
 name: "/ship"
 id: "ship"
 category: "Workflow"
-description: "PlayKiln phase 1: one idea → isolated slot → dual-agent development → an app the owner can review"
+description: "PlayKiln Dark Factory phase 1: one idea → isolated slot → dual-agent development → an installed and device-verified app, ending at the temporary debug checkpoint awaiting release approval"
 ---
 
-# /ship — PlayKiln development phase
+# /ship — PlayKiln Dark Factory development phase
 
-The factory's front door when the idea is already in hand, and **only the first half of it**. One
-invocation takes an idea to an app the agent has installed and exercised, which the owner then
-judges as a product: isolated slot, implementation, tests, source-level verification. It then
-**stops** and asks the owner to approve the release.
+PlayKiln is a **Dark Factory** — an autonomous Android / Google Play app Dark Factory where the autonomous
+contour (`scripts/run-autonomy.mjs`) and worker channels (Codex, GitHub Copilot CLI, Cursor
+subagents) do the work and gates replace human code review. `/ship` is the Dark Factory's front door when
+the idea is already in hand, and **only the first half of it**. One invocation takes an idea to an
+app the agent has installed and exercised: isolated slot, implementation, tests, source-level
+verification. It then **stops** at a temporary debug checkpoint and asks the owner to approve the
+release — a debug feature kept while the process is tuned and to be removed once the process is
+self-sufficient.
 
 Use **`/forge`** instead when there is **no idea yet**: it runs recon to choose the topic by
 measurement, and on the owner's approval continues into these same steps — then into `/release`.
@@ -78,7 +82,7 @@ payment, a measured evidence reference, and numeric kill criteria. See
 "nothing, they pay up front" is usually not monetized** — say so and justify it.
 
 Present the proposal, the tasks, and the economics plan.
-**CHECKPOINT 1 — stop until the human says go.**
+**CHECKPOINT 1 (temporary debug checkpoint) — stop until the human says go.**
 
 ### 2. Create the slot (New app mode only)
 
@@ -146,7 +150,7 @@ It renders `store/privacy.md` to a real public HTTPS page and records the URL in
 `store/listing.json`; mirror the same URL into a `translatable="false"` string in `res/values/` and
 open it from the app (`slot.inAppPolicy`, `scripts/check-in-app-policy.mjs`). Publishing rewrites the
 listing, which is part of the pack the owner approves, so doing it now is what stops it from voiding
-the approval later. **The owner is never asked for a host** — the factory publishes
+the approval later. **The owner is never asked for a host** — the Dark Factory publishes
 (`docs/privacy-policy-hosting.md`, `.cursor/rules/privacy-policy.mdc`).
 
 ### 4. Development verification
@@ -174,7 +178,7 @@ refusal is the failure this phase exists to prevent. `scripts/store/render.py --
 
 ### 5. Stop and request the owner's approval
 
-**CHECKPOINT 1.5 — the human decides the product.** The agent has already installed the debug
+**CHECKPOINT 1.5 (temporary debug checkpoint) — the human decides the product.** The agent has already installed the debug
 artifact on the attached phone and driven every screen itself; this report is the evidence of that
 run, and asking the owner to install, launch or verify the app is the defect this checkpoint exists
 to prevent. Report, then wait:
@@ -194,8 +198,9 @@ explicit approval in the current conversation:
 node scripts/approve-release.mjs --slot <slug> --note "<the owner's own words>"
 ```
 
-Then hand off to **`/release`**. Never record an approval without his words, and never treat
-your own confidence as approval.
+Then hand off to **`/release`**. This stop is a temporary debug checkpoint of the Dark Factory, kept
+while the process is tuned; while it exists, never skip it, never record an approval without his
+words, and never treat your own confidence as approval.
 
 ## Guardrails
 
@@ -212,7 +217,7 @@ your own confidence as approval.
 - Never carry an example the owner gave forward as the topic.
 - Keep slots isolated; improve the **root** harness when the same failure repeats
   (`.cursor/rules/verification-discipline.mdc`).
-- Fixing a factory defect means adding a check to the inline fixture set of the module that
+- Fixing a Dark Factory defect means adding a check to the inline fixture set of the module that
   owns the rule (`scripts/core/*.mjs`, run by `node scripts/verify.mjs`) and confirming it
   fails before the fix.
 - Report the development phase's actual elapsed wall clock for transparency; it is never an idea or
@@ -230,5 +235,5 @@ your own confidence as approval.
 **Debug build:** app/build/outputs/apk/debug/app-debug.apk
 **Verification:** <stdout evidence>
 **Release:** NOT started — build, signing, store pack and screenshots wait for approval
-**Awaiting:** owner review, then `node scripts/approve-release.mjs --slot <slug> --note "..."` and `/release`
+**CHECKPOINT 1.5 (temporary debug checkpoint) — awaiting:** owner review, then `node scripts/approve-release.mjs --slot <slug> --note "..."` and `/release`
 ```

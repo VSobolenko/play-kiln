@@ -76,14 +76,14 @@ No overlap with the already-queued jobs: `placard-menu-price-cards` (menu price 
 | **Sales per month needed** | **12** (`ceil($200 ÷ $16.99) = ceil(11.77) = 12`) |
 | Net at 12 sales/month | `12 × $16.99 = $203.88` |
 
-Before any applicable sales tax/VAT remitted by Play. UNVERIFIED: the account's exact Play fee tier/tax treatment; the 15% assumption follows the factory's existing small-developer arithmetic and must be confirmed in Console.
+Before any applicable sales tax/VAT remitted by Play. UNVERIFIED: the account's exact Play fee tier/tax treatment; the 15% assumption follows the Dark Factory's existing small-developer arithmetic and must be confirmed in Console.
 
 **Rejected alternatives (revenue terms).**
 
 - **`purchase_led_repeat_sales`** — rejected because the bottle library, counts, recipes and variance history are durable local records with no honest recurring consumable to resell; inventing credits or a server to create repeat sales would add a cost this price point cannot carry, and the job's value is a one-time tool, not a stream of content.
 - **`ads_led_utility`** — rejected because stock counting is precise, deliberate work done at closing in a dim bar; a banner or interstitial over a count screen invites mistaps and corrupts the one number the user came for, and 0 of the 8 enriched cards on the `bar inventory app` result declare ads while the incumbents monetize through B2B subscriptions/off-store fees, showing the audience is willing to pay directly rather than tolerate ads.
 - **`purchase_only_no_ads`** — rejected because paid-upfront has no discovery funnel, and every top on-job incumbent is free to download; a free first count with a one-time unlock tests conversion at the moment the manager wants variance or a restock order.
-- **Subscription** — banned outright by factory rule (`.cursor/rules/ideation-gate.mdc`); recurring entitlement also does not fit an offline phone workbook the bar buys once.
+- **Subscription** — banned outright by Dark Factory rule (`.cursor/rules/ideation-gate.mdc`); recurring entitlement also does not fit an offline phone workbook the bar buys once.
 
 ## Demand evidence
 

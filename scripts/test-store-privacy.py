@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regression suite for the privacy-policy URL: the draft seed, the generated checks, the verdict.
 
-The defect this exists against: the factory had a working publisher
+The defect this exists against: the Dark Factory had a working publisher
 (`scripts/publish-privacy.mjs`, which writes `store/privacy.md` to Telegraph and records the URL in
 `store/listing.json`) and nothing called it, so a freshly generated pack still told the reader to
 "host `store/privacy.md` publicly and replace the placeholder" -- the question the owner is tired of
@@ -175,7 +175,7 @@ check(
     f"the roll-up says privacyPolicyUrl is measured separately (got {rollup.detail!r})",
 )
 
-# --- The generated documents tell the reader what the factory does, not what it must do ---------
+# --- The generated documents tell the reader what the Dark Factory does, not what it must do ---------
 
 render_documents = load_render_documents()
 

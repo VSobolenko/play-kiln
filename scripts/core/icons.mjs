@@ -406,7 +406,7 @@ export function markProblems({ declaredMark = null, hasMarkKey = true, registry 
  *   - Colour is the wrong identity here. A slot's palette may legitimately recolour a shape, and the
  *     Android 13+ monochrome layer is required to be a single tinted colour at all, so a colour-set
  *     comparison would both flag legitimate work and be evaded by recolouring the placeholder.
- *   - Geometry is the identity the factory already trusts elsewhere: `scripts/check-adaptive-icon.py`
+ *   - Geometry is the identity the Dark Factory already trusts elsewhere: `scripts/check-adaptive-icon.py`
  *     and `scripts/core/icon.mjs` read `android:pathData` as the mark's reach, so this leg uses the
  *     same signal rather than inventing a second one.
  *
@@ -808,7 +808,7 @@ const CDN_SHAPE = [
 const DOWNLOAD_PLUGIN_SHAPE = [
   // The dots in the coordinates sit in a character class on purpose: `build.namespaceSweep` reads a
   // plain `com.<word>` in `scripts/` as a foreign package *identity*, and these are detector data —
-  // third-party download plugins this leg refuses — not a namespace the factory declares.
+  // third-party download plugins this leg refuses — not a namespace the Dark Factory declares.
   /\b(?:de\.undercouch\.download|download\.run|gradle-download-task|com[.]github[.]michel-kraemer|com[.]novoda[.]download)\b/gi,
   'a Gradle download plugin'
 ]
@@ -897,7 +897,7 @@ export function deprecatedProblems({ buildTexts = [] }) {
     for (const match of clean.matchAll(DEPRECATED_ICON_ARTIFACT)) {
       findings.add(
         `${rel}:${lineOf(clean, match.index)}: '${match[0]}' is a deprecated Material icon artifact, removed from ` +
-          `current Material 3 and pinned at 1.7.3, so it cannot resolve from this factory's Compose BOM; download ` +
+          `current Material 3 and pinned at 1.7.3, so it cannot resolve from this Dark Factory's Compose BOM; download ` +
           'the VectorDrawable XML from the Material Symbols "Android" tab instead (§4.1, rule 8)'
       )
     }

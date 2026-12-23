@@ -13,7 +13,7 @@ nothing: no build, no price, no capability, no purchase. A lane is not an idea, 
 priced here is not a lane being chosen. The archetype and price that ship belong to a specific slot's
 `apps/<slug>/economics.json`, and the owner's checkpoint 1 is what approves them.
 
-**The factory is not the market.** Nothing under `apps/**` was opened to write this. From
+**The Dark Factory is not the market.** Nothing under `apps/**` was opened to write this. From
 `registry/apps.json` I read only the `id`/`name`/`idea` identity fields — the jobs already taken —
 and I report on no slot's stage, quality or contents.
 
@@ -30,7 +30,7 @@ and I report on no slot's stage, quality or contents.
 
 ## 0. The target, quoted once
 
-The factory's revenue target is **`$1,000 / month`**, quoted verbatim (ON RECORD,
+The Dark Factory's revenue target is **`$1,000 / month`**, quoted verbatim (ON RECORD,
 `docs/monetization-strategy.md:135`):
 
 > Illustrative order-of-magnitude implications for **$1,000/month** (≈ $33/day), derived from the
@@ -42,7 +42,7 @@ already carries (§2). Two honest qualifications travel with it, both recorded t
 corrected here:
 
 - The file labels its own figures **"Illustrative order-of-magnitude … not forecasts for a specific
-  app"** (`docs/monetization-strategy.md:149`). It is the factory's target by convention, not a
+  app"** (`docs/monetization-strategy.md:149`). It is the Dark Factory's target by convention, not a
   measured result of this account.
 - **Over 80 % of apps never cross `$1,000/month`** and the median active app makes **under
   `$50/month`** (ON RECORD — `docs/research/2026-09-26-teacher-gradebook-evidence.md:327-328`,
@@ -287,7 +287,7 @@ MEASURED division; the conversion rate is UNVERIFIED (§7). At the single-unlock
 measured winners in this lane do not sell a generator — they sell **AI-served output** inside a free
 app (YarnPal `244,000` reviews, 1M+ installs, free+IAP). The thing users appear to pay for is the
 generated asset, and the *value of generation* is therefore demonstrated only for an architecture this
-factory cannot ship cheaply. A procedural app competes with a free AI app that already has 244,000
+Dark Factory cannot ship cheaply. A procedural app competes with a free AI app that already has 244,000
 reviews.
 
 **Where the reading is UNVERIFIED:** there is **no measured one-time price** in this lane — the
@@ -373,8 +373,8 @@ shape. The measured winner is `purchase_only_no_ads` (no IAP badge, no ads badge
 on 1M+ installs) are a different business from a paywall on a free funnel.
 
 **Where the reading is UNVERIFIED:** the install-to-purchase conversion of a free-tier instrument;
-**no slot in this factory has ever reported a sale** (`node scripts/kiln-status.mjs` reports the live
-slot as `NO-DATA`), and `docs/monetization-owner.md` records that the factory has no revenue API.
+**no slot in this Dark Factory has ever reported a sale** (`node scripts/kiln-status.mjs` reports the live
+slot as `NO-DATA`), and `docs/monetization-owner.md` records that the Dark Factory has no revenue API.
 **Command that would settle it:** a live paywall plus a dated reading in
 `apps/<slot>/store/outcomes.json` read by `node scripts/check-outcomes.mjs --slot <slug>` — the only
 mechanism that exists, and it is hand-recorded today.
@@ -470,9 +470,9 @@ disqualifications: money on display is the cheap proof that a market pays.
 
 Listed, not omitted. Each is what it is.
 
-1. **The install-to-purchase conversion is unmeasured.** No slot in this factory has ever reported a
+1. **The install-to-purchase conversion is unmeasured.** No slot in this Dark Factory has ever reported a
    sale — `node scripts/kiln-status.mjs` reports the live slot as `NO-DATA`, and
-   `docs/monetization-owner.md` records that the factory has no revenue API. **UNVERIFIED.** The 2 %
+   `docs/monetization-owner.md` records that the Dark Factory has no revenue API. **UNVERIFIED.** The 2 %
    used in every installs column is an assumption; 1 % and 2 % bracket the only recorded range and 5 %
    is supported by no recorded figure. **Command to settle:** a live paywall plus readings in
    `apps/<slot>/store/outcomes.json`, read by `node scripts/check-outcomes.mjs --slot <slug>`.

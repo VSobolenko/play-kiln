@@ -172,7 +172,7 @@ as an honest unknown (§12).
 
 ## 7. Unit arithmetic, with the division shown
 
-Target: **$1,000/month** — the factory target in `docs/monetization-strategy.md` (**ON RECORD**).
+Target: **$1,000/month** — the Dark Factory target in `docs/monetization-strategy.md` (**ON RECORD**).
 
 ```text
 price                                                $5.99

@@ -1,18 +1,26 @@
 ---
-description: Git, signing keys and publishing require the owner's explicit instruction in this conversation
+description: Dark Factory debug stops — git, signing keys and publishing require explicit owner authorization while tuning
 alwaysApply: true
 ---
 
-# Git, signing, and publishing require explicit authorization
+# Git, signing, and publishing: temporary owner-authorization debug stops
 
-The owner decides what enters history and what leaves the machine. An agent that commits, pushes,
-signs, or publishes on its own initiative takes a decision that is not its to take, and it does so
-irreversibly: a pushed commit is public, a signed artifact binds an app's identity, a Play submit is
-a release. **Permission to publish is not permission for the owner to do the console work** — on an
-explicit yes, the agent drives Google Play Console and presses submit/Publish
-(`.cursor/rules/release-gate.mdc` checkpoint 2; owner's decision, recorded 2026-10-04).
+PlayKiln is a **Dark Factory** — an autonomous Android / Google Play Dark Factory (recon → plan →
+spec → build → test → verify → release → publish → learn, driven by `scripts/run-autonomy.mjs`).
+In its end state it runs without a human in the loop. The authorization stops below are
+**temporary debug stops**, kept while the process is being tuned and **to be removed once the
+Dark Factory proves self-sufficient**. They are not intended to be the Dark Factory's permanent shape, but
+they are in force today and must not be bypassed or forged while they exist.
 
-This rule exists because it was violated. During one session the factory committed repeatedly
+Today the owner decides what enters history and what leaves the machine. An agent that commits,
+pushes, signs, or publishes on its own initiative takes a decision that is not its to take under
+the current debug stops, and it does so irreversibly: a pushed commit is public, a signed artifact
+binds an app's identity, a Play submit is a release. **Permission to publish is not permission for
+the owner to do the console work** — on an explicit yes, the agent drives Google Play Console and
+presses submit/Publish (`.cursor/rules/release-gate.mdc` debug checkpoint 2; owner's decision,
+recorded 2026-10-04).
+
+This rule exists because it was violated. During one session the Dark Factory committed repeatedly
 (`57663a9`, `1f95ea8`, `33aa492`, `5779a33`, `1681fbb`, `59f8e6a`, `e275134`) and generated a release
 signing key with a machine-chosen password, without the owner asking for either. Both were avoidable
 and neither was announced as a decision that needed permission.
@@ -51,7 +59,7 @@ similar read-only inspection are how work gets verified. Use them freely and oft
 4. If authorization is given, do exactly that and nothing broader. Permission for a commit is not
    permission to push; permission for one push is not permission for the next one.
 
-## Signing and keys are the owner's decision, not a build detail
+## Signing and keys are the owner's decision under the current debug stops, not a build detail
 
 A signing key is the app's permanent identity: lose it and the app cannot be updated under the same
 listing. An agent may not invent one. If signing is needed:

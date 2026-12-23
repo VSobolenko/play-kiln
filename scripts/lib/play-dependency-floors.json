@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "_comment": "The coordinates Google Play has told this factory are outdated, and the version each must be at or above. This file is the SINGLE source of truth for that list: `scripts/core/deps.mjs` reads it for the source-level constraint check and `scripts/lib/dependency-floors.mjs` reads it for the artifact-level check, so the two cannot drift. A coordinate is added here only from a Play notice the factory actually received, with the date and the shipped version that caused it, because an invented floor is a false positive that teaches the operator to ignore the gate. Adding a new notice means adding a row, not editing a regex.",
+  "_comment": "The coordinates Google Play has told this Dark Factory are outdated, and the version each must be at or above. This file is the SINGLE source of truth for that list: `scripts/core/deps.mjs` reads it for the source-level constraint check and `scripts/lib/dependency-floors.mjs` reads it for the artifact-level check, so the two cannot drift. A coordinate is added here only from a Play notice the Dark Factory actually received, with the date and the shipped version that caused it, because an invented floor is a false positive that teaches the operator to ignore the gate. Adding a new notice means adding a row, not editing a regex.",
   "floors": [
     {
       "coordinate": "androidx.fragment:fragment",

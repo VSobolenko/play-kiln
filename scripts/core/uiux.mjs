@@ -8,7 +8,7 @@
 // in the core read a line of Kotlin: the registered groups are
 // `invariants, assets, icon, apk, build, manifest, policy, project`, `.cursor/rules/compose-quality.mdc`
 // was eleven lines of unspecified reminders, and `WindowSizeClass` appeared nowhere in the repository.
-// A defect the factory cannot see is a defect the factory ships again.
+// A defect the Dark Factory cannot see is a defect the Dark Factory ships again.
 //
 // What this module measures, and what it refuses to claim. It reads source files, not pixels, so it
 // cannot see a wrapped string. What it can do is name the *causes* of forced wrapping that are
@@ -72,7 +72,7 @@ export const UIUX_IDS = Object.freeze([
   'uiux.content-colour'
 ])
 
-/** The factory-scoped checks. `uiux.scaffold` is expected red until the scaffold carries the baseline. */
+/** The Dark Factory-scoped checks. `uiux.scaffold` is expected red until the scaffold carries the baseline. */
 export const UIUX_PROJECT_IDS = Object.freeze(['uiux.scaffold', 'uiux.rule'])
 
 export const UIUX_RULE_REL = '.cursor/rules/ui-ux-baseline.mdc'
@@ -290,7 +290,7 @@ const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
  *
  * `path.isAbsolute` is part of the test, not decoration: on Windows a file on another drive than the
  * repository makes `path.relative` return an absolute path rather than one starting with `..`, so the
- * status-code-only check printed a fixture's full temporary path as if it were a factory path.
+ * status-code-only check printed a fixture's full temporary path as if it were a Dark Factory path.
  */
 const displayPath = (slotDir, file) => {
   const fromRoot = path.relative(ROOT, file)
@@ -429,7 +429,7 @@ const skipSpace = (text, from) => {
  *
  * Explicit type arguments are part of the call, and missing them is not a small error: the scaffold's
  * `mutableStateListOf<PlayKilnDestination>(HomeDestination)` is why a `\s*\(` pattern reported the
- * *hand-rolled back stack in the factory's own template* as clean. Kotlin allows `<…>` between the name
+ * *hand-rolled back stack in the Dark Factory's own template* as clean. Kotlin allows `<…>` between the name
  * and the `(`, so the scanner skips it with depth counting rather than a regex that stops at the first
  * `>` of a nested type.
  *
@@ -577,7 +577,7 @@ export function readKotlin(slotDir) {
  *
  * The call test goes through `callSites` rather than a regex, and that is the fix for a real blindness:
  * `mutableStateListOf<PlayKilnDestination>(…)` carries explicit type arguments, so
- * `/mutableStateListOf\s*\(/` did not match the hand-rolled back stack in the factory's own template and
+ * `/mutableStateListOf\s*\(/` did not match the hand-rolled back stack in the Dark Factory's own template and
  * reported it clean.
  */
 export function navigationFindings(sources) {
@@ -1562,7 +1562,7 @@ export function insetFindings(slotDir, sources) {
  *
  * A closed list rather than "every `*.gradle*` on disk", because `walkSlotFiles` would also reach the
  * generated copies Gradle leaves under `app/build/`, and a stale generated build file is not a
- * declaration the slot made. The version catalog is first because it is where this factory's slots put
+ * declaration the slot made. The version catalog is first because it is where this Dark Factory's slots put
  * versions; the rest cover a direct dependency and a settings-level one.
  */
 const BUILD_FILE_PATHS = Object.freeze([
@@ -1592,7 +1592,7 @@ const EXPRESSIVE_ALPHA_DEP = /androidx\.compose\.material3:[A-Za-z0-9.-]+:[0-9][
 /**
  * The `androidx.compose.material3:*` declarations in one build file, with the version they resolve to.
  *
- * Two shapes, because this factory's slots use both: a direct coordinate that carries its own version
+ * Two shapes, because this Dark Factory's slots use both: a direct coordinate that carries its own version
  * (`implementation("androidx.compose.material3:material3:1.5.0-alpha28")`), and a version catalog whose
  * `[libraries]` entry names the module while its `[versions]` table holds the version. Reading only the
  * first would have reported a catalogued alpha as clean — the line that *is* a dependency does not
@@ -2073,7 +2073,7 @@ export function uiuxChecks(slotDir) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// The factory's own half: the scaffold carries the baseline, and the rule text agrees with it
+// The Dark Factory's own half: the scaffold carries the baseline, and the rule text agrees with it
 // ---------------------------------------------------------------------------------------------
 
 /** The ids the rule text must name: built from the constants, so the message cannot drift. */
@@ -2118,7 +2118,7 @@ function checkRuleAgreement() {
 }
 
 /**
- * The scaffold carries the baseline, or the factory is about to ship the defect again.
+ * The scaffold carries the baseline, or the Dark Factory is about to ship the defect again.
  *
  * This is the check that is expected to be RED until `scaffold/android-compose/` is wired, and it must
  * not be weakened to make it pass: the scaffold is what every new slot is copied from, so a scaffold
@@ -2163,7 +2163,7 @@ function checkScaffoldBaseline() {
 }
 
 /**
- * The factory's own UI/UX facts. Registered in the `invariants` group, so they run with no `--slot`.
+ * The Dark Factory's own UI/UX facts. Registered in the `invariants` group, so they run with no `--slot`.
  *
  * `uiux.scaffold` is allowed to be red here and is not a slot's fault; `uiux.rule` is green by
  * construction once the rule and this module agree, and it is the check that fails if someone deletes

@@ -35,7 +35,7 @@ The binding specification is `docs/app-naming.md`; the evidence is
   candidate that is left.
 - **The rejection list is the enforcement surface, not advice.** Never propose a name that is a pure
   generic word or bare category noun (*Calculator*, *Notes*, *QR Scanner*, *Flashlight*, *Converter*);
-  a `My` / `Simple` / `Easy` / `Pro` / `Free` / `Best` prefix or suffix; the factory's own name
+  a `My` / `Simple` / `Easy` / `Pro` / `Free` / `Best` prefix or suffix; the Dark Factory's own name
   (*PlayKiln* or any variant); a number-only or emoji name; a name that promises a capability the app
   does not have; a name that collides with a competitor's; ALL CAPS, repeated symbols or a stylised
   misspelling; keyword stuffing; a name that fails the radio test (a listener cannot type it after

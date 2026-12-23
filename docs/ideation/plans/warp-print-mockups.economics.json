@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "archetype": "purchase_led_repeat_sales",
   "payingUser": "A print-on-demand, merch or digital-download seller on Etsy, eBay, Depop, Vinted, Amazon Merch or a Shopify store: one person with a folder of finished flat designs who must produce a listing image of each design on a real product, on a phone or tablet, without Photoshop and without a monthly web subscription.",
-  "paidUnit": "Consumable mockup credits, which fund the generated scene and the relight that each finished mockup costs the factory to serve, plus one non-consumable unlock that removes the watermark and the free batch limit.",
+  "paidUnit": "Consumable mockup credits, which fund the generated scene and the relight that each finished mockup costs the Dark Factory to serve, plus one non-consumable unlock that removes the watermark and the free batch limit.",
   "priceUsd": 14.99,
   "momentOfPayment": "At the first server-cost operation after the free starter grant is spent, with the credit cost shown before the tap and the scenes the credits buy; and again at the first batch larger than the free limit, where the one-time unlock is offered beside the packs rather than in front of the first mockup.",
   "distinctnessSentence": "Warp maps a seller's own flat design file onto a product's real print area with fabric-aware warp, creases and scene lighting, and exports the listing images watermark-free on a one-time unlock, where the shelf's own leaders are measured shrinking the design into a template rectangle, holding the saved image behind a subscription, and calling an auto-renewing charge a free trial.",

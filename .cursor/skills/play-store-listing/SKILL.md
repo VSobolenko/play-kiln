@@ -1,6 +1,6 @@
 ---
 name: play-store-listing
-description: Produce and audit a PlayKiln slot's Google Play listing pack (listing.json/listing.md copy, privacy, graphics, checklist) against Play's metadata rules and the factory ASO playbook. Use in the /release phase, after the owner has approved the revision.
+description: Produce and audit a PlayKiln slot's Google Play listing pack (listing.json/listing.md copy, privacy, graphics, checklist) against Play's metadata rules and the Dark Factory ASO playbook. Use in the /release phase, after the owner has approved the revision.
 ---
 
 # Play Store listing pack
@@ -57,7 +57,7 @@ The limits are defined once in `scripts/lib/play-assets.json` (`listing`) and re
 ## Where the depth lives
 
 - `apps/2026-10-26-barstock/docs/aso/aso-playbook.md` is a working ASO playbook written for this
-  factory: title policy with its sources, short/full-description structure, localisation, graphics
+  Dark Factory: title policy with its sources, short/full-description structure, localisation, graphics
   requirements, moderation issues and pre/post-upload checklists. Read it instead of re-deriving the
   rules here.
 - `python scripts/store/validate.py --slot <slug>` is the pack's read path: text limits, tone,

@@ -4,7 +4,7 @@
 
 - [x] The slot is `apps/2026-10-05-unit-walk`; new and independent, built from its own plan,
   its own promise contract and the shared harness. No sibling slot's code is read
-  (`.cursor/rules/ideation-gate.mdc` § "The factory is not the market").
+  (`.cursor/rules/ideation-gate.mdc` § "The Dark Factory is not the market").
 - [x] **The owner approved the plan at checkpoint 1 on 2026-10-05.** The archetype
   `purchase_led_single_unlock`, the `$9.99` price, the moment of payment, the capabilities and the
   kill criteria are the ones in `apps/2026-10-05-unit-walk/docs/unit-walk.economics.json`; this change matches

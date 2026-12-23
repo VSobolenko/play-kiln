@@ -1,11 +1,11 @@
 /**
  * Does anything secret reach the **shipped client**?
  *
- * The factory already protects the repository: `secret-guard` blocks token patterns in git and
+ * The Dark Factory already protects the repository: `secret-guard` blocks token patterns in git and
  * `.cursor/rules/security-secrets.mdc` forbids committed keys, keystores and service-account JSON.
  * Nothing protected the APK. A slot that compiled a provider key into `app/src/main/`, or that
  * depended on a provider SDK whose only authentication is a server-side secret, passed every gate
- * this factory had and shipped the credential to whoever unzipped the artifact.
+ * this Dark Factory had and shipped the credential to whoever unzipped the artifact.
  *
  * The external research behind the rule this module enforces is recorded in
  * `docs/research/2026-09-29-app-factory-prior-art.md` §3 row 8 (change **B1**, the highest-value
@@ -472,7 +472,7 @@ export function scanClientImports(relativePath, text, options = {}) {
 /**
  * Read a `google-services.json` for a non-placeholder API key. Kept as its own rule because the defect
  * is different: the file is a credential *container*, gitignored for exactly that reason, and it is
- * present at all only when a slot was wired to a Firebase project the factory does not own.
+ * present at all only when a slot was wired to a Firebase project the Dark Factory does not own.
  *
  * An unparseable file fails rather than passing: the rule's claim is "no non-placeholder key is here",
  * and a file that cannot be read cannot support that claim. A file with no key at all is a note — it is

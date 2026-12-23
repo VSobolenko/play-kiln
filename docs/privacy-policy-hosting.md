@@ -1,14 +1,16 @@
 # Privacy-policy hosting — where the policy lives, how it is published, and who does what
 
 This is the runbook a builder reads when a slot needs a privacy-policy URL. It exists because the
-factory had no answer to a question Play asks **every** app: the first two slots both pointed at
+Dark Factory had no answer to a question Play asks **every** app: the first two slots both pointed at
 `https://example.com/privacy` — a placeholder that is not a policy, not reachable as one, and that no
 gate looked at — and `apps/2026-10-02-laneset` declares no URL at all. Nothing here is a policy of
 its own: the binding boundary is `.cursor/rules/privacy-policy.mdc`, and the requirement it rests on
 is Play's own, quoted below.
 
-The one sentence a reader needs: **the factory publishes the policy itself; the owner is never asked
-for a host.**
+The one sentence a reader needs: **the Dark Factory publishes the policy itself; the owner is never asked
+for a host.** PlayKiln is a **Dark Factory** — an autonomous Android / Google Play app Dark Factory — so
+hosting is the Dark Factory's act; the release approval named below is a **temporary debug checkpoint**
+kept while the process is tuned and will be removed once it proves self-sufficient.
 
 ## What Play requires, and where the requirement is recorded
 
@@ -29,7 +31,7 @@ floor".
 ## Why Telegraph
 
 The URL is hosted on **Telegraph** (`telegra.ph`), used through its anonymous API (the `API` constant
-in `scripts/publish-privacy.mjs`). The owner has no server and no domain, and the factory is
+in `scripts/publish-privacy.mjs`). The owner has no server and no domain, and the Dark Factory is
 deliberately not a web-hosting project, so the choice is about the smallest thing that satisfies
 Play:
 
@@ -42,9 +44,9 @@ Play:
 
 **What depending on a third party means, stated rather than hidden.** The page lives on
 `telegra.ph`, not on a host the owner controls: Telegraph could delete it, change its terms, or go
-away, and this factory has no service contract with it. That is the real cost of taking the ready-made
+away, and this Dark Factory has no service contract with it. That is the real cost of taking the ready-made
 service instead of standing up a site, and it is accepted because the alternative — a server, a
-domain and a deployment — is a project the factory is not. The committed source of truth is
+domain and a deployment — is a project the Dark Factory is not. The committed source of truth is
 `store/privacy.md`, so a lost page can be republished to a new URL, and re-running the publisher
 after that rewrites the URL in both the listing and the app.
 
@@ -106,7 +108,8 @@ The URL is a **build input**, not a release formality, and that fixes the order:
    the URL in `store/listing.json`; the app's string resource is then set to the same URL by hand,
    because the in-app half is a resource, not a listing field.
 3. **Do this before the release approval, not after.** `store/listing.json` is part of the pack the
-   owner approves: editing it after an approval voids that approval and the release scripts refuse.
+   owner approves at the temporary debug checkpoint (release approval): editing it after an approval voids that
+   approval and the release scripts refuse.
    Publishing during development keeps that from appearing as a mysterious gate failure in phase 2.
 
 Phase 2 (`/release`) then validates the pack; it does not need to publish anything unless the policy
@@ -126,7 +129,8 @@ Two consequences, both real:
 - the run rewrites `store/listing.json`, which **voids a recorded release approval** — the approval is
   bound to the bytes the owner reviewed. Re-record it with
   `node scripts/approve-release.mjs --slot <slug> --note "<the owner's own words>"`, after the owner
-  has actually approved the change. Do not edit the approval record to get past the refusal.
+  has actually approved the change at the temporary debug checkpoint. Do not edit the approval record
+  to get past the refusal.
 
 The app's string resource must be updated to the same URL whenever the URL changes; with `editPage`
 that is normally unnecessary, since the URL does not change on a text correction it is only necessary
@@ -152,7 +156,7 @@ whole claim.
 
 ## The residual human act
 
-Hosting is no longer a question put to the owner — the factory publishes. The one thing a program
+Hosting is no longer a question put to the owner — the Dark Factory publishes. The one thing a program
 cannot do is **confirm that the policy still describes the app after the app changed**. A new SDK, a
 new permission, a new network call, or a new kind of data collected can all make a previously true
 policy false, and the publisher can only prove the URL is reachable and that `store/privacy.md` was
@@ -160,7 +164,7 @@ rendered, not that the prose is still accurate.
 
 So the residual human act is a reading, not a task: when the app's data practices change, re-generate
 `store/privacy.md`, re-run the publisher, and confirm the policy still says what the app does. The
-owner does not host anything, buy anything, or copy a URL anywhere by hand — the factory writes the
+owner does not host anything, buy anything, or copy a URL anywhere by hand — the Dark Factory writes the
 URL into the listing and the app tells the builder to mirror it into the resources.
 
 ## How it is verified

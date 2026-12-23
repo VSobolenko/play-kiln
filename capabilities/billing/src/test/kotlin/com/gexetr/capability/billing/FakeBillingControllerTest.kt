@@ -97,7 +97,7 @@ class FakeBillingControllerTest {
 
     @Test
     fun `the same pack can be bought repeatedly and each purchase credits`() = runTest {
-        // The case the factory previously could not express at all: a repeatable purchase.
+        // The case the Dark Factory previously could not express at all: a repeatable purchase.
         val pack = ProductId("tokens_100")
         val fake = FakeBillingController()
         fake.connect(

@@ -43,7 +43,7 @@ import { withSlotLock } from './slot-lock.mjs'
 /** Tasks that produce every artifact `prepare-release.mjs` stages into `dist/`. */
 export const RELEASE_TASKS = Object.freeze(['assembleDebug', 'assembleRelease', 'bundleRelease'])
 
-/** Flags that must never appear on a factory Gradle invocation. */
+/** Flags that must never appear on a Dark Factory Gradle invocation. */
 export const FORBIDDEN_GRADLE_FLAGS = Object.freeze(['--no-daemon'])
 
 /** Argument vector for one Gradle run. */
@@ -83,7 +83,7 @@ function normalizeTasks(tasks) {
  * resolver, so the fail-closed throw can be driven offline. Every production
  * caller — `verify.mjs`, `prepare-release.mjs`, `run-slot-tests.mjs` — uses
  * the default spawner and the real resolver, so neither seam can be reached from
- * a factory route.
+ * a Dark Factory route.
  *
  * Returns the command, the exact argument vector, the spawn result, the resolved
  * JDK, and the wall-clock time so callers can report build cost without
@@ -102,7 +102,7 @@ export function runGradleTasks(
 
   // A caller that replaced the spawner replaced the build itself, so there is no
   // process to pin a JDK for. See the JSDoc above: this is the harness seam, not
-  // an option any factory route passes.
+  // an option any Dark Factory route passes.
   const harnessProcess = spawn !== spawnSync
 
   // Resolve the JDK so Gradle reuses one daemon across runs. Letting the JDK vary

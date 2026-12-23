@@ -57,7 +57,7 @@ Recommended shape:
 
 ## Localisation
 
-- `en-US` is the default; `ru-RU` is the additional locale the factory ships (`play-assets.json`
+- `en-US` is the default; `ru-RU` is the additional locale the Dark Factory ships (`play-assets.json`
   `locales`). Author each locale by hand; never paste a machine translation.
 - A locale is listed only when the app has a `values-<locale>/` tree behind it
   (`.cursor/rules/localization.mdc`).

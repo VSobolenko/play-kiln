@@ -18,7 +18,7 @@ run once, after the writers finish, not by several builders at once.
 
 Before writing, a builder reads the L1 contract (`AGENTS.md`) **and the slot's own nested
 `apps/<slot>/AGENTS.md`**: the brief it was handed is bounded by both, so it implements that task
-rather than the app it would have chosen, and it copies neither the factory harness nor another slot
+rather than the app it would have chosen, and it copies neither the Dark Factory harness nor another slot
 into the one it is working on. For an Android API it is not sure of, it reads the DroidAgentKit or
 `android-skills` MCP surface rather than guessing — a remembered API is `UNVERIFIED` until the surface
 or the build confirms it.
@@ -40,7 +40,7 @@ never the report.
 ## Its verdict vocabulary
 
 The builder returns no `PASS` about its own work; that word belongs to a check or to the verifier,
-never to the head that wrote the change. The factory's check vocabulary (`scripts/core/lib.mjs`) is
+never to the head that wrote the change. The Dark Factory's check vocabulary (`scripts/core/lib.mjs`) is
 what judges the artifact, and the builder reads it rather than prints it.
 
 | Word | What it means for the builder |
@@ -96,8 +96,8 @@ the wedge will convert                       UNVERIFIED  no priced comparable fo
 | Bounded workers with disjoint files; dispatch independent streams before serial work | `.cursor/rules/parallel-execution.mdc` |
 | The release's country list is not narrowed by nationality, residence or establishment | `docs/play-console-checklist.md` §6 |
 | The Desktop and Android XR screenshot fields are not produced | `docs/play-console-checklist.md` §8 |
-| Every defect that already cost this factory time, with the sensor that stops it recurring, is read before repeating a mistake | `harness/lessons.md` |
-| MISSION.md is the factory brief | `.cursor/rules/mission.mdc` |
+| Every defect that already cost this Dark Factory time, with the sensor that stops it recurring, is read before repeating a mistake | `harness/lessons.md` |
+| MISSION.md is the Dark Factory brief | `.cursor/rules/mission.mdc` |
 
 ## Skills to load
 

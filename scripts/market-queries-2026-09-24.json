@@ -71,7 +71,7 @@
     {
       "id": "caregiver-weekly",
       "label": "Caregiver and family care records",
-      "why": "The single 'candidate' verdict the factory has measured so far is assistive (visual schedule autism). This group tests whether the caregiver jobs around it are the same shape, while deliberately avoiding child-directed phrasings that trigger the Families policy question.",
+      "why": "The single 'candidate' verdict the Dark Factory has measured so far is assistive (visual schedule autism). This group tests whether the caregiver jobs around it are the same shape, while deliberately avoiding child-directed phrasings that trigger the Families policy question.",
       "queries": [
         "dementia caregiver log",
         "elderly medication reminder",
@@ -101,7 +101,7 @@
     {
       "id": "food-craft-logs",
       "label": "Food and drink craft logs",
-      "why": "Hypothesis: a craft hobby with measurable variables and repeat use. The measured recipe-scaling pocket was 'mixed' twice under different phrasings, which is the most stable pocket the factory has measured, so adjacent craft jobs are worth screening.",
+      "why": "Hypothesis: a craft hobby with measurable variables and repeat use. The measured recipe-scaling pocket was 'mixed' twice under different phrasings, which is the most stable pocket the Dark Factory has measured, so adjacent craft jobs are worth screening.",
       "queries": [
         "sourdough baking log",
         "coffee brewing log",

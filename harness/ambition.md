@@ -4,9 +4,9 @@
 `/ship` + dual Codex peers) was already comparable to the food-delivery
 reference. It *felt* thinner because that repo carries ~9 Expo domain skills plus
 product-specific GraphQL/i18n skills — volume that looks like "richness" but is
-**product specialization**, not a better factory.
+**product specialization**, not a better Dark Factory.
 
-**Goal:** PlayKiln must be a **better general factory** than the reference: more
+**Goal:** PlayKiln must be a **better general Dark Factory** than the reference: more
 modern harness patterns, real Android agent tooling, stronger computational
 sensors, and a Planner→Generator→Evaluator loop that the reference only partially
 implements.
@@ -35,6 +35,6 @@ implements.
 
 ## Non-goals
 
-- Do not clone Expo skills into an Android factory.
+- Do not clone Expo skills into an Android Dark Factory.
 - Do not invent fake MCP servers.
 - Do not measure quality by skill folder count alone.

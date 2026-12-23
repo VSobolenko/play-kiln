@@ -1,9 +1,9 @@
-# Factory capability: shared capabilities
+# Dark Factory capability: shared capabilities
 
 ## Purpose
 
 Reused functionality must be implemented **once** and consumed by many slots, so
-the factory does not rediscover the same integration bugs and Play-policy answers in
+the Dark Factory does not rediscover the same integration bugs and Play-policy answers in
 every app. Capabilities are versioned artifacts, never shared source trees.
 
 ## Requirements

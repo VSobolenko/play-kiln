@@ -1,10 +1,13 @@
 # The self-learning loop
 
-This factory encodes rules it measured once: Play's field limits, the console's own inline sentences,
-a vendor's guidance, a pinned toolchain version, and the lessons a defect taught. Every one of those
-readings is true **as of a date**, and every one of them can stop being true without anything in this
-repository changing. This document is the contract for noticing that, and the honest list of what is
-still a person's job.
+PlayKiln is a **Dark Factory** — an autonomous Android / Google Play app Dark Factory — and this document
+is the contract for keeping the rules it encodes fresh. This Dark Factory encodes rules it measured once:
+Play's field limits, the console's own inline sentences, a vendor's guidance, a pinned toolchain
+version, and the lessons a defect taught. Every one of those readings is true **as of a date**, and
+every one of them can stop being true without anything in this repository changing. This document is
+the contract for noticing that, and the honest list of what is still a person's job. Where a human
+stop is named in the Dark Factory's docs, it is a **temporary debug checkpoint** kept while the process is
+tuned and will be removed once the Dark Factory proves self-sufficient.
 
 The loop is two questions, asked of two journals:
 
@@ -18,7 +21,7 @@ The loop is two questions, asked of two journals:
 as a command of its own. Neither journal is fetched from Google — see
 [What the loop cannot do](#what-the-loop-cannot-do).
 
-**The lesson journal is read, not gated.** `harness/lessons.md` stays as the factory's memory of what
+**The lesson journal is read, not gated.** `harness/lessons.md` stays as the Dark Factory's memory of what
 a defect cost — an entry per defect with `Symptom / Root cause / Fix class / Change made` and the
 sensor that stops it recurring. The gate that used to check it (`check-lessons.mjs` over
 `lib/lessons.mjs`) was removed on 2026-09-30 with the rest of the meta-runner layer, and the reason is
@@ -35,7 +38,7 @@ Three holes were measured in the loop before this contract existed, and every on
    itself only prose in the journal. An entry whose fix named no check read exactly like an entry that
    had closed the defect for good. That is now a reading habit rather than a program, deliberately and
    with the reason stated above.
-2. **Nothing noticed Google Play changing.** The rules the factory follows live in
+2. **Nothing noticed Google Play changing.** The rules the Dark Factory follows live in
    `docs/research/measured-facts.json` as structured entries carrying a source, a `verifiedAt` date and
    an expiry window. A fact past its window was reported — but a fact said *what* the rule is and
    *when* it was read, not **which program enforces it**, so nothing could say which gate was now
@@ -47,7 +50,7 @@ Three holes were measured in the loop before this contract existed, and every on
 
 ## Inputs
 
-### `docs/research/measured-facts.json` — what the factory believes about the world
+### `docs/research/measured-facts.json` — what the Dark Factory believes about the world
 
 One entry per fact. The shape is read and judged by `scripts/core/facts.mjs`
 (`checkFactLedger` → `auditFactLedger`), and an entry that does not describe a window is a broken
@@ -98,7 +101,7 @@ Two verdicts fall out of it:
 - **A named program that is not on disk, or a named probe that is not in that program's source, is a
   failure.** The fact claims a machine check that is gone, which is exactly the silent drift this
   field exists to catch.
-- **`null` is `UNENFORCED`, never a pass.** It is *the* honest answer for a rule the factory follows
+- **`null` is `UNENFORCED`, never a pass.** It is *the* honest answer for a rule the Dark Factory follows
   on prose alone, and it has to carry a `gap` in one sentence saying what is unenforced. An unenforced
   fact is the most valuable row in the ledger: it is a rule nothing can defend.
 
@@ -239,11 +242,11 @@ Written down because a watchdog that overstates itself is worse than no watchdog
 ## The current gaps
 
 This is a reading of `docs/research/measured-facts.json` on 2026-09-30, and it is the honest headline
-of the whole loop: a rule the factory follows with nothing to defend it.
+of the whole loop: a rule the Dark Factory follows with nothing to defend it.
 
 | Fact | State | What is unenforced |
 |---|---|---|
-| `play-auto-string-translation-overrides` | `enforcedBy: null` | nothing asserts the factory position. Declining Play Console automatic string translation for a language a slot already translates lives only in `AGENTS.md` and `docs/research/2026-09-22-android-play-requirements.md` prose, so nothing fails if a slot enables the feature and lets Console machine output override a git-tracked `values-<locale>/` translation. A check would have to read the console state — which the repository does not hold — or be a review note, so it stays an honest `null` rather than an invented script. |
+| `play-auto-string-translation-overrides` | `enforcedBy: null` | nothing asserts the Dark Factory position. Declining Play Console automatic string translation for a language a slot already translates lives only in `AGENTS.md` and `docs/research/2026-09-22-android-play-requirements.md` prose, so nothing fails if a slot enables the feature and lets Console machine output override a git-tracked `values-<locale>/` translation. A check would have to read the console state — which the repository does not hold — or be a review note, so it stays an honest `null` rather than an invented script. |
 | `factory-toolchain-pin` | partial (`gap`) | `scripts/kiln-status.mjs` probes the Gradle wrapper 9.7.1, `compileSdk` 37, `targetSdk` 36 and Build Tools 36.0.0, and the JDK 17 floor is `MIN_MAJOR_SUPPORTED` in `scripts/lib/java.mjs`. The **AGP 9.4.1, Kotlin/Compose Compiler 2.3.21 and Compose BOM 2026.09.00** pins are asserted by no program. |
 
 Adding a check for either is a work item, not a documentation fix. Until then the run reports both

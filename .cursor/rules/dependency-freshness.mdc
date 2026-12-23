@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Third-party libraries are latest stable only
 
-The factory ships to Google Play. Play flags outdated SDKs in the bundle, and an antique
+The Dark Factory ships to Google Play. Play flags outdated SDKs in the bundle, and an antique
 transitive is still a shipped SDK even when the app never imports it. The owner's canon:
 use only the modern stack; third-party libraries must be the **latest stable**; do not leave
 an APK on what a Google Maven POM asked for years ago when a constraint can raise it.
@@ -37,7 +37,7 @@ apps/2026-10-02-laneset/dist/laneset-0.1.0-1-release.aab
 The bundle was built 2026-10-03, three days before the rule existed, so the constraint was added to
 the source *after* the artifact had already shipped. The source check was correctly green and the
 artifact was correctly flagged, and **no program had ever asked the artifact a question**. A sweep of
-every AAB the factory has built found the coordinate in four bundles, not one: `pipe-sizing 0.2.0`
+every AAB the Dark Factory has built found the coordinate in four bundles, not one: `pipe-sizing 0.2.0`
 (1.1.0), `teacher-gradebook 0.1.0` (1.1.0, fixed to 1.9.1 in `0.1.1`), `lawn-round-log 0.1.0`
 (**1.5.4** — a different path entirely) and `laneset 0.1.0` (1.1.0).
 
@@ -46,7 +46,7 @@ Two things follow, and both are now the rule:
 - **Every AAB carries its own dependency inventory**, at
   `BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb`: a protobuf listing every maven
   coordinate (group, name, version) that went into the build. **It is the file the console reads to
-  decide whether to send the notice.** The factory had been building them for weeks and reading none.
+  decide whether to send the notice.** The Dark Factory had been building them for weeks and reading none.
 - **A source constraint is not evidence about an artifact.** It is a claim about what a *future* build
   would resolve. Only the bundle can say what was shipped.
 

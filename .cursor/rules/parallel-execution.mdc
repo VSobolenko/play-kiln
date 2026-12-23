@@ -5,10 +5,10 @@ alwaysApply: true
 
 # Parallel execution discipline — the orchestrator contract
 
-The factory's limit is wall-clock time, not effort. Producing one app took ~26 hours of
+The Dark Factory's limit is wall-clock time, not effort. Producing one app took ~26 hours of
 sequential work that was mostly independent, and the owner had to point it out twice. A
-correct agent that runs one thing at a time is a slow agent, and a slow factory is a failed
-factory: the whole model depends on screening ideas and shipping slots faster than a human
+correct agent that runs one thing at a time is a slow agent, and a slow Dark Factory is a failed
+Dark Factory: the whole model depends on screening ideas and shipping slots faster than a human
 could alone.
 
 These rules exist because serial work was chosen by default, over and over, for tasks that had
@@ -28,7 +28,7 @@ watched one agent do everything serially: *"the chat is a place where only orche
 down, and that is all. Everything else is done by subagents."*
 
 This is not only about speed. One context that both writes the code and judges it is the least
-verified configuration available — the factory already names that as the reason the worker loop
+verified configuration available — the Dark Factory already names that as the reason the worker loop
 exists (`AGENTS.md`) — and an orchestrator that quietly does the work itself has removed the
 independent check while leaving the report looking the same.
 
@@ -51,7 +51,7 @@ that did not happen.
 
 ## What a subagent is, and is not
 
-Five facts govern every dispatch, and each one has already cost this factory a wasted turn:
+Five facts govern every dispatch, and each one has already cost this Dark Factory a wasted turn:
 
 - **A subagent does not see this conversation.** It receives its `prompt` and nothing else — no user
   message, no prior steps, no tool results. A brief that assumes shared context returns a plausible
@@ -184,7 +184,7 @@ What still matters for execution:
   that protects a product nobody wants is a cost, not an asset.
 - **Dispatch before you read.** Launch workers on the parts you have already recognised, then read
   what you need. Sequential reconnaissance before the first dispatch is the single most expensive
-  habit this factory has.
+  habit this Dark Factory has.
 - **A worker that returns nothing usable cost more than the work it replaced.** A prompt that
   asks for a plan instead of an artifact, or a read-only agent sent to write a file, burns the
   budget and returns prose. Check the deliverable on disk.

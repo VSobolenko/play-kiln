@@ -1,11 +1,15 @@
 # Play Console submission checklist
 
-This is the runbook for taking an **approved** revision of a slot through Google Play Console to the
+PlayKiln is a **Dark Factory** — an autonomous Android / Google Play app Dark Factory. This is the
+runbook for taking an **approved** revision of a slot through Google Play Console to the
 terminal state `Изменения на проверке` and Publish. It is read by the agent at phase 2 after
-checkpoint 2 (publish authorization). It carries the exact console strings, field caps and page
-names recorded from the live RU console on **2026-09-29**, so the agent can walk it and be checked
-against it. Nothing here is a substitute for the owner's publish yes, and nothing here is a program:
-the console ladder is a recorded runbook, not code.
+checkpoint 2 (publish authorization). The three human stop points — checkpoint 1 (plan),
+checkpoint 1.5 (release/product) and checkpoint 2 (publish) — are **temporary debug checkpoints**
+kept while the process is tuned and will be removed once it proves self-sufficient. It carries the
+exact console strings, field caps and page names recorded from the live RU console on **2026-09-29**,
+so the agent can walk it and be checked against it. Nothing here is a substitute for the owner's
+publish yes at the temporary debug checkpoint, and nothing here is a program: the console ladder is
+a recorded runbook, not code.
 
 **Markers.** `[assist]` — a tooling assist where the owner's hand is required (a file chooser or a
 download the sandbox cannot set or receive). `[console]` — a console action the agent performs after
@@ -29,8 +33,8 @@ stays disabled. Clearing these three is what enables it.
 ### A. The two first-publication declarations `[console]`
 
 The agent ticks these two **only when the slot carries a recorded release approval**. The approval is
-the human checkpoint — the owner reviews the plan and the policies before the initial publication and
-says so in his own words — and the clicks are not themselves the checkpoint. The owner's decision,
+the temporary debug human checkpoint — the owner reviews the plan and the policies before the
+initial publication and says so in his own words — and the clicks are not themselves the checkpoint. The owner's decision,
 recorded 2026-10-03: «В нашем заводе есть правило, что перед публикацией необходимо одобрение
 владельца. Собственно говоря, в то время и я проверяю проверку всех вот этих политик, и только после
 моего одобрения я говорю разрешить публикацию. Поэтому, если я разрешил публикацию, значит эти
@@ -54,7 +58,7 @@ recorded 2026-10-03: «В нашем заводе есть правило, чт�
       recorded in the console model as `icon`, `featureGraphic`, `phoneShots`, `tablet7Shots` and
       `tablet10Shots` — then continues the ladder.
 - [ ] The pack already renders every one of them and `scripts/media-capture.mjs` produces the
-      screenshots; the upload itself cannot be done by the sandboxed browser the factory drives (see
+      screenshots; the upload itself cannot be done by the sandboxed browser the Dark Factory drives (see
       §10). That is why the assist exists — not why the owner owns publication.
 - [ ] While the dashboard row `Настройте страницу приложения` is open, the submit button in §2
       stays disabled. The observed session cleared it exactly this way.
@@ -74,7 +78,7 @@ recorded 2026-10-03: «В нашем заводе есть правило, чт�
 
 - [ ] `Контент приложения → Политика конфиденциальности` (`.../app-content/privacy-policy`), field
       `URL политики конфиденциальности`, carries the slot's `listing.privacyPolicyUrl`.
-- [ ] The URL is **published by the factory, not obtained from the owner**:
+- [ ] The URL is **published by the Dark Factory, not obtained from the owner**:
       `node scripts/publish-privacy.mjs --slot <slug>` renders `store/privacy.md` to a real public
       HTTPS page during development and records it — `docs/privacy-policy-hosting.md`,
       `.cursor/rules/privacy-policy.mdc`. Which hosts count as unfinished placeholders is stated once
@@ -116,7 +120,7 @@ control that submits lives here and nowhere else.
       `Если на этом этапе не будет найдено проблем, изменения будут отправлены сразу.`
       Read this literally: **when the check finds nothing, the changes go to review immediately —
       there is no second confirm button to look for.** `Осталось: максимум N минут` is the
-      console's own estimate, not a wait the factory schedules.
+      console's own estimate, not a wait the Dark Factory schedules.
 
       > **Measured order, recorded rather than resolved.** The live walk of 2026-09-29
       > (`docs/play-publishing-playbook.md` §5.1, steps 7 then 8) recorded the confirm dialog of
@@ -347,7 +351,7 @@ The console notice, verbatim:
 - [ ] **The notice is neither a field nor an error.** It has no checkbox, it does not block
       `Сохранить`, and no field of the pack answers it, so "empty" is the whole answer and there is
       nothing for any slot to tick or paste. Do not look for a control it does not have.
-- [ ] **The obligation rests on the country/region list**, not on the notice text. The factory's
+- [ ] **The obligation rests on the country/region list**, not on the notice text. The Dark Factory's
       default is to leave **every** country and region ticked (§4).
 - [ ] A list holding EU countries must not narrow access by a user's **nationality, place of
       residence or place of establishment**.
@@ -387,7 +391,7 @@ it blocks nothing.
       goes looking for them: `URL проморолика на YouTube для приложения` (`video`),
       `Пространственное видео для Android XR` (`androidXrSpatialVideo`) and `Непространственное
       видео для Android XR` (`androidXrNonSpatialVideo`). A promo video is a marketing asset the
-      factory does not produce.
+      Dark Factory does not produce.
 
 ---
 
@@ -436,14 +440,15 @@ supplies the hand; the agent still owns the release.
    (owner's instruction, recorded 2026-10-07).
 3. **The two first-publication declarations (§1.A)** — `Правила программы для разработчиков` and
    `Экспортное законодательство США` — are performed by the **agent**, not the owner, once the slot
-   carries a recorded release approval: the approval is the product checkpoint, and the click is not.
+   carries a recorded release approval: the approval is the temporary debug product checkpoint, and the click is not.
    They are accepted **once per app** rather than per release. The export declaration is a
    certification about encryption the app uses: every slot uses encryption whether or not it imports
    crypto code, and the **annual BIS self-classification question is an open obligation**, not
    settled law.
 
-Two authorizations precede this ladder. **Checkpoint 1.5** is the product decision — whether this
-is the app to ship — recorded with
+Two **temporary debug checkpoints** (debug features kept while the Dark Factory is tuned, to be removed
+once the process proves self-sufficient) authorize this ladder. **Checkpoint 1.5** is the product
+decision — whether this is the app to ship — recorded with
 `node scripts/approve-release.mjs --slot <slug> --note "<the owner's own words>"` after the agent
 has already installed and exercised the debug APK (device serial, artifact hash, what appeared).
 **Checkpoint 2** is the publish yes that authorises this walk. The rules for both — the owner's own
@@ -478,13 +483,13 @@ nobody "fixes" them with a check that cannot fail.
 ## 11. The build the release is made from — read by the builder
 
 Play's console pages cannot tell you whether the build behind the upload was made correctly, so the
-factory's own build facts are recorded here rather than nowhere. None of them is a console field.
+Dark Factory's own build facts are recorded here rather than nowhere. None of them is a console field.
 
 - [ ] **Baseline profiles are pinned and generated on hardware.** `androidx.baselineprofile` **1.5.0**,
       Profile Installer **1.4.1** and Macrobenchmark **1.4.1** live in the version catalog, and their
       generation needs a **device or emulator** plus a `com.android.test` module. It is therefore a
       phase-2 step on real hardware, not something a build script can do unattended — and Play does
-      not require it, the factory does, so a release that skips it is one with no profile rather than
+      not require it, the Dark Factory does, so a release that skips it is one with no profile rather than
       one that failed a console rule.
 
 ---

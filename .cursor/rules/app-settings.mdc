@@ -6,7 +6,7 @@ alwaysApply: false
 
 # A settings surface is part of the app, not a feature request
 
-The owner reviewed the factory's first live app, `apps/2026-09-26-teacher-gradebook`, on 2026-09-30
+The owner reviewed the Dark Factory's first live app, `apps/2026-09-26-teacher-gradebook`, on 2026-09-30
 and said (translated) *"settings — well, I guess they should have been added."* Then: **do not repair
 that app — make sure the next apps cannot repeat it.** That app is frozen, and this rule is what
 replaces it.
@@ -25,7 +25,7 @@ The measured starting position, re-measured in this tree:
 - `android:localeConfig` was declared and `res/xml/locales_config.xml` shipped, so Android 13+ offered
   a **system** per-app language picker — and the scaffold's language row opened that system screen
   (`Settings.ACTION_APP_LOCALE_SETTINGS` / app-details). The owner rejected that jump on 2026-10-05:
-  language must be chosen **inside the app**. The factory standard is now the AndroidX AppCompat
+  language must be chosen **inside the app**. The Dark Factory standard is now the AndroidX AppCompat
   in-app picker (reference: `apps/2026-10-01-lawn-round-log/`).
 - `scripts/core/` had no settings check at all, so every gate stayed green while the app shipped with
   nowhere to change anything. A defect no program reads is a defect that ships.
@@ -41,7 +41,7 @@ The measured starting position, re-measured in this tree:
   / `NavEntry`) references it **and** something outside the settings files offers a way in — a
   settings-named route, destination or callback. A route key with no affordance is a screen that
   exists on disk and nowhere in the app. Check id: **`settings.reachable`**.
-- **The language row opens an in-app picker via AppCompat.** The factory standard is
+- **The language row opens an in-app picker via AppCompat.** The Dark Factory standard is
   `AppCompatDelegate.setApplicationLocales` hosted in an `AppCompatActivity`, with language tags read
   from `res/xml/locales_config.xml` (kept as the picker's data, not as a promise to the system). Prefer
   **not** declaring `android:localeConfig` on `<application>`: declaring it makes Android 13+ offer a

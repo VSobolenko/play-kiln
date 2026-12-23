@@ -4,7 +4,7 @@
 **applicationId:** `__APPLICATION_ID__`  
 **Idea:** __IDEA__
 
-PlayKiln slot — isolated Android attempt. Factory harness lives at the repo root.
+PlayKiln slot — isolated Android attempt. Dark Factory harness lives at the repo root.
 
 ## Build
 

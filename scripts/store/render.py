@@ -1,6 +1,6 @@
 """Write a slot's Play store pack: the listing documents and the icon, feature and screenshot assets.
 
-This is the **write** path of the factory's store work, split out of the 5,617-line
+This is the **write** path of the Dark Factory's store work, split out of the 5,617-line
 ``scripts/store-kit.py`` (see ``openspec/changes/reduce-factory-to-core/design.md`` section D5), and it is
 deliberately not a program that grades one:
 
@@ -179,7 +179,7 @@ def release_approval_block(slot: Path) -> str | None:
     if not script.is_file():
         return (
             f"release approval cannot be checked because {script.relative_to(ROOT)} is missing; "
-            "restore the factory harness before rendering store assets"
+            "restore the Dark Factory harness before rendering store assets"
         )
     node = shutil.which("node")
     if not node:

@@ -10,7 +10,7 @@ import org.junit.Test
 /**
  * The settlement rules, tested without Android.
  *
- * Every test here maps to a way the factory could hand out the wrong thing: granting a pending
+ * Every test here maps to a way the Dark Factory could hand out the wrong thing: granting a pending
  * purchase, crediting one payment twice, acknowledging a consumable instead of consuming it, or
  * trusting a client-reported token for credit that costs money.
  */
@@ -162,7 +162,7 @@ class PurchaseLedgerTest {
 
     @Test
     fun `two separate purchases of the same pack both credit`() = runTest {
-        // The behaviour the factory could not express before: a repeatable purchase.
+        // The behaviour the Dark Factory could not express before: a repeatable purchase.
         val ledger = PurchaseLedger(InMemoryBillingStateStore())
 
         ledger.settle(listOf(purchased("t6", pack)), catalog)

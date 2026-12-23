@@ -2,37 +2,46 @@
 name: "/forge"
 id: "forge"
 category: "Workflow"
-description: "PlayKiln one-command entry: recon picks the topic by measurement, then the app is built and released, stopping only for the owner's two approvals"
+description: "PlayKiln Dark Factory one-command entry: /forge runs from nothing through recon → plan/spec → slot → implementation → device verification → signed release → store pack → publish, with temporary debug checkpoints"
 ---
 
-# /forge — the whole factory from one command
+# /forge — the whole Dark Factory from one command
+
+**PlayKiln is a Dark Factory** — an autonomous Android / Google Play app Dark Factory. `/forge` runs from
+nothing (or `/ship` from an already-selected idea) through recon → plan/spec → slot → implementation
+→ tests/device verification → signed release → store pack → publish. The autonomous contour
+(`scripts/run-autonomy.mjs`) and the worker channels (Codex, GitHub Copilot CLI, Cursor subagents)
+do the work, and gates replace human code review.
 
 `/ship` starts from an idea the owner already has. `/forge` starts from **nothing**: it finds the
 topic by measurement, presents it, and then builds it through to a releasable app — stopping only
-where the factory has always stopped.
+at the Dark Factory's **temporary debug checkpoints**, kept while the process is tuned and to be removed
+once it is self-sufficient.
 
-**One command. Two stops. Both of them are the owner's.** `/forge` is a *chain of the existing
-stages*, not a shortcut past them: it runs the same recon, the same gates and the same checkpoints
-that `/ship` and `/release` run. What it removes is the owner having to open a second door.
+**One command. Two stops. Both of them are temporary debug checkpoints.** `/forge` is a *chain of the
+existing stages*, not a shortcut past them: it runs the same recon, the same gates and the same
+checkpoints that `/ship` and `/release` run. What it removes is the owner having to open a second
+door.
 
 ```
 /forge [<brief>]
       │
       ├─ A. Recon ──────────── topic chosen by measurement, not by taste
       │
-      ├─ B. CHECKPOINT 1 ───── STOP. The owner reads the proposal and says go.
+      ├─ B. CHECKPOINT 1 ───── TEMPORARY DEBUG CHECKPOINT. STOP. The owner reads the proposal and says go.
       │
       ├─ C. Build ──────────── slot, code, tests, debug APK   (`.cursor/commands/ship.md`)
       │
-      ├─ D. CHECKPOINT 1.5 ─── STOP. The agent has installed and tested the app on the phone; the owner confirms it is the product.
+      ├─ D. CHECKPOINT 1.5 ─── TEMPORARY DEBUG CHECKPOINT. STOP. The agent has installed and tested the app on the phone; the owner confirms it is the product.
       │
       └─ E. Release ────────── signed artifacts, store pack, screenshots  (`.cursor/commands/release.md`)
 ```
 
-## The two stops are not negotiable
+## The two stops are temporary debug checkpoints and are not negotiable while they exist
 
-A single command must not become a single decision. The two checkpoints are the factory's safety,
-and neither may be skipped, inferred, or recorded by the agent
+The two checkpoints are **debug features** kept while the Dark Factory process is tuned; they will be
+removed once it is self-sufficient. Until then a single command must not become a single decision:
+neither checkpoint may be skipped, inferred, or recorded by the agent
 (`.cursor/rules/release-gate.mdc`):
 
 - **Checkpoint 1** is the owner choosing what gets built and at what price. Without it there is no
@@ -74,7 +83,7 @@ this is not a reminder — it is the only place the scope is communicated:
 - **Never open `apps/**`**, never inspect a slot, and never report on a slot's completeness or stage.
   Those are experiments, not market evidence, and a report about one is a report about this
   repository wearing the costume of a report about demand
-  (`.cursor/rules/ideation-gate.mdc` — "The factory is not the market").
+  (`.cursor/rules/ideation-gate.mdc` — "The Dark Factory is not the market").
 
 Six rules decide whether this step is done, and they are the ones that have failed before:
 
@@ -119,7 +128,7 @@ Some evidence must be promoted before the slot can exist: the `evidenceRef` patt
 `docs/research/` (or re-point `evidenceRef` at a research file that genuinely supports the claim)
 **now**, not at scaffold time.
 
-## B. CHECKPOINT 1 — present, then stop
+## B. CHECKPOINT 1 (temporary debug checkpoint) — present, then stop
 
 Report, in the owner's language and without code. **The decision he is making is a revenue decision**
 (`.cursor/rules/ideation-gate.mdc` § "The objective is revenue, not novelty"), so the report leads with
@@ -197,7 +206,7 @@ the runbook and the owner is never asked for a host (`.cursor/rules/privacy-poli
 rewrites `store/listing.json`, which the approval at step D binds, so it belongs before that approval
 rather than after it.
 
-## D. CHECKPOINT 1.5 — the owner decides the product
+## D. CHECKPOINT 1.5 (temporary debug checkpoint) — the owner decides the product
 
 `/ship` ends here on its own, and `/forge` must stop here too. **Testing on the device is the
 agent's own work, already done**: the debug APK has been installed on the attached phone and every
@@ -236,10 +245,10 @@ it, and never edit the record to get past a refusing script.
 
 After the recorded approval, follow **`.cursor/commands/release.md`**: signed APK and AAB, the store
 pack, the captured screenshots, `verify.mjs --build`, and the `/eval` verdict. Then **checkpoint 2**
-— ask «may I proceed to publish?»; on yes, the agent walks
+(temporary debug checkpoint) — ask «may I proceed to publish?»; on yes, the agent walks
 `docs/play-publishing-playbook.md` §5.1 end to end and publishes. `/forge` does not skip that ask,
-and it does not hand the console labour to the owner: tooling assists (store graphics, the AAB
-chooser, and the promo-code download) are the only places the owner's hand is needed. The first two
+and it does not hand the console labour to the owner: tooling assists (store graphics, the
+AAB chooser, and the promo-code download) are the only places the owner's hand is needed. The first two
 take a file the owner drops into an open chooser the agent prepared; the third is `Скачать коды` on
 `.../promotions`, which the agent clicks **once** and then asks the owner to confirm the save window —
 never repeatedly (`.cursor/rules/release-gate.mdc` § "Tooling assists"; owner's instruction, recorded
@@ -256,8 +265,9 @@ allows, fixes what needs fixing, and publishes.
 
 ## Guardrails
 
-- The two checkpoints are the command's reason to exist, not an inconvenience in it. An agent that
-  "saves the owner a stop" has broken the thing it was asked to do.
+- The two checkpoints are temporary debug checkpoints — kept while the Dark Factory process is tuned
+  and removed once it is self-sufficient — but today they are the command's safety, not an
+  inconvenience in it. An agent that "saves the owner a stop" has broken the thing it was asked to do.
 - Recon is a stage, not a formality. Do not pick a topic and back-fill the evidence; the whole point
   of `/forge` over `/ship` is that the topic is chosen by measurement.
 - `PASS` from any check is never permission to build, and no check can approve a release.
@@ -279,7 +289,7 @@ allows, fixes what needs fixing, and publishes.
 **Plans:** economics.json + differentiators.json — both validated
 **Recommendation:** <slug>, because <the measured reason>
 
-**CHECKPOINT 1 — awaiting the owner's decision. No slot has been created.**
+**CHECKPOINT 1 (temporary debug checkpoint) — awaiting the owner's decision. No slot has been created.**
 
 — after approval, the same report becomes:
 
@@ -288,5 +298,5 @@ allows, fixes what needs fixing, and publishes.
 **Debug build:** app/build/outputs/apk/debug/app-debug.apk
 **Verification:** <stdout evidence>
 
-**CHECKPOINT 1.5 — awaiting the owner's product decision, on an app the agent has already installed and exercised. Nothing is signed or packed.**
+**CHECKPOINT 1.5 (temporary debug checkpoint) — awaiting the owner's product decision, on an app the agent has already installed and exercised. Nothing is signed or packed.**
 ```

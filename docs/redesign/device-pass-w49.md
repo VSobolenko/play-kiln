@@ -13,7 +13,7 @@ MEASURED on 2026-10-17, starting at 11:52:57 +03:00:
 serial explicitly. No command targeted RF8Y703DR2D.
 
 `node scripts/verify.mjs --slot plinth-product-photos --build` ran one Gradle
-consumer, `assembleDebug`, successfully in 101521 ms; the complete factory run
+consumer, `assembleDebug`, successfully in 101521 ms; the complete Dark Factory run
 took 118121 ms. Its initial failure was the stale W40 `slot.device` digest.
 Log: `.kiln\scratch\device-plinth-w49\verify-build.txt`.
 
@@ -80,7 +80,7 @@ Evidence: `.kiln\scratch\device-plinth-w49\verify-stale-during-pass.txt`.
 
 Observed source modification times at 11:58:24 +03:00 identified concurrent
 changes to `PlayKilnApp.kt`, `AutoCardScreen.kt`, `CardScreen.kt`,
-`HomeScreen.kt` and `LibraryScreen.kt`. A second factory build succeeded
+`HomeScreen.kt` and `LibraryScreen.kt`. A second Dark Factory build succeeded
 (`assembleDebug` 178294 ms, whole run 217073 ms), but inputs changed again.
 Evidence: `.kiln\scratch\device-plinth-w49\verify-rebuild.txt`.
 
@@ -102,7 +102,7 @@ both the compile failure and source drift are retained in
 `.kiln\scratch\device-plinth-w49\gradle-current.txt` and `build-current.json`.
 No later artifact was installed or claimed as device-tested.
 
-The requested final source-only factory command is recorded in
+The requested final source-only Dark Factory command is recorded in
 `.kiln\scratch\device-plinth-w49\verify-final.txt`. At 12:07:48 +03:00 it
 exited 1: **122 PASS, 3 UNVERIFIED, 4 SKIP, 1 FAIL**; `slot.device` remained
 FAIL because the current digest was now `8a090848c046...`. The run took

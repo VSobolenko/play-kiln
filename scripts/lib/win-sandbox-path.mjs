@@ -47,7 +47,7 @@ export function sandboxSafePath(pathValue, options = {}) {
 
 /**
  * Parses the explicit opt-out for preserving a worker's inherited PATH.
- * `0`, `false`, and `off` match the factory's existing boolean-environment conventions.
+ * `0`, `false`, and `off` match the Dark Factory's existing boolean-environment conventions.
  */
 export function parseCodexKeepPath(value) {
   const normalized = String(value ?? '').toLowerCase();

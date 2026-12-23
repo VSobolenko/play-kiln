@@ -2,7 +2,7 @@
 name: "/kiln-status"
 id: "kiln-status"
 category: "Workflow"
-description: "Show factory health: kiln-status + harness inventory"
+description: "Show Dark Factory health: kiln-status + harness inventory"
 ---
 
 # /kiln-status

@@ -2,7 +2,7 @@
 
 ## Context
 
-See `proposal.md` for motivation and `specs/home-maintenance-ledger/spec.md` for the behavior contract. The slot is new and independent — built from its own plans (`docs/ideation/plans/eave-home-maintenance.{economics,differentiators,naming}.json`), the recon at `docs/ideation/2026-12-16-eave-home-maintenance.md` and the shared harness only; no sibling slot's code is read. Baseline package `com.gexetr.eavehomemaintenance`, Kotlin + Jetpack Compose + Material 3, Navigation 3, AGP 9 / Gradle 9.7.1 / Compose BOM 2026.09.00 per the factory toolchain.
+See `proposal.md` for motivation and `specs/home-maintenance-ledger/spec.md` for the behavior contract. The slot is new and independent — built from its own plans (`docs/ideation/plans/eave-home-maintenance.{economics,differentiators,naming}.json`), the recon at `docs/ideation/2026-12-16-eave-home-maintenance.md` and the shared harness only; no sibling slot's code is read. Baseline package `com.gexetr.eavehomemaintenance`, Kotlin + Jetpack Compose + Material 3, Navigation 3, AGP 9 / Gradle 9.7.1 / Compose BOM 2026.09.00 per the Dark Factory toolchain.
 
 ## Goals / Non-Goals
 
@@ -56,7 +56,7 @@ See `proposal.md` for motivation and `specs/home-maintenance-ledger/spec.md` for
 
 - Enable the `billing` capability; one non-consumable product at the price declared in `economics.json` ($6.99). Entitlement is queried on launch and on resume, applied immediately in the same session after purchase, and restorable from Settings.
 - Gate only at the three value moments: adding a fifth asset, setting the first recurring reminder, exporting PDF/CSV. The free tier keeps the whole record visible and editable within its limits; no clock, no subscription SKU, no ads.
-- Eave's own manifest declares only `CAMERA` and `POST_NOTIFICATIONS`; the `billing` library may contribute its own permissions in the merged manifest (the factory's measured `datatransport` behaviour), which the privacy policy and data-safety sheet disclose.
+- Eave's own manifest declares only `CAMERA` and `POST_NOTIFICATIONS`; the `billing` library may contribute its own permissions in the merged manifest (the Dark Factory's measured `datatransport` behaviour), which the privacy policy and data-safety sheet disclose.
 
 ### 7. Architecture sketch
 
@@ -81,13 +81,13 @@ data/          LedgerStore, SettingsStore, BillingRepository, ReminderScheduler,
 
 - `store/studio.json` is authored before the UI: mark **eave-corner** (two roof strokes folded over one falling droplet; slot-owned, no stock icon as mark, no baked mask), palette **slate-blue / limewash-cream / copper-verdigris** with **ember** reserved for due/overdue, per-shot headlines/kickers, `featureTagline`, `featurePill`.
 - `ui/theme/Color.kt` carries the same palette with explicit light and dark mappings; no dynamic colour, no default purple seed.
-- **Service Spine** is the slot's own component: vertical per-asset timeline with nameplate strip (make · model · serial), warranty tag, coloured due-date tabs (also worded), and fold-out service entry cards. Stat tiles, status pills, empty states are slot components; general UI iconography comes from the factory's licence-cleared icon set with provenance, while the mark and strictly domain nouns stay slot-owned.
+- **Service Spine** is the slot's own component: vertical per-asset timeline with nameplate strip (make · model · serial), warranty tag, coloured due-date tabs (also worded), and fold-out service entry cards. Stat tiles, status pills, empty states are slot components; general UI iconography comes from the Dark Factory's licence-cleared icon set with provenance, while the mark and strictly domain nouns stay slot-owned.
 
 ### 9. Settings, localisation and privacy
 
 - Settings surface under `ui/settings/`: in-app AppCompat language picker (`AppCompatDelegate.setApplicationLocales`, `locales_config.xml` as picker data, no `android:localeConfig`), light/dark/system theme, and at least one real behaviour preference (candidate: confirm-before-delete, or default reminder interval / due-soon window) read outside settings and persisted in `SettingsStore` via `preferencesDataStore`.
 - en-US default and ru-RU in `values-ru/`; all strings in resources; no hardcoded prose.
-- Privacy policy row opens the factory-published HTTPS URL via `ACTION_VIEW`/`CustomTabsIntent`; resource is `translatable="false"`.
+- Privacy policy row opens the Dark Factory-published HTTPS URL via `ACTION_VIEW`/`CustomTabsIntent`; resource is `translatable="false"`.
 
 ## Risks / Trade-offs
 

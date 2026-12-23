@@ -1,7 +1,7 @@
 /**
  * Offline regression suite for `scripts/lib/in-app-policy.mjs`.
  *
- * The sensor exists because a rule the factory had already written down was shipped broken anyway:
+ * The sensor exists because a rule the Dark Factory had already written down was shipped broken anyway:
  * `apps/2026-09-26-teacher-gradebook` declares `privacyPolicyUrl` in its store pack, renders privacy
  * prose in `AboutScreen.kt`, and cannot open the policy from inside the app — while Play requires it
  * in both places. `AGENTS.md` stated the rule and nothing measured it. A rule that only a document

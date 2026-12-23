@@ -3,7 +3,7 @@
 
 What this guards
 ----------------
-The first icons this factory shipped were a diagonal gradient, two radial glows, a 32px drafting
+The first icons this Dark Factory shipped were a diagonal gradient, two radial glows, a 32px drafting
 grid at alpha 12, and a glyph placed by hand-tuned pixel constants. The owner rejected the result
 ("bad and crooked, a naive silly thing, not a designed mark"), which is not a cosmetic judgement:
 there was no construction grid, no optical alignment, no declared stroke weight, no negative-space
@@ -191,7 +191,7 @@ def injected(label: str, primitives: tuple[dict, ...]):
 
 
 # ---------------------------------------------------------------------------------------
-# Loading the factory modules and the real pre-change renderer
+# Loading the Dark Factory modules and the real pre-change renderer
 # ---------------------------------------------------------------------------------------
 
 

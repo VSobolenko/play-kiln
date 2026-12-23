@@ -53,7 +53,7 @@
       "name": "Svetlo: AI Room Design",
       "archetype": "borrowed_foreign_word",
       "score": 76.5,
-      "why": "Leads on distinctiveness, because nothing like it stands in this shelf's titles, and it means light in a locale the factory ships; but heard once by someone who does not know Slavic orthography it has more than one plausible rendering, which is a rejection-list item and puts its radio dimension below the floor, so it is eliminated by a hard check rather than by its score.",
+      "why": "Leads on distinctiveness, because nothing like it stands in this shelf's titles, and it means light in a locale the Dark Factory ships; but heard once by someone who does not know Slavic orthography it has more than one plausible rendering, which is a rejection-list item and puts its radio dimension below the floor, so it is eliminated by a hard check rather than by its score.",
       "dimensions": {
         "jobFit": 3.5,
         "searchability": 3.5,
@@ -113,7 +113,7 @@
       "name": "AI Interior Design",
       "archetype": "descriptive",
       "score": 64.0,
-      "why": "The negative control: the bare category head term that the shelf's 10M+ and 50M+ leaders already own, and the kind of title this factory once shipped for a utility. It scores at the top on searchability and radio test and at the bottom on distinctiveness and uniqueness, and it loses to every serious candidate, which is what a negative control is for.",
+      "why": "The negative control: the bare category head term that the shelf's 10M+ and 50M+ leaders already own, and the kind of title this Dark Factory once shipped for a utility. It scores at the top on searchability and radio test and at the bottom on distinctiveness and uniqueness, and it loses to every serious candidate, which is what a negative control is for.",
       "dimensions": {
         "jobFit": 3.0,
         "searchability": 5.0,
@@ -140,11 +140,11 @@
     },
     {
       "name": "Keeplight: AI Room Design",
-      "reason": "Rejected on process rather than on art: its collision check was not run in this session, so choosing it would have meant shipping the factory's strongest ranking field on an unmeasured word, while the chosen name carries a measured Play reading."
+      "reason": "Rejected on process rather than on art: its collision check was not run in this session, so choosing it would have meant shipping the Dark Factory's strongest ranking field on an unmeasured word, while the chosen name carries a measured Play reading."
     },
     {
       "name": "AI Interior Design",
-      "reason": "The negative control and the category defect this factory has already paid for once: it is the bare head term every incumbent above already ranks for, and a title that names the category gives a user no reason to prefer this app over a 10M-install leader."
+      "reason": "The negative control and the category defect this Dark Factory has already paid for once: it is the bare head term every incumbent above already ranks for, and a title that names the category gives a user no reason to prefer this app over a 10M-install leader."
     }
   ],
   "collisions": {

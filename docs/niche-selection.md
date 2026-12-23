@@ -1,4 +1,4 @@
-# Niche selection for the PlayKiln factory
+# Niche selection for the PlayKiln Dark Factory
 
 Purpose: the repeatable procedure for deciding whether an idea earns a slot, and the evidence
 gathered so far. Monetization is covered in `docs/monetization-strategy.md`; this document is
@@ -8,14 +8,14 @@ about **whether anyone wants the app at all**.
 sufficient. A screened idea still needs a validated economics plan before it can become a slot,
 and `scripts/new-slot.mjs` enforces that (`docs/slot-economics.md`). Two further rules bind:
 
-- **An example is a shape, not a topic.** The factory's first real slot failed because a
+- **An example is a shape, not a topic.** The Dark Factory's first real slot failed because a
   calculator offered as an illustration of a small offline tool became the strategy. See
   `.cursor/rules/ideation-gate.mdc` and `docs/reviews/2026-09-26-slot-1-economics-postmortem.md`.
 - **A `candidate` verdict here is a spot check, not a measurement.** §2 and
   `docs/research/2026-09-24-market-decision.md` §2.1 both record the relevance guard passing a
   shelf that does not answer the query. Hand-classify the titles before believing a verdict.
 
-The factory's bottleneck is not building apps, it is picking the right ones. A slot costs days;
+The Dark Factory's bottleneck is not building apps, it is picking the right ones. A slot costs days;
 picking wrong costs the same days plus the policy exposure of a dead app in the catalog. Every
 idea therefore passes this screen *before* `scripts/new-slot.mjs` runs.
 
@@ -23,7 +23,7 @@ idea therefore passes this screen *before* `scripts/new-slot.mjs` runs.
 
 Google Play's spam/repetitive-content policy (see `docs/monetization-strategy.md` §1.2) targets
 **internal duplication** — several of our own apps that are near-identical in functionality,
-content, and user experience. That rules out the obvious factory play:
+content, and user experience. That rules out the obvious Dark Factory play:
 
 > **Do not** ship five apps that are the same engine with a new palette and name.
 
@@ -70,7 +70,7 @@ Is demand proven?      Do incumbents carry substantial review counts?
 
 Two secondary filters:
 
-- **Monetization fit** — the category's revenue shape has to be one the factory can actually ship.
+- **Monetization fit** — the category's revenue shape has to be one the Dark Factory can actually ship.
   Subscriptions are banned outright (`.cursor/rules/ideation-gate.mdc` § "There is no house
   monetization"), so a category whose money is *only* recurring — where a user cannot be served by a
   one-off purchase or by ads — is out until a one-off shape is found. Note this is a narrower test
@@ -144,7 +144,7 @@ where proven demand and weak supply coexist, so it is where a *pocket* tends to 
 
 ### Candidate A — specialised calculation tools for a trade or profession
 
-> **Status, 2026-09-26: BURNED as a factory direction.** The first real slot was chosen out of
+> **Status, 2026-09-26: BURNED as a Dark Factory direction.** The first real slot was chosen out of
 > this candidate and failed commercially — the shipped app had no revenue mechanism at all. The
 > measurements below are kept because they are evidence about one shelf, and the *pattern* they
 > illustrate (a job whose users would never build the app) is still the useful part. What is
@@ -158,7 +158,7 @@ where proven demand and weak supply coexist, so it is where a *pocket* tends to 
 - Its developer ships a **portfolio of adjacent, non-identical tools**: Photovoltaic
   Calculations, Lighting Calculations, Electrical Cost, Computer Science Calculations,
   ArduController. Different jobs, one developer, one code lineage. This is the strongest existing
-  proof that the factory's model works on Play — and it is also the model's policy ceiling, since
+  proof that the Dark Factory's model works on Play — and it is also the model's policy ceiling, since
   each app must stay genuinely distinct.
 - Weak mid-tier incumbents exist in the same result set (3.5★ at $19.99, 3.8★ at $3.99, 3.5★),
   which is the reachable pocket rather than a head-on attack on the leader.
@@ -207,7 +207,7 @@ Risks to respect:
 
 ## 5. Status
 
-This is a **standing workstream**, not a one-off decision. The factory will need it every time a
+This is a **standing workstream**, not a one-off decision. The Dark Factory will need it every time a
 new idea is considered, and the plan is deliberately to try a varied set of apps rather than
 many variations of one.
 

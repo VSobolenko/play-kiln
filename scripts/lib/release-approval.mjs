@@ -3,7 +3,7 @@
  *
  * Why this exists
  * ---------------
- * The factory used to run one undivided pipeline — research, implement, build the signed
+ * The Dark Factory used to run one undivided pipeline — research, implement, build the signed
  * APK/AAB, compose every store asset, capture screenshots, verify — with no point at which
  * the owner could say "the app is right, ship it". The owner had to inspect the UI after
  * the expensive release work was already paid for, and a rejected UI meant the whole
@@ -16,7 +16,7 @@
  * -------------
  * Approval is a file in the slot (`release-approval.json`) that records the owner's own
  * words and a digest of every file that can change what the app *is*. The digest is
- * content-based, not commit-based, because the factory must work on a dirty tree and
+ * content-based, not commit-based, because the Dark Factory must work on a dirty tree and
  * because `git commit` needs its own authorization (`authorization.mdc`). Any edit to a
  * build input changes the digest, so a stale approval cannot authorise a revision the
  * owner never saw; restoring the approved bytes re-opens the gate, because the content is
@@ -53,7 +53,7 @@ export const APPROVAL_FILENAME = 'release-approval.json'
 export const APPROVAL_SCHEMA_VERSION = 1
 
 /**
- * Shared factory code a slot can pull into its build. A change here can change the built
+ * Shared Dark Factory code a slot can pull into its build. A change here can change the built
  * bytes while the slot's own tree is untouched, so it is part of the digest. The path is
  * deliberately always included rather than conditionally on the slot's settings file: a
  * conditional would make the digest depend on a file it is also hashing.
@@ -132,7 +132,7 @@ export const EXCLUSION_REASONS = {
   'machine-local':
     "it is the machine's own configuration or live runtime state rather than the app's source, so its bytes differ between two machines that build the same revision (the SDK root, the path to the upload key, the slot's secrets, the backend's database and generated results), and runtime state changes while a process runs. Hashing it would give one revision one digest per machine or runtime write and leave a recorded approval unusable without a source edit. What it can change is not what the owner approved: the app's source is, and both `sign-release.mjs` and `prepare-release.mjs` read this configuration after approval — `prepare-release.mjs` verifies the built APK's certificate against the configured upload certificate and records `signing.fingerprint` in `dist/release-manifest.json`, so the signature is asserted against the artifact rather than against a file in the digest",
   'not-read-by-the-build':
-    'no task of the build opens it, so it cannot change the compiled bytes or what signs them; the factory scripts that do read it decide a plan or render a document, and those run outside Gradle',
+    'no task of the build opens it, so it cannot change the compiled bytes or what signs them; the Dark Factory scripts that do read it decide a plan or render a document, and those run outside Gradle',
   'the-record-itself':
     'it is a record that is written and then checked — `release-approval.json` for the approval, `device-verification.json` for the on-device run — and hashing it would make writing the record change the digest that record states'
 }
@@ -171,13 +171,13 @@ export const EXCLUDED_FILE_REASONS = new Map([
   ['.gitignore', 'not-read-by-the-build'],
   ['.gitattributes', 'not-read-by-the-build'],
   // The batch of Play Console promo codes (`Monetize with Play -> Promotions -> Download codes`)
-  // minted for a reviewer, written beside the slot by the factory's promotions step and gitignored
+  // minted for a reviewer, written beside the slot by the Dark Factory's promotions step and gitignored
   // so a free unlock of what the slot sells never enters a commit — the capability never reads it,
   // Play Billing takes its product IDs from the slot's Kotlin and the console, and no build task
-  // opens it. Counting it as a build input made the factory's own console step void the approval for
+  // opens it. Counting it as a build input made the Dark Factory's own console step void the approval for
   // the revision the owner had just reviewed: `--check` reported `236 now` against `235 approved`
   // while the two trees differed by this one file. Both spellings are listed because the console
-  // exports `promotion_codes.csv` while the factory's notes call it `promo-codes.csv`, and the
+  // exports `promotion_codes.csv` while the Dark Factory's notes call it `promo-codes.csv`, and the
   // scaffold and root `.gitignore` cover the same two names.
   ['promotion_codes.csv', 'not-read-by-the-build'],
   ['promo-codes.csv', 'not-read-by-the-build']

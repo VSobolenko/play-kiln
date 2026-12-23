@@ -42,8 +42,8 @@ The artifact is different (a mockup of an unbuilt product vs a cleaned photo of 
 input is different (a vector/flat file vs a photograph), and the trigger is different (a new design
 vs a new item). **One sentence cannot describe both.**
 
-**The part that must be stated plainly, because it is where a factory drifts into Repetitive
-Content:** the factory already ships, inside `plinth-product-photos`, a `marketplace-rules-linter`
+**The part that must be stated plainly, because it is where a Dark Factory drifts into Repetitive
+Content:** the Dark Factory already ships, inside `plinth-product-photos`, a `marketplace-rules-linter`
 (`core`, `after`, `fit`), a `listing-text-six-languages` promise, a `slide-kit-series` (`slid kit`
 screen, `after`, `speed`), an `export-pack-per-marketplace` (`after`, `data_out`), a
 `batch-with-saved-look`, a `library-search`, a `batch-done-reminder` and a `look-backup-and-resume`
@@ -214,7 +214,7 @@ measurements say the listing-word shelf is not enterable as a general "listing t
 2. `vinted listing` is **POLLUTED**: the visible cards are not the job at all.
 3. `product photo editor` looks healthy to the relevance guard (`on-topic` 27/30, 0.90) and is not:
    the 19 on-job cards are **generic** photo editors (Photoroom, Photoshop Express, Pixelcut,
-   Bazaart, Fotor, Lensa), where the factory would be competing with a 4.7★ market leader, and only
+   Bazaart, Fotor, Lensa), where the Dark Factory would be competing with a 4.7★ market leader, and only
    **one** of the top 19 is the print/mockup product this recipe is about
    (`ai.product.photoeditor`, 3.3★, 50K+).
 
@@ -242,7 +242,7 @@ Also refused, and recorded so they are not re-proposed:
 | Refused | Revenue reason |
 |---|---|
 | C2C single-item listing photo (money plan §4 C8) | Net **$2.06** per $2.99 pack → **486 sales/month** for $1,000: a consumer who will not pay a professional price for a professional job. Its input (own photo) and artifact (listing card) are also Plinth's. |
-| Virtual try-on / on-model render (O-14) | **Policy-blocked, not money-blocked** (money plan §7 W3): the plan keeps O-14 disabled pending safeguards, and the factory's adapter sends only `orderedUploads[0]` (inventory §4.4) while try-on needs a garment *and* a model. |
+| Virtual try-on / on-model render (O-14) | **Policy-blocked, not money-blocked** (money plan §7 W3): the plan keeps O-14 disabled pending safeguards, and the Dark Factory's adapter sends only `orderedUploads[0]` (inventory §4.4) while try-on needs a garment *and* a model. |
 | Ghost mannequin (O-13) | No route and **no price**: `endpointId: null`, `costMicroUsd: null` (inventory §1a, §1b). |
 | Upscale the artwork (O-11) | Disabled, and arithmetically impossible at its declared 1 credit: $0.126 at 2048² against a $0.08 credit **loses $0.046 on every call** (money plan §7 W2). |
 
@@ -253,7 +253,7 @@ Also refused, and recorded so they are not re-proposed:
 ### 5.1 The provider costs this plan is priced against
 
 `MEASURED` — `docs/research/2026-10-16-money-ecosystem-ranking.md` §1 (read this session), whose own
-source is the factory's `registry.ts` `costMicroUsd` values crossed against a `fal.ai` pricing-API read.
+source is the Dark Factory's `registry.ts` `costMicroUsd` values crossed against a `fal.ai` pricing-API read.
 
 | Op | Job | Credits charged | Provider cost per call | Cost per credit |
 |---|---|---:|---:|---:|
@@ -385,11 +385,11 @@ Rejected, with the reason each lost, is recorded in the same file (`Mockup Gener
   input is the document picker / Photo Picker (no runtime permission), and the export is
   `ACTION_SEND` + `ACTION_CREATE_DOCUMENT`. No `CAMERA`, no `RECORD_AUDIO`, no location, no
   `POST_NOTIFICATIONS`, no `READ_MEDIA_*`.
-- **Capabilities required:** `billing` (Play Billing via the factory's `capabilities/billing` module
-  and a `PurchaseAuthority`, which this factory already implements once —
+- **Capabilities required:** `billing` (Play Billing via the Dark Factory's `capabilities/billing` module
+  and a `PurchaseAuthority`, which this Dark Factory already implements once —
   inventory §3a). Not `ads`.
 - **A server is required, and its cost is already stated.** The generated scene and the relight are
-  provider calls; the factory's existing generation server is server-authoritative over a credit
+  provider calls; the Dark Factory's existing generation server is server-authoritative over a credit
   ledger with Play-purchase confirmation, two-phase reserve/settle/release, a $25/day spend cap and
   release-on-failure (inventory §1c–1f). **Its cost is the provider cost in §5.1 — $0.040–$0.1549 per
   mockup** — and it is carried by the pack price, not by a subscription. Two limits stated rather
@@ -449,13 +449,13 @@ like.
 
 ## 12. Honest unknowns
 
-1. **No conversion rate is measured on this shelf.** The only conversion figure the factory has
+1. **No conversion rate is measured on this shelf.** The only conversion figure the Dark Factory has
    (~1–3 % for one-time IAP) is recorded as `UNVERIFIED` in `docs/monetization-strategy.md` §4.
 2. **The pack ladder is a proposal, not a reading.** No competitor Android price was enriched for
    this job.
 3. **The effective Play fee tier is `UNVERIFIED`** and it is load-bearing: at 25–30 % the floor
    rises above every price proposed here (money plan §2.1).
-4. **The provider prices in §5.1 are the factory's recorded registry values**, not a live fal read
+4. **The provider prices in §5.1 are the Dark Factory's recorded registry values**, not a live fal read
    today. Whether they still match is `UNVERIFIED`; the decider is re-reading each
    `fal.ai/models/<endpointId>` page.
 5. **The demand readings are one signed-out Play session on one storefront** with a ~30-card display
@@ -514,7 +514,7 @@ node scripts/new-slot.mjs --slug warp-print-mockups \
 | A rewarded-centric ad app earns ≈$0.05/DAU/day | ON RECORD | `docs/monetization-strategy.md` §2.1, cited in the money plan §2.1 |
 | `plinth-product-photos` = "turn a seller's own product photos into per-marketplace listing cards…" | MEASURED | `registry/apps.json` → `apps[8].idea` (identity field only) |
 | `plinth-product-photos` already ships `marketplace-rules-linter`, `export-pack-per-marketplace`, `slide-kit-series`, `listing-text-six-languages`, `batch-with-saved-look`, `library-search`, `batch-done-reminder`, `look-backup-and-resume` | MEASURED | `docs/research/2026-10-16-generation-capability-inventory.md` §2a (15 promises, 12 shipped, 3 narrowed) |
-| The factory's generation adapter sends one image and is image-in/image-out only; no text op, no mask, no multi-image | MEASURED | `docs/research/2026-10-16-generation-capability-inventory.md` §1a, §4.1, §4.3, §4.4 (`routes.ts:436`) |
+| The Dark Factory's generation adapter sends one image and is image-in/image-out only; no text op, no mask, no multi-image | MEASURED | `docs/research/2026-10-16-generation-capability-inventory.md` §1a, §4.1, §4.3, §4.4 (`routes.ts:436`) |
 | The credit ledger is server-authoritative with reserve/settle/release, Play-confirmed purchases and a $25/day cap | MEASURED | `docs/research/2026-10-16-generation-capability-inventory.md` §1c–1f |
 | The generation server/registry/routes are slot-local, not a published `capabilities/` module | MEASURED | `docs/research/2026-10-16-generation-capability-inventory.md` §3b |
 | `etsy listing maker` = fortress, **partial** relevance, 9 seen, 4/9 rated, 1 weak, median 4.55; `product photo editor` = mixed, 30 seen, 30/30 rated, 10 weak, median 4.50; `vinted listing` = fortress, relevance **POLLUTED**; `ebay listing tool` = mixed, ok, 30 seen, 22/30 rated, **9** weak, median 4.40; `product description writer` = mixed, **partial**, 30 seen, 22/30 rated, 7 weak, median 4.40 | MEASURED | `node scripts/scan-market.mjs --concurrency 2 --query "etsy listing maker" --query "product photo editor" --query "vinted listing"` and `… --query "ebay listing tool" --query "product description writer" --query "etsy listing maker"`, 2026-10-16; reproduced identically at `--concurrency 4` in a 22-query run reporting **0 errored** (`.kiln/scratch/market-sellers.txt`) |

@@ -2,7 +2,7 @@
 /**
  * Give a slot a real, publicly reachable privacy-policy URL.
  *
- * Google Play requires a privacy policy URL that anyone can open, and the factory's first two slots
+ * Google Play requires a privacy policy URL that anyone can open, and the Dark Factory's first two slots
  * both pointed at `https://example.com/privacy` — a placeholder that is not a policy, not reachable
  * as one, and that a reviewer would fail. The store pack validates the shape of the listing and
  * never the reachability of that URL, so the placeholder passed every gate.

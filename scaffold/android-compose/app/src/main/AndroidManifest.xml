@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Factory policy: request the fewest permissions possible, never export a component
+    <!-- Dark Factory policy: request the fewest permissions possible, never export a component
          without a reason, and never enable cleartext traffic.
 
          The app does NOT declare android:localeConfig, and this is deliberate. The Language row

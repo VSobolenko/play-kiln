@@ -202,7 +202,7 @@ export function readRegistry() {
  *
  * The failure this addresses is not a missing field: it is that no state meant "shipped" and none
  * meant "earned", so four slots read `scaffolded` while one of them was live on Google Play, and
- * the factory could not state a result. A state the vocabulary does not name is a defect, because
+ * the Dark Factory could not state a result. A state the vocabulary does not name is a defect, because
  * a typo would silently read as an unknown string to every consumer.
  */
 export function checkRegistry(options = {}) {

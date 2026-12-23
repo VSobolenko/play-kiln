@@ -1,4 +1,4 @@
-// Shared primitives for the factory core.
+// Shared primitives for the Dark Factory core.
 //
 // The core's contract (see openspec/changes/reduce-factory-to-core/specs/factory-core/spec.md):
 //   - one entry point runs every check, in ONE process (scripts/verify.mjs);

@@ -4,7 +4,7 @@ A small, seeded task set that exercises the phase-1 pipeline, scored by the
 independent Evaluator, so a change to the harness can be compared **before and
 after**. It exists because nothing in this repository measured whether a harness
 change improved the apps it produces: every gate measures form, and none of them
-grades the factory's own output against a fixed task.
+grades the Dark Factory's own output against a fixed task.
 
 The web evidence that ranked this second only to the journey gate is
 `docs/research/2026-12-12-agentic-factory-harness-audit.md`.
@@ -22,7 +22,7 @@ stage of phase 1 as `AGENTS.md` orders it:
 | `task-04-compose-screen` | 3 / 4 (UI half) — one Compose screen in a slot | `uiux.*`, `settings.*`, `locale.*` via `verify.mjs --slot` |
 | `task-05-domain-unit-test` | 3 / 4 (logic half) — one pure domain function with a unit test | `run-slot-tests.mjs --slot <slug> --rerun` |
 
-The tasks are deliberately internal to the factory, not market tasks: they test
+The tasks are deliberately internal to the Dark Factory, not market tasks: they test
 the **harness's own behaviour** against a known-good shape read from real
 artifacts in this repository (`scaffold/android-compose/`,
 `apps/2026-10-05-unit-walk/`, `docs/ideation/2026-12-12-hooplark.md` and its plan
@@ -87,7 +87,7 @@ A task set measures **regressions in the harness's own behaviour**, not the
 market. It can say a change made the pipeline stop producing a valid proposal, a
 valid spec, a clean scaffold, a rule-compliant screen or a tested function; it
 cannot say the app will earn, that a niche is real, or that a design is
-beautiful. The same limit the factory states everywhere else applies: the
+beautiful. The same limit the Dark Factory states everywhere else applies: the
 judgement that a change is *good* stays with the owner, and this set only makes
 the before/after comparison possible instead of a matter of impression.
 

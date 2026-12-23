@@ -69,7 +69,7 @@ export function symbolCharsIn(title) {
  * The ALL-CAPS words of a title that are not the brand, matched case-sensitively against the title
  * as written so `BarStock` (mixed case) is never a hit and `BARSTOCK` is judged like any other shout.
  *
- * `brand` is the slot's own brand, derived per slot by the caller (`brandOf`): there is no factory
+ * `brand` is the slot's own brand, derived per slot by the caller (`brandOf`): there is no Dark Factory
  * default, because a constant would exempt one slot's brand from every other slot's check. A
  * multi-word brand (`Plinth AI`) exempts each of its words, so the `AI` in its own name is not a
  * shout while a stray `AI` in a title that never declared it still is.
@@ -107,7 +107,7 @@ export function isPlaceholderText(value) {
 }
 
 /**
- * The unfinished-product tone the factory bans, matched as phrases (case-insensitive) plus `wip` as
+ * The unfinished-product tone the Dark Factory bans, matched as phrases (case-insensitive) plus `wip` as
  * a word-bounded token so it cannot fire inside an unrelated word. Mirrors `STORE_COPY_TONE_BANS` in
  * `scripts/store/model.py:233-243`; a "soon" is only a problem when it promises a future feature,
  * which is why it is matched with its neighbours rather than alone.
@@ -264,7 +264,7 @@ export function normalizeListing(listing) {
  *      The exempt brand arrives as `options.brand`, derived per slot by `brandOf`; with no brand
  *      declared, every ALL-CAPS word is judged.
  *   e. early / unfinished tone in the two descriptions (`.cursor/rules/store-copy.mdc`);
- *   f. a locale the factory requires with no copy at all (en-US default, ru-RU additional);
+ *   f. a locale the Dark Factory requires with no copy at all (en-US default, ru-RU additional);
  *   g. `contactEmail` that is not the developer account's address, and `privacyPolicyUrl` on a
  *      reserved host or off https, each only when the field exists;
  *   h. a title that differs from the one `naming.json` recorded, both values reported.
@@ -396,7 +396,7 @@ function recordedTitle(slotDir) {
  * `:` (or the whole title when there is no colon), so `Plinth AI: Product Photos` exempts
  * `Plinth AI`. A slot with no naming contract falls back to the first word of its listing title,
  * and `inferred` is reported so the failure message can say the brand was not recorded rather than
- * pretend it was. No brand is a factory constant: a slot's brand must never be exempt in another
+ * pretend it was. No brand is a Dark Factory constant: a slot's brand must never be exempt in another
  * slot's check.
  */
 export function brandOf(slotDir, listing) {
@@ -473,7 +473,7 @@ export function checkAso() {
 }
 
 /**
- * Barstock's real pack, read as the factory has it today: `store/listing.md` is a stub whose short
+ * Barstock's real pack, read as the Dark Factory has it today: `store/listing.md` is a stub whose short
  * and full descriptions are TODO, and it has no `store/listing.json` at all.
  *
  * Exported so the fixture below is the same reading `checkAso` makes, not a copy of it that can

@@ -5,7 +5,7 @@
  *
  *   node scripts/test-outcomes.mjs
  *
- * Why it is built this way: the gate exists because the factory shipped a money plan with numeric
+ * Why it is built this way: the gate exists because the Dark Factory shipped a money plan with numeric
  * kill criteria that no program ever evaluated, so the sensor's whole value is its verdict on a slot
  * that *missed*. A fixture that is on-track by accident would hide a gate that never says `MISSED`,
  * and a fixture whose window has not elapsed would hide a gate that kills too early. Every case

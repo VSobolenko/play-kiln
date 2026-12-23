@@ -81,7 +81,7 @@ the wedge will convert                       UNVERIFIED  no priced comparable fo
 | A screen that cannot be reached, a settings toggle that changes nothing, a hardcoded user-facing string, a hand-rolled back stack behind `NavDisplay`, a box that cannot grow around text, or a slot that ships one language is a finding | `.cursor/rules/ui-ux-baseline.mdc`, `.cursor/rules/app-settings.mdc`, `.cursor/rules/localization.mdc` |
 | A promise ends shipped, narrowed or dropped, never silently | `.cursor/rules/differentiator-contract.mdc` |
 | Improve the root harness when the same defect recurs across slots | `.cursor/rules/project-conventions.mdc` |
-| MISSION.md is the factory brief | `.cursor/rules/mission.mdc` |
+| MISSION.md is the Dark Factory brief | `.cursor/rules/mission.mdc` |
 
 ## Skills to load
 

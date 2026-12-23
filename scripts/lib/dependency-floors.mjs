@@ -1,4 +1,4 @@
-// The factory's dependency-freshness contract: which coordinates Play has flagged, and the version
+// The Dark Factory's dependency-freshness contract: which coordinates Play has flagged, and the version
 // each must be at or above.
 //
 // `play-dependency-floors.json` is the one source of truth. Two checks read it and neither restates

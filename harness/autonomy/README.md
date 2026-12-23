@@ -1,8 +1,10 @@
 # The autonomous contour
 
-The factory's working model is that the chat orchestrates and the work runs in workers
-(`.cursor/rules/parallel-execution.mdc`). This directory holds the part that runs without a chat in
-the loop: three roles, one orchestrator script, and the memory that makes the loop close.
+This is the autonomous contour of PlayKiln, the **Dark Factory**: the part of the Dark Factory's loop
+that runs with no chat in the loop. The Dark Factory's working model is that the chat orchestrates and
+the work runs in workers (`.cursor/rules/parallel-execution.mdc`); this directory holds the part
+that runs without that chat: three roles, one orchestrator script, and the memory that makes the
+loop close.
 
 ```
 FACTORY.md                              the root manifest: the goal and the autonomy policy
@@ -49,8 +51,10 @@ disposable. Only the two memory ledgers under `memory/` are meant to survive.
 
 ## What it deliberately does not do
 
-- **It moves no git ref, mints no signing key and uploads nothing to Play.** Those stay the owner's
-  by `.cursor/rules/authorization.mdc`; a role that needs one records `needsOwner` with its proposed
+- **It moves no git ref, mints no signing key and uploads nothing to Play.** This is the current
+  **temporary debug-stop boundary**, enforced by `.cursor/rules/authorization.mdc` and
+  `.cursor/rules/release-gate.mdc`, kept while the process is tuned and to be removed when the
+  Dark Factory proves self-sufficient; a role that needs one records `needsOwner` with its proposed
   remedy and continues with the next best action.
 - **It cannot run without a worker channel.** The roles are model workers; when neither Codex nor
   Copilot is usable the round stops with the channel's signal. There is no hidden "agent" in this

@@ -253,7 +253,7 @@ export function harnessChecks() {
 /**
  * The three points, as the token a document must carry to count as naming each one.
  *
- * One pattern per point, and each is the phrase the factory actually uses for the point. A stricter
+ * One pattern per point, and each is the phrase the Dark Factory actually uses for the point. A stricter
  * pair was tried first and rejected on measurement: `release.md` and `forge.md` name the store
  * assist as "store graphics" without the word "input", so the second pattern was testing a house
  * style rather than the presence of the point — and a check that fails on correct prose is the
@@ -409,7 +409,7 @@ export function parseRuleFrontmatter(text) {
  * The rule this enforces is not a style preference. A `.mdc` file with no frontmatter is attached to
  * nothing: Cursor's loader has no `description` to match on, no `globs` to scope by and no
  * `alwaysApply` to honour, so the file is never placed in any context. It is a rule that exists on
- * disk and is followed by nobody — which the factory keeps re-learning is the same thing as no rule
+ * disk and is followed by nobody — which the Dark Factory keeps re-learning is the same thing as no rule
  * at all, except that its presence in the tree makes it *look* enforced.
  *
  * Measured before this check existed, on 2026-10-01: four rules were in that state, including

@@ -1,6 +1,6 @@
 // The device-capability declaration every proposal carries, read as a check.
 //
-// WHY THIS EXISTS. The owner's observation after reading recon for two slots: the factory only ever
+// WHY THIS EXISTS. The owner's observation after reading recon for two slots: the Dark Factory only ever
 // proposes apps that use "a couple of buttons", while the phone in his hand has a camera, a photo
 // picker, a gallery, media, sensors. Two read-only workers measured it in the session this was
 // written. Of 20 proposed ideas across 13 documents, 16 are "the user types something and the app
@@ -54,7 +54,7 @@
 // And a missing input is never a pass: `docs/ideation/` holding no proposal document is `UNVERIFIED`,
 // not a green line about declarations for nothing, following `scripts/core/spec.mjs`.
 //
-// ORPHAN PLANS. Successful apps may later leave the factory (`Ctrl+X`) with their own tree, so a
+// ORPHAN PLANS. Successful apps may later leave the Dark Factory (`Ctrl+X`) with their own tree, so a
 // plan that still sits under `docs/ideation/plans/<slug>.*` after `apps/<date>-<slug>/` exists is
 // trash the cut-out developer never sees. `ideas.orphanPlans` fails that leftover. The open queue
 // under `docs/ideation/` keeps only proposals that have not been scaffolded yet.

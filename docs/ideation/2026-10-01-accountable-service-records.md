@@ -38,7 +38,7 @@ Both controls returned the verdict this brief names for them (`habit tracker` = 
 are evidence about the shelf rather than about the sensor.
 
 **`candidate` is a spot check, not a measurement** (**ON RECORD**,
-`docs/research/2026-09-24-market-decision.md` §1.1, where the factory's own control query moved from
+`docs/research/2026-09-24-market-decision.md` §1.1, where the Dark Factory's own control query moved from
 9 to 25 visible results between runs). Every conclusion below is anchored to a hand-classified
 job-share and to enriched per-app install and review counts, and review text — never to a verdict
 alone.
@@ -248,7 +248,7 @@ drifting across appointments. A stock `Card`/`List` row cannot express either, w
    on the job being unwanted. Nothing measured here separates those.
 4. No **weak rated** incumbent exists at Job B (both rated apps are 4.4★), so this recipe cannot be
    argued as "better than a badly built app" — it can only be argued as a **content** gap.
-5. **Internal-catalogue check:** the factory ships one live record-book slot (a classroom gradebook,
+5. **Internal-catalogue check:** the Dark Factory ships one live record-book slot (a classroom gradebook,
    `registry/apps.json` `id: teacher-gradebook`). This recipe differs in job, buyer, data model and
    report, but a reviewer could read two "private offline record book with a free tier and a one-time
    unlock" as near. See §5.
@@ -431,7 +431,7 @@ palette or component.)
 3. The 1–3 % one-time-IAP conversion band is **UNVERIFIED**.
 4. **Correctness of the treatment guidance.** Pool chemistry ranges are safety-adjacent (chlorine,
    pH, cyanuric acid). If a range table ships, it needs a named, cited source and a checker — the same
-   rule the factory already applies to code tables. Untested here.
+   rule the Dark Factory already applies to code tables. Untested here.
 5. Localisation: the recon's own complaint evidence includes a metric-only app rated 3.4★ at 50K+
    installs, so **unit system and locale are a wedge only if the slot actually ships both** — which
    costs build time.
@@ -504,7 +504,7 @@ dressed as a market reading.
 
 | Query | Shelf verdict | Revenue reason for refusal |
 |---|---|---|
-| `salon client record book` | `fortress` (guard on-topic 0.75 over a **0.63** hand job-share — flagged) | The money on this shelf is a booking marketplace's take-rate (Booksy 4.9★/**10M+**, StyleSeat 4.8★/**1M+**), which is a **two-sided network with a server** — a business this factory does not build. The record job itself is served **free** (Client Note Tracker 4.7★/5K+, ClientNote) and the one weak app is a retail CRM at 1K+ installs whose complaints are account/crash. **No price the market has shown it pays for the plain record job.** |
+| `salon client record book` | `fortress` (guard on-topic 0.75 over a **0.63** hand job-share — flagged) | The money on this shelf is a booking marketplace's take-rate (Booksy 4.9★/**10M+**, StyleSeat 4.8★/**1M+**), which is a **two-sided network with a server** — a business this Dark Factory does not build. The record job itself is served **free** (Client Note Tracker 4.7★/5K+, ClientNote) and the one weak app is a retail CRM at 1K+ installs whose complaints are account/crash. **No price the market has shown it pays for the plain record job.** |
 | `tattoo artist client log` | `candidate` (0.67 hand job-share) | The rated weak incumbents are **not the job**: Tattoo Tix 1.5★ is event ticketing, TattooPrinter 3.0★ is a printer companion, the 2.2★–3.7★ tail is AI generators. Every on-job artist-admin/record app is **unrated** — InkProof (`5+` installs), InkHub, Inklee, Tattoospot, My Tattoo Hub (1K+), STUDIO Artist — and the only rated on-job admin app is Tattoo Studio Pro at **3.7★ / 41 reviews / 10K+**. **Unrated demand reading at the exact job.** |
 | `pest control service log` | `dead-zone` (3/30 rated) | **Unrated demand reading — the graveyard shape.** The independent record apps (Pest Control & Termite Log `10+`, PestLogs `10+`, PestPro: Pest Records, Pest Control Business Manager) are all unrated, and the rated weak tier is **enterprise field-service platforms** — PestPac 2.2★/336/50K+, PestScan 2.2★/197/10K+, Pest Expert 360° 1.8★/124/10K+ — whose buyer is an employer, not a technician who chooses an app, and whose complaints are about enterprise workflows. |
 | `food safety temperature log` | `candidate` (0.62 hand job-share) | The weak rated incumbents are **Bluetooth-thermometer companion apps** (PROBE TEMP 1.9★/118/10K+, AD Temp 2.8★/19/5K+); their complaints are probe disconnects and freezes, which an offline record app **cannot fix** — and their users bought a thermometer, not a log. Meanwhile **every HACCP-log app is unrated** at ≤1K installs (Food Safety App – HACCP 1K+, Pro Food Safe System 1K+, Food Safety Guru 500+, FoodSafety Log `10+`, My Food Safety). **Unrated demand reading at the log job; the money on the shelf belongs to hardware.** |

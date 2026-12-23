@@ -8,7 +8,7 @@ recorded in the session that created this change. The evidence was independently
 orchestrator on 2026-10-01 (`docs/ideation/2026-10-01-verification-of-evidence.md`); every
 load-bearing row reproduced.
 
-The slot is new and independent. Per `.cursor/rules/ideation-gate.mdc` § "The factory is not the
+The slot is new and independent. Per `.cursor/rules/ideation-gate.mdc` § "The Dark Factory is not the
 market" it is built from its own plan, its own promise contract and the shared harness only — no
 sibling slot's code is read or reused.
 

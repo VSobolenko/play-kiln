@@ -1,6 +1,6 @@
 import java.util.Properties
 
-// Factory commands:
+// Dark Factory commands:
 // ./gradlew assembleDebug                    (sideload APK)
 // ./gradlew bundleRelease                    (Play AAB)
 // ./gradlew lint

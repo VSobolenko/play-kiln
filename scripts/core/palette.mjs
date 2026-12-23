@@ -23,7 +23,7 @@
 //     rule 21                      no two declared roles collapse into one colour
 //   reported, never gated (the document says so, and this module says so too):
 //     rules 12, 20, 28                    a number is measured and printed in one row, and gating it
-//                                         would fail the design system this factory follows
+//                                         would fail the design system this Dark Factory follows
 //     rules 2,3,4's `container` leg,5,6,7  not encoded — floors above AA, and M3 defines `outline`
 //                                         and `*Container` at low contrast by construction
 //     rules 14,17,18,19,22,26,27           not encoded — M3 constants and conventions with no defect
@@ -82,7 +82,7 @@ const THEME_REL_HINT = 'app/src/main/java/<package>/ui/theme'
 /** WCAG 1.4.3 AA for normal text: rules 1, 4's `on-X` leg and 29 (docs/…/…-derivation.md §5.2). */
 const MIN_TEXT_CONTRAST = 4.5
 /** A declared palette with fewer roles than this is not the "full palette" visual-identity.mdc asks
- * for; it is this factory's completeness floor, not a number from §5. */
+ * for; it is this Dark Factory's completeness floor, not a number from §5. */
 const MIN_ROLES = 4
 /** Rule 8 (doc §5.3): the accent's hue offset from a field role, labelled INFERRED there because M3
  * states the analogous step at 30° for a *family* and the document reasons the accent needs more. */

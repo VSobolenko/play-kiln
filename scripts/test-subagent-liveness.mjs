@@ -3,7 +3,7 @@
  *
  * The defect that motivated this file, measured on 2026-10-01: three subagents this chat had
  * dispatched wrote **zero bytes for over 100 seconds** while the orchestrator waited on them, and
- * nothing in the factory could see it. Two of them later resumed, so this is a *stall* sensor, not a
+ * nothing in the Dark Factory could see it. Two of them later resumed, so this is a *stall* sensor, not a
  * death certificate — and the distinction matters, because a sensor that fired on a merely slow
  * agent would re-dispatch work that is still running.
  *

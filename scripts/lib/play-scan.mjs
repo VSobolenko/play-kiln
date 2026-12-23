@@ -1,9 +1,9 @@
 /**
- * Play Store market scan — the factory's repeatable niche screen.
+ * Play Store market scan — the Dark Factory's repeatable niche screen.
  *
  * Why this exists
  * ---------------
- * Picking an idea is the factory's highest-leverage decision and its most expensive mistake: a
+ * Picking an idea is the Dark Factory's highest-leverage decision and its most expensive mistake: a
  * wrong idea costs the same days as a right one, plus policy exposure for a dead app in the
  * catalog. The criteria in docs/niche-selection.md were derived by hand; this module makes that
  * procedure repeatable, so an idea is screened in seconds instead of by opening pages one by one.

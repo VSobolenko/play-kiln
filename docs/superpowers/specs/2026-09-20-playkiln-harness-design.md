@@ -1,14 +1,14 @@
 # PlayKiln harness design
 
 **Date:** 2026-09-20  
-**Status:** approved (monorepo factory)
+**Status:** approved (monorepo Dark Factory)
 
 ## Problem
 
 We need a single repository that acts as an APK production kiln: one shared agent
 harness (Cursor ∥ Codex, OpenSpec, skills, MCP, `/ship`) and many isolated app
 attempts under `apps/`. Improve the harness once; every future attempt inherits it.
-Delete or iterate dead attempts without forking the factory.
+Delete or iterate dead attempts without forking the Dark Factory.
 
 ## Decisions
 

@@ -1,7 +1,7 @@
 schema: spec-driven
 
 context: |
-  PlayKiln is an Android APK/AAB factory monorepo. Default stack: Kotlin,
+  PlayKiln is a Dark Factory monorepo for Android APK/AAB apps. Default stack: Kotlin,
   Jetpack Compose, Material 3, Gradle KTS. Apps live under apps/<date>-<slug>/
   with applicationId com.gexetr.<slug>. Cursor and Codex are peer agents.
   Never commit keystores or Play credentials.
@@ -14,7 +14,7 @@ rules:
       moment of payment, and numeric kill criteria, matching the economics plan the slot will be
       created with. The authoritative vocabulary and field list are in `docs/slot-economics.md`;
       the gate is `scripts/check-economics.mjs`. A proposal with no revenue mechanism is
-      incomplete, not merely thin: the factory shipped `apps/2026-09-25-pipe-sizing` with
+      incomplete, not merely thin: the Dark Factory shipped `apps/2026-09-25-pipe-sizing` with
       `capabilities.json` of `{"enabled": []}` and every gate passed
       (`docs/reviews/2026-09-26-slot-1-economics-postmortem.md`).'
     - Cite the demand evidence for this category and label every claim MEASURED / ON RECORD /

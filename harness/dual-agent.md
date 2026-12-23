@@ -3,7 +3,7 @@
 Cursor owns orchestration and final verification. Codex is the co-lead engineer with a durable
 worker channel, and it stays the co-lead. Beside it, the GitHub Copilot CLI is a **second durable
 worker channel** and a peer model family — an additional channel, not a replacement for Codex and
-not a new role. Either channel may implement any bounded factory task by running the existing role
+not a new role. Either channel may implement any bounded Dark Factory task by running the existing role
 cards from a prompt file. A worker result is input to verification, never proof of completion.
 
 ## Role cards
@@ -44,7 +44,7 @@ node scripts/codex-run.mjs list
 3. `last` reads the final worker message; use it for the concise handoff.
 4. `log` reads recent stdout and stderr when the final message is absent or unclear.
 5. `resume` continues the exact recorded Codex session with a new prompt.
-6. Verify the result with a diff and the relevant factory commands.
+6. Verify the result with a diff and the relevant Dark Factory commands.
 
 The **GitHub Copilot CLI** is the second worker channel and follows the same shape through
 `scripts/copilot-run.mjs run|status|list|last|log|resume|probe`; its state lives in

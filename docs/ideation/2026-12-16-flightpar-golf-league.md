@@ -76,14 +76,14 @@ No overlap with the already-queued jobs (teacher gradebook, swim set builder, sw
 | **Sales per month needed** | **24** (`ceil($200 ÷ $8.49) = ceil(23.56) = 24`) |
 | Net at 24 sales/month | `24 × $8.49 = $203.76` |
 
-Before any applicable sales tax/VAT remitted by Play. UNVERIFIED: the account's exact Play fee tier/tax treatment; the 15% assumption follows the factory's existing small-developer arithmetic (`docs/ideation/2026-10-08-framecoach-swing-review.md`) and must be confirmed in Console.
+Before any applicable sales tax/VAT remitted by Play. UNVERIFIED: the account's exact Play fee tier/tax treatment; the 15% assumption follows the Dark Factory's existing small-developer arithmetic (`docs/ideation/2026-10-08-framecoach-swing-review.md`) and must be confirmed in Console.
 
 **Rejected alternatives (revenue terms).**
 
 - **`purchase_led_repeat_sales`** — rejected because a season ledger is durable local data with no honest recurring consumable to resell; adding credits or a server to create repeat sales would invent a cost this audience's price cannot fund.
 - **`ads_led_utility`** — rejected because the secretary enters scores at the course or after play, the measured shelf shows 0 ads on the 8 enriched `golf league software` cards, and the complaint pain is paywall/account/loading friction rather than ads; at 1K+–10K+ installs a banner would add negligible revenue while degrading the score-entry moment and undercutting the trust promise.
 - **`purchase_only_no_ads`** — rejected because paid-upfront has no discovery funnel; the one measured paid comparable (`Golf League Manager: Pro`, $9.99) sits at only 10+ installs and is unrated, while the shelf's reachable incumbents rely on a free download; a free first-week path tests conversion at the handoff moment.
-- **Subscription** — banned outright by factory rule (`.cursor/rules/ideation-gate.mdc`), and recurring entitlement does not fit a once-a-season volunteer ledger that runs offline.
+- **Subscription** — banned outright by Dark Factory rule (`.cursor/rules/ideation-gate.mdc`), and recurring entitlement does not fit a once-a-season volunteer ledger that runs offline.
 
 ## Demand evidence
 

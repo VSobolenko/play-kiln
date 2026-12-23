@@ -6,7 +6,7 @@ alwaysApply: false
 
 # The interface is a build input, not a coat of paint
 
-The owner reviewed the factory's first live app, `apps/2026-09-26-teacher-gradebook`, on 2026-09-30
+The owner reviewed the Dark Factory's first live app, `apps/2026-09-26-teacher-gradebook`, on 2026-09-30
 and said (translated) that the interface was crude, that it did not use modern technologies, and that
 **"strings wrap badly, like two words spread over seven lines."** Then: **do not repair that app —
 make sure the next apps cannot repeat it.** That app is frozen. This rule is what replaces it.
@@ -165,7 +165,7 @@ declared dark theme and quotes the measured contrast only when the background is
 ## The modern platform, and what reaches for it
 
 A correct app that never touches the platform is still "ordinary buttons and ordinary text". This
-section is the factory's expectation of the platform surface. Its sensor half is **`uiux.platform`**,
+section is the Dark Factory's expectation of the platform surface. Its sensor half is **`uiux.platform`**,
 which fails on the two things that are decidable from source alone and **reports the rest as notes**,
 because presence is checkable and the *right* use is not.
 
@@ -179,7 +179,7 @@ precondition. Intercepting back at the root activity disables the back-to-home a
 belongs with the host's back stack, never in `MainActivity`.
 
 **The pinned toolchain is a boundary, not a preference.** Material 3 Expressive and the physics
-`MotionScheme` live in `material3 1.5.0-alpha*`; this factory's pinned BOM (`2026.09.00`) ships stable
+`MotionScheme` live in `material3 1.5.0-alpha*`; this Dark Factory's pinned BOM (`2026.09.00`) ships stable
 `material3 1.4.0` and contains neither (**MEASURED**, `…platform-surface.md` §6). Reaching for the
 alpha artifact breaks the pinned toolchain every slot shares, so `uiux.platform` **fails** on a build
 file that declares an M3 Expressive / `MotionScheme` alpha artifact the pin does not carry. The motion

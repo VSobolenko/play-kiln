@@ -1,5 +1,12 @@
 # Monetization owner contract — the reading that decides a slot
 
+PlayKiln is a **Dark Factory** — an autonomous Android / Google Play app Dark Factory whose loop runs from
+recon through signed release and Play Console publish to post-ship outcomes and lessons in committed
+memory (`scripts/run-autonomy.mjs` + `harness/autonomy/roles/{setup,writer,checker}.md` + committed
+memory `harness/autonomy/memory/*.jsonl`). Any human stop named in the Dark Factory's docs — plan
+approval, release/product approval, publish authorization — is a **temporary debug checkpoint** kept
+while the process is tuned and will be removed once it proves self-sufficient.
+
 Every slot states **how it can earn** and **what would make us kill it** before it exists
 (`docs/slot-economics.md`). This document is the other half: **what the app actually earned**, and
 who is accountable for reading it. It is enforced by `scripts/check-outcomes.mjs`, the numbers live
@@ -8,11 +15,11 @@ in `apps/<slot>/store/outcomes.json`, and the role that owns them is the Money o
 
 ## Why this file exists
 
-The factory's money plan has had numeric `killCriteria` since the economics gate was written:
+The Dark Factory's money plan has had numeric `killCriteria` since the economics gate was written:
 `windowDays`, `minInstalls`, `minRevenueUsd`, all validated by `scripts/lib/slot-economics.mjs`
 before a slot is allowed to exist. **Nothing ever read them after the app shipped.** A repo-wide
 search for a consumer of `minInstalls` / `minRevenueUsd` found the schema, the documents and one
-test fixture — so the one stage `AGENTS.md` calls the factory's product ("The factory's product is
+test fixture — so the one stage `AGENTS.md` calls the Dark Factory's product ("The Dark Factory's product is
 revenue, not green gates") had no program and no owner behind it.
 
 The prior-art review reached the same conclusion from the outside and made it change **B4**
@@ -90,7 +97,7 @@ this table**, because Play changes its reports and this document cannot.
 ## Observation cadence
 
 The cadence is derived from `killCriteria.windowDays` in the slot's own `economics.json`, not from a
-factory-wide interval, because a 30-day window and a 180-day window cannot be read on one schedule.
+Dark Factory-wide interval, because a 30-day window and a 180-day window cannot be read on one schedule.
 
 - **Record a reading at the start.** The window epoch is the **first reading** once there are two or
   more; with a single reading it is the slot's `createdAt` in `registry/apps.json`. Recording the
@@ -126,7 +133,7 @@ it never entered.
 
 - **Play Console is the source of truth.** Every number in a reading is a console number, and the
   console's own metric definition overrides this document.
-- **The factory has no revenue API yet.** The Play Developer API surface the factory uses cannot
+- **The Dark Factory has no revenue API yet.** The Play Developer API surface the Dark Factory uses cannot
   serve these reports (`docs/research/2026-09-23-google-play-automation-surface.md`), so a reading is
   **hand-recorded today**. That is the current mechanism, and it is stated here so nobody mistakes
   the gate for an integration it does not have.
@@ -163,6 +170,6 @@ number someone recorded with a named source — and that the answer is `NO-DATA`
 number can be wrong, mis-transcribed, or read from the wrong report, and the gate has no console
 access to contradict it. It cannot prove the thresholds themselves were the right ones, that a
 given revenue number is *good* rather than merely above a floor, or that a slot reported `ON-TRACK`
-is worth continuing to invest in — those are judgements, and they belong to the owner, who reads
-this file and the slot's own evidence. The gate exists so that a slot cannot pass its own kill
+is worth continuing to invest in — those are judgements, and while the Dark Factory is tuned they belong
+to the owner at a temporary debug checkpoint, who reads this file and the slot's own evidence. The gate exists so that a slot cannot pass its own kill
 criterion by nobody ever looking.

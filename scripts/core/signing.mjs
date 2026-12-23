@@ -1,6 +1,6 @@
 // The signing contract's own sensor.
 //
-// What it measures, and why it exists: the factory had two answers to "where does the upload key
+// What it measures, and why it exists: the Dark Factory had two answers to "where does the upload key
 // live and how is it made". `scripts/sign-release.mjs --generate` writes the keystore to
 // `<homedir>/.playkiln/keystores/<applicationId>.jks`; the `keystore.properties.example` every slot
 // inherited from the scaffold named a manual `keytool -genkeypair` into `../upload.jks`, a path the

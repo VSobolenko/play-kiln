@@ -14,7 +14,7 @@ Creators already pay for YouTube thumbnail makers (5M–10M+ installs, ads+IAP) 
 
 - New PlayKiln slot `apps/<date>-coverkit/` with Kotlin/Compose app.
 - Capability **social-cover-studio**: happy-path cover creation, layered editor copied from working makers, platform size pack, brand kit, durable projects, share/export, one-time billing unlock.
-- Factory contracts: economics `purchase_led_single_unlock` at $9.99, differentiators (4 promises, all start `deferred`), naming Coverkit.
+- Dark Factory contracts: economics `purchase_led_single_unlock` at $9.99, differentiators (4 promises, all start `deferred`), naming Coverkit.
 - **No** AI generation, **no** subscription, **no** server, **no** inventing novel UI chrome — assemble ABSORB rows from the competitor matrix only; REFUSE/DEFER rows need a new OpenSpec delta + owner words.
 
 ## Capabilities

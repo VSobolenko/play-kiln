@@ -105,7 +105,7 @@ for claim status.
 
 ## Build estimate (information only)
 
-Roughly 2-4 weeks of factory work including OCR wiring and PDF composition.
+Roughly 2-4 weeks of Dark Factory work including OCR wiring and PDF composition.
 
 ## Honest unknowns
 

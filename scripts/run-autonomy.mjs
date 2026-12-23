@@ -5,7 +5,7 @@
  *
  * What this is, and what it is not
  * -------------------------------
- * It is the *loop* the factory described in prose and never executed (`FACTORY.md`, `harness/
+ * It is the *loop* the Dark Factory described in prose and never executed (`FACTORY.md`, `harness/
  * autonomy/README.md`): it dispatches the three role cards to worker channels, re-runs the gate
  * itself instead of trusting a worker's report, records a lesson in memory, and goes on.
  *

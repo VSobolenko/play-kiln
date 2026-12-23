@@ -38,7 +38,7 @@ because the policy half is survivable and this half is not.
    a feeling; it is the previous point applied to the exact query the name was chosen from.
 3. **Zero differentiation.** A category noun carries no claim, no audience and no wedge — it is the
    one field that could have made a one-line argument and instead spent itself on the category
-   everyone already owns. The factory already refuses this for design
+   everyone already owns. The Dark Factory already refuses this for design
    (`.cursor/rules/visual-identity.mdc`: an unstyled Material app is a failed recipe) and for money
    (no plan, no scaffold). A generic name is the same defect one field earlier.
 4. **No brand can compound.** Word-of-mouth needs a token a person can repeat and a listener can
@@ -89,7 +89,7 @@ A name is not accepted until all of the following are true.
 - **It fits the 30-character title alongside its descriptor.** The recommended shape is
   `<carrier>: <job noun>`, and the *whole string* is measured — the cap applies to the localised
   name too, not to the carrier alone. Keep **≥ 5 characters of slack** for a longer locale.
-- **It survives localisation into every declared locale.** en and ru are the minimum this factory
+- **It survives localisation into every declared locale.** en and ru are the minimum this Dark Factory
   ships.
 
 ### Why the name clears the same localisation bar the layout does
@@ -228,7 +228,7 @@ Console account. Multiple or egregious policy violations may result in the termi
 Console account."* and *"Google is not required to send you a warning prior to suspending or
 terminating your account."* — <https://support.google.com/googleplay/android-developer/answer/9023898?hl=en>
 
-**This is why the rejection list below is enforced rather than advised.** The factory already treats
+**This is why the rejection list below is enforced rather than advised.** The Dark Factory already treats
 the internal-near-duplicate half of the Spam policy as an existential risk to the whole catalogue
 (`docs/monetization-strategy.md` §1.2, `.cursor/rules/ideation-gate.mdc`). A naming rule is that
 same risk one field earlier: a name that copies an incumbent's job, or that duplicates another slot's
@@ -283,12 +283,12 @@ Play gives.
   median 4 words / 27 characters, 32 % use a `-` separator.
 - **The budget:** carrier under 12 characters (**ON RECORD**); form `<Carrier>: <Job noun>` or
   `<Carrier> - <Job noun>`; leave ≥ 5 characters of slack for a longer locale.
-- **For this factory:** the carrier is **new per slot**, like the palette and the mark
-  (`.cursor/rules/visual-identity.mdc`) — never the factory's name, never a head term another slot
+- **For this Dark Factory:** the carrier is **new per slot**, like the palette and the mark
+  (`.cursor/rules/visual-identity.mdc`) — never the Dark Factory's name, never a head term another slot
   already carries.
 
 The other eight are first-class options, and the choice is a **conclusion about this app, its
-audience and its market**, not an inheritance. The factory's own history is the warning: every
+audience and its market**, not an inheritance. The Dark Factory's own history is the warning: every
 visual identity, every economics plan and every recipe in this repository taught the same answer for
 long enough that the doctrine had to say "there is no default" out loud
 (`docs/slot-economics.md`). A record whose `archetype` is `carrier_job_noun` because the last
@@ -304,7 +304,7 @@ a reason in the record.
 2. **A `My` / `Simple` / `Easy` / `Pro` / `Free` / `Best` prefix or suffix** — *My Notes*, *Simple
    Budget*, *Pro Scanner*. Empty modifiers; *Free*/*Best* also run into Play's rules on promotional
    and ranking text.
-3. **The factory's own name** — *PlayKiln* or any variant. The factory is not the product; a slot's
+3. **The Dark Factory's own name** — *PlayKiln* or any variant. The Dark Factory is not the product; a slot's
    identity is per-slot by rule.
 4. **A number-only or emoji name** — *2048*, *Calculator 🧮*. Unsearchable by word, inaccessible to
    screen readers and voice control, against Play's metadata guidance.
@@ -476,7 +476,7 @@ restated, because a second copy of a rule is a second thing to drift.
   agree with the directory and `registry/apps.json`. It prints `VERDICT: PASS` or `VERDICT: BLOCKED`
   and exits non-zero on failure.
 - **The rejection list is the enforcement surface.** Items 1–16 above are checked patterns, not
-  advice: a bare category noun, a `My`/`Simple`/`Pro`/`Free`/`Best` modifier, the factory's own name,
+  advice: a bare category noun, a `My`/`Simple`/`Pro`/`Free`/`Best` modifier, the Dark Factory's own name,
   a number-only or emoji name, a stolen incumbent title, keyword stuffing, and a name that does not
   fit 30 characters in a declared locale all fail the gate.
 

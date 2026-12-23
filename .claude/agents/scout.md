@@ -20,10 +20,10 @@ Adapter settings, and nothing more:
   one per independent query set or shelf, with a `money-owner` in the same message to price what
   they find; each scout returns the artifact path it wrote plus the falsifiable claim that would
   flip the proposal to `FAIL`.
-- The read boundary the role card states: the scout reads the **market, not the factory**. Its only
-  permitted view of the factory's own output is the *identity* of the jobs already taken — `id`,
+- The read boundary the role card states: the scout reads the **market, not the Dark Factory**. Its only
+  permitted view of the Dark Factory's own output is the *identity* of the jobs already taken — `id`,
   `name` and `idea` from `registry/apps.json` — plus the killed lists, and it **never opens
-  `apps/**`**. The rule is `.cursor/rules/ideation-gate.mdc` § "The factory is not the market".
+  `apps/**`**. The rule is `.cursor/rules/ideation-gate.mdc` § "The Dark Factory is not the market".
 - The artifact it owns is described under *The artifact it owns* in `harness/roles/scout.md`
   (`docs/ideation/<YYYY-MM-DD>-<slug>.md` and the two plans it references under
   `docs/ideation/plans/`). The money plan is not its own: `harness/roles/money-owner.md` owns the

@@ -1,6 +1,6 @@
 # UI/UX standards for a PlayKiln slot
 
-Every slot this factory ships gets a pronounced visual identity from
+Every slot this Dark Factory ships gets a pronounced visual identity from
 [`DESIGN.md`](../DESIGN.md) and `.cursor/rules/visual-identity.mdc`. This document is the other half:
 the **interaction and layout** baseline every slot is born with. The rule the builder reads is
 [`.cursor/rules/ui-ux-baseline.mdc`](../.cursor/rules/ui-ux-baseline.mdc); the sensor that measures it
@@ -12,7 +12,7 @@ source it comes from, and `uiux.rule` fails if a citation disappears from this p
 
 ## Why this page exists
 
-The owner reviewed the factory's first live app, `apps/2026-09-26-teacher-gradebook`, and said
+The owner reviewed the Dark Factory's first live app, `apps/2026-09-26-teacher-gradebook`, and said
 (translated) that the interface was crude, that it did not use modern technologies, and that
 **"strings wrap badly, like two words spread over seven lines."** He then said not to repair that app
 but to make sure the next apps cannot repeat it.
@@ -147,7 +147,7 @@ Edge-to-edge is **enforced**, not chosen: from `targetSdk 35` the window spans t
 the app draws behind the system bars — *"Apps are edge-to-edge by default on devices running Android
 15 if the app is targeting Android 15 (API level 35)"*, and *"This is a breaking change that might
 negatively impact your app's UI."* The opt-out (`R.attr#windowOptOutEdgeToEdgeEnforcement`) is
-deprecated and **disabled** at `targetSdk 36`, and this factory targets `36`, so there is nothing left
+deprecated and **disabled** at `targetSdk 36`, and this Dark Factory targets `36`, so there is nothing left
 to switch off. The sensor accepts either form of the opt-in —
 `enableEdgeToEdge()` or `WindowCompat.setDecorFitsSystemWindows(window, false)` — and fails on the
 absence of both.
@@ -252,7 +252,7 @@ cannot be a gate, because every one of them is conditional on the slot's own job
 | `SelectionContainer` | It helps only where the app's output is text a user would want to copy. |
 | Autofill `contentType` | `<https://developer.android.com/develop/ui/compose/text/autofill>` — it applies only where the slot collects identity fields, and the wrong hint is worse than none. |
 
-## 8. The factory's own half
+## 8. The Dark Factory's own half
 
 **Rules `uiux.scaffold` and `uiux.rule`.** `scaffold/android-compose/` is the template every new slot
 is copied from, so a finding there is the count of slots that would be born with the defect — it is

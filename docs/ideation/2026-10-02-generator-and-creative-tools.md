@@ -164,7 +164,7 @@ script here performs).
 | **Permissions** | **None.** No network, no location, no camera, no accounts. Export of a scene goes through `ACTION_SEND` / the Storage Access Framework, which require no runtime permission. |
 | **Capabilities** | `["billing"]` — Play Billing for the one-time base unlock and the themed packs. No `ads`, no server capability. |
 | **Server** | **None required.** The whole library is authored content shipped in the APK; on-device PRNG only. This is explicitly not a server project. |
-| **minSdk / targetSdk** | 26 / 36, per the factory toolchain. |
+| **minSdk / targetSdk** | 26 / 36, per the Dark Factory toolchain. |
 
 ## 10. Visual direction (declared here, rendered later)
 

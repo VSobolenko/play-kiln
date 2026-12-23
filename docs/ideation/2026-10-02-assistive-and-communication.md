@@ -388,7 +388,7 @@ KILL FLOOR  $300 / month     300 ÷ 5.7062 =  52.6  →  53 sales / month
 
 **The target and where it comes from.** `$1,000/month` is the illustrative figure
 `docs/monetization-strategy.md` §2.1 uses throughout ("Illustrative order-of-magnitude implications
-for **$1,000/month**"), and it is the number every claim of "a viable slot" in this factory is
+for **$1,000/month**"), and it is the number every claim of "a viable slot" in this Dark Factory is
 measured against. `$300/month` is the kill floor: below it the slot does not pay for the attention it
 takes. Both are **monthly**; §8.3 converts the floor to the 90-day window the schema measures.
 
@@ -423,7 +423,7 @@ self-consistent rather than two round numbers that happen to sit side by side.
 | permissions | No runtime permission beyond Play Billing's own `com.android.vending.BILLING`. TTS binds the device's installed engine over `android.intent.action.TTS_SERVICE`, which needs **no permission**. **No** microphone, camera, storage, contacts, location, notification or background work. No network use for content. |
 | server required | **No.** Every tile, phrase and translation ships inside the APK; speech is the device's own TTS engine. Nothing to host, nothing to serve, nothing to expire. |
 | build estimate | **6 agent hours** |
-| minimum SDK / stack | the factory standard: Kotlin + Compose + Material 3, `minSdk 26` — which matters here because the audience's phones are often older hand-me-downs. |
+| minimum SDK / stack | the Dark Factory standard: Kotlin + Compose + Material 3, `minSdk 26` — which matters here because the audience's phones are often older hand-me-downs. |
 
 ---
 
@@ -559,10 +559,10 @@ node scripts/scan-market.mjs --concurrency 4 --query "magnifier app" --query "li
 | `magnifier app` | `fortress` | 30 seen, 20/30 rated, 12 of 20 ≥ 4.5★, only 5 weak, median 4.60 | **A fortress, and the paid case was never measured.** No enrichment was run, so whether any paid incumbent exists here is **UNVERIFIED** — but the shape is fatal regardless: the job *is* the operating system. Android ships a magnifier, and the shelf's rated leaders are strong, so the wedge would have to be a capability rather than a name, and none was found in this pass. **Refused for no measured wedge and no measured paid incumbent**, not for crowding. |
 | `live transcription app` | `mixed`, relevance **`POLLUTED`** | 20 seen, 19/20 rated, 7 weak, median 4.20 | Live transcription may use a cloud-speech pipeline and server; that infrastructure is admissible when its cost is stated and the client holds no secret. This candidate is refused on the shown revenue case instead: Android's Live Transcribe is free and often preinstalled, and no price/margin arithmetic here defeats that incumbent. |
 | `dyslexia reader` | `candidate` (a spot check) | 30 seen, 22/30 rated, **14 weak** — the weakest-rated of the four — median 4.05; **Oxford University Press** surfaced as a publisher | **Refused for two revenue reasons.** The differentiator that would matter is *the content*, and the best content is licensed by publishers — OUP appearing on the shelf is the wall, not the invitation. And the build the job implies is a camera/OCR or text-ingest pipeline, which the brief explicitly excludes. The shelf being weak is a **demand** signal, not a licence to enter with something we cannot legally or cheaply supply. |
-| `speech therapy practice app` | `mixed` | 30 seen, 20/30 rated, 9 weak, median 4.25 | **Refused as a duplicate of an already-assigned lane, and as a worse shape.** This is authored drill *content* — lane (A) of this same turn — and two of this factory's four recipes would then be one sentence. It is also a **practice/drill** shape, which is not the "communicates or accesses the world" job this lane is chartered for; the app would grade answers rather than speak for a person. |
+| `speech therapy practice app` | `mixed` | 30 seen, 20/30 rated, 9 weak, median 4.25 | **Refused as a duplicate of an already-assigned lane, and as a worse shape.** This is authored drill *content* — lane (A) of this same turn — and two of this Dark Factory's four recipes would then be one sentence. It is also a **practice/drill** shape, which is not the "communicates or accesses the world" job this lane is chartered for; the app would grade answers rather than speak for a person. |
 
 **No recipe was proposed for any of these, and none was invented to avoid saying so.** The one shelf
-with measured paid demand, measured complaint text and a shape this factory can actually build was the
+with measured paid demand, measured complaint text and a shape this Dark Factory can actually build was the
 AAC shelf, so it is the one proposed.
 
 ---

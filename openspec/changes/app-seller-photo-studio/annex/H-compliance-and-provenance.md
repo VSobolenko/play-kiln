@@ -56,7 +56,7 @@ records the provider terms before any "not used for training" sentence is allowe
   `http://ns.adobe.com/xap/1.0/` header; PNG an `iTXt` chunk keyed `XML:com.adobe.xmp`; WebP an `XMP `
   RIFF chunk. Tests: write → parse back; the file still decodes; a file with an existing XMP is merged, not
   duplicated. Stated as a design fact: `androidx.exifinterface` is not relied on for XMP writing.
-- **C2PA content credentials are out of scope for v1.** Signing requires a certificate chain the factory
+- **C2PA content credentials are out of scope for v1.** Signing requires a certificate chain the Dark Factory
   does not have; no claim of C2PA is made anywhere. `UNVERIFIED` current C2PA conformance requirements —
   recorded as a follow-up decision for the owner.
 - `UNVERIFIED`: whether any target marketplace requires disclosure of AI-generated images or whether EU or

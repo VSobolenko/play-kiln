@@ -25,7 +25,7 @@ the deliverable is on disk.
 
 ## What the scout may read — and what it must not
 
-The scout reads the **market**. It does not read the factory.
+The scout reads the **market**. It does not read the Dark Factory.
 
 Permitted, and this is the whole list: the market scripts (`scan-market.mjs`, `scan-titles.mjs`,
 `enrich-market.mjs`, `scan-complaints.mjs`), the killed lists in
@@ -39,7 +39,7 @@ about one is a sentence about this repository, not about demand. The `status`, `
 `updatedAt` fields of the registry are in the same category: they carry a killed slot's post-mortem,
 and a scout that reads one starts reporting on a product instead of a pocket. This is not a
 preference; the rule and the incident that wrote it are
-`.cursor/rules/ideation-gate.mdc` § "The factory is not the market".
+`.cursor/rules/ideation-gate.mdc` § "The Dark Factory is not the market".
 
 Because a subagent never sees the orchestrator's conversation, a scout **dispatched without this
 boundary stated in its brief** cannot be expected to honour it — the dispatch carries the scope. If a
@@ -76,7 +76,7 @@ document's own permissions prose.
 
 ## Its verdict vocabulary
 
-The factory's check vocabulary is `PASS`, `FAIL`, `SKIP`, `UNVERIFIED` (`scripts/core/lib.mjs`). The
+The Dark Factory's check vocabulary is `PASS`, `FAIL`, `SKIP`, `UNVERIFIED` (`scripts/core/lib.mjs`). The
 scout uses it about its own proposal, never about an app:
 
 | Word | What it means for the scout |
@@ -129,7 +129,7 @@ restated here.
 | State a server, cloud service, account/backend or paid API cost and permission before approval; do not refuse on infrastructure alone | `.cursor/rules/ideation-gate.mdc` |
 | The reason list is authored at recon, before the UI, and becomes the promise contract | `.cursor/rules/differentiator-contract.mdc` |
 | The job's three stages are authored at recon, one claim each, with a refusal only where the job lacks a stage — `before` the scout's, `after` the owner's, `during` never refusable | `.cursor/rules/app-depth.mdc` |
-| Slot layout, the `com.gexetr.<slug>` namespace, and no factory config copied into a slot | `.cursor/rules/project-conventions.mdc` |
+| Slot layout, the `com.gexetr.<slug>` namespace, and no Dark Factory config copied into a slot | `.cursor/rules/project-conventions.mdc` |
 | The proposal shape, and the plans that make it gate-ready | `docs/ideation/README.md` |
 | A proposal declares the device capabilities its job uses — one `used`/`not used` line for each of twelve, with the API, the loss and the permission for every `used` one; a job that uses none says so explicitly | `docs/ideation/README.md` § "which device capabilities the job uses" |
 | The economics contract: archetype vocabulary, capability pairing, kill-criteria shape | `docs/slot-economics.md` |
@@ -138,8 +138,8 @@ restated here.
 | The catalogue-wide risk of two recipes one sentence can describe | `docs/monetization-strategy.md` §1.2 |
 | A proposal carries a distinct visual direction, and no two slots share a mark, palette or component kit | `.cursor/rules/visual-identity.mdc` |
 | Dispatch independent streams together; report actual elapsed time, not the target | `.cursor/rules/parallel-execution.mdc` |
-| Recon reads the market and never the factory's own slots; taken jobs are `id`/`name`/`idea` from the registry, not an inspection | `.cursor/rules/ideation-gate.mdc` § "The factory is not the market" |
-| MISSION.md is the factory brief | `.cursor/rules/mission.mdc` |
+| Recon reads the market and never the Dark Factory's own slots; taken jobs are `id`/`name`/`idea` from the registry, not an inspection | `.cursor/rules/ideation-gate.mdc` § "The Dark Factory is not the market" |
+| MISSION.md is the Dark Factory brief | `.cursor/rules/mission.mdc` |
 
 ## Skills to load
 
@@ -172,7 +172,7 @@ they satisfy that sentence is the mistake the owner rejected on 2026-10-01.
 ### The revenue model is derived, never inherited
 
 The scout proposes **what the app does**; the money owner owns the plan. But the proposal must not
-smuggle a model in with the topic. `purchase_led_single_unlock` is *not* the factory's default — every
+smuggle a model in with the topic. `purchase_led_single_unlock` is *not* the Dark Factory's default — every
 plan, recipe and proposal in this repository had chosen it, and that is how an inheritance came to look
 like a measurement (`.cursor/rules/ideation-gate.mdc` § "There is no house monetization, and
 subscriptions are banned"). When the proposal says how the app pays, it names the alternatives it ruled

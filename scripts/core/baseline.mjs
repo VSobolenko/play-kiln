@@ -1,4 +1,4 @@
-// The factory baseline: when a new rule starts applying, and to which slots.
+// The Dark Factory baseline: when a new rule starts applying, and to which slots.
 //
 // A rule added after apps exist has two failure modes, and this module exists to avoid both.
 // Manufacturing a permanent red row on a slot that is already shipped — or already killed — teaches
@@ -121,7 +121,7 @@ const CHECK_BASELINES = Object.freeze({
   'deps.artifact': DEPS_ARTIFACT_BASELINE
 })
 
-/** The date a check id's baseline starts applying, defaulting to the factory's own. */
+/** The date a check id's baseline starts applying, defaulting to the Dark Factory's own. */
 export function baselineDateFor(id) {
   return CHECK_BASELINES[id] ?? FACTORY_BASELINE
 }
@@ -152,7 +152,7 @@ export function isProductSlot(slotDir) {
  * must be able to tell "this rule does not apply here" from "this rule applied and found nothing".
  *
  * `id` is the check id whose baseline is being asked about, and it is optional so that a caller with
- * no id in hand — `check-differentiators.mjs` — keeps the factory-wide date it always used.
+ * no id in hand — `check-differentiators.mjs` — keeps the Dark Factory-wide date it always used.
  */
 export function baselineApplies(slotDir, id = null) {
   if (!isProductSlot(slotDir)) {

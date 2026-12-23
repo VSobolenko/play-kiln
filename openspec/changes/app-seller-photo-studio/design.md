@@ -2,7 +2,7 @@
 
 See `proposal.md` for the motivation. Constraints that shape the approach:
 
-- The factory's rules apply unchanged: spec-first, economics / differentiators / naming contracts before
+- The Dark Factory's rules apply unchanged: spec-first, economics / differentiators / naming contracts before
   scaffold, two-phase release, device tests on the A40 (`R58MB3SGZVL`), no secret in the client, no
   subscription, scratch files only under `.kiln/scratch/`.
 - The seam `PurchaseAuthority` and the pack type `ConsumablePack` with `Fulfillment.SERVER_COST` exist in
@@ -23,7 +23,7 @@ See `proposal.md` for the motivation. Constraints that shape the approach:
 
 **Goals:** a finished, deep product (before, during and after the core act); item fidelity as a provable
 property; an authoritative server ledger; every marketplace rule as sourced data; a contract set that the
-factory's gates can verify.
+Dark Factory's gates can verify.
 
 **Non-Goals (design level):** a general photo editor competing with Photoshop; a model host (the server
 calls providers, it does not run models); accounts and cross-device sync; any rule logic in Kotlin that
@@ -103,7 +103,7 @@ separate access model, not because of build time.
 
 **D12. The contract stays deliverable.** The differentiators list is capped at 15 promises that each have a
 proof (see `tasks.md` 1.3). A promise that cannot be proved is narrowed or dropped in writing. This
-answers the factory's record of an over-large slot killed with a recorded reason
+answers the Dark Factory's record of an over-large slot killed with a recorded reason
 (`registry/apps.json`, `lumintra-light-planner`).
 
 **D13. Slide text is never drawn by a generative model.** Every letter on a slide is typeset on the device

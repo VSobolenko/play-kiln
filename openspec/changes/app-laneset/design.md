@@ -90,7 +90,7 @@ screens, the billing surface, the handoff and the identity are requirements.
   example and will be replaced by the builder's ViewModel. **[not-yet-built]** — the builder,
   pace-test, session, import and unlock ViewModels do not exist.
 - **No DI framework.** Dependencies are constructed by a `ViewModelProvider.Factory`
-  (`ui/settings/SettingsViewModel.kt:55`), and the factory reads `context.applicationContext`
+  (`ui/settings/SettingsViewModel.kt:55`), and the Dark Factory reads `context.applicationContext`
   (`:56`) so a ViewModel never holds an Activity context and the screen never names `DataStore`. The
   build declares no Hilt/Koin (`gradle/libs.versions.toml`).
 - **Stores are interfaces.** `SettingsStore` (`data/SettingsStore.kt:72`), `PaceStore`
@@ -211,7 +211,7 @@ length, minute budget, gear set and avoided-stroke set
 **The programming rules are authored data, in code.** Per-focus profiles (`profileFor`, `:366`) fix the
 distance ladder, repetition range, rest range and pace factor per focus; per-gear recipes
 (`gearRecipe`, `:407`) fix a kickboard/pull/fins/paddles/snorkel set. Bookend factors are named
-constants (`:337-339`): warm-up `1.15`, warm-up kick `1.25`, cool-down `1.25`. These are the factory's
+constants (`:337-339`): warm-up `1.15`, warm-up kick `1.25`, cool-down `1.25`. These are the Dark Factory's
 judgement, not calibration data, and the design states that plainly rather than implying a
 physiological source.
 
@@ -299,7 +299,7 @@ state.
 
 **Contract.** `purchase_led_single_unlock`, `billing` required, `ads` deliberately not enabled, no
 server (`economics.json`). One **non-consumable** Play product. The build already declares both the
-factory's `billing` capability and the raw SDK, resolving the same version so one library compiles in
+Dark Factory's `billing` capability and the raw SDK, resolving the same version so one library compiles in
 (`app/build.gradle.kts:140-146`; `gradle/libs.versions.toml:21` `billing = "9.1.0"`,
 `:54` `capability-billing`, `:55` `billing-ktx`). The `BILLING` permission is the app's only
 `uses-permission` (`app/src/main/AndroidManifest.xml:9`).
@@ -382,7 +382,7 @@ shows the set beside the session rather than replacing it.
 This is the core promise `takes-it-to-the-pool` (`data_out`), and `.cursor/rules/app-depth.mdc` makes
 the handoff floor non-negotiable: the app must not construct a set list the user cannot get off the
 phone (the defect measured on `lawn-round-log`, whose `Csv.kt` built a file with no `ACTION_SEND`, no
-`ACTION_CREATE_DOCUMENT` and no `FileProvider` — `.cursor/rules/app-depth.mdc` "Why the factory ships
+`ACTION_CREATE_DOCUMENT` and no `FileProvider` — `.cursor/rules/app-depth.mdc` "Why the Dark Factory ships
 partial flow").
 
 **Exact intent shapes required [not-yet-built]:**
@@ -557,7 +557,7 @@ Each is a decision with a cost that is named, not hidden.
    format beyond the JVM tests that prove the promise.
 7. **A dumb store.** `SessionStore` never advances the position; the runner does, so progress has one
    decider (`data/SessionStore.kt:261-263`).
-8. **No DI framework, single `:app` module.** Factory-constructed `ViewModel`s and interface stores are
+8. **No DI framework, single `:app` module.** Dark Factory-constructed `ViewModel`s and interface stores are
    enough for this surface; Hilt/Koin would add build cost and indirection without adding a capability.
 9. **A default pool length is a constant, not a setting, until its reader exists.** Adding it to
    `AppSettings` early would fail `settings.behaviour` (`data/SettingsStore.kt:82-93`).

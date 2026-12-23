@@ -729,8 +729,8 @@ def check_privacy_policy(report: Report, listing: model.Listing) -> None:
     This is deliberately a **FAIL**, not the ``UNFINISHED`` verdict `check_placeholder_hosts`
     prints for an unfinished URL, and the reasoning that made ``example.com/privacy`` merely
     unfinished has changed rather than the label merely tightened.  ``UNFINISHED`` is the pack
-    contract's word for a value the owner still has to supply; that was right while the factory had
-    no host, so the placeholder was honest pending work.  The factory now publishes the policy
+    contract's word for a value the owner still has to supply; that was right while the Dark Factory had
+    no host, so the placeholder was honest pending work.  The Dark Factory now publishes the policy
     itself -- `node scripts/publish-privacy.mjs --slot <slug>` writes `store/privacy.md` to a public
     HTTPS URL and records it here -- so a reserved-host or absent `privacyPolicyUrl` is no longer a
     task waiting on a person.  It is a pack the pipeline did not finish, Play refuses to publish

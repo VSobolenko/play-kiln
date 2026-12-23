@@ -3,10 +3,10 @@
 ## Purpose
 
 Every PlayKiln slot MUST state, before it is created, who pays, what they buy, at what
-price, and what would prove it failed. This capability exists because the factory's first
+price, and what would prove it failed. This capability exists because the Dark Factory's first
 real product slot shipped with `capabilities.json = {"schemaVersion": 1, "enabled": []}` —
 no billing, no ads, no revenue mechanism at all — while every gate returned PASS. The
-factory's product is revenue, so a slot that cannot earn is a failed slot no matter how
+Dark Factory's product is revenue, so a slot that cannot earn is a failed slot no matter how
 green its gates are. Post-mortem: `docs/reviews/2026-09-26-slot-1-economics-postmortem.md`.
 Contract: `docs/slot-economics.md`.
 
@@ -56,7 +56,7 @@ checkpoint rather than a validated field; `docs/slot-economics.md` records why.
 
 `subscription` SHALL be rejected. The owner banned recurring billing on 2026-10-01 because
 re-establishing entitlement continuously requires server-side validation plus a renewal,
-refund, cancellation and grace-period lifecycle the factory would have to operate permanently. This
+refund, cancellation and grace-period lifecycle the Dark Factory would have to operate permanently. This
 is the owner's product decision, not an infrastructure prohibition: a server is admissible. The
 ban is enforced by `subscription` being absent from `ARCHETYPES`, and SHALL NOT be
 overridable by any exemption file.

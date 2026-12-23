@@ -2,18 +2,22 @@
 name: "/release"
 id: "release"
 category: "Workflow"
-description: "PlayKiln phase 2: after the owner approves — build, sign, store pack, screenshots, strict verify"
+description: "PlayKiln Dark Factory phase 2: after the temporary debug checkpoint approves — build, sign, store pack, screenshots, strict verify, and the temporary debug checkpoint 2 for publish authorization"
 ---
 
-# /release — PlayKiln release phase
+# /release — PlayKiln Dark Factory release phase
 
-The second half of the factory. Development (`/forge` or `/ship`) ends with an app the owner can
-look at; this phase turns an **approved** revision into a publish-ready slot. `/forge` chains into
-this file automatically once the owner has approved the app — nothing here is skipped by arriving
-that way, and the gate below is checked either way.
+PlayKiln is a **Dark Factory** — an autonomous Android / Google Play app Dark Factory where the autonomous
+contour (`scripts/run-autonomy.mjs`) and worker channels (Codex, GitHub Copilot CLI, Cursor
+subagents) do the work and gates replace human code review. `/release` is the second half of the
+Dark Factory. Development (`/forge` or `/ship`) ends with an app the agent has installed and exercised;
+this phase turns an **approved** revision into a publish-ready slot. `/forge` chains into this file
+automatically once the owner has approved the app — nothing here is skipped by arriving that way,
+and the gate below is checked either way.
 
-It runs only after the owner has explicitly approved the release in the current conversation.
-If he has not, **stop** and ask — do not record an approval to unblock yourself.
+It runs only after the owner has explicitly approved the release in the current conversation at the
+temporary debug checkpoint. If he has not, **stop** and ask — do not record an approval to unblock
+yourself.
 
 Read `.cursor/rules/release-gate.mdc` before starting.
 
@@ -112,11 +116,13 @@ node scripts/kiln-status.mjs
 Then `/eval` with the `evaluator` subagent and `play-auditor`. The generator never grades its
 own work. On FIX → generator → re-eval. `UNVERIFIED` is not PASS — read the diff by hand.
 
-## 5. Register, then CHECKPOINT 2 — publish authorization
+## 5. Register, then CHECKPOINT 2 (temporary debug checkpoint) — publish authorization
 
 Update `registry/apps.json`. Artifacts are ready. **Stop and ask** in the owner's own words:
-«may I proceed to publish?» Checkpoint 1.5 authorised the release pipeline; this yes authorises
-Console submission. Do not propose that the owner publish while you watch.
+«may I proceed to publish?» This stop is a temporary debug checkpoint of the Dark Factory, kept while
+the process is tuned and to be removed once it is self-sufficient; while it exists, do not skip it.
+Checkpoint 1.5 authorised the release pipeline; this yes authorises Console submission. Do not
+propose that the owner publish while you watch.
 
 On yes, the agent walks `docs/play-publishing-playbook.md` §5.1 end to end: declarations, forms,
 Data safety / content-rating answers, the release form, submit, and Publish. Three points are tooling
@@ -157,5 +163,5 @@ node scripts/play-upload.mjs --slot <slug>   # updates after the first Console u
 **Store pack:** apps/<dir>/store/
 **Verification:** <stdout evidence + /eval verdict>
 **Release time:** <elapsed wall clock>
-**Next:** human checkpoint 2 — ask «may I proceed to publish?»; on yes, agent walks §5.1 and publishes
+**Next:** human checkpoint 2 (temporary debug checkpoint) — ask «may I proceed to publish?»; on yes, agent walks §5.1 and publishes
 ```

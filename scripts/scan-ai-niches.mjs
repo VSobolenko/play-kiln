@@ -3,7 +3,7 @@
  *
  * Why this file exists
  * --------------------
- * `scripts/lib/play-scan.mjs` is the factory's validated screen, but it answers one question:
+ * `scripts/lib/play-scan.mjs` is the Dark Factory's validated screen, but it answers one question:
  * does this niche support an app at all? For an *AI-utility* direction there is a second
  * question the generic CLI cannot answer — whether the visible incumbents are AI-first products
  * (a model doing the work) or traditional tooling that happens to sit next to the query.

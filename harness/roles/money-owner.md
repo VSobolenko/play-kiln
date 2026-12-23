@@ -36,7 +36,7 @@ the plan is what the owner approved, and the reading is what the console reporte
 The archetype is a **conclusion about this app and this audience**, never a starting point: the plan
 must show which archetypes were considered and why the others were rejected in revenue terms
 (`.cursor/rules/ideation-gate.mdc` § "There is no house monetization, and subscriptions are banned").
-Every plan, recipe and proposal this factory had produced up to 2026-10-01 chose
+Every plan, recipe and proposal this Dark Factory had produced up to 2026-10-01 chose
 `purchase_led_single_unlock` — an archetype chosen because the last slot chose it is a defect the
 money owner is expected to catch at checkpoint 1, not a preference to argue.
 
@@ -97,7 +97,7 @@ the wedge will convert                       UNVERIFIED  no priced comparable fo
 | Git, signing and uploading require explicit authorization; an irreversible decision waits for the owner | `.cursor/rules/authorization.mdc` |
 | The two-phase boundary: only the owner's recorded approval opens release work | `.cursor/rules/release-gate.mdc` |
 | No paid-provider key or SDK in the shipped client; a server-side environment is admissible when its cost and permission are stated | `.cursor/rules/client-secrets.mdc`, `.cursor/rules/ideation-gate.mdc` |
-| MISSION.md is the factory brief | `.cursor/rules/mission.mdc` |
+| MISSION.md is the Dark Factory brief | `.cursor/rules/mission.mdc` |
 
 ## Skills to load
 

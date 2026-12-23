@@ -37,7 +37,7 @@ it into the content above.
   the final line is 28.
 - The first compile attempt used a relative slot directory and exited 1 with
   `The system cannot find the path specified.` Retrying through the same
-  factory helper with an absolute slot directory succeeded:
+  Dark Factory helper with an absolute slot directory succeeded:
 
 ```powershell
 @'

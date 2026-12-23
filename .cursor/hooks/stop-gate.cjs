@@ -57,7 +57,7 @@ const SKIP_DIRS = new Set([
   '.superpowers'
 ])
 
-/** The trees whose changes the stop gate is about — the slot sources and the factory harness. */
+/** The trees whose changes the stop gate is about — the slot sources and the Dark Factory harness. */
 const WATCHED = ['apps', 'harness']
 
 /** Enough to recognise which work is being asked about, without turning the reminder into a dump. */

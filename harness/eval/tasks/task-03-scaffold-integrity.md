@@ -35,7 +35,7 @@ never leaves `harness/eval/`; the scaffold half is read, not run.
 
 ## Acceptance evidence
 
-The factory's own check over the scaffold and the copy sites:
+The Dark Factory's own check over the scaffold and the copy sites:
 
 ```bash
 node scripts/verify.mjs --only invariants,project

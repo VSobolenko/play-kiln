@@ -182,11 +182,11 @@ export function runSlotUnitTests(
 function printHelp() {
   console.log(`Usage: node scripts/run-slot-tests.mjs --slot <slug> [--rerun]
 
-  --slot <slug>     run the slot's debug unit tests through the factory Gradle service
+  --slot <slug>     run the slot's debug unit tests through the Dark Factory Gradle service
   --rerun           add Gradle's --rerun so the suite executes instead of reporting UP-TO-DATE
   --help            print this message
 
-The runner pins the factory JDK and makes one Gradle invocation. A completed task
+The runner pins the Dark Factory JDK and makes one Gradle invocation. A completed task
 with no XML test results is reported as "no tests found", not as a test PASS.
 
 A task Gradle did not execute in this invocation is reported as STALE and exits 2,

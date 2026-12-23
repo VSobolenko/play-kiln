@@ -4,7 +4,7 @@
  *
  * WHY this exists — the recorded failure, not a theory
  * ----------------------------------------------------
- * The factory had locks for exactly one thing: media capture (`capture-publish.mjs`). Gradle, the
+ * The Dark Factory had locks for exactly one thing: media capture (`capture-publish.mjs`). Gradle, the
  * verification build, release preparation and a Codex worker mutating a slot had none. The cost is
  * already on record (`harness/lessons.md`, 2026-09-26, and `.cursor/rules/build-speed.mdc` §"Multiple
  * Gradle processes must not share one slot"): four Codex workers in one session died with

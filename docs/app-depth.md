@@ -1,6 +1,6 @@
 # The depth contract
 
-Every app the factory ships carries the user's **whole job** — what they bring or prepare, the act the
+Every app the Dark Factory ships carries the user's **whole job** — what they bring or prepare, the act the
 app is named for, and what they do with the result — not only the record-keeping middle. The normative
 rule is `.cursor/rules/app-depth.mdc`; this document is the human-facing contract for it: why it
 exists, the three stages, the depth families, what a program checks and what a human audits, and,
@@ -26,7 +26,7 @@ that is itself a paid product in four commercial apps and a named upgrade reason
 reviews (**MEASURED**, §3) — then sync, search/filter, reminders, widgets, competitor import, bulk
 operations, statistics and templates.
 
-Why the factory kept producing it is mechanical, and measured in this repository. The scope of a slot
+Why the Dark Factory kept producing it is mechanical, and measured in this repository. The scope of a slot
 **is its promise list**: `differentiators.json` is what the builder is obliged to deliver, and a
 contract that names only the middle of the job produces exactly an app that does only the middle —
 while every gate reports PASS. Two instances:
@@ -120,7 +120,7 @@ could be finished. It cannot prove a `comparison` is true (only that a source wa
 `proof` artifact *means* the promise, and cannot prove a refusal was justified. The judgement that
 separates a rich app from a padded one stays with the owner at checkpoint 1.
 
-In the factory's own terms: the normative text is `.cursor/rules/app-depth.mdc`, and the enforcement is
+In the Dark Factory's own terms: the normative text is `.cursor/rules/app-depth.mdc`, and the enforcement is
 a program — a rule that only a document asserts is a rule nobody follows.
 
 ## Sources / related

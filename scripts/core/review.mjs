@@ -250,7 +250,7 @@ export function reviewChecks(slotDir) {
 export function reviewProjectChecks() {
   if (!existsSync(SCAFFOLD_DIR)) {
     return REVIEW_IDS.map((id) =>
-      unverified(id, 'no scaffold/android-compose to measure the factory review baseline against')
+      unverified(id, 'no scaffold/android-compose to measure the Dark Factory review baseline against')
     )
   }
   const audit = reviewAudit(SCAFFOLD_DIR)

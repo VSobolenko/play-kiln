@@ -28,7 +28,7 @@ visual-schedule. Occupied shelf was treated as demand evidence, not refusal.
 
 ## Honest limits
 
-- Live Play detail/search pages were read on **2026-10-05**. The factory scripts
+- Live Play detail/search pages were read on **2026-10-05**. The Dark Factory scripts
   (`scan-market.mjs`, `scan-titles.mjs`, `enrich-market.mjs`, `scan-complaints.mjs`)
   were **not** executed in the scout subagent session (Ask-mode sandbox blocked
   Node spawn). Numbers that cite package ids above are MEASURED from Play; shelf

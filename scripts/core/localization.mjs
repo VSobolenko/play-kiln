@@ -18,7 +18,7 @@
 //   3. "a translation is not a machine placeholder" — OPEN. A search of `scripts/` for
 //      `en-XA|ar-XB|pseudo|machine.translat|placeholder` found no locale-shaped sensor; the one
 //      plant-marker test (`HomeViewModelTest.shippedCopyCarriesNoScaffoldMarkers`) is a slot's
-//      own unit test, not a factory check.
+//      own unit test, not a Dark Factory check.
 //   4. "the app is born multilingual" — OPEN, and this is the gap the owner's sentence names.
 //      `localeProblems()` is explicitly honest about zero additional languages: its own fixture
 //      is `a slot that declares no additional language is reported honestly, not as a defect`.
@@ -542,11 +542,11 @@ function scaffoldVerdict(id, slotDir, projectId) {
 }
 
 /**
- * The factory's own half: does the scaffold a new slot is copied from carry the baseline?
+ * The Dark Factory's own half: does the scaffold a new slot is copied from carry the baseline?
  *
  * Expected RED until `scaffold/android-compose/` ships a second language, and deliberately not
  * weakened to be green — `localizationProjectChecks()` is what makes "localization is a design
- * input from day one" a fact about the factory rather than a sentence in a rule, and a check whose
+ * input from day one" a fact about the Dark Factory rather than a sentence in a rule, and a check whose
  * own false green was its first observation would be the shape this repository has already retired.
  */
 export function localizationProjectChecks() {

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * The only route to `adb` from a factory process.
+ * The only route to `adb` from a Dark Factory process.
  *
  * Why this module exists at all: `adb` resolves its state directory from
  * `ANDROID_USER_HOME`, falling back to `HOME`/`USERPROFILE`. A sandboxed worker (Codex, Copilot) has no

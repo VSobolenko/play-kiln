@@ -19,11 +19,11 @@ import com.gexetr.capability.core.PlayKilnResult
  * A server-cost pack always requires this authority. A pack whose value is purely
  * internal — an extra theme, a cosmetic, a local feature — can be granted and spent locally,
  * because the worst outcome of cheating is lost revenue to us, not money paid out. Requiring a
- * server for those would block apps the factory has no reason to block. Separately, a caller may
+ * server for those would block apps the Dark Factory has no reason to block. Separately, a caller may
  * opt an entitlement into server confirmation by using the intent-bound purchase entry point;
  * that path fails closed if the authority does not implement intent confirmation.
  *
- * The factory deliberately ships **no default implementation**: a permissive default looks safe
+ * The Dark Factory deliberately ships **no default implementation**: a permissive default looks safe
  * and is not, which is worse than an absent one. [PlayBillingController] refuses to serve a
  * catalog that needs an authority without one, loudly, at connect time.
  */

@@ -4,14 +4,14 @@
  *
  * Why this module exists
  * ----------------------
- * The factory had two answers to "where does the upload key live and how is it made", and they
+ * The Dark Factory had two answers to "where does the upload key live and how is it made", and they
  * disagreed. `scripts/sign-release.mjs --generate` writes the keystore to
  * `<homedir>/.playkiln/keystores/<applicationId>.jks` and writes a `keystore.properties` beside the
  * slot; the `keystore.properties.example` that every slot inherited from the scaffold told the
  * reader to run a manual `keytool -genkeypair` into `../upload.jks`, a path inside the slot that the
  * generator never uses. The owner's report, recorded 2026-10-01, is that at signing time the agent
  * had to ask him how to proceed — *"нужно донастроить завод, чтобы сам уже знал, как генерировать
- * ключи"*. A template that names a different path from the generator is exactly why the factory did
+ * ключи"*. A template that names a different path from the generator is exactly why the Dark Factory did
  * not know.
  *
  * So the keystore directory, the filename, the alias, the key algorithm, its size and validity, the
@@ -22,14 +22,14 @@
  * the direction is one way, and `sign-release.mjs` imports from here.
  *
  * JDK discovery is deliberately **not** here. `scripts/lib/java.mjs` is the only place that decides
- * which Java the factory uses (`.cursor/rules/build-speed.mdc`), and `keytool` is found by its
+ * which Java the Dark Factory uses (`.cursor/rules/build-speed.mdc`), and `keytool` is found by its
  * caller next to that decision rather than by a second discovery routine — a duplicate one already
  * built `<jdk>\keytool.exe` instead of `<jdk>\bin\keytool.exe` and broke signing whenever
  * `JAVA_HOME` was unset.
  *
  * The honest limit, stated rather than implied: nothing here can prove a keystore exists, that its
  * password is recoverable, or that the key belongs to this app. It is the recorded *shape* of the
- * factory's signing decision, and `sign-release.mjs` is what actually mints and inspects a key —
+ * Dark Factory's signing decision, and `sign-release.mjs` is what actually mints and inspects a key —
  * under the owner's explicit authorization (`.cursor/rules/authorization.mdc`), because a signing
  * key is the app's permanent identity.
  */
@@ -38,7 +38,7 @@ import os from 'node:os'
 import path from 'node:path'
 
 /**
- * Where the factory keeps upload keys: outside the repository, under the operator's home.
+ * Where the Dark Factory keeps upload keys: outside the repository, under the operator's home.
  *
  * Deliberately outside `apps/`: a keystore is the app's permanent identity and must never be
  * committed, and `apps/**` is copied by tooling that would otherwise carry it along.
@@ -61,7 +61,7 @@ export const KEYSTORE_DIR = path.join(os.homedir(), KEYSTORE_DIR_NAME, KEYSTORE_
  */
 export const HOME_PLACEHOLDER = '<home>'
 
-/** The keystore entry alias the factory creates and then reads back. */
+/** The keystore entry alias the Dark Factory creates and then reads back. */
 export const KEY_ALIAS = 'upload'
 
 /** Key algorithm, size and validity, in one place so the generator and the docs cannot disagree. */
@@ -159,14 +159,14 @@ export function keystorePropertiesExample(applicationId) {
       '#',
       '# Never commit the real keystore.properties file or any upload-key credentials; it is gitignored.',
       '#',
-      `# The factory generates and owns the upload key for ${applicationId}. There is no manual keytool`,
+      `# The Dark Factory generates and owns the upload key for ${applicationId}. There is no manual keytool`,
       '# step. Generating a key mints the app\'s permanent identity together with the password that',
       '# unlocks it, so it needs the owner\'s explicit authorization in his own words —',
       '# `.cursor/rules/authorization.mdc` — and the procedure is the runbook `docs/signing.md`.',
       '#',
       '#   node scripts/sign-release.mjs --slot <slot> --generate',
       '#',
-      '# The key is written outside this repository, to the factory\'s own keystore directory.',
+      '# The key is written outside this repository, to the Dark Factory\'s own keystore directory.',
       '# `<home>` is the operator\'s home directory: this committed template stays machine-independent,',
       '# and `sign-release.mjs` writes the real absolute path into the gitignored keystore.properties.',
       `#   ${keystorePath}`,

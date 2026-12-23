@@ -23,7 +23,7 @@ The screen assumes a rating is proof the category supports an app at all (Play w
 - **trade-calculators** — Trade and professional calculators. Proven money-maker archetype: the measured electrician field has a 5M+ install leader selling ads + IAP, with weak mid-tier competitors. Users are professionals who buy tools. (5 queries)
 - **hobby-tools** — Hobby and enthusiast tools. Passionate users with repeat use and disposable income, and jobs that incumbents often serve badly. (5 queries)
 - **narrow-health** — Narrow-angle health and care tracking. The measured assistive field (visual schedule autism) had the weakest incumbents seen: many rated apps, most of them poor. (4 queries)
-- **ai-engine** — AI-capability tools (DeepSeek as engine). The factory holds a DeepSeek key, so a slot can sell consumable inference credit (SERVER_COST fulfilment). Only viable where AI does a tedious niche job, never as a chat window — see AGENTS.md 'Defaults to suppress'. (2 queries)
+- **ai-engine** — AI-capability tools (DeepSeek as engine). The Dark Factory holds a DeepSeek key, so a slot can sell consumable inference credit (SERVER_COST fulfilment). Only viable where AI does a tedious niche job, never as a chat window — see AGENTS.md 'Defaults to suppress'. (2 queries)
 - **controls** — Calibration controls. Known verdicts from manual reading. Used to detect sensor drift, not as candidates. (1 queries)
 
 ## Full result table

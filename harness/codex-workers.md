@@ -31,7 +31,7 @@ a new prompt file. The runner extracts the exact CLI session UUID; never substit
 | Option | Values | Default | Use |
 |---|---|---|---|
 | `--cwd <dir>` | Existing working directory | Repository root | Isolate the worker's scope or worktree |
-| `--model <name>` | `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-reserve` | Codex config; factory default model is `gpt-5.6-sol` | Select an available worker model |
+| `--model <name>` | `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-reserve` | Codex config; Dark Factory default model is `gpt-5.6-sol` | Select an available worker model |
 | `--effort <level>` | `none`, `low`, `medium`, `high`, `xhigh`, `max` | `medium` | Match reasoning cost to task risk |
 | `--sandbox <mode>` | `read-only`, `workspace-write`, `danger-full-access` | `workspace-write` | Restrict filesystem/process authority |
 | `--timeout-min <n>` | Positive minute count | No runner timeout | Kill a worker that exceeds a deliberate limit |

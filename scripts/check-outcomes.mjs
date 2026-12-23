@@ -6,7 +6,7 @@
  * written, and nothing ever evaluated them. The schema, the documents and one test fixture were the
  * only readers of `minInstalls` / `minRevenueUsd`, so a slot could miss every number it promised and
  * still pass every gate — because all of them measure form. The mission puts the answer elsewhere
- * (`AGENTS.md`: "The factory's product is revenue, not green gates"), and
+ * (`AGENTS.md`: "The Dark Factory's product is revenue, not green gates"), and
  * `docs/research/2026-09-29-app-factory-prior-art.md` §2.6 records the same rule from the outside:
  * a portfolio only works when the attempts that miss are killed on a clock. This script is that
  * clock. It reads the plan and the readings, and prints exactly one verdict per slot.

@@ -4,9 +4,15 @@ This file exists because `scripts/selftest.mjs` was deleted on 2026-09-30 (task 
 `openspec/changes/reduce-factory-to-core`). The self-test had one job worth keeping — it knew which
 suites existed and it ran them — and one job worth losing: it was a test runner running test runners
 inside a verification script, so a one-line fix paid for a chain of processes and a green run could
-not be read as a statement about anything narrower than the whole factory. What is kept is the
+not be read as a statement about anything narrower than the whole Dark Factory. What is kept is the
 **knowledge**: this page, checked in, listing every surviving check and suite with the exact command
 that runs it, so the list cannot be lost when a runner is.
+
+PlayKiln is a **Dark Factory** — an autonomous Android / Google Play app Dark Factory. Where this page
+names the Dark Factory's human stop points — checkpoint 1 (plan confirmation), checkpoint 1.5 (release
+approval) and checkpoint 2 (publish authorization) — they are **temporary debug checkpoints** kept
+while the process is tuned and will be removed once the Dark Factory proves self-sufficient; the commands,
+numbers and logic below are unchanged.
 
 Two rules for reading it:
 
@@ -52,7 +58,7 @@ The checks it runs, as `scripts/core/index.mjs` declares them:
 
 ### The `ui` group, added 2026-09-30
 
-The owner reviewed the factory's first live app and found a pronounced identity over a crude
+The owner reviewed the Dark Factory's first live app and found a pronounced identity over a crude
 interface: a hand-rolled back stack, no settings, text wrapping into a column of two words. Three
 baselines were written from that review, and each is a program rather than prose — the failure mode
 this repository records most often is a rule only a document asserts. All of them run in the `ui`
@@ -89,8 +95,8 @@ it, so `node scripts/verify.mjs --only invariants` runs both. They are also call
 ### The workspace boundary, added 2026-10-01
 
 `build.scratch` (in `scripts/core/build.mjs`, so it runs in every `invariants` pass) is the one check
-that is about the *host machine* rather than about the factory or a slot. It encodes the owner's
-instruction after a Gradle build filled his system temp directory and slowed the machine: a factory
+that is about the *host machine* rather than about the Dark Factory or a slot. It encodes the owner's
+instruction after a Gradle build filled his system temp directory and slowed the machine: a Dark Factory
 process writes its temporary files under `.kiln/scratch/` in this repository and writes **nothing**
 outside it. The rule is `.cursor/rules/workspace-hygiene.mdc`; `scripts/lib/scratch.mjs` is the single
 module that decides the location, and `scripts/lib/gradle.mjs` routes its spawn environment through it.
@@ -110,7 +116,7 @@ build under `SCRATCH_DIR`.
 
 What it cannot see is stated in the rule rather than implied here: a **reused** Gradle daemon keeps the
 environment it was started with, so a daemon older than the rule keeps writing to the old location
-until it is stopped (`--no-daemon` is the forbidden fix), and a process the factory did not spawn —
+until it is stopped (`--no-daemon` is the forbidden fix), and a process the Dark Factory did not spawn —
 a tool an agent runs by hand, a provider SDK's own cache, a browser's download directory — is outside
 any sensor in this repository.
 
@@ -157,7 +163,7 @@ naming the expected path and the remedy — authored with the `openspec-propose`
 
 Its honest limit, stated rather than implied: the sensor proves a specification **exists and is
 well-formed**, never that the app matches it — a slot can hold a valid, empty specification and pass.
-That judgement stays with the owner at checkpoint 1, exactly as the naming and promise contracts'
+That judgement stays with the owner at temporary debug checkpoint 1, exactly as the naming and promise contracts'
 own limits state.
 
 ### The device-run record, added 2026-10-02
@@ -267,13 +273,13 @@ yet* was corrected. Fixtures went 16 → 23, none weakened.
 
 Its honest limit, stated rather than implied: it cannot tell a beautiful icon set from an ugly one.
 It can say the set was licence-cleared, vendored, and tinted from the theme — the judgement of the
-mark and the palette stays with the owner at checkpoint 1.
+mark and the palette stays with the owner at temporary debug checkpoint 1.
 
 ### The palette sensor, added 2026-10-02
 
 The same owner review that produced the iconography split produced this half. The palette of a built
 app read as **neon** — a high-chroma lime accent on a dark green field — and the diagnosis with
-numbers is `docs/research/2026-10-02-color-systems-and-palette-derivation.md`. The factory had a
+numbers is `docs/research/2026-10-02-color-systems-and-palette-derivation.md`. The Dark Factory had a
 strong contract for *declaring* a palette and nothing that judged one, so a pack could ship the first
 palette an agent thought of and every gate returned `PASS`.
 
@@ -281,11 +287,11 @@ palette an agent thought of and every gate returned `PASS`.
 `store/studio.json` against the slot's own `ui/theme/Color.kt`. Like the icon group, its `reports`
 list is written out literally because the fact ledger reads the registry as *text*, with a load-time
 assertion against the sensor's own `PALETTE_IDS`. It imports `scripts/lib/hct.mjs` and nothing else —
-the palette maths, implemented dependency-free so no npm package enters the factory, and **verified
+the palette maths, implemented dependency-free so no npm package enters the Dark Factory, and **verified
 rather than asserted**: its 19-row `selfTest` reproduces the research document's own measured values
 (the accent's HCT `H123.4 C68.0 T89.5`, the 1.884 accent-to-container ratio the document rounds to
 1.88, `maxChromaFor` at 100.0% for the in-gamut primaries, and the derived `CRITICAL_PLANES` matching
-the reference implementation), and its WCAG half agrees with the factory's own Python `colours.py` to
+the reference implementation), and its WCAG half agrees with the Dark Factory's own Python `colours.py` to
 six decimal places on every pair tried — 21, 10.951179, 1.308703, 1.441378, 14.331843.
 
 | Command | What it decides | Observed 2026-10-02 |
@@ -309,7 +315,7 @@ pixel. Rule 15 is an **approximation** of a vendor algorithm rather than a call 
 not verified against Material's own output across a corpus of hues. The accent is **inferred** as the
 highest-chroma chromatic role, because no slot declares which role is the accent. And it cannot say a
 palette is beautiful: it says the palette is derived and legal, and the judgement stays with the owner
-at checkpoint 1.
+at temporary debug checkpoint 1.
 
 ### The grounded-claims duty, added 2026-10-02
 
@@ -334,7 +340,7 @@ implying more.
 ### The device-capability declaration, added 2026-10-02
 
 Every proposal now declares, one line per capability, which device capabilities its job uses and which
-it does not — the field that turns the factory's measured monoculture ("the user types something and
+it does not — the field that turns the Dark Factory's measured monoculture ("the user types something and
 the app stores it", with the README's reading of camera 0, location 0, motion sensors 0, home-screen
 widget 0 and media playback 0 across the proposals) from a silence into a decision.
 `docs/ideation/README.md` is the contract, `harness/roles/scout.md` binds it to the scout, and
@@ -356,7 +362,7 @@ proposal from that date is gated.
 ## 2. The retired gate — `scripts/verify-slot.mjs`
 
 **`scripts/verify-slot.mjs` is deleted.** It was the pre-core gate: a 1,600-line monolith that spawned
-the per-slot check scripts, the pack validators, the factory self-test and the freshness gate, so a
+the per-slot check scripts, the pack validators, the Dark Factory self-test and the freshness gate, so a
 one-line fix paid for a chain of runners and a green run could not be read as anything. It had already
 become red for a reason that was not the app's — it still read the deleted `scripts/lib/console-form.json`
 and still expected the deleted `scripts/store-kit.py`.
@@ -382,7 +388,7 @@ branch of two checks; both branches are now unconditional, so keeping the flag w
 longer selects anything. `--base <ref>` (a diff scoped to changed files) and `--no-selftest` (a stage
 with no program) are gone, as is the self-test stage itself.
 
-The command the factory runs instead is one line, and the entry point's own output is the report:
+The command the Dark Factory runs instead is one line, and the entry point's own output is the report:
 
 ```bash
 node scripts/verify.mjs --slot <slug> --build
@@ -416,7 +422,7 @@ Run in a session; none of them needs a device or a build.
 | `python scripts/store/validate.py --slot <slug>` | the pack against the model, in pure Python — the slow independent cross-check | exit 1, 64 638 ms, 8 blocking rows (the reference slot's committed 5:8 tablet assets — a recorded, owner-accepted divergence) |
 | `python scripts/store-kit.py --slot <slug> --validate-only` | the pack through the legacy renderer/validator | **retired**: the file is gone, split into `scripts/store/{model,render,validate}.py`; see §9 |
 
-## 4. Factory and rule regression suites
+## 4. Dark Factory and rule regression suites
 
 Every command below was run on 2026-09-30 and passed.
 
@@ -469,12 +475,12 @@ tests a **program** rather than a predicate. Deleting either would lose the only
   does not absorb its tags, an inline tag that is not recognised, and prose mentioning a locale tag that
   is not a note).
 
-## 5. Tools that are checks of the factory, not of a slot
+## 5. Tools that are checks of the Dark Factory, not of a slot
 
 | Command | What it prints | Observed 2026-09-30 |
 |---|---|---|
-| `node scripts/kiln-status.mjs` | every slot's phase, every slot's earnings verdict, the harness files that must exist, and the factory checks | see §8 |
-| `node scripts/harness-inventory.mjs` | the factory's own surface, for a session that is about to change it | exit 0 |
+| `node scripts/kiln-status.mjs` | every slot's phase, every slot's earnings verdict, the harness files that must exist, and the Dark Factory checks | see §8 |
+| `node scripts/harness-inventory.mjs` | the Dark Factory's own surface, for a session that is about to change it | exit 0 |
 | `node scripts/approve-release.mjs --check --slot <slug>` | whether this revision is approved for release | `NOT APPROVED`, exit 2 — correct: no approval is recorded for the current revision |
 | `node scripts/console-walkthrough.mjs --check` | the walkthrough still matches the shared console model | **retired by the console port**: the file, its model and `docs/play-console-walkthrough.md` are gone; see §9 |
 | `node scripts/check-annex-traceability.mjs [--change <name>]` | every requirement citation in a change's `annex/C-coverage-matrix.md` resolved against the specs' real `### Requirement:` titles — the check that proves an annex is traceable rather than merely long | exit 0 on `app-barstock`, 2026-10-23 — 235 citations, 0 unresolved. Added after a lenient version of the same check reported "0 unresolved" while four citations named requirement titles the specs had folded away; `--list-skipped` prints rows it does not judge |
@@ -487,13 +493,13 @@ signing key or an approval this session does not hold.
 | Command | Why it is not run here |
 |---|---|
 | `node scripts/run-slot-tests.mjs --slot <slug> --rerun` | `[needs Gradle]` — executes the slot's unit tests |
-| `node scripts/prepare-release.mjs --slot <slug>` | `[needs Gradle]` — builds, signs and stages the release; refuses without the owner's approval |
+| `node scripts/prepare-release.mjs --slot <slug>` | `[needs Gradle]` — builds, signs and stages the release; refuses without the owner's approval (temporary debug checkpoint 1.5) |
 | `node scripts/sign-release.mjs` | needs the owner's signing key and explicit permission |
 | `node scripts/media-capture.mjs --slot <slug>` | `[needs a device]` — replays journeys against the installed release build |
 | `node scripts/play-upload.mjs` | needs Play credentials and an approved revision |
 | `python scripts/check-16k.py <apk> <aab>` | `[needs built artifacts]` — measures the ELF alignment of a finished build |
 | `python scripts/test-store-studio-completeness.py` | `[needs local captures]` — reads the gitignored `store/captures/raw/`, minutes-scale by design |
-| `node scripts/publish-privacy.mjs --slot <slug> [--check]` | `[needs network]` — `--check` only fetches the already-recorded URL; publishing creates a real public page. The **factory** publishes (Telegraph), so the owner's host is not needed — `docs/privacy-policy-hosting.md`. Run it for one slot during development; `--all` exists for a deliberate sweep across the slots that need it and a bare invocation publishes nothing |
+| `node scripts/publish-privacy.mjs --slot <slug> [--check]` | `[needs network]` — `--check` only fetches the already-recorded URL; publishing creates a real public page. The **Dark Factory** publishes (Telegraph), so the owner's host is not needed — `docs/privacy-policy-hosting.md`. Run it for one slot during development; `--all` exists for a deliberate sweep across the slots that need it and a bare invocation publishes nothing |
 | `node scripts/new-slot.mjs --economics <p> --differentiators <p> --naming <p> [--spec <change>]` | creates a slot; refuses before writing anything without a validated plan, promise contract, naming contract and an existing OpenSpec change; run only after the owner picks an idea |
 
 ## 7. Live-network checks and scout tools
@@ -563,7 +569,7 @@ UNVERIFIED build                  assembleDebug was not compiled because --build
 these deletions. The `UNVERIFIED build` row is row 12.11 working: a build-less run says so and does
 **not** exit 0 while claiming a pass — pass `--build` and it becomes `PASS build … subprocesses: 1`.
 
-`node scripts/kiln-status.mjs` reports the factory from the same entry point rather than from the
+`node scripts/kiln-status.mjs` reports the Dark Factory from the same entry point rather than from the
 presence of a file.
 
 ## 9. Open observations from this session
@@ -786,10 +792,10 @@ a green line rather than only in a red one.
 ## 14. The dependency floor read from the bundle — 2026-10-08, and the two notices that produced it
 
 Google Play sent the same notice twice. On 2026-10-05 it flagged **Mark Book for Teachers**
-(`teacher-gradebook`) for shipping `androidx.fragment:fragment:1.1.0`, and the factory recorded the
+(`teacher-gradebook`) for shipping `androidx.fragment:fragment:1.1.0`, and the Dark Factory recorded the
 rule, constrained the transitive of `com.android.billingclient:billing` →
 `com.google.android.gms:play-services-basement`, rebuilt and shipped. On 2026-10-08 the **same
-notice** arrived for **Laneset** (`2026-10-02-laneset`) — the newest slot, which the factory had
+notice** arrived for **Laneset** (`2026-10-02-laneset`) — the newest slot, which the Dark Factory had
 believed was compliant. That is the defect this section exists for, and the reason is not that the
 requirement was recorded twice; it is that it was *enforced in the wrong place*.
 
@@ -809,7 +815,7 @@ PASS  deps.artifact             dist/laneset-0.1.0-1-release.aab … note: creat
 The constraint had been added to laneset's source **after its bundle was already compiled** (built
 2026-10-03, rule written 2026-10-05), so the source check was true while the artifact that was
 uploaded was wrong. Independently decoded from `BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb`
-— the exact entry the console parses — the two bundles the factory had on disk said:
+— the exact entry the console parses — the two bundles the Dark Factory had on disk said:
 
 | bundle | decoded `fragment` version |
 |---|---|
@@ -828,7 +834,7 @@ uploaded was wrong. Independently decoded from `BUNDLE-METADATA/com.android.tool
 The floors are declared once, in `scripts/lib/play-dependency-floors.json` (coordinate, floor, why,
 and the transitive path that produced the notice) and imported by all three points through
 `scripts/lib/dependency-floors.mjs`; the decoding is `scripts/lib/aab-metadata.mjs`, dependency-free,
-so no package enters the factory to read a zip central directory and a protobuf. The release builder
+so no package enters the Dark Factory to read a zip central directory and a protobuf. The release builder
 does not restate the comparison — it calls `aabDependencyCoordinates` and `outdatedCoordinates`, the
 same two functions `deps.artifact` uses.
 

@@ -20,11 +20,11 @@ The screen assumes a rating is proof the category supports an app at all (Play w
 
 ## Queries scanned
 
-- **unscreened-professions** — Professionals whose users are not developers. The niche-selection heuristic: a job where the person doing the work would never build the app. None of these families has been screened by this factory. (8 queries)
+- **unscreened-professions** — Professionals whose users are not developers. The niche-selection heuristic: a job where the person doing the work would never build the app. None of these families has been screened by this Dark Factory. (8 queries)
 - **tabletop-and-games** — Tabletop, wargaming and competitive hobby scoring. Passionate repeat users with discretionary spend, and a job that is pure local state (no server). (7 queries)
 - **animal-hobby** — Animal care and training records. Repeat daily use and an offline-by-nature job. Distinct jobs from the killed farrier/livestock rows, stated so the adjacency is a decision rather than an omission. (5 queries)
 - **money-and-ownership** — Money and owned-asset records. A user who already pays for this class of job elsewhere, and a record that is genuinely theirs. (6 queries)
-- **daily-use-health** — Daily-use behaviour and health counters. The highest-frequency use shape the factory can build offline; frequency is what an ads-led plan needs (docs/monetization-strategy.md 2.1). Health claims are a posture question, not a demand question. (3 queries)
+- **daily-use-health** — Daily-use behaviour and health counters. The highest-frequency use shape the Dark Factory can build offline; frequency is what an ads-led plan needs (docs/monetization-strategy.md 2.1). Health claims are a posture question, not a demand question. (3 queries)
 - **controls** — Calibration controls with known manual verdicts. Known verdicts from docs/niche-selection.md. Used to detect sensor drift, never as candidates. (2 queries)
 
 ## Full result table

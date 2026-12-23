@@ -4,7 +4,7 @@
  * Why this exists
  * ---------------
  * `play-scan.mjs` reads ratings, and `play-app-detail.mjs` reads install counts and monetisation
- * badges. None of them reads a single word a user wrote, so the factory could say "11/14 rated
+ * badges. None of them reads a single word a user wrote, so the Dark Factory could say "11/14 rated
  * incumbents are below 4.2" and never say *why* those incumbents are below 4.2. The distinction
  * matters when choosing what to build: a pocket of apps rated 3.8★ for a missing feature is a
  * different opportunity from a pocket rated 3.8★ because the apps crash.
@@ -66,7 +66,7 @@ const BROWSER_HEADERS = {
  * At or below this, a review is treated as a complaint.
  *
  * Play's own scale: 1★ is unusable, 2★ is bad, 3★ is "works but I am unhappy", 4★ is good, 5★ is
- * enthusiastic. The factory's niche screen already treats a *product* rating below `WEAK_RATING`
+ * enthusiastic. The Dark Factory's niche screen already treats a *product* rating below `WEAK_RATING`
  * (4.2, `play-scan.mjs`) as part of the reachable pocket; a *review* is a single person's verdict
  * rather than an average, so the bar is stated separately and is deliberately the three lowest
  * values rather than a float. Exported so callers print the threshold they actually applied.

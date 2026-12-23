@@ -5,7 +5,7 @@ App slots may override with their own `DESIGN.md` under `apps/<slot>/`.
 
 ## Unique visual identity (mandatory)
 
-Every app gets its own pronounced style. The factory's edge is design, so a correct app that
+Every app gets its own pronounced style. The Dark Factory's edge is design, so a correct app that
 looks like an unstyled Material demo is a failed recipe even when every gate is green. The
 binding rule is `.cursor/rules/visual-identity.mdc`; this is its human-facing summary.
 
@@ -32,7 +32,7 @@ decoration once the style is established.
 
 ## Product UI baseline (mandatory since 2026-09-30)
 
-Looking distinctive is not the same as being usable. The factory's first live app had a pronounced
+Looking distinctive is not the same as being usable. The Dark Factory's first live app had a pronounced
 identity and was still rejected by the owner for being crude: a dated navigation pattern, no settings,
 and text that wrapped into a column of two words. The three rules below were written from that
 review, and each has a sensor that fails on a `file:line`. **They apply to every slot scaffolded from
@@ -58,7 +58,7 @@ repair that one.
   finished UI is the most expensive way to do the cheapest part of the work.
   `.cursor/rules/localization.mdc`.
 
-## Factory UX for store screenshots
+## Dark Factory UX for store screenshots
 
 - Show real screens, not mock marketing mashups that the APK cannot do
 - At least one screenshot of the core job-to-be-done

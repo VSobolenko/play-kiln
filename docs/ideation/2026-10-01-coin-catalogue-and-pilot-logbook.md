@@ -25,7 +25,7 @@ No number below was invented. Where a figure is absent, I say it is absent.
 
 All commands ran from the repository root on 2026-10-01. Network was available; no sensor was
 blocked. `node scripts/kiln-status.mjs` returned `VERDICT: READY` in 9.2 s with every environment row
-PASS (`node v24.11.1`, factory JDK 17, `ANDROID_HOME` at `E:\Programm\Android\SDK`, build-tools
+PASS (`node v24.11.1`, Dark Factory JDK 17, `ANDROID_HOME` at `E:\Programm\Android\SDK`, build-tools
 36.0.0, Pillow 11.3.0, keytool, Codex CLI, five MCP servers), and the registry reports 4 apps
 (`killed=1, published=1, scaffolded=2`). The self-test failure recorded in the 2026-09-26 proposal is
 gone.
@@ -213,7 +213,7 @@ At the UNVERIFIED 2 % install-to-purchase rate:
 
 For scale: the catalogue leader carries `500K+` **lifetime** installs, so `$1,000/month` is not a
 near-term target and this recipe should not be sold to the owner as one. What it is: a $30–$350 a
-month app at plausible volumes, whose first purpose is to make the factory measure a purchase again.
+month app at plausible volumes, whose first purpose is to make the Dark Factory measure a purchase again.
 
 ### 5.4 The reason list (the promise contract)
 
@@ -297,7 +297,7 @@ logbook. Of those, 15 are rated and **7 are below 4.2**: `PILOTLOG` 3.9, `FB` Fl
 > function o…"
 
 The complaint profile is the sharpest of any pocket measured today, and it is exactly the class of
-defect the factory's published reference slot solved: the record must not be lost.
+defect the Dark Factory's published reference slot solved: the record must not be lost.
 
 ### 6.3 The arithmetic
 
@@ -363,11 +363,11 @@ node scripts/new-slot.mjs \
 | `drone flight log` | **Unrated graveyard.** Every on-job app in the shelf is unrated and tiny — Alatna `1K+`, pando `50+`, ClearStack "Part 107 Drone Flight Log" `5+`, Pidotis `500+` — while the enriched "top" of the query is pilot logbooks and weather apps. Per `docs/niche-selection.md` that is people tried and nobody got traction, not vacancy. |
 | `swim workout log` | **A `candidate` verdict over a graveyard.** The query is a candidate (11/30 rated), but its siblings `swim training log` (10/30) and `swim pace tracker` are `dead-zone`, and the shelf's money is in structured workout plans and Garmin sync — the two things a cheap offline app would not build. The disliked leaders (Swim.com 3.5★ `100K+`, MySwimPro 3.8★ `100K+`) are disliked *for the subscription*, not for the log. |
 | `guitar practice log` | The shelf is lesson platforms (Yousician `50M+`, Simply Guitar `10M+`, Ultimate Guitar `10M+`); a practice journal is a thin slice beside them, and the one practice-journal app measured has `1K+` installs. |
-| `poker session tracker` | Demand is proven (Poker Bankroll Tracker `100K+`, 795 reviews, 4.5★) but the leader is well rated, so the weak pocket is thin, and the shelf mixes bankroll trackers with GTO trainers and casino games, which is a policy posture the factory should not take to buy a weak wedge. |
+| `poker session tracker` | Demand is proven (Poker Bankroll Tracker `100K+`, 795 reviews, 4.5★) but the leader is well rated, so the weak pocket is thin, and the shelf mixes bankroll trackers with GTO trainers and casino games, which is a policy posture the Dark Factory should not take to buy a weak wedge. |
 | `climbing training log` | `partial` relevance (15/30), and the top of the shelf is strong (`Crimpd` `100K+`, 609 reviews, 4.6★). |
 | `vinyl record collection`, `homebrew brew log` | Both `mixed` and both polluted — vinyl by record scanners (`Discogs` 1.7★), homebrew by coffee-shop loyalty apps. Neither offers a clean job. |
 | `boat maintenance log`, `home inventory insurance`, `document expiry reminder`, `espresso dial in`, `sourdough baking log`, `tutor session log` | All `dead-zone` by the measured rated share (see §3). |
-| `homeschool record keeping` | Measured `mixed` (14/30 rated, 6 weak), but it is a record-of-students job one step from the **live** `teacher-gradebook` slot. Google Play's Repetitive Content policy reaches the whole account (`docs/monetization-strategy.md` §1.2), and two student-record apps is the exact adjacency the factory's own rule warns against. Recorded so a later session does not re-derive it. |
+| `homeschool record keeping` | Measured `mixed` (14/30 rated, 6 weak), but it is a record-of-students job one step from the **live** `teacher-gradebook` slot. Google Play's Repetitive Content policy reaches the whole account (`docs/monetization-strategy.md` §1.2), and two student-record apps is the exact adjacency the Dark Factory's own rule warns against. Recorded so a later session does not re-derive it. |
 | Everything in `docs/research/2026-09-24-market-decision.md` §3 and the dead zones in `docs/niche-selection.md` | Not re-proposed, and nothing above re-proposes one. No calculator, converter or generic arithmetic tool is proposed. |
 | The bench survivors of 2026-09-26 (`amateur-radio-logbook`, `scuba-dive-log`, `smart-packing-checklist`, rental inspection) | Not re-measured in this run. They are not refused; they are simply not part of today's measurement, and none is recommended over the two recipes above. |
 
@@ -385,7 +385,7 @@ structural one.
    reviews at **4.3** and declares neither ads nor IAP — the job has a proven audience and no one has
    charged for it. The pilot shelf's leaders are four free apps at 4.6–4.8, which is a harder fight
    despite comparable estimated implementation work.
-2. **Its audience is one the factory's own heuristic favours.** `docs/niche-selection.md` §4: the
+2. **Its audience is one the Dark Factory's own heuristic favours.** `docs/niche-selection.md` §4: the
    opening is where "the person doing the work would never build the app". Coin collectors are
    hobbyists; the pilot shelf is populated by pilot-developers and flight-school software.
 3. **Its domain risk is more controllable.** A catalogue has no licence arithmetic and no legal
@@ -420,5 +420,5 @@ willingness to pay, against strong free competition and a more expensive build.
 8. **Whether this account can publish to production immediately** is still not read from Play Console;
    `AGENTS.md` records that `com.gexetr` already has published apps, which is an inference.
 9. **No revenue reading exists for the live slot.** `node scripts/kiln-status.mjs` reports
-   `teacher-gradebook: NO-DATA`, so the factory's first purchase is still unmeasured. This document
+   `teacher-gradebook: NO-DATA`, so the Dark Factory's first purchase is still unmeasured. This document
    does not fill that gap and does not pretend to.

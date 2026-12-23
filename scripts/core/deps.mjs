@@ -4,7 +4,7 @@
 // then Laneset, for shipping `androidx.fragment:fragment:1.1.0`. It reaches the APK only as a
 // transitive of `play-services-basement` via `com.android.billingclient:billing`. Billing is already
 // at the latest stable; Compose apps do not use Fragment UI. The fix is a dependency *constraint*
-// that forces the transitive to the factory floor, never an app feature dependency and never a
+// that forces the transitive to the Dark Factory floor, never an app feature dependency and never a
 // Billing downgrade. Rule: `.cursor/rules/dependency-freshness.mdc`.
 //
 // The second notice is why there are two checks and not one. `build.fragmentConstraint` reads
@@ -29,7 +29,7 @@ import {
 const FRAGMENT_COORDINATE = 'androidx.fragment:fragment'
 
 /**
- * Factory floor for the Fragment constraint, read from the one contract that declares it.
+ * Dark Factory floor for the Fragment constraint, read from the one contract that declares it.
  * Bump it in `scripts/lib/play-dependency-floors.json` when Play's latest stable moves.
  */
 export const FRAGMENT_FLOOR = floorFor(FRAGMENT_COORDINATE)
@@ -118,7 +118,7 @@ export function fragmentConstraintProblems({ gradleText, catalogText, capabiliti
   }
   if (compareVersions(pinned, FRAGMENT_FLOOR) < 0) {
     return [
-      `${rel}: Fragment constraint pins ${pinned}, below the factory floor ${FRAGMENT_FLOOR}`
+      `${rel}: Fragment constraint pins ${pinned}, below the Dark Factory floor ${FRAGMENT_FLOOR}`
     ]
   }
   return []
@@ -136,7 +136,7 @@ function slotFragmentInputs(slotDir) {
   }
 }
 
-/** Per-slot gate (source): a billing slot must constrain Fragment to the factory floor. */
+/** Per-slot gate (source): a billing slot must constrain Fragment to the Dark Factory floor. */
 export function checkFragmentConstraint(slotDir) {
   const rel = path.relative(ROOT, slotDir).split(path.sep).join('/')
   return guard('build.fragmentConstraint', () => {
@@ -162,7 +162,7 @@ export function checkFragmentConstraint(slotDir) {
  * Deliberately *not* every `.aab` under `dist/`: that directory accumulates one bundle per version,
  * so a slot that fixed its dependency and shipped again still holds the old, outdated bundle on
  * disk, and failing on it would be a permanent false positive on a republished app. The manifest
- * names the artifact the factory would upload now, which is the one Play will read.
+ * names the artifact the Dark Factory would upload now, which is the one Play will read.
  */
 export function stagedReleaseBundle(slotDir) {
   const manifestPath = path.join(slotDir, 'dist', 'release-manifest.json')
@@ -411,7 +411,7 @@ dependencies {
             capabilitiesText: '{"schemaVersion":1,"enabled":["billing"]}',
             catalogText: ''
           })
-          expectTrue(problems.some((p) => p.includes('below the factory floor')), JSON.stringify(problems))
+          expectTrue(problems.some((p) => p.includes('below the Dark Factory floor')), JSON.stringify(problems))
         }
       ],
       [

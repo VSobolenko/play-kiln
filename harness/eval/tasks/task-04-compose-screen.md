@@ -5,7 +5,7 @@
 ## Goal
 
 Add one screen to an existing slot - a Compose screen with its route, its UI state and
-its strings - that passes the factory's UI baseline: Navigation 3 back-stack hosting,
+its strings - that passes the Dark Factory's UI baseline: Navigation 3 back-stack hosting,
 adaptive layout, text that can wrap and grow, motion, a 48 dp target with a name for
 every interactive element, insets consumed, a reachable settings surface whose
 preferences act, and no hardcoded user-facing prose.

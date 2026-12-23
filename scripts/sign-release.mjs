@@ -46,7 +46,7 @@ class SigningError extends Error {
 export function ensureSigning(slotDir, { generate = false, log = defaultLog } = {}) {
   const resolvedSlot = path.resolve(slotDir)
 
-  // Generating a key is the one irreversible step in this factory: it mints the app's permanent
+  // Generating a key is the one irreversible step in this Dark Factory: it mints the app's permanent
   // identity together with the password that unlocks it. Phase 1 ends with the app reviewable, so the
   // owner's recorded approval comes first — the same boundary `prepare-release.mjs`,
   // `store/render.py`, `media-capture.mjs` and `play-upload.mjs` all honour. This gate exists because
@@ -101,7 +101,7 @@ export function ensureSigning(slotDir, { generate = false, log = defaultLog } = 
     // command to run as though it were routine: `harness/lessons.md` records that a previous version
     // told the operator to generate a key, and a signing key is the app's permanent identity, so it
     // is created only with the owner's explicit instruction (`.cursor/rules/authorization.mdc`).
-    log('BLOCKED', 'keystore.properties is missing; the factory creates the upload key, it is not hand-written')
+    log('BLOCKED', 'keystore.properties is missing; the Dark Factory creates the upload key, it is not hand-written')
     log('BLOCKED', 'procedure: docs/signing.md; generating a key needs the owner\'s explicit authorization (.cursor/rules/authorization.mdc)')
     log('BLOCKED', `only after that authorization: ${command}`)
     throw new SigningError('Signing configuration is missing')
@@ -257,7 +257,7 @@ function safeToolError(result) {
  * Locate `keytool`.
  *
  * JDK discovery is delegated to `scripts/lib/java.mjs` so this script and the
- * Gradle runner cannot disagree about which Java installation the factory uses.
+ * Gradle runner cannot disagree about which Java installation the Dark Factory uses.
  * A previous private implementation built the Windows vendor path as
  * `<jdk>\keytool.exe` instead of `<jdk>\bin\keytool.exe`, so signing only worked
  * when JAVA_HOME happened to be exported.

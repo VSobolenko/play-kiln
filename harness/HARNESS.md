@@ -1,6 +1,12 @@
 # HARNESS.md — the one-file map of PlayKiln's agent harness
 
-The factory's agent runtime, read from the tree on 2026-12-12. Every path below is real;
+PlayKiln is a **Dark Factory** — an autonomous Android / Google Play app Dark Factory whose loop runs
+recon → plan → spec → slot → implementation → tests/device verification → signed release + store
+pack → `/eval` → Play Console publish → post-ship outcomes/lessons, with the autonomous contour
+(`scripts/run-autonomy.mjs` + `harness/autonomy/`) as the no-chat-in-the-loop part. The human stop
+points in this map are temporary **debug checkpoints** kept while the process is tuned.
+
+The Dark Factory's agent runtime, read from the tree on 2026-12-12. Every path below is real;
 the anatomy in §1 is the audit document's, the rest is measured here.
 
 ## 1. What a coding-agent harness is
@@ -31,22 +37,22 @@ The anatomy, from `docs/research/2026-12-12-agentic-factory-harness-audit.md`:
 | Evaluation | `.cursor/commands/eval.md` (7-criterion rubric, ship bar all ≥ 4), `harness/eval/` (5 seeded tasks; `runs/` holds only its README so far) | an independent Evaluator grades; never self-grades | thin: 5 tasks, one pipeline, no scored run recorded yet |
 | Memory / self-learning | `harness/lessons.md`, `docs/research/measured-facts.json`, `harness/autonomy/memory/*.jsonl`, `docs/self-learning.md` | defect journal, fact ledger, autonomy memory | thin: the lesson journal is read, not gated (see §4) |
 | Observability | `.kiln/` worker state, `scripts/lib/codex-ledger.mjs`, `scripts/watch-subagents.mjs`, claim ledgers | durable worker verdicts (DONE/FAILED/BLOCKED/LOST) and liveness | thin: a per-dispatch trace is still missing (audit ranked #9) |
-| Human checkpoints | `scripts/approve-release.mjs` (`release-approval.json`), `.cursor/rules/release-gate.mdc` | checkpoint 1 (plan), 1.5 (product), 2 (publish) are recorded in the owner's words, never inferred | solid |
+| Debug checkpoints (temporary) | `scripts/approve-release.mjs` (`release-approval.json`), `.cursor/rules/release-gate.mdc` | the three pause points (checkpoint 1 plan, 1.5 product, 2 publish) are temporary debug features of the Dark Factory while the process is tuned; today they are recorded in the owner's words, never inferred | solid |
 
 ## 3. The loop, end to end
 
 1. **Recon** → `docs/ideation/<date>-<topic>.md`, by `scripts/scan-market.mjs`, `scan-titles.mjs`, `scan-complaints.mjs`, `enrich-market.mjs` (rule: `.cursor/rules/ideation-gate.mdc`).
 2. **Proposal** → the ideation doc plus `docs/ideation/plans/<slug>.economics.json`, `.differentiators.json`, `.naming.json`; validated by `scripts/check-economics.mjs`, `check-differentiators.mjs`, `check-naming.mjs`.
-3. **Checkpoint 1** → the owner approves the plan and price in his own words (no artifact by design; `harness/skill-matrix.md` row 2).
+3. **Checkpoint 1 (temporary debug checkpoint)** → the owner approves the plan and price in his own words (no artifact by design; `harness/skill-matrix.md` row 2); a debug feature of the Dark Factory while tuning, to be removed when self-sufficient.
 4. **Spec** → `openspec/changes/app-<slug>/{proposal.md,tasks.md,specs/**/spec.md}`, written with `openspec-propose`, checked by `openspec validate app-<slug>` (`slot.spec`).
 5. **Scaffold** → `node scripts/new-slot.mjs --economics <plan> --differentiators <contract> --naming <contract> --spec app-<slug>`; it refuses before writing without all four.
 6. **Build (workers)** → one `Task` per disjoint file list through `scripts/codex-run.mjs` / `scripts/copilot-run.mjs`; promises move `deferred` → `shipped|narrowed|dropped` in `differentiators.json`.
 7. **Verify** → `node scripts/verify.mjs --slot <slug> --build` (10 groups) and `node scripts/run-slot-tests.mjs --slot <slug> --rerun` (a `STALE` is not a PASS).
 8. **Eval** → `/eval`, the Evaluator's 7-criterion rubric; findings only, never a patch.
 9. **Device run** → the debug APK on the A40 (`R58MB3SGZVL`), recorded in `apps/<slot>/device-verification.json`, read by `slot.device`.
-10. **Checkpoint 1.5** → the owner decides the product; `node scripts/approve-release.mjs --slot <slug> --note "<owner words>"`, bound to a digest of the build inputs.
+10. **Checkpoint 1.5 (temporary debug checkpoint)** → the owner decides the product; `node scripts/approve-release.mjs --slot <slug> --note "<owner words>"`, bound to a digest of the build inputs; a debug feature of the Dark Factory while tuning, to be removed when self-sufficient.
 11. **Release** → `node scripts/prepare-release.mjs --slot <slug>` (signing, APK/AAB, manifest), `python scripts/store/render.py --slot <slug>`, `node scripts/media-capture.mjs --slot <slug>`; each refuses without the approval.
-12. **Publish** → checkpoint 2 (a separate yes), then the agent walks `docs/play-publishing-playbook.md` §5.1 through `play-upload.mjs` and Play Console Publish.
+12. **Publish** → checkpoint 2 (temporary debug checkpoint; a separate yes), then the agent walks `docs/play-publishing-playbook.md` §5.1 through `play-upload.mjs` and Play Console Publish.
 13. **Earn / outcomes** → `apps/<slot>/store/outcomes.json` read by `node scripts/check-outcomes.mjs --slot <slug>` (ON-TRACK, TOO-EARLY, NO-DATA, MISSED); `node scripts/kiln-status.mjs --kill <slug> --reason "<why>"` records a kill.
 14. **Lessons** → `harness/lessons.md` gains Symptom / Root cause / Fix class / Change made / Sensor; `harness/autonomy/memory/lessons.jsonl` carries the autonomous contour's own.
 15. **Sensors** → the new regression check lands in `scripts/core/<module>.mjs` as an inline fixture, run by `scripts/verify.mjs`.
@@ -59,7 +65,7 @@ Five journals, and what reads each one:
 | Journal | What it holds | Read by |
 |---|---|---|
 | `docs/research/measured-facts.json` | every external rule with `verifiedAt`, `expiresAfterDays` and `enforcedBy` | `facts.ledger` in `scripts/verify.mjs` (`scripts/core/facts.mjs`): a named check that is gone is FAIL, an elapsed window is UNVERIFIED, a `null` enforcement is UNENFORCED, never a pass |
-| `harness/lessons.md` | one entry per defect that cost the factory time, with its sensor | a reader, not a program: the gate that checked it was retired 2026-09-30 because it only proved a filename exists (`docs/self-learning.md`) |
+| `harness/lessons.md` | one entry per defect that cost the Dark Factory time, with its sensor | a reader, not a program: the gate that checked it was retired 2026-09-30 because it only proved a filename exists (`docs/self-learning.md`) |
 | `harness/eval/` | 5 seeded tasks and the rubric; `runs/` is empty but for its README | the Evaluator by hand; `baseline.md` holds the seed scores |
 | `harness/autonomy/memory/lessons.jsonl`, `decisions.jsonl` | the autonomous contour's accepted lessons and round decisions | `scripts/run-autonomy.mjs`, validated by `harness/autonomy/lib/autonomy.mjs` |
 | `harness/lessons.md` + `docs/factory-checks.md` | the inventory of which sensor runs where | the builder, before repeating a mistake |
@@ -72,7 +78,7 @@ Five journals, and what reads each one:
 
 | Script | Purpose (header) | Who calls it | Verdict |
 |---|---|---|---|
-| `adb.mjs` | the only route to adb from a factory process (sandboxed home) | **nothing** (0 refs) | **KEEP-WIRE** → `.cursor/rules/device-testing.mdc` |
+| `adb.mjs` | the only route to adb from a Dark Factory process (sandboxed home) | **nothing** (0 refs) | **KEEP-WIRE** → `.cursor/rules/device-testing.mdc` |
 | `approve-release.mjs` | record/inspect the owner's release approval | 35 refs (AGENTS.md, docs, kiln-status, render.py) | KEEP |
 | `check-16k.py` | measure 16 KB page-size readiness from the artifact | 22 refs (AGENTS.md, docs, prepare-release) | KEEP |
 | `check-adaptive-icon.py` | assert the mark survives the adaptive-icon masks | 16 refs (AGENTS.md, docs, test-icon-design) | KEEP |
@@ -89,7 +95,7 @@ Five journals, and what reads each one:
 | `copilot-run.mjs` | the GitHub Copilot CLI worker runner | 13 refs (AGENTS.md, docs, harness, run-autonomy) | KEEP |
 | `enrich-market.mjs` | turn the ratings screen into a competitive picture | 71 refs (AGENTS.md, docs, scan-plant-vertical) | KEEP |
 | `harness-inventory.mjs` | print the agent-harness inventory so mirrors cannot drift | 7 refs (docs, harness/README) | KEEP |
-| `kiln-status.mjs` | factory health and each slot's phase; `--kill` records a kill | 33 refs (package.json, AGENTS.md, docs, tests) | KEEP |
+| `kiln-status.mjs` | Dark Factory health and each slot's phase; `--kill` records a kill | 33 refs (package.json, AGENTS.md, docs, tests) | KEEP |
 | `media-capture.mjs` | capture the store journey over ADB | 44 refs (AGENTS.md, docs, store scripts, tests) | KEEP |
 | `new-slot.mjs` | create an isolated slot (refuses without 4 contracts) | 76 refs (package.json, AGENTS.md, docs, checkers) | KEEP |
 | `play-upload.mjs` | upload a release through Play Developer API v3 | 20 refs (AGENTS.md, docs, sign-release, test) | KEEP |

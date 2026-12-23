@@ -85,7 +85,7 @@
 
 **INFERRED / UNVERIFIED** — `purchase_only_no_ads` (paid download) is rejected because charging before a brewer can validate the math creates more up-front purchase friction than offering one limited trial recipe; the size of that conversion difference is unmeasured. Evidence that would reverse the decision: a price test showing higher net receipts per install from paid-up-front distribution than from the freemium single unlock.
 
-**ON RECORD** — Subscription is not an archetype option in the factory economics contract; it is banned because ongoing entitlements require subscription state and lifecycle handling. Evidence: `docs/slot-economics.md`, “Subscription is banned.”
+**ON RECORD** — Subscription is not an archetype option in the Dark Factory economics contract; it is banned because ongoing entitlements require subscription state and lifecycle handling. Evidence: `docs/slot-economics.md`, “Subscription is banned.”
 
 ## Device capabilities
 
@@ -106,7 +106,7 @@
 
 **INFERRED** — Visual identity: a copper-kettle path mark over deep spruce, pale wort and hop-leaf green; custom “brew-step” cards visually connect the current stage to the next, with a persistent numeric target rail that does not look like a stock Material form. **INFERRED** — Evidence: proposed direction based on the brewday workflow. **UNVERIFIED** — Uniqueness versus other future slots requires the owner to compare studio records.
 
-**INFERRED** — Build estimate: **45–60 agent-hours** for recipe domain and test fixtures, BeerXML import/export, the six feature surfaces, local persistence, timer/notification lifecycle, PDF rendering, accessibility/localization, and repeated numerical validation. Evidence: decomposed scope above; this is an estimate, not elapsed work or the factory's one-hour target.
+**INFERRED** — Build estimate: **45–60 agent-hours** for recipe domain and test fixtures, BeerXML import/export, the six feature surfaces, local persistence, timer/notification lifecycle, PDF rendering, accessibility/localization, and repeated numerical validation. Evidence: decomposed scope above; this is an estimate, not elapsed work or the Dark Factory's one-hour target.
 
 **ON RECORD / INFERRED** — Runtime permissions: `POST_NOTIFICATIONS` only; `ACTION_OPEN_DOCUMENT` / `ACTION_CREATE_DOCUMENT` use user-selected SAF grants, and PDF sharing uses `FileProvider`, so the plan adds no broad storage permission. Evidence: Android platform APIs named in the device declaration.
 

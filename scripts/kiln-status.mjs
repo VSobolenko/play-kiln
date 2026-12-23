@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Report whether the PlayKiln factory has the files and local tools needed to build and ship,
+ * Report whether the PlayKiln Dark Factory has the files and local tools needed to build and ship,
  * and what each slot has earned.
  * Usage: node scripts/kiln-status.mjs
  *        node scripts/kiln-status.mjs --kill <slug> --reason "<why>" [--force]
  *
- * The earnings section exists because the factory's product is revenue, and until now nothing
+ * The earnings section exists because the Dark Factory's product is revenue, and until now nothing
  * in this file — or in the repository — ever related a shipped slot to a number. `economics.json`
  * carried `killCriteria` and `check-economics.mjs` validated that they were present, and no
  * program read `minInstalls` or `minRevenueUsd` afterwards; the post-mortem for the first slot
@@ -356,9 +356,9 @@ const nodeResult = run(process.execPath, ['--version'])
 line(nodeResult.ok ? 'PASS' : 'FAIL', `node ${firstLine(nodeResult.output) || 'unavailable'}`)
 
 /**
- * The factory pins one JDK so Gradle reuses a single daemon. A build under a
+ * The Dark Factory pins one JDK so Gradle reuses a single daemon. A build under a
  * different JDK starts a second daemon and reconfigures from scratch (measured:
- * 2.4s pinned vs 70.1s unpinned), so report the JDK the factory will actually use
+ * 2.4s pinned vs 70.1s unpinned), so report the JDK the Dark Factory will actually use
  * rather than whatever happens to be on PATH.
  */
 const resolvedJava = resolveJavaHome()
@@ -366,19 +366,19 @@ let javaHomeBin = null
 if (!resolvedJava) {
   line(
     'FAIL',
-    'no JDK 17+ found; set PLAYKILN_JAVA_HOME or JAVA_HOME (the factory pins a JDK to keep the Gradle daemon warm)'
+    'no JDK 17+ found; set PLAYKILN_JAVA_HOME or JAVA_HOME (the Dark Factory pins a JDK to keep the Gradle daemon warm)'
   )
 } else {
   javaHomeBin = join(resolvedJava.home, 'bin')
-  line('PASS', `factory JDK ${resolvedJava.major} (${resolvedJava.source}): ${resolvedJava.home}`)
+  line('PASS', `Dark Factory JDK ${resolvedJava.major} (${resolvedJava.source}): ${resolvedJava.home}`)
   const pathResult = run('java', ['-version'])
   const pathMajor = javaMajor(pathResult.output)
   if (pathMajor === null) {
-    line('WARN', 'java on PATH is unavailable; factory runs are unaffected because the JDK is pinned')
+    line('WARN', 'java on PATH is unavailable; Dark Factory runs are unaffected because the JDK is pinned')
   } else if (pathMajor !== resolvedJava.major) {
     line(
       'WARN',
-      `java on PATH is JDK ${pathMajor} but the factory builds with JDK ${resolvedJava.major}; a build that skips the pin starts a second Gradle daemon and rebuilds cold`
+      `java on PATH is JDK ${pathMajor} but the Dark Factory builds with JDK ${resolvedJava.major}; a build that skips the pin starts a second Gradle daemon and rebuilds cold`
     )
   } else {
     line('PASS', `java on PATH matches the pinned JDK ${pathMajor}`)
@@ -463,7 +463,7 @@ line('INFO', `Codex worker records: ${workerCount}`)
 section('Copilot channel')
 // GitHub Copilot CLI is an additional worker channel beside Codex (`harness/copilot-workers.md`,
 // `scripts/copilot-run.mjs`), so its absence is reported honestly and never fails this summary: an
-// optional channel that is missing is not a factory defect, and it is not a pass either. The probe
+// optional channel that is missing is not a Dark Factory defect, and it is not a pass either. The probe
 // mirrors the Codex channel above and the optional-SDK rows below.
 const copilotResult = probeCopilot()
 line(
@@ -587,7 +587,7 @@ for (const name of slotNames) {
   }
 }
 
-section('Factory checks')
+section('Dark Factory checks')
 // The self-test was retired with the meta-runner chain: one entry point runs every check in one
 // process, so the health summary asks that entry point instead of spawning a runner of runners.
 const verifyFile = join(root, 'scripts', 'verify.mjs')
@@ -605,10 +605,10 @@ if (!existsSync(verifyFile)) {
   const verifyRows = verifyOutput.split(/\r?\n/).map((item) => item.replace(/^\uFEFF/, '').trim())
   const passes = verifyRows.filter((item) => item.startsWith('PASS ')).length
   if (verify.status === 0) {
-    line('PASS', `the factory's checks hold (${passes} row(s) PASS)`)
+    line('PASS', `the Dark Factory's checks hold (${passes} row(s) PASS)`)
   } else {
     // Exit 2 is not a pass either: an UNVERIFIED row is a check that could not decide.
-    line('FAIL', `factory checks did not pass (exit ${verify.status}) — run \`node scripts/verify.mjs\` for detail`)
+    line('FAIL', `Dark Factory checks did not pass (exit ${verify.status}) — run \`node scripts/verify.mjs\` for detail`)
     const interesting = verifyRows.filter((item) => item.startsWith('FAIL ') || item.startsWith('UNVERIFIED '))
     for (const row of interesting.slice(0, 6)) console.log(`         ${row}`)
   }

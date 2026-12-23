@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Deterministic JDK selection for factory Gradle runs.
+ * Deterministic JDK selection for Dark Factory Gradle runs.
  *
  * Why this module exists
  * ----------------------
@@ -12,11 +12,11 @@
  *   JAVA_HOME = JDK 17 (repeat)     2.9 s
  *   JAVA_HOME unset (PATH JDK 24)  70.1 s
  *
- * The factory therefore resolves one JDK once and passes it to every Gradle
+ * The Dark Factory therefore resolves one JDK once and passes it to every Gradle
  * invocation, instead of inheriting whatever happens to be on PATH.
  *
  * Preference order, so the choice is stable across runs:
- *   1. `PLAYKILN_JAVA_HOME` вЂ” explicit override for this factory
+ *   1. `PLAYKILN_JAVA_HOME` вЂ” explicit override for this Dark Factory
  *   2. `JAVA_HOME`          вЂ” the operator's own choice, if it is supported
  *   3. a discovered JDK, preferring exactly 17 (AGP 9's documented target)
  *
@@ -100,7 +100,7 @@ export function candidateJavaHomes({ env = process.env, platform = process.platf
 }
 
 /**
- * Resolve the JDK the factory should use for Gradle.
+ * Resolve the JDK the Dark Factory should use for Gradle.
  *
  * Returns `{ home, major, source }`, or null when no supported JDK was found вЂ”
  * callers must surface that as a blocking error rather than falling back to

@@ -15,7 +15,7 @@ com.gexetr.capability:remoteconfig 1.0.0  offline-safe flags and parameters over
 The SDKs already exist. Play Billing, Google Mobile Ads and the UMP consent SDK are
 maintained by Google and there is no reason to reimplement them.
 
-What they do **not** give you is the *integration*, and that is where a factory repeats
+What they do **not** give you is the *integration*, and that is where a Dark Factory repeats
 itself and repeats its mistakes:
 
 - consent must be resolved **before** any ad request in the EEA/UK;
@@ -76,5 +76,5 @@ cd capabilities
 ```
 
 Authoring rules: [`AGENTS.md`](./AGENTS.md) · Manifest schema:
-[`schema/capability.schema.json`](./schema/capability.schema.json) · Factory spec:
+[`schema/capability.schema.json`](./schema/capability.schema.json) · Dark Factory spec:
 [`../openspec/specs/capabilities/spec.md`](../openspec/specs/capabilities/spec.md)

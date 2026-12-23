@@ -1,42 +1,47 @@
 ---
-description: Two phases, develop then release — release runs only on the owner's recorded approval
+description: Dark Factory debug checkpoints — develop then release; release runs only past the temporary owner debug stop
 alwaysApply: true
 ---
 
-# Two phases: develop, then release on the owner's word
+# Dark Factory debug checkpoints: develop, then release
 
-The factory used to run one undivided pass — research, implement, build the signed APK and
-AAB, compose every store asset, capture screenshots, verify — with no point at which the
-owner could say "this app is right". The owner therefore inspected the UI *after* the
-expensive, irreversible half was paid for, and a UI he rejected meant the whole release cost
-had been spent on a revision nobody wanted.
+PlayKiln is a **Dark Factory** — an autonomous Android / Google Play app Dark Factory whose steady
+state is a closed loop (recon → plan → spec → build → test → verify → release → publish →
+learn) with no human in it, driven by the autonomous contour (`scripts/run-autonomy.mjs`).
 
-The pipeline is now two phases with an explicit human gate between them. **Building, signing,
-screenshotting and store-pack assembly are release work and do not happen during
-development.**
+The two phases and the stops between them in this rule are **temporary debug checkpoints**,
+kept while the process is being tuned and **to be removed once the Dark Factory proves
+self-sufficient**. They are not the Dark Factory's defining architecture. Today they exist so a
+tuning run has a point at which the owner can inspect the product before the expensive,
+irreversible half is paid for; the end state is the loop running end to end without them.
+
+While these debug checkpoints exist, they are enforced exactly as written and must not be
+bypassed or forged. **Building, signing, screenshotting and store-pack assembly are release
+work and do not happen during development.**
 
 ## Phase 1 — development (`/forge` or `/ship`)
 
 `/forge` is the whole pipeline from one command — its step A is the `research` and `ideation` row
 below — and `/ship` enters at the same place when the idea is already in hand. Both stop at the same
-two checkpoints; neither may skip one because the other ran the stage before it.
+two debug checkpoints; neither may skip one because the other ran the stage before it.
 
 The phase ends when there is an app the owner can look at:
 
-- research, ideation, `economics.json`, and **human checkpoint 1** (approve the plan),
+- research, ideation, `economics.json`, and **debug checkpoint 1** (approve the plan),
 - the slot, the Kotlin/Compose implementation, the tests,
 - unit tests through `node scripts/run-slot-tests.mjs --slot <slug>`,
 - a debug build the agent installs on the connected phone and drives itself
   (`node scripts/verify.mjs --slot <slug> --build` compiles `assembleDebug`; the APK is
   `app/build/outputs/apk/debug/app-debug.apk`),
 - source-level gates: `node scripts/verify.mjs --slot <slug>`.
-- **human checkpoint 1.5**: the owner decides the **product** — whether this is the app to ship —
-  and approves the release in his own words. **Testing on the device is the agent's own work, done
-  before this checkpoint**: the agent runs the app, and the handoff carries the observed evidence —
-  the device serial, the hash of the installed artifact and what was tapped and what appeared —
-  because "it compiles" and "the tests are green" are not a substitute for it
-  (`.cursor/rules/device-testing.mdc`). This is not where the owner verifies the code, and a handoff
-  that asks him to install, launch or test the app is a failed checkpoint, not a satisfied one.
+- **debug checkpoint 1.5** (temporary while tuning): the owner decides the **product** — whether
+  this is the app to ship — and approves the release in his own words. **Testing on the device is
+  the agent's own work, done before this checkpoint**: the agent runs the app, and the handoff
+  carries the observed evidence — the device serial, the hash of the installed artifact and what
+  was tapped and what appeared — because "it compiles" and "the tests are green" are not a
+  substitute for it (`.cursor/rules/device-testing.mdc`). This is not where the owner verifies the
+  code, and a handoff that asks him to install, launch or test the app is a failed checkpoint, not
+  a satisfied one.
 
 Allowed in phase 1: `--init` drafts of `store/listing.json`, `verify.mjs`, unit tests,
 a **debug** build. Cheap and reversible.
@@ -53,11 +58,13 @@ Forbidden in phase 1 — these are release actions and are now gated in code:
   separate question of whether a key may be created at all).
 
 Phase 1 ends by **stopping and asking**. The report says the app is ready to review, names
-what to look at, and waits. It does not prepare the release "while I am here".
+what to look at, and waits. It does not prepare the release "while I am here". This stop is a
+debug checkpoint of the Dark Factory, not a permanent feature.
 
-## The gate — the owner's approval
+## The release debug checkpoint — the owner's approval
 
-The owner reviews the app and says so in his own words. That decision is recorded, once:
+The owner reviews the app and says so in his own words. That decision is recorded, once (this is
+a temporary debug stop; the mechanism stays intact until the Dark Factory is self-sufficient):
 
 ```bash
 node scripts/approve-release.mjs --slot <slug> --note "<the owner's own words>"
@@ -75,8 +82,8 @@ Rules for the recording step:
   can audit. Never paraphrase a vague "ok" into an approval — ask what he approved.
 - Approval authorises **the release pipeline** (signed build, store pack, captures), and it is what
   lets the agent tick the two first-publication legal declarations during console submission: the
-  approval is the product checkpoint, and the click is not. **Console submission and Publish are the
-  agent's job** after a separate publish yes (checkpoint 2 below) — the owner does not perform the
+  approval is the product debug checkpoint, and the click is not. **Console submission and Publish
+  are the agent's job** after a separate publish yes (debug checkpoint 2 below) — the owner does not perform the
   console labour (`authorization.mdc`). The owner's decision, recorded 2026-10-03: «В нашем заводе
   есть правило, что перед публикацией необходимо одобрение владельца. Собственно говоря, в то время
   и я проверяю проверку всех вот этих политик, и только после моего одобрения я говорю разрешить
@@ -120,7 +127,7 @@ the approval, never to weaken the check.
 
 ## Phase 2 — release (`/release`)
 
-Runs only after the gate passes:
+Runs only after the debug checkpoints pass:
 
 1. `node scripts/prepare-release.mjs --slot <slug>` — one Gradle invocation: debug + release
    APK + AAB, signature verified, artifacts staged, `dist/release-manifest.json` written.
@@ -130,12 +137,12 @@ Runs only after the gate passes:
    beat synthetic ones, and any synthetic capture must be labelled as such.
 4. `node scripts/verify.mjs --slot <slug> --build`, then `/eval` and
    `play-auditor`.
-5. Update `registry/apps.json`, then **human checkpoint 2 — publish authorization**: the agent asks
-   whether it may proceed to publish; on the owner's yes, the agent walks
-   `docs/play-publishing-playbook.md` §5.1 end to end, including forms, declarations, the release
-   form, submit, and Publish. Checkpoint 1.5 authorised the release pipeline; checkpoint 2
-   authorises the console submission. The owner is yes/no and corrections — not the person who
-   fills the console while the agent watches. The owner's decision, recorded 2026-10-04: after the
+5. Update `registry/apps.json`, then **debug checkpoint 2 — publish authorization** (temporary
+   while tuning): the agent asks whether it may proceed to publish; on the owner's yes, the agent
+   walks `docs/play-publishing-playbook.md` §5.1 end to end, including forms, declarations, the
+   release form, submit, and Publish. Debug checkpoint 1.5 authorised the release pipeline; debug
+   checkpoint 2 authorises the console submission. The owner is yes/no and corrections — not the
+   person who fills the console while the agent watches. The owner's decision, recorded 2026-10-04: after the
    app is developed and confirmed ready, the agent must not propose that the owner publish while
    the agent watches; the agent asks «may I proceed to publish?», and on yes the agent itself opens
    Google Play Console, fills every form, uploads what tooling allows, fixes what needs fixing, and
@@ -145,9 +152,11 @@ Runs only after the gate passes:
 Report the release phase's own elapsed wall clock for transparency; do not present development time
 as if it covered the release. Elapsed time is never an idea-selection or kill criterion.
 
-## Tooling assists — the three points where the owner's hand is needed
+## Tooling assists — the three temporary points where the owner's hand is needed
 
-A few console acts cannot be automated and must not be faked: hidden `input[type=file]` controls
+These assists are also temporary while the process is being tuned and are removed together with
+the debug checkpoints once the Dark Factory is self-sufficient. A few console acts cannot be automated
+and must not be faked: hidden `input[type=file]` controls
 (store graphics appear only after `Добавить объекты`), a bundle chooser the sandboxed browser
 denies, and **a file download** the agent can trigger but cannot receive — the browser answers it
 with a native save window that is outside the page. That is an unsolved tooling limitation, recorded
@@ -167,7 +176,7 @@ console; the third pulls a file *out*.
 that the agent **drives the session, opens the page, names the paths, asks for the assist, waits,
 then continues and publishes**:
 
-1. **Open the page** in the browser the factory drives, scrolled to the field in question
+1. **Open the page** in the browser the Dark Factory drives, scrolled to the field in question
    (`…/store-listings/default/edit` at `Значок приложения`, or the release upload page for the
    bundle chooser).
 2. **Give the exact instruction**: which file goes into which field, as absolute paths — the icon
@@ -212,13 +221,15 @@ The assist ask is mandatory because those acts are invisible to every gate: the 
 `media-capture.mjs` has already photographed the build, and skipping the ask reports a finished
 release whose store page has no icon (or no bundle, or a reviewer with no way into paid content).
 
-## What never changes
+## What never changes (while these debug checkpoints exist)
 
-- A green gate is not a reason to skip the owner's review. The gate decides *when* release
-  work may run, not whether the app is good.
+- A green gate is not a reason to skip the debug checkpoint's review. The debug checkpoint decides
+  *when* release work may run, not whether the app is good.
 - Never record an approval to unblock yourself. If the release scripts refuse, the answer is
   to ask the owner, not to delete or edit `release-approval.json`.
 - Never upload to Play or press Publish without an explicit publish yes in the current conversation
   (`authorization.mdc`). On that yes, the agent drives the console and publishes; it does not hand
   the labour back to the owner. The two first-publication declarations are ticked by the agent under
-  the recorded release approval (checkpoint 1.5).
+  the recorded release approval (debug checkpoint 1.5).
+- These stops are temporary debug features of a Dark Factory being tuned: they will be removed
+  once the process is self-sufficient, and until then they are not bypassed or forged.

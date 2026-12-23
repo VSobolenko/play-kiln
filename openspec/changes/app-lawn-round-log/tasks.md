@@ -4,7 +4,7 @@
 
 - [x] The slot is `apps/2026-10-01-lawn-round-log`; new and independent, built from its own plan,
   its own promise contract and the shared harness. No sibling slot's code is read
-  (`.cursor/rules/ideation-gate.mdc` § "The factory is not the market").
+  (`.cursor/rules/ideation-gate.mdc` § "The Dark Factory is not the market").
 - [x] **The app's own manifest requests no Android permission at all.** **Reason:** the promise that
   carries the slot is that the round does not wait on a login or on someone else's server being up,
   and the two loudest measured complaint classes are login failure and a server outage. The promise

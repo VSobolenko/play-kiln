@@ -2,7 +2,7 @@
 /**
  * preToolUse (all tools) — record the tool name, so delegation is observable rather than assumed.
  *
- * Why this exists: the factory's stated model is that the main chat orchestrates and the work runs
+ * Why this exists: the Dark Factory's stated model is that the main chat orchestrates and the work runs
  * in subagents and workers (`.cursor/rules/parallel-execution.mdc`). Nothing measured that. The
  * rule could be violated turn after turn and the only evidence was the owner noticing, which is how
  * he came to ask for it repeatedly. A rule with no sensor behind it is this repository's

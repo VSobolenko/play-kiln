@@ -1,4 +1,4 @@
-# Monetization strategy for the PlayKiln factory — 2026-09-23
+# Monetization strategy for the PlayKiln Dark Factory — 2026-09-23
 
 Goal: earn money by shipping a portfolio of apps and measuring which ones deserve
 more investment. This document fixes the verified constraints, the **spectrum of
@@ -6,7 +6,7 @@ things an app can sell** (§3), the rule for choosing among them per app (§3.6)
 the revenue **and cost** arithmetic (§2) — because all of these shape app design rather than
 being bolted on afterwards.
 
-Monetization is **not** a single factory-wide default. It is chosen per app from the
+Monetization is **not** a single Dark Factory-wide default. It is chosen per app from the
 spectrum in §3, and **purchases are emphasised over ads**: ads stay in the toolbox,
 but they lead only for apps that have nothing to sell. §0 records why.
 
@@ -20,7 +20,7 @@ Recorded so later sessions do not re-litigate them.
 | Why there is no house default | The owner's past commercial success came from apps **without ads but with in-app purchases of content and elements**, and that history was written down as "purchase-led is the starting hypothesis" — which then **became** the default it was never meant to be: every proposal, recipe and plan in this repository chose `purchase_led_single_unlock` | The history is evidence that purchases *can* work, not a prior that they *will*. It is one data point about one owner's catalogue, not a finding about a new app's audience. State a preference only when the app's own evidence produces it |
 | Purchase kinds in scope | **One-time unlocks** and **spendable consumables (token/credit packs)** — an open-ended in-app store, not only "remove ads"; ads as a parallel stream | Packs are consumables, never entitlements (§3.2); "remove ads" is a one-time unlock (§3.1) |
 | Subscriptions | **Banned** (owner, 2026-10-01) | Out of scope: recurring entitlement needs server-side validation plus a renewal/refund/cancellation/grace-period lifecycle. This is the reason for the ban, not a ban on servers; `subscription` is not in `ARCHETYPES`, so a plan naming it fails `check-economics.mjs` (§3.3) |
-| Child-directed apps | **No ads by default; paid app, IAP, or policy-compliant ads** | The archetype cannot be a factory-wide constant: a child-directed ads configuration must satisfy the Families ads regime, while no ads remains the low-risk product choice (§3.5) |
+| Child-directed apps | **No ads by default; paid app, IAP, or policy-compliant ads** | The archetype cannot be a Dark Factory-wide constant: a child-directed ads configuration must satisfy the Families ads regime, while no ads remains the low-risk product choice (§3.5) |
 | Remote configuration | **Firebase Remote Config** | Ad unit ids, feature flags, pack grants, and experiment arms change without a release; needs a Firebase project and `google-services.json` per slot (both gitignored) |
 | App verification | **On a real device/emulator, after an AdMob account exists** | The ads and billing adapters are compiled and unit-tested but **not** yet verified against live services |
 | Next work | **Niche and demand analysis first**, code second | No slot is scaffolded until an idea passes the distinctness and demand checks (`docs/niche-selection.md`) |
@@ -61,7 +61,7 @@ Console before planning a batch.**
 Sources: <https://support.google.com/googleplay/android-developer/answer/14151465>,
 <https://support.google.com/googleplay/android-developer/answer/9845334>.
 
-### 1.2 Repetitive-content policy — the existential risk to a factory
+### 1.2 Repetitive-content policy — the existential risk to a Dark Factory
 
 The Spam policy states:
 
@@ -77,7 +77,7 @@ Enforcement escalates: removals and suspensions count as **strikes**; multiple
 strikes can **terminate** the account; on termination **every app in the catalog is
 removed** and related accounts are permanently suspended.
 
-This is the largest structural risk to a factory model, but it is narrower than "many apps is
+This is the largest structural risk to a Dark Factory model, but it is narrower than "many apps is
 bad". The policy targets two distinct things, and only one of them is about volume:
 
 - **Copying other developers' apps** — shipping a slot that merely reproduces an app already
@@ -93,8 +93,8 @@ So the operating rules are:
   user gets from it that they do not get from the existing apps in that category. If that
   sentence cannot be written, the idea is not ready.
 - **Within our own catalog, no two slots may be near-identical.** That is the check that
-  matters for a factory, and it is enforceable.
-- The factory must **retire** weak slots deliberately. A growing catalog of near-identical dead
+  matters for a Dark Factory, and it is enforceable.
+- The Dark Factory must **retire** weak slots deliberately. A growing catalog of near-identical dead
   apps is exactly what the policy describes, and it is wasted maintenance as well.
 - The strongest distinctness levers are functionality and content, not colour and naming. A
   rename plus a new palette is the pattern to avoid; a new capability is not.
@@ -355,7 +355,7 @@ of scope*, not as a gate that may be satisfied:
 
 A slot meeting all three still needs the server-side lifecycle above, but it is not proposed because
 subscriptions are banned. The `billing` capability stays available for one-time and consumable
-purchases, which is what the factory uses it for.
+purchases, which is what the Dark Factory uses it for.
 
 ### 3.4 Ads as a parallel revenue stream
 
@@ -385,10 +385,10 @@ This is the case that proves monetization cannot be one fixed profile.
   parents/carers-only declaration is not a safe shortcut where the app or listing uses
   child-directed imagery or terminology: Play can override it, and misdeclaration risks removal
   or suspension.
-- **No ads is the factory's low-risk default, not a policy prohibition.** Ads may be used only
+- **No ads is the Dark Factory's low-risk default, not a policy prohibition.** Ads may be used only
   under the Families ads regime: approved self-certified Ads SDKs, no interest-based advertising
   or remarketing to children or users of unknown age, child-appropriate content, and compliant ad
-  formats. The factory's existing ads capability still must not be used as-is, because it lacks
+  formats. The Dark Factory's existing ads capability still must not be used as-is, because it lacks
   that verified child-directed configuration (`capabilities/ads/capability.json`, repo-verified).
 - IAP is not prohibited on policy grounds. Digital goods must use Play Billing; where children are
   in the audience, purchase presentation must avoid emotionally manipulative prompts,
@@ -435,7 +435,7 @@ Resulting archetypes:
 
 The purchase-led rows are not a guess about the market; they encode the owner's own
 commercial history — apps **without ads but with in-app purchases of content and elements**.
-That history was previously written here as "the factory's starting hypothesis", and writing it
+That history was previously written here as "the Dark Factory's starting hypothesis", and writing it
 that way is exactly how it stopped being a hypothesis: every plan, recipe and proposal this
 repository produced chose `purchase_led_single_unlock`, because the doctrine told the agent that
 was where to start. The history is now recorded as **evidence that purchases can work**, not as a
@@ -460,13 +460,13 @@ can reach $1,000/month.
   by the user and resets on reinstall, so it cannot be the only guard: for money-costing
   credit the authoritative debit happens server-side (`BillingController.spend` KDoc,
   `PurchaseAuthority.confirmSpend`).
-- **The factory draws the line at fulfilment cost**, declared per pack as `Fulfillment`:
+- **The Dark Factory draws the line at fulfilment cost**, declared per pack as `Fulfillment`:
   - `LOCAL` — the spend costs us nothing beyond lost revenue (a theme, a filter, a local
     feature). A device balance is sufficient; cheating costs a sale, not cash.
   - `SERVER_COST` — each spend incurs a real cost. A `PurchaseAuthority` is **mandatory**,
     and `PlayBillingController` refuses to serve such a catalog without one, loudly, at
     connect time (`BillingCatalog.requiresPurchaseAuthority()`, repo-verified).
-- **There is deliberately no default authority implementation.** The factory ships **no default
+- **There is deliberately no default authority implementation.** The Dark Factory ships **no default
   `PurchaseAuthority`**; `PurchaseLedger` treats a `SERVER_COST` pack with none configured as
   unauthorized (`authorizePurchase` returns false → `NotAuthorized`, with no credit granted)
   rather than trusting it. A permissive default looks safe and is not, which is worse than an
@@ -505,7 +505,7 @@ app has something worth selling repeatedly — content, credits, generations, an
 pays to talk to — model it as consumable packs plus a one-time unlock, and treat ads as optional.
 Where the app is a pure utility with nothing to sell, ads lead and a one-time "remove ads"
 unlock is the upsell. Subscriptions are out of scope entirely (§3.3). Never
-make any one of these the factory default: the "starting hypothesis" this section used to
+make any one of these the Dark Factory default: the "starting hypothesis" this section used to
 state is precisely how a default formed without anyone choosing it, and the archetype mix is
 expected to differ from slot to slot.
 
@@ -513,10 +513,10 @@ Affiliate deserves a deliberate look in verticals where it pays per action rathe
 than per impression (finance, travel, shopping, VPN), because there it can exceed ad
 revenue by a large multiple for the same user.
 
-## 5. What this means for the factory
+## 5. What this means for the Dark Factory
 
 **Enforcement status, added 2026-09-26.** Items 1, 5, 6 and 7 below were prose only, and the
-factory's first real slot shipped without any of them: a calculator with
+Dark Factory's first real slot shipped without any of them: a calculator with
 `capabilities.json = {"enabled": []}` passed every gate. They are now executable. Item 1 and
 item 5 are enforced by `scripts/check-economics.mjs` against each slot's `economics.json`, and
 `scripts/new-slot.mjs` refuses to create a slot without a validated plan. The contract is
@@ -586,7 +586,7 @@ Declaring these late causes rework, so they belong in slot setup:
    timing.)
 2. Which archetypes (§3.6) does the first batch use? Validate the decision rule against two
    or three real ideas from `docs/niche-selection.md` before scaffolding, rather than
-   assuming one profile for the factory.
+   assuming one profile for the Dark Factory.
 3. Which niche or vertical the first slots target — this decides whether affiliate is
    worth more than ads.
 4. What server design and cost model does `SERVER_COST` credit need, and when? Any "buy tokens to use

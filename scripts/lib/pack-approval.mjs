@@ -64,7 +64,7 @@ export const PACK_FILES_FIELD = 'packFiles'
 /**
  * The digest over a slot's authored pack inputs, plus the list it covered.
  *
- * Content-based for the same reason the build digest is: the factory works on a dirty tree, so the
+ * Content-based for the same reason the build digest is: the Dark Factory works on a dirty tree, so the
  * value has to describe the bytes on disk rather than a commit, and restoring the approved bytes
  * has to re-open the gate. Hashed through the helpers in `release-approval.mjs` so a byte folds
  * into both digests the same way.

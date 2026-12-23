@@ -7,7 +7,7 @@
  *   "Следует разместить ссылку на политику конфиденциальности на странице приложения в Google Play
  *    и в самом приложении, даже если оно не предназначено для детей и не получает..."
  *
- * `AGENTS.md` has stated that rule for a while, and the factory shipped a slot without the second
+ * `AGENTS.md` has stated that rule for a while, and the Dark Factory shipped a slot without the second
  * half anyway: `apps/2026-09-26-teacher-gradebook` declares `privacyPolicyUrl` in its store pack and
  * renders privacy *prose* plus a support e-mail in `AboutScreen.kt`, but nothing in its Kotlin can
  * open the policy. The prose was right and nothing measured it — the same shape of defect as a rule
@@ -66,10 +66,10 @@ export const OPENERS = Object.freeze([
  * policy the app can be required to mirror, and this module answers `UNVERIFIED` rather than `FAIL`
  * for one — which also means it can never be read as green.
  *
- * The Python half of the factory holds the same list — `scripts/store/model.py` reads
+ * The Python half of the Dark Factory holds the same list — `scripts/store/model.py` reads
  * `placeholderHosts` from `scripts/lib/play-assets.json`, the one source of truth for every Play
  * asset rule, and `scripts/store/render.py` and `validate.py` use it. Two holders of one list is the
- * shape that has bitten this factory before, so the agreement between this literal and the JSON
+ * shape that has bitten this Dark Factory before, so the agreement between this literal and the JSON
  * **must** be asserted; since `scripts/selftest.mjs` was deleted (2026-09-30) nothing asserts it any
  * more. That is a live hole, recorded as a finding in
  * `openspec/changes/reduce-factory-to-core/deletions.md` §7 rather than trusted: adding a host here
@@ -243,7 +243,7 @@ export function evaluateInAppPolicy(slotDir, { root = path.dirname(path.dirname(
     }
   }
 
-  // A placeholder address is not a policy yet. This branch exists because the factory's own scaffold
+  // A placeholder address is not a policy yet. This branch exists because the Dark Factory's own scaffold
   // tripped the check: `scripts/store/render.py` seeds every new pack with `https://example.com/privacy`, so every
   // freshly scaffolded slot suddenly had a "policy" the app could not open. Failing there would have
   // been wrong twice over — the pack is unfinished rather than broken, and `scripts/store/render.py` already says

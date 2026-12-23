@@ -1,9 +1,9 @@
 /**
  * Offline regression suite for `scripts/lib/client-secrets.mjs`.
  *
- * The sensor exists because the factory protected the repository and not the APK: `secret-guard`
+ * The sensor exists because the Dark Factory protected the repository and not the APK: `secret-guard`
  * blocks keys in git, and a slot that compiled a provider key into `app/src/main/` passed every gate
- * the factory had. The measured scale of the defect is in
+ * the Dark Factory had. The measured scale of the defect is in
  * `docs/research/2026-09-29-app-factory-prior-art.md` §3 row 8 (change B1): 66.3 % of 1,207
  * LLM-enabled Android apps carried at least one LLM-API misuse, 41.0 % leaked API credentials, and
  * secrets were found in 35 % of 50,000 Play apps.

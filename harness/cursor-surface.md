@@ -1,7 +1,7 @@
 # Cursor surface map (PlayKiln)
 
 Official Cursor agent configuration surfaces (2026). Skills / hooks / commands / MCP
-are only part of it. This factory uses **all** project-level surfaces that matter.
+are only part of it. This Dark Factory uses **all** project-level surfaces that matter.
 
 | Surface | Path | Role | PlayKiln |
 |---------|------|------|----------|
@@ -27,16 +27,16 @@ are only part of it. This factory uses **all** project-level surfaces that matte
 | `beforeShellExecution` | git-guard |
 | `beforeMCPExecution` | soft audit (never invent tools) |
 | `afterFileEdit` | lightweight edit ledger |
-| `stop` | one evidence follow-up (factory back-pressure) |
+| `stop` | one evidence follow-up (Dark Factory back-pressure) |
 
 ## Subagents vs skills vs commands
 
-- **Command** — human starts a factory phase (`/forge` finds the topic and builds it end to end, `/ship` develops an idea already in hand, `/release` ships after approval)
+- **Command** — human starts a Dark Factory phase (`/forge` finds the topic and builds it end to end, `/ship` develops an idea already in hand, `/release` ships after approval)
 - **Skill** — agent loads procedure when relevant
 - **Subagent** — separate context window for Planner / Generator / Evaluator / auditor
 
 Built-in Cursor subagents (`explore`, `bash`, `browser`) still run automatically.
-Project agents add **factory roles**.
+Project agents add **Dark Factory roles**.
 
 ## Sources
 

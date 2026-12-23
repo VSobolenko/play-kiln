@@ -63,7 +63,7 @@ half.** All three came out of 2026-10-16 and a reader comparing them should not 
   background and typeset or composite onto it, and three of the four export. Who holds the phone, what
   they brought to it, what they do with the result and where it is looked at are all different.
 
-**The part that must be stated plainly, because it is where a factory drifts into Repetitive
+**The part that must be stated plainly, because it is where a Dark Factory drifts into Repetitive
 Content:** this proposal deliberately does **not** re-sell a marketplace rule linter, a listing-copy
 writer, a batch-of-SKUs runner or a marketplace export pack — those are `plinth-product-photos`' shipped
 promises (`…capability-inventory.md` §2a) and this contract carries none of them (§6).
@@ -156,7 +156,7 @@ Three verbatim complaints carry the whole answer:
 3. **The claim that an image model renders `7.90` as something else is `UNVERIFIED` in this session.**
    No generation was run (the server's provider key is not set for a scout), so this proposal does not
    claim it as a measured finding. It is nevertheless the reason the design never lets a model draw a
-   price, and it costs nothing to honour: the factory's own backend has **no text endpoint at all** —
+   price, and it costs nothing to honour: the Dark Factory's own backend has **no text endpoint at all** —
    every routed operation is image-in/image-out or image-in/JSON-out
    (`docs/research/2026-10-16-generation-capability-inventory.md` §1b, §4.1) — so the text was always
    going to be typeset locally. The honest statement is: **the design is justified by the price-data
@@ -286,7 +286,7 @@ leader's price point.
 ### 5.1 The provider costs this plan is priced against
 
 `ON RECORD` — `docs/research/2026-10-16-money-ecosystem-ranking.md` §1 (read this session), whose own
-source is the factory's model registry crossed against a 2026-10-15 fal pricing read. The capability
+source is the Dark Factory's model registry crossed against a 2026-10-15 fal pricing read. The capability
 inventory's own row for each operation is quoted beside it.
 
 | Op | Model | Job in this app | Credits charged | Provider cost per call |
@@ -384,7 +384,7 @@ the connective floor once the handoffs ship.
 | `one-list-becomes-five-print-pieces` | **core** | **during** | `core_operation` | One list becomes a menu, a price card, a table tent, a window sign and a story post in the same look. *Reason:* no card on the pocket's six advertises a second print format for the same list, and the 500K+ leader is complained about for a feature it cannot show |
 | `prices-are-typeset-not-drawn` | **core** | during | `core_operation` | Every price is typed data typeset on the phone, never drawn by a model. *Reason:* the pocket's shared complaint is *accuracy* — 3 of 14 critical reviews, incl. Micra's *"the entered price amounts are not being retained"* |
 | `print-ready-export-no-watermark` | **core** | **after** | **`data_out`** | A print page through `PdfDocument` plus a share image through `ACTION_SEND`/`FileProvider`/`ACTION_CREATE_DOCUMENT`, with no watermark. *Reason:* the 1M+ leader is reviewed *"you can't even save high quality image without paying"*; paywall is 4 of 14 critical |
-| `the-shops-own-dish-on-the-card` | supporting | before | `data_in` | The owner photographs a dish or a shelf and the cut-out item sits on the generated card. *Reason:* the pocket's broken class (5 of 14 critical) is where images inside cards fail, and the cut-out is $0.018/1 credit in the factory's own registry |
+| `the-shops-own-dish-on-the-card` | supporting | before | `data_in` | The owner photographs a dish or a shelf and the cut-out item sits on the generated card. *Reason:* the pocket's broken class (5 of 14 critical) is where images inside cards fail, and the cut-out is $0.018/1 credit in the Dark Factory's own registry |
 | `shop-brand-kit-set-once` | supporting | during | `fit` | Colours, font and mark are set once and applied to every later set. *Reason:* Desygner at 4.6★/500K+ is reviewed *"the fonts not working correctly after I'm paying for it"* |
 | `find-a-list-or-a-price-row` | supporting | after | `find` | A search field over the shop's own catalogue finds a row or a past set. *Reason:* a Micra reviewer's actual use is *"specific, unique items that I sell"*, which is a list too long to scroll |
 | `list-survives-a-new-phone` | supporting | after | `durability` | The list and brand kit survive a reinstall and a phone change through the app's own backup rules. *Reason:* 2 of the pocket's 6 weakest cards are complained about for the data not following the owner |
@@ -461,10 +461,10 @@ Rejected, with the reason each lost, is recorded in the same file (`Menu Price C
   `INTERNET` at install time. No location, no audio, no contacts, no Bluetooth. The list import uses
   the picker and the Storage Access Framework (no runtime permission), and the export uses
   `ACTION_SEND` and `ACTION_CREATE_DOCUMENT` (no runtime permission).
-- **Capabilities required:** `billing` (Play Billing via the factory's `capabilities/billing` module
+- **Capabilities required:** `billing` (Play Billing via the Dark Factory's `capabilities/billing` module
   and a server-backed `PurchaseAuthority`). **Not `ads`.**
 - **A server is required, and its cost is stated rather than discovered.** The generated background is
-  a provider call with a server-only key; the factory's existing generation server is
+  a provider call with a server-only key; the Dark Factory's existing generation server is
   server-authoritative over a credit ledger with Play-confirmed purchases, two-phase
   reserve/settle/release, a $25/day spend cap and release-on-failure
   (`…generation-capability-inventory.md` §1c–1f). **Its cost is the provider cost in §5.1 —
@@ -539,13 +539,13 @@ days** — the threshold says when to stop; the $1,000/month target says what wo
    because §2 shows the pocket's measured complaint is lost price *data*, not model spelling.
 2. **Whether SMB owners will install a phone app for print work.** This is the kill criterion, and it
    is `UNVERIFIED` until this slot's own `store/outcomes.json` reading exists.
-3. **No conversion rate is measured on this shelf.** The only figure the factory has (~1–3 % for
+3. **No conversion rate is measured on this shelf.** The only figure the Dark Factory has (~1–3 % for
    one-time IAP) is labelled `UNVERIFIED` in `docs/monetization-strategy.md` §4.
 4. **The pack ladder is a proposal, not a reading.** Every enriched competitor card printed `free`,
    so no competitor price anchors it.
 5. **The effective Play fee tier is `UNVERIFIED`** — at 25–30 % the required multiple rises to
    3.5058–3.7562, which this ladder still clears but with less room (§5.4).
-6. **The recorded provider costs are the factory's own registry values**, not a live fal read today
+6. **The recorded provider costs are the Dark Factory's own registry values**, not a live fal read today
    (money plan, capability inventory "What is still missing"): the decider is re-reading each
    `fal.ai/models/<endpointId>` page.
 6a. **No enrichment of my own is behind any number in §3.4's richer rows.** The live attempt,
@@ -608,11 +608,11 @@ Nothing below is refused for "it already exists". An occupied shelf is evidence 
 |---|---|
 | **A flyer / poster maker** — the shelf's own headline job | **The shelf is a measured fortress and the buyer pays nothing for it.** `flyer maker` is `fortress` (14/23 rated incumbents at 4.5+, only 3/23 below 4.2) and `poster maker` is `fortress` (13/19 at 4.5+, 1/19 below), with Canva at 500M+, `Flyer Maker, Poster Maker` at 10M+ 4.8 (385 313 reviews) and `Poster Maker - Flyer maker` at 10M+ 4.7 (240 363); and the pocket's criticism is the business model — **paywall 6 of 12 critical (50 %) and ads 4 of 12 (33 %)**. There is no wedge statement here that is a difference in *functionality*, so it fails the bar before the arithmetic. **One precision, because it cuts the other way:** the flyer pocket's weakest card is `com.radioflyer.flyer` at **2.2★ with 500+ installs** — which is the **Radio Flyer** children's-bike app, not a flyer maker, so the pocket is even more entrenched than its 3-of-23 weak count suggests; the on-job cards there are `app.poster.maker.postermaker.flyer.designer` (4.2★, **10M+**), `com.thmobile.postermaker` (4.3★, **5M+**) and `com.postermaker.flyermaker.tools` (4.3★, 500K+). `MEASURED` — this session's scan + complaints runs. |
 | **A social-post-only maker** (money plan §4 C6) | **Worse money for the same gross, on a fortress shelf.** Net per sale at the same $14.99 is **$10.62 for 30 posts** against **$11.81 for 5 sets** here (the C3 division in §5.3), because each post costs $0.050 to serve while one set's background serves five artefacts; and it lands on the `flyer maker`/`poster maker` fortress where Canva ships the job free. |
-| **A QR-code digital menu with hosted pages** | **A recurring per-user hosting cost with no shape that funds it.** The measured competitors are `Menusa` (4.3, 10K+, ads false, IAP **false**) and `SaveMenu` (unrated, 5K+, IAP true) — i.e. the job is partly given away free — and a hosted menu is a per-user server cost with subscriptions banned, which leaves either a loss-making free tier or a licence this factory has not costed. Second reason: its artefact is a web page, not a printed one, so its `after` stage is not this shelf's. |
+| **A QR-code digital menu with hosted pages** | **A recurring per-user hosting cost with no shape that funds it.** The measured competitors are `Menusa` (4.3, 10K+, ads false, IAP **false**) and `SaveMenu` (unrated, 5K+, IAP true) — i.e. the job is partly given away free — and a hosted menu is a per-user server cost with subscriptions banned, which leaves either a loss-making free tier or a licence this Dark Factory has not costed. Second reason: its artefact is a web page, not a printed one, so its `after` stage is not this shelf's. |
 | **A price-list-plus-invoice app** | **The pocket's own install leader already occupies it at 500K+, and the invoice half drags in tax and legal content.** `com.oaklagcs.mypricelist` ("Make Price List & Invoice") holds **500K+ installs at 3.6★** and is reviewed as too simple rather than as wrong; adding invoicing means competing with dedicated invoicing apps on a document format, and it would make this proposal one sentence with the leader's. |
 | **A catalogue / PDF price-list maker** | **Its own head term is not the job the pocket is weak in.** The `Catalog Maker: PDF Price List` cards appear three times in the `price card maker` title scan, and a catalogue is a multi-page product document — a different artefact from a counter card, with a different buyer (a wholesaler rather than a shop counter) and a page-count-driven job this plan does not do. Keeping both would be one sentence. |
-| **A sticker / barcode label maker** | `scan-titles.mjs` measured a live `Price Label Maker` card, and the job needs a paired thermal printer (`Bluetooth / USB`) plus its own label stock — hardware this plan deliberately does not take on (§9). Its money is attached to printer compatibility, not to design, so this factory's edge does not apply. |
-| **A calculator, converter or unit tool of any kind** | Closed topic — the factory's own pipe-sizing slot shipped with `capabilities.json = {"schemaVersion": 1, "enabled": []}`, i.e. no revenue mechanism at all, while every gate passed (`docs/reviews/2026-09-26-slot-1-economics-postmortem.md`). Named here so it is not re-proposed. |
+| **A sticker / barcode label maker** | `scan-titles.mjs` measured a live `Price Label Maker` card, and the job needs a paired thermal printer (`Bluetooth / USB`) plus its own label stock — hardware this plan deliberately does not take on (§9). Its money is attached to printer compatibility, not to design, so this Dark Factory's edge does not apply. |
+| **A calculator, converter or unit tool of any kind** | Closed topic — the Dark Factory's own pipe-sizing slot shipped with `capabilities.json = {"schemaVersion": 1, "enabled": []}`, i.e. no revenue mechanism at all, while every gate passed (`docs/reviews/2026-09-26-slot-1-economics-postmortem.md`). Named here so it is not re-proposed. |
 
 ---
 

@@ -9,7 +9,7 @@ with two definitions drifts away from itself; see
 never restated").
 
 ``scripts/store/validate.py`` reads a pack exclusively through this module, so a
-path or a cap has exactly one definition in the factory.
+path or a cap has exactly one definition in the Dark Factory.
 
 Run ``python scripts/store/model.py`` to print every limit this module resolved.
 """
@@ -225,7 +225,7 @@ def release_note_overflow(locale: str, note: str) -> str | None:
 # Finished-product store copy — ban unfinished / early-release / roadmap tone
 # --------------------------------------------------------------------------------------------
 #
-# The factory ships a finished, tested product.  Release notes and listing short/full descriptions
+# The Dark Factory ships a finished, tested product.  Release notes and listing short/full descriptions
 # that apologise for being early, WIP or "coming soon" teach users the opposite.  Phrases live here
 # so the generator prompts and ``scripts/store/validate.py`` cannot drift; the failure sentence is
 # built from the matched phrase (verification-discipline: never a hand-written rule restated twice).
@@ -372,7 +372,7 @@ def screenshot_asset_name(kind: str, index: int) -> str:
 
 
 def shipped_count(kind: str) -> int:
-    """How many screenshots of ``kind`` the factory ships -- the declared pack inventory count."""
+    """How many screenshots of ``kind`` the Dark Factory ships -- the declared pack inventory count."""
     return int(SCREENS[kind]["ship"])
 
 
@@ -508,7 +508,7 @@ def composes_media(slot_dir: Path) -> bool:
     the feature graphic and the screenshot sets -- so its presence on disk, not the *declaration*
     in ``store/studio.json``, is what makes ``store/provenance.json`` required.
 
-    The two files belong to different phases of this factory.  ``store/studio.json`` is authored
+    The two files belong to different phases of this Dark Factory.  ``store/studio.json`` is authored
     before the UI is styled (``.cursor/rules/visual-identity.mdc``) while ``store/provenance.json``
     is written only by ``scripts/media-capture.mjs`` in phase 2, which refuses to run without the
     owner's recorded release approval; keying the requirement on the declaration therefore demanded
@@ -795,7 +795,7 @@ def find_slot(slug: str) -> Path:
 
 
 def supported_locales() -> tuple[str, ...]:
-    """The locales the factory declares support for, default first."""
+    """The locales the Dark Factory declares support for, default first."""
     additional = LOCALES.get("additional") if isinstance(LOCALES.get("additional"), list) else []
     ordered: list[str] = []
     for locale in (LOCALES.get("default"), *additional):

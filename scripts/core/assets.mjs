@@ -255,7 +255,7 @@ export function checkAssetFixtures() {
     fixtures.push(['1280x720 is 16:9', () => expectTrue(isAspect(1280, 720, assets), '16:9')])
     fixtures.push(['1080x1920 is 9:16', () => expectTrue(isAspect(1080, 1920, assets), '9:16')])
     fixtures.push(['1920x1080 is 16:9', () => expectTrue(isAspect(1920, 1080, assets), 'rotated 16:9')])
-    // The defect this guard exists for: a 5:8 canvas the factory once shipped.
+    // The defect this guard exists for: a 5:8 canvas the Dark Factory once shipped.
     fixtures.push(['1200x1920 is neither', () => expectTrue(!isAspect(1200, 1920, assets), '5:8 rejected')])
     fixtures.push(['1600x2560 is neither', () => expectTrue(!isAspect(1600, 2560, assets), '5:8 rejected')])
     // A float implementation rounds 1080/1920 to 0.5625 and passes; the integer form is exact, so
@@ -754,7 +754,7 @@ export function isPlaceholderHost(host, hosts) {
  * `store/studio.json`, is what makes `store/provenance.json` required.
  *
  * The distinction is the whole rule, because the two files belong to different phases of this
- * factory. `store/studio.json` is authored before the UI is styled (`.cursor/rules/visual-identity.mdc`,
+ * Dark Factory. `store/studio.json` is authored before the UI is styled (`.cursor/rules/visual-identity.mdc`,
  * stage 1); `store/provenance.json` is written only by `scripts/media-capture.mjs` in phase 2, which
  * refuses to run at all without the owner's recorded release approval. Keying the requirement on the
  * declaration therefore demanded a phase-2 artifact of every phase-1 slot, so every slot in

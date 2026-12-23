@@ -1,11 +1,15 @@
 # Ideation and money checklist
 
-This is the checklist the owner reads at **human checkpoint 1** — before an app is built — and again
-**after an app ships**, when its readings are in. Every line is a question the owner can answer
-without reading code, and every line names the artifact that answers it.
+PlayKiln is a **Dark Factory** — an autonomous Android / Google Play app Dark Factory — and in the
+autonomous loop the ideation and money checks are gates that programs read. While the process is
+being tuned, the owner reads this checklist at **temporary debug checkpoint 1** — before an app is
+built — and again **after an app ships**, when its readings are in. The human stop is a temporary
+debug feature and will be removed once the Dark Factory proves self-sufficient. Every line is a question
+the owner can answer without reading code, and every line names the artifact that answers it.
 
-**Checkpoint 1 is one decision:** *approve this plan and its price, or reject it.* Nothing is
-scaffolded before it, and the proposal is written to be accepted or rejected from this page.
+**Temporary debug checkpoint 1 (Dark Factory) is one decision:** *approve this plan and its price, or
+reject it.* Nothing is scaffolded before it, and the proposal is written to be accepted or rejected
+from this page.
 
 **Where the questions point.** This page asks the question and names the artifact and the values to
 check. The judgement rules themselves live in `.cursor/rules/*.mdc` (or the contract document named
@@ -14,7 +18,7 @@ of the plan is `node scripts/check-economics.mjs --slot <slug>`.
 
 ---
 
-## Part 1 — At checkpoint 1, before the app is built
+## Part 1 — At temporary debug checkpoint 1 (Dark Factory), before the app is built
 
 ### Q1. Is this the topic I would have chosen, or the example I gave?
 
@@ -22,7 +26,7 @@ of the plan is `node scripts/check-economics.mjs --slot <slug>`.
       the job is a paraphrase of an example the owner gave — its size, its offline-ness, its build
       estimate — the answer is no. Rule: `.cursor/rules/ideation-gate.mdc`.
 
-### Q2. Does the proposal sit in a category the factory has burned?
+### Q2. Does the proposal sit in a category the Dark Factory has burned?
 
 - [ ] Check the proposed job against the burned categories, including the one exception that lets an
       owner name the app himself. Rule: `.cursor/rules/ideation-gate.mdc`.
@@ -119,7 +123,7 @@ of the plan is `node scripts/check-economics.mjs --slot <slug>`.
 
 `node scripts/check-outcomes.mjs --slot <slug>` prints exactly one verdict, and the exit code carries
 it too. The reading is hand-recorded today, with an `observedAt` date and a `source` string — the
-factory has no revenue API, and that is the mechanism rather than an integration. Contract:
+Dark Factory has no revenue API, and that is the mechanism rather than an integration. Contract:
 `docs/monetization-owner.md`.
 
 ### The reading

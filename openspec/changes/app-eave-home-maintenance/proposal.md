@@ -17,7 +17,7 @@ A homeowner keeps service, filter, warranty and repair records for the house's a
 - Camera (`ActivityResultContracts.TakePicture`) and Photo Picker (`ActivityResultContracts.PickVisualMedia`) for nameplate and receipt photos; WorkManager + `NotificationChannel` for local reminders; `PdfDocument` + `FileProvider` + `ACTION_SEND` + SAF for export/backup; `dataExtractionRules`/`fullBackupContent` for Android backup.
 - Slot-owned visual identity declared in `store/studio.json` before the UI is styled: the **eave-corner** mark, slate-blue / limewash-cream / copper-verdigris palette with ember reserved for due/overdue, and the **Service Spine** per-asset timeline component.
 - Born multilingual: en-US default and ru-RU, every user-facing string a resource; a settings surface (in-app AppCompat language picker, light/dark/system theme, real behaviour preference) with persisted preferences.
-- In-app privacy policy link to the factory-hosted policy; no collection — the record stays on the device (billing path is the only network-capable component).
+- In-app privacy policy link to the Dark Factory-hosted policy; no collection — the record stays on the device (billing path is the only network-capable component).
 - **No** account, server, cloud sync, ads, subscription, analytics SDK, location, contacts, microphone, Bluetooth, widget or client-side paid API key.
 
 ## Capabilities
@@ -37,7 +37,7 @@ A homeowner keeps service, filter, warranty and repair records for the house's a
 - **What is bought:** permanent one-time unlock for unlimited homes and custom assets, recurring filter/service due-date reminders, warranty and service history, PDF/CSV export and manual backup/restore.
 - **Price:** **$6.99** one-time. Net per sale ≈ **$5.94** after Play's 15% fee. Target **$200/month** → `ceil(200 / 5.9415) = 34` net sales/month.
 - **Moment of payment:** when the owner adds a fifth asset, sets their first recurring filter/service reminder, or exports the home service history as PDF or CSV.
-- **Rejected alternatives:** `purchase_led_repeat_sales` (static records, no honest recurring consumable, no measured repeat-sale comparable); `ads_led_utility` (occasional job, shelf monetizes by IAP, ads worsen the privacy/clutter complaints); `purchase_only_no_ads` (no discovery funnel — the one measured paid comparable is unrated at 0+ installs); subscription banned by factory rule.
+- **Rejected alternatives:** `purchase_led_repeat_sales` (static records, no honest recurring consumable, no measured repeat-sale comparable); `ads_led_utility` (occasional job, shelf monetizes by IAP, ads worsen the privacy/clutter complaints); `purchase_only_no_ads` (no discovery funnel — the one measured paid comparable is unrated at 0+ installs); subscription banned by Dark Factory rule.
 - **Kill criteria:** `windowDays 60`, `minInstalls 400`, `minRevenueUsd 200` — read with `node scripts/check-outcomes.mjs --slot eave-home-maintenance`.
 
 ## Demand evidence

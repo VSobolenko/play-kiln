@@ -461,7 +461,7 @@ Read from `registry/apps.json`, **identity fields only** (`id`, `name`, `idea`) 
 
 | id | idea (as recorded) |
 |---|---|
-| `smoke` | Pipeline smoke test, proves the factory pipeline end to end |
+| `smoke` | Pipeline smoke test, proves the Dark Factory pipeline end to end |
 | `pipe-proof` | Throwaway pipeline proof, no hand edits |
 | `pipe-sizing` | US fuel gas pipe sizing workbook |
 | `teacher-gradebook` | Private offline classroom record book a teacher owns — grades, attendance, contacts, export |

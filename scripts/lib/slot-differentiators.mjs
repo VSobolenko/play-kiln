@@ -5,7 +5,7 @@
  *
  * Why this exists: recon finds why an app can win — a complaint every incumbent shares,
  * a job nobody serves, a number in a review — and that list is the product's actual
- * plan. It is also the first thing implementation quietly loses. The factory already
+ * plan. It is also the first thing implementation quietly loses. The Dark Factory already
  * has a shape for this: `economics.json` states how the app earns and a program reads
  * it. This module is the same idea for *what the app is for*. A twelve-point reason
  * list becomes a twelve-row contract, every row starts `deferred`, and a row may only
@@ -272,7 +272,7 @@ export function crudReport(value, { file = 'differentiators.json', raw = '' } = 
 }
 
 /**
- * Where a promise's evidence may come from: the measured research the factory keeps, or
+ * Where a promise's evidence may come from: the measured research the Dark Factory keeps, or
  * the proposal the recipe came from. The same two roots `economics.json` accepts, for
  * the same reason — the per-niche measurement lives in the proposal, and the method
  * record alone is a weaker link than a plan implies.

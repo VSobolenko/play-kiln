@@ -2,7 +2,7 @@
   "name": "playkiln",
   "private": true,
   "type": "module",
-  "description": "PlayKiln — Android APK factory harness",
+  "description": "PlayKiln — Dark Factory harness for Android apps",
   "engines": {
     "node": ">=22"
   },

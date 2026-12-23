@@ -30,7 +30,7 @@ release-approval.json
 # rather than a live code, so the committed pack has nothing to leak.
 #
 # Both names are listed because the console's own export is `promotion_codes.csv` while the
-# factory's convention for the same file is `promo-codes.csv`, and a rule that covers only
+# Dark Factory's convention for the same file is `promo-codes.csv`, and a rule that covers only
 # the second one leaves the console's real filename untracked-but-committable - which is how
 # a batch of 100 codes sat staged for a commit on 2026-09-29.
 promo-codes.csv

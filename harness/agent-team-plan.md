@@ -1,9 +1,9 @@
-# Agent-team plan: skills inventory and gap plan for BarStock and the factory
+# Agent-team plan: skills inventory and gap plan for BarStock and the Dark Factory
 
 Status: **plan for the owner's approval** — nothing in this document has been applied. No skill, rule,
 agent card or configuration was created or edited; the only file written is this one.
 
-Owner: PlayKiln factory owner.
+Owner: PlayKiln Dark Factory owner.
 Slot: `apps/2026-10-26-barstock` (`com.gexetr.barstock`, "BarStock: Cut Planner").
 Date: 2026-12-11.
 Author: agent-team architect (subagent), under `.cursor/rules/grounded-claims.mdc`.
@@ -12,7 +12,7 @@ Author: agent-team architect (subagent), under `.cursor/rules/grounded-claims.md
 
 ## Verdict
 
-The factory already owns a deep skill layer: **71 local `SKILL.md` files** across three roots
+The Dark Factory already owns a deep skill layer: **71 local `SKILL.md` files** across three roots
 (`.cursor/skills` 19, `.agents/skills` 25, `C:\Users\vsobo\.cursor\skills-cursor` 27), and the Android
 core of it is genuinely strong on Compose, adaptive layout, Navigation 3, edge-to-edge, R8, Play policy
 and intent security. What the layer does **not** contain is anything about the thing BarStock actually
@@ -24,13 +24,13 @@ session contain good material for exactly those holes (RevenueCat's billing reci
 `camerax` and billing-upgrade skills, MIT-licensed Android persistence/testing skills, an ASO audit
 skill) but **nothing for the domain core** — a 1D cut optimiser with a kerf model and an inventory
 ledger is this slot's own subject and has to be written here. Two local skills also carry **drift
-against the factory's current rules** (`android-compose-slot` still says "Navigation Compose" and
+against the Dark Factory's current rules** (`android-compose-slot` still says "Navigation Compose" and
 treats dynamic colour as optional; `play-store-listing` still says to add `ru` only when the idea is
 Russian-first), one skill (`play-compliance`) has **no parsable frontmatter description**, and the
 vendored `android-official` skills declare a `LICENSE.txt` that **is not on disk**. The plan below
 inventories all 71, records 9 external sources opened and 6 not, catalogues what is adoptable with its
-licence, proposes 6 BarStock-specific and 10 factory-wide skills with their done criteria, binds them
-to the 12 roles the factory runs, and closes with what must be updated so a skill is not forgotten.
+licence, proposes 6 BarStock-specific and 10 Dark Factory-wide skills with their done criteria, binds them
+to the 12 roles the Dark Factory runs, and closes with what must be updated so a skill is not forgotten.
 
 ---
 
@@ -70,7 +70,7 @@ signing; documentation): **Y** direct, **C** conditional, **N** not applicable t
 | `ralph-loop` | Filesystem-ledger grind loop with fresh context per iteration | C — long stuck tasks |
 | `play-store-listing` | Listing assets and copy for a slot | Y — release phase |
 | `android-architecture` | Single module first, UDF, layering when growing | Y |
-| `run-playkiln` | How to run the factory and a slot's build | Y |
+| `run-playkiln` | How to run the Dark Factory and a slot's build | Y |
 | `compose-quality` | State hoisting, stability, lists, accessibility, previews | Y |
 | `copilot-peer-agent` | GitHub Copilot CLI as second worker channel | Y |
 | `openspec-propose` | Propose a change with all artifacts in one step | Y — stage 0.8 |
@@ -230,7 +230,7 @@ than a missing skill, because a skill that teaches the old rule is worse than no
 | 4 | `play-compliance` has **no parsable `name`/`description` frontmatter** | A `Grep` for `^(name|description):` over the 19 `SKILL.md` files returns 18 files, `play-compliance` absent (MEASURED) | Per `cursor.com/docs/skills`, a skill with no description is unlikely to be picked automatically — so the Play compliance pass can silently not happen. |
 | 5 | The 10 vendored `android-official` skills declare `license: Complete terms in LICENSE.txt`, but **no LICENSE file exists** in that tree | `Grep` found 10 declarations; `Glob **/LICENSE*` under `.agents/skills/android-official` returned 0 files (MEASURED; the tree was consolidated into `.cursor/skills/vendor/android/` on 2026-12-12, which carries a LICENSE beside each skill) | Provenance is incomplete: a vendored skill must carry its licence text, per `.cursor/rules/visual-identity.mdc`'s own standard for vendored icon sets. Apache-2.0 is the upstream licence at `android/skills` `LICENSE.txt`, but the local copy has no record. |
 | 6 | `codex-peer-agent` delegates "via Codex MCP" | `.cursor/skills/codex-peer-agent/SKILL.md:3` (MEASURED) | `AGENTS.md` § "Agent model" says the MCP `codex` tool is only for short dialogue and long tasks must go through `scripts/codex-run.mjs`; the skill does not say so. |
-| 7 | The factory's depth of BarStock testing does not match what the build declares | Room `MigrationTestHelper` assets are wired in `app/build.gradle.kts:145-148`, but `app/src/androidTest` holds only `ui/home/HomeScreenTest.kt`; `app/src/test` holds 15 files, **none** under `domain/planning/` (MEASURED by Glob) | The solver, kerf model and reconciliation planner have no unit tests on disk, and no migration test exists despite the schema-export setup. This is the strongest argument for the BarStock-specific skills in § 5.1. |
+| 7 | The Dark Factory's depth of BarStock testing does not match what the build declares | Room `MigrationTestHelper` assets are wired in `app/build.gradle.kts:145-148`, but `app/src/androidTest` holds only `ui/home/HomeScreenTest.kt`; `app/src/test` holds 15 files, **none** under `domain/planning/` (MEASURED by Glob) | The solver, kerf model and reconciliation planner have no unit tests on disk, and no migration test exists despite the schema-export setup. This is the strongest argument for the BarStock-specific skills in § 5.1. |
 
 ---
 
@@ -250,7 +250,7 @@ skill; the row says what artifact proves it worked.
 | `barstock-backup-transfer` | Versioned notebook backup/restore and CSV in/out through real system surfaces | `domain/backup/{NotebookBackup,CsvTransfer,ShareIntents}.kt`, `data/settings/AppSettings.kt` | A database → one versioned JSON file; a chosen file → a restored database or a named refusal | Export→import round-trip is byte-identical in content; a wrong-schema file is refused by name and leaves the DB untouched; on device, `ACTION_CREATE_DOCUMENT` and `ACTION_SEND` are observed opening a chooser | generator, verifier / 3–4 |
 | `barstock-pdf-and-labels` | Plan/report PDF rendering and QR label encode/decode symmetry | `domain/report/{PlanPdf,ReportPdf,QrEncoder,ReportStrings}.kt`, `ui/report/*` | A plan → a PDF whose assumptions, cut count and kerf arithmetic are on the page; a remnant identity → a QR matrix | Extracted PDF text contains every totals row of the plan; the encoded QR decodes back to the exact identity string; a label printed from the app scans in the app | generator, verifier / 3–4 |
 
-### 5.2 Factory-wide
+### 5.2 Dark Factory-wide
 
 | Skill | Purpose | Files / APIs covered | Inputs → outputs | Done criterion | Role / stage |
 |---|---|---|---|---|---|
@@ -263,14 +263,14 @@ skill; the row says what artifact proves it worked.
 | `subagent-brief-authoring` | Write a self-contained dispatch brief: scope, deliverable, falsifier, file boundaries, grounded-claims duty | `harness/roles/*.md`, `.cursor/rules/parallel-execution.mdc` | A task → a prompt file a fresh context can execute | A worker given only the brief returns the named artifact and a claim ledger; a brief missing the duty or the falsifier is rejected by the orchestrator |
 | `verify-sensor-authoring` | Add a check to `scripts/core/*.mjs` with an inline fixture, and prove the fixture fails on the old behaviour | `scripts/core/*.mjs`, `scripts/verify.mjs`, `scripts/core/index.mjs` | A defect → a fixture leg | The new check fails when the defect is reintroduced, and passes on the fixed tree; the failure message is built from the check, not hand-written |
 | `device-verification-record` | Drive the named device and leave a durable record | `adb -s R58MB3SGZVL`, `uiautomator dump`, `screencap -p` (bytes), `device-verification.json` | A journey → a record with serial, timestamp, artifact sha256/`buildDigest`, ≥3 observations | The record passes `slot.device`; every tap coordinate came from the hierarchy, not a screenshot; every capture went to `.kiln/scratch/` |
-| `slot-doc-writer` | Keep slot documentation in the slot and factory documentation at root | `apps/<slot>/docs/**`, `README.md`, ADRs, `store/*.md` | Decisions, annex notes and a release → documents in the right place | No slot-specific document remains under root `docs/`; every document's claims are labelled; a doc naming a symbol that no longer exists fails a link check |
+| `slot-doc-writer` | Keep slot documentation in the slot and Dark Factory documentation at root | `apps/<slot>/docs/**`, `README.md`, ADRs, `store/*.md` | Decisions, annex notes and a release → documents in the right place | No slot-specific document remains under root `docs/`; every document's claims are labelled; a doc naming a symbol that no longer exists fails a link check |
 
 ---
 
 ## 6. Role matrix
 
-Roles are the factory's own cards (`harness/roles/*.md`, `.cursor/agents/*.md`, `AGENTS.md` § "Agent
-model"). Stage numbers follow `AGENTS.md` § "Factory pipeline". "Mandatory" means read **before** the
+Roles are the Dark Factory's own cards (`harness/roles/*.md`, `.cursor/agents/*.md`, `AGENTS.md` § "Agent
+model"). Stage numbers follow `AGENTS.md` § "Dark Factory pipeline". "Mandatory" means read **before** the
 role's first action, not "available".
 
 | Role (card) | Pipeline stage(s) | Mandatory skills to read before work | Missing today |
@@ -320,7 +320,7 @@ Notes:
 | A | Read and use the existing 71 skills per § 6; no file changes | **Safe now** — read-only |
 | B | Fix the drift: `android-compose-slot` (Nav3, no dynamic colour), `play-store-listing` (born-multilingual), `play-compliance` (add a description), `codex-peer-agent` (durable runner), and add the missing `android-official` licence text | **Needs the owner's consent** — editing skills |
 | C | Write the 6 BarStock skills (§ 5.1) and prove each done criterion on the slot | Needs consent; touches skills only, never app code from this plan |
-| D | Write the 10 factory-wide skills (§ 5.2), starting with the three that are already defects in the slot: Room migration, one-time billing, QR scanning | Needs consent |
+| D | Write the 10 Dark Factory-wide skills (§ 5.2), starting with the three that are already defects in the slot: Room migration, one-time billing, QR scanning | Needs consent |
 | E | Vendor the adopted external skills with their licence text and a provenance row (Apache-2.0 and MIT sources only, per § 3) | Needs consent; licence text must be committed |
 | F | Wire the matrix into the files of § 7.1 and add the `harness.skills` check | Needs consent; a rule/check change |
 | G | Add the ASO and documentation writer agent cards via `create-subagent` | Needs consent; `.cursor/agents/` is configuration |
@@ -358,7 +358,7 @@ Nothing in this plan starts a Gradle build, touches signing, or moves a git ref.
 | All 13 BarStock promises are still `deferred` | MEASURED | `apps/2026-10-26-barstock/differentiators.json` — 13 claims, every `"status": "deferred"` |
 | BarStock enables only the `billing` capability | MEASURED | `apps/2026-10-26-barstock/capabilities.json` (`"enabled": ["billing"]`) |
 | BarStock's plan is `purchase_led_single_unlock` at $19.99 with 90-day / 500-install / $500 kill criteria | MEASURED | `apps/2026-10-26-barstock/economics.json` (`archetype`, `priceUsd`, `killCriteria`) |
-| The factory's worker ladder is Codex → Copilot CLI → generator → orchestrator | ON RECORD | `harness/dual-agent.md:96` |
-| The factory runs 5 role cards and 7 `.cursor/agents` cards | MEASURED | `Glob harness/roles/*.md` → 5; `Glob .cursor/agents/*.md` → 7 |
+| The Dark Factory's worker ladder is Codex → Copilot CLI → generator → orchestrator | ON RECORD | `harness/dual-agent.md:96` |
+| The Dark Factory runs 5 role cards and 7 `.cursor/agents` cards | MEASURED | `Glob harness/roles/*.md` → 5; `Glob .cursor/agents/*.md` → 7 |
 | The role matrix and gap list are a recommendation, not a measured market fact | INFERRED | They follow from the inventory rows above; no skill's value has been measured in a run |
 | Adopting an external skill would improve the slot's outcome | UNVERIFIED | No controlled trial exists; the first check would be a run of the adopted skill against `node scripts/verify.mjs --slot barstock` and a before/after finding count |

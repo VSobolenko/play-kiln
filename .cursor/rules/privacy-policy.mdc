@@ -1,15 +1,15 @@
 ---
-description: Every slot ships a real, factory-hosted privacy policy — generated from its data practices, publicly reachable, and openable inside the app
+description: Every slot ships a real, Dark Factory-hosted privacy policy — generated from its data practices, publicly reachable, and openable inside the app
 alwaysApply: true
 ---
 
-# The policy is hosted by the factory, not requested from the owner
+# The policy is hosted by the Dark Factory, not requested from the owner
 
-Play asks every listing for a privacy-policy URL, and the factory answered badly: `2026-09-22-smoke`,
+Play asks every listing for a privacy-policy URL, and the Dark Factory answered badly: `2026-09-22-smoke`,
 `2026-09-23-pipe-proof` and `2026-09-25-pipe-sizing` all carry `https://example.com/privacy` — a
 placeholder that is not a policy — and `2026-10-02-laneset` declared none until it was published. The
 owner's instruction,
-recorded 2026-10-02, is that the factory stop leaving this to whoever remembers: *generate the policy
+recorded 2026-10-02, is that the Dark Factory stop leaving this to whoever remembers: *generate the policy
 and use it — no stubs, because stubs are not needed; real, immediately.*
 
 ## Rules
@@ -17,7 +17,7 @@ and use it — no stubs, because stubs are not needed; real, immediately.*
 - **The policy is generated from the app's real data practices.** `store/privacy.md` is written by
   `scripts/store/render_documents.py` from the pack's declarations, preserving human edits; it is the
   committed source of truth. Never hand the user a policy that does not describe the shipped app.
-- **It is hosted at a real public HTTPS URL, and the factory does the hosting.** The command is
+- **It is hosted at a real public HTTPS URL, and the Dark Factory does the hosting.** The command is
   `node scripts/publish-privacy.mjs --slot <slug>`; the runbook is `docs/privacy-policy-hosting.md`.
   Putting the question to the owner — "where will you host it?" — is the defect this rule exists to
   stop.

@@ -302,7 +302,7 @@ function readDetails(listing) {
  * Read the reviewed Data safety CSV verbatim.
  *
  * Play expects the raw CSV produced by its own template, whose question rows cannot
- * be reconstructed from documentation, so the factory never synthesises that file.
+ * be reconstructed from documentation, so the Dark Factory never synthesises that file.
  * It is exported from Play Console, filled in, reviewed, and committed as
  * `store/data-safety.csv`; this function only proves it looks like that file.
  */

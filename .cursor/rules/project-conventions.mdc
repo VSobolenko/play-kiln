@@ -1,11 +1,11 @@
 ---
-description: PlayKiln factory conventions — shared harness, isolated Android slots
+description: PlayKiln Dark Factory conventions — shared harness, isolated Android slots
 alwaysApply: true
 ---
 
 # PlayKiln conventions
 
-- This repo is an **APK factory**, not a single product.
+- This repo is an **APK Dark Factory**, not a single product.
 - New apps live under `apps/<date>-<slug>/` with unique `applicationId`
   `com.gexetr.<slug>`.
   - `com.gexetr` is the developer account's existing Play namespace; already
@@ -25,7 +25,7 @@ alwaysApply: true
   reports `contactEmail` / `privacyPolicyUrl` values on `example.com` (and `localhost`, and a
   non-HTTPS scheme) as unfinished in the generated human-checks list; the privacy policy URL has no
   default, because it has to be hosted somewhere the owner controls.
-- Do **not** copy `.cursor/`, `.agents/`, or OpenSpec factory config into a slot.
+- Do **not** copy `.cursor/`, `.agents/`, or OpenSpec Dark Factory config into a slot.
 - Do **not** use Flutter, React Native, Expo, or Next.js for new slots.
 - Improve the root harness when the same mistake repeats across apps.
 - Secrets/keystores never committed. Use `.env.example` placeholders only.

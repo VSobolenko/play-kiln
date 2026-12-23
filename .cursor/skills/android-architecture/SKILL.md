@@ -30,7 +30,7 @@ Dependency direction is fixed: **`ui -> domain <- data`**. The UI never imports 
 
 ## 2. Unidirectional data flow
 
-- **One immutable `@Immutable data class <Feature>UiState` per screen**, every field with a default so `UiState()` is the initial state and previews need no factory. Derived values are properties (`val canSubmit: Boolean get() = name.isNotBlank()`), never stored duplicates.
+- **One immutable `@Immutable data class <Feature>UiState` per screen**, every field with a default so `UiState()` is the initial state and previews need no ViewModel factory. Derived values are properties (`val canSubmit: Boolean get() = name.isNotBlank()`), never stored duplicates.
 - **Events are a sealed interface**: `sealed interface <Feature>Event { data object SaveClicked : Event; data class NameChanged(val name: String) : Event }`. The screen's signature is exactly `state: UiState` in, `onEvent: (Event) -> Unit` out - the scaffold's `HomeScreen` / `HomeEvent`.
 - **The ViewModel owns the state**: private `MutableStateFlow`, public `asStateFlow()`, mutated only through `update { it.copy(...) }`. State derived from repository streams is `stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), Initial)` - it survives rotation without keeping work alive off-screen (`SettingsViewModel` is the scaffold example).
 - **Compose collects lifecycle-aware**: `collectAsStateWithLifecycle()` from `lifecycle-runtime-compose`, never `collectAsState()`.
@@ -78,7 +78,7 @@ Escalate to Hilt when the slot has WorkManager, ViewModels scoped to the navigat
 
 ## 8. Bans
 
-Each line is a defect the factory has shipped or nearly shipped.
+Each line is a defect the Dark Factory has shipped or nearly shipped.
 
 - **Business logic in a composable** - branching on domain rules, deciding data, computing totals.
 - **Mutable state shared across screens** - a ViewModel or singleton holding another screen's state, a global holder, a second copy of the truth.
@@ -100,4 +100,4 @@ Opened 2026-12-12 while writing this:
 - developer.android.com/develop/ui/compose/state-saving, /testing, /libraries
 - github.com/android/nowinandroid - docs/ArchitectureLearningJourney.md
 - Vendored skills under `.cursor/skills/vendor/android/`: `navigation/navigation-3`, `testing/testing-setup`, `jetpack-compose/adaptive`, `jetpack-compose-performance`
-- Factory state: `scaffold/android-compose/app/src/main/java/com/gexetr/scaffold/ui/` (HomeScreen, HomeUiState, HomeViewModel, SettingsViewModel, PlayKilnApp), `scaffold/android-compose/gradle/libs.versions.toml`
+- Dark Factory state: `scaffold/android-compose/app/src/main/java/com/gexetr/scaffold/ui/` (HomeScreen, HomeUiState, HomeViewModel, SettingsViewModel, PlayKilnApp), `scaffold/android-compose/gradle/libs.versions.toml`

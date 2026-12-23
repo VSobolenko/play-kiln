@@ -114,7 +114,7 @@ export const REQUIRED_STRING_FIELDS = Object.freeze([
 
 /**
  * Where a name may point for its evidence, mirroring `slot-economics.mjs`'s `EVIDENCE_REF_PATTERN`:
- * factory methodology in `docs/research/`, an open proposal in `docs/ideation/`, or the proposal
+ * Dark Factory methodology in `docs/research/`, an open proposal in `docs/ideation/`, or the proposal
  * after scaffold under `apps/<date>-<slug>/docs/`. Kept in the same shape so a reviewer reads one
  * pattern, not two.
  */

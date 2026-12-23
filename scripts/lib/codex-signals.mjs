@@ -104,7 +104,7 @@ const SIGNALS = [
     // real file, so SpawnChild fails with `CreateProcessAsUserW failed: 1920` before the command
     // starts. A worker in that state has read nothing and written nothing, so its zero exit code is
     // not delivery — and the classifier previously called it `DONE`, because the failure line is
-    // timestamped and therefore never reached the signal scan. The factory now removes that alias
+    // timestamped and therefore never reached the signal scan. The Dark Factory now removes that alias
     // directory from the Codex child's `PATH`, so ordinary `workspace-write` works and
     // `danger-full-access` is not required; it remains a diagnostic escape hatch, not a default.
     //

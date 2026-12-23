@@ -25,7 +25,7 @@ number killed it.
 
 ## What this run measured
 
-Every demand, install, rating, price and complaint figure in this document came out of the factory's own
+Every demand, install, rating, price and complaint figure in this document came out of the Dark Factory's own
 sensors on **2026-10-16**, run as `--concurrency 1` after a concurrent pass timed out against Play:
 
 ```powershell
@@ -41,7 +41,7 @@ node scripts/scan-complaints.mjs --concurrency 2 --top 6 --query "interior desig
 `.kiln/scratch/recon-2026-10-16/` and is disposable.
 
 **Honest limits, stated rather than implied.** These are signed-out `en-US` Play searches: the store is
-personalised and geo-dependent, so this is a spot check and not the factory's reachable market. Play
+personalised and geo-dependent, so this is a spot check and not the Dark Factory's reachable market. Play
 shows install *buckets*, not counts. No price was read from a checkout screen: the subscription prices
 below are quoted from **user reviews that name the amount they were billed**, which is a weaker reading
 than a store listing and is labelled as such wherever it appears.
@@ -145,7 +145,7 @@ and install buckets as printed): `com.pixery.homeai` **2.8★** / 10K+, `com.coo
 `com.virtualminds.airoomdesign` 3.7★ / 5K+, `com.wonder.idealhouse.app` 3.8★ / 100K+,
 `com.icandesignapp.all` 4.0★ / 10M+. Note what that list is: **three of the seven are 10M+-install apps
 rated 3.3★ or below** — large install bases with bad reviews, which is the strongest shape of pocket
-this factory's own screening method names (`docs/niche-selection.md` §3).
+this Dark Factory's own screening method names (`docs/niche-selection.md` §3).
 
 **Boundary against our own catalogue — the same job test.** Our catalogue's taken job that is nearest is
 `plinth-product-photos`: *"Turn a seller's own product photos into per-marketplace listing cards: server
@@ -185,7 +185,7 @@ should read it that way.
 net proceeds per $1.00 charged   = (1 − 0.15 Play fee)(1 − 0.02 refund)(1 − 0.02 FX)(1 − 0.01 fraud)
                                  = 0.8081766   ≈ $0.8082
 K at a 60 % target margin        = 1 / (0.8081766 × (1 − 0.60)) = 3.0933833
-the factory's credit ceiling     = $0.025 per credit  (the dearest enabled operation)
+the Dark Factory's credit ceiling = $0.025 per credit  (the dearest enabled operation)
 minimum honest price per credit  = $0.025 × 3.0933833 = $0.0773346
 
 net proceeds per sale = gross × 0.8082
@@ -194,7 +194,7 @@ net per sale          = net proceeds − model cost
 sales / month for $1,000 = 1000 ÷ net per sale
 ```
 
-**The operations this job calls, and what one render costs the factory** (`MEASURED` — capability
+**The operations this job calls, and what one render costs the Dark Factory** (`MEASURED` — capability
 inventory §1; `apps/2026-10-15-plinth-product-photos/server/src/registry.ts` is the registry that
 declares them, cited there at `registry.ts:48-63`):
 
@@ -266,7 +266,7 @@ net per sale = $2.42 − $4.35 = −$1.93   → the pack loses money on every sa
 
 The ladder above is priced per credit precisely because of this: at 2 credits a render the shape is
 sound, and at 7 it inverts. **Do not ship a render pack whose credit price assumes a one-credit
-operation** — that is the failure mode this row records, and it is arithmetic over the factory's own
+operation** — that is the failure mode this row records, and it is arithmetic over the Dark Factory's own
 priced registry, not a market opinion.
 
 ### Why this shape, and the ones it rejects
@@ -274,7 +274,7 @@ priced registry, not a market opinion.
 | Archetype | Verdict | The revenue fact that decided it |
 |---|---|---|
 | `purchase_led_repeat_sales` | **chosen** | Every render costs real money at the moment it is served (`O-10` $0.040, `O-08` $0.104858). A consumable pack is the only shape where the money for a unit is collected *before* the cost of serving it, and this job produces **iteration volume** naturally: the measured user behaviour is trying 20 photos and 10 variants (`interior.home.design.ai` review: *"I tried around 20 different photos from different rooms, different angles"*). |
-| `purchase_led_single_unlock` | rejected | One price against a recurring per-use cost is an unbounded loss on a heavy user — quantified on this very shelf in the money ranking §6: 600 credits costs the factory $15.00 in provider fees, and the unlock's net is collected once. The unlock survives only as the *convenience* half ($9.99, zero model cost), never as the thing that funds calls. |
+| `purchase_led_single_unlock` | rejected | One price against a recurring per-use cost is an unbounded loss on a heavy user — quantified on this very shelf in the money ranking §6: 600 credits costs the Dark Factory $15.00 in provider fees, and the unlock's net is collected once. The unlock survives only as the *convenience* half ($9.99, zero model cost), never as the thing that funds calls. |
 | `ads_led_utility` | **rejected — the arithmetic kills it outright** | `ON RECORD` (money ranking §2.1): a rewarded-video-centric app earns ≈ **$0.05 per DAU per day**. Price the free tier: 1 000 DAU × one render/day at the *cheapest* restyle op ($0.040) = **$1 200/month** of provider cost against ≈ $1 000/month of ad revenue. **An ads-led app that gives away model operations loses money at every scale.** This is also why the photo-enhancer sub-shelf is refused. |
 | `purchase_only_no_ads` | rejected | A price with no discovery (`docs/monetization-strategy.md` §4) and no way to fund a per-use cost. Also, a consumer does not pay up front for an app they have not seen work on their own room. |
 
@@ -328,7 +328,7 @@ this section said 23 and 7, which was a miscount, and it is corrected here rathe
 `compound` carrier; neither string is a machine translation.
 
 **The name is never the category.** `AI Interior Design` was generated as the negative control, scored
-64, and loses to every candidate — the `Calculator` defect this factory paid for once already.
+64, and loses to every candidate — the `Calculator` defect this Dark Factory paid for once already.
 
 ---
 
@@ -396,7 +396,7 @@ structural rather than a disclaimer:
 - **Data safety must declare the photo as transmitted off the device**, because it is: each render sends
   the room image to the model provider. `AGENTS.md` defines *collect* as "transmitting data off the
   device"; this slot therefore does **not** get to declare "no data collected" the way an offline slot
-  does. The privacy policy is generated from those declarations and hosted by the factory
+  does. The privacy policy is generated from those declarations and hosted by the Dark Factory
   (`.cursor/rules/privacy-policy.mdc`), and retention of the uploaded image is stated there.
 - **No invented provenance.** The app does not claim the image is a photograph of the future room; it
   labels it a visualisation, which is also what makes the staging job honest to a buyer.
@@ -453,7 +453,7 @@ numbers in the reason. A declared criterion that cannot be missed is not a crite
 
 ## Build estimate
 
-**ESTIMATE, and explicitly never a criterion:** **≈ 180–260 hours of factory time**, assuming the
+**ESTIMATE, and explicitly never a criterion:** **≈ 180–260 hours of Dark Factory time**, assuming the
 existing fal-backed credit server is extended for this job rather than built again — intake and version
 state, the one-variable control surface, the instruction-edit and relight pipeline, the pack ladder and
 credit-cost disclosure before every action, the export and share handoffs, the settings surface, and the
@@ -461,7 +461,7 @@ multilingual resource layer.
 
 Per the owner's instruction recorded 2026-10-08, build time is **information for the owner and never a
 ranking, refusal, narrowing or kill criterion** (`.cursor/rules/ideation-gate.mdc` § *Build cost is
-information, never a criterion*; `AGENTS.md`). If the arithmetic above is right, the factory spends the
+information, never a criterion*; `AGENTS.md`). If the arithmetic above is right, the Dark Factory spends the
 time; if it is wrong, no estimate would have saved it.
 
 ---
@@ -522,8 +522,8 @@ division in §Revenue above). That is a refusal, and it would take the whole she
 
 **The second reading that would break the ladder rather than the wedge:**
 `./gradlew :app:dependencyInsight` does not apply here — the right check is a fresh provider price read.
-Recorded provider costs are the factory's own values, not live page reads (`UNVERIFIED` — capability
-inventory, final table: *"Every recorded `costMicroUsd` is the factory's own value, not a live fal price
+Recorded provider costs are the Dark Factory's own values, not live page reads (`UNVERIFIED` — capability
+inventory, final table: *"Every recorded `costMicroUsd` is the Dark Factory's own value, not a live fal price
 read today"*). If `O-10` or `O-08` rose above the **$0.025-per-credit ceiling**, every pack price above
 would have to be re-derived or the slot refused; the decider is re-reading each endpoint's page at
 `fal.ai/models/<endpointId>`.
@@ -568,5 +568,5 @@ room-gauge is a queued unbuilt proposal and lumintra-light-planner is a killed s
 A consumer will pay a one-time pack for room control rather than a weekly charge | UNVERIFIED | no conversion or install reading on this shelf establishes it. Decided by: the outcomes reading in apps/roomlumen/store/outcomes.json after 90 days, or by the enrich command in "The reading that would flip this proposal"
 Trademark clearance for "Roomlumen" | UNVERIFIED | no register was queried this session. Decided by: a class-9 search of TMview, USPTO, EUIPO and WIPO for Roomlumen and its close variants; a clean Play search is not clearance
 The exact permission consequence of declaring CAMERA alongside a system-camera intent | UNVERIFIED | not read this session. Decided by: the platform guide for the chosen contract (PickVisualMedia / TakePicture / ACTION_IMAGE_CAPTURE)
-Live fal prices still match the recorded costMicroUsd values | UNVERIFIED | capability inventory final table says every recorded cost is the factory's own value. Decided by: re-reading each endpoint page at fal.ai/models/<endpointId>
+Live fal prices still match the recorded costMicroUsd values | UNVERIFIED | capability inventory final table says every recorded cost is the Dark Factory's own value. Decided by: re-reading each endpoint page at fal.ai/models/<endpointId>
 ```

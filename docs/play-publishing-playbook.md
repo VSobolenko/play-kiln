@@ -1,9 +1,16 @@
 # Play publishing playbook
 
-This is the ordered handoff for taking a verified PlayKiln slot live. **Factory**
-means automated by the harness; **Agent** means a Play Console action the agent performs
-after an explicit publish yes (checkpoint 2); **Human** means an owner decision (plan,
-product approval, publish authorization) or a tooling assist the sandbox cannot do.
+PlayKiln is a **Dark Factory** — an autonomous Android / Google Play app Dark Factory that takes a slot
+from recon through plan/spec, implementation, tests and device verification,
+signed release and store pack, `/eval`, Play Console publish, and post-ship outcomes and lessons in
+committed memory (`scripts/run-autonomy.mjs` + `harness/autonomy/roles/{setup,writer,checker}.md` +
+committed memory `harness/autonomy/memory/*.jsonl`). This is the ordered handoff for taking a
+verified PlayKiln slot live. **Dark Factory** means automated by the harness; **Agent** means a Play
+Console action the agent performs after an explicit publish yes (checkpoint 2); **Human** means an
+owner decision (plan, product approval, publish authorization) or a tooling assist the sandbox
+cannot do. The three human stop points — checkpoint 1 (plan), checkpoint 1.5 (release/product) and
+checkpoint 2 (publish) — are **temporary debug checkpoints** kept while the process is tuned and
+will be removed once it proves self-sufficient; the mechanics below are accurate either way.
 
 ## 1. Confirm account prerequisites — Human
 
@@ -20,15 +27,17 @@ state them.
 
 Sources: **NEEDS-VERIFICATION** — `FACTS.md` supplies no official account, verification, or closed-test URLs.
 
-## 2. Ship and verify the slot — Factory, with two human checkpoints
+## 2. Ship and verify the slot — Dark Factory, with two temporary debug checkpoints
 
-The slot has two phases and the owner stands between them.
+The slot has two phases and, while the Dark Factory is being tuned, the owner stands between them at
+temporary debug checkpoints.
 
-**Phase 1 — `/ship <idea>`.** After plan approval the factory creates the slot, implements it,
-tests it and produces a **debug** build to review. It does **not** sign, render store assets or
-capture screenshots; that work is wasted if you want the app changed.
+**Phase 1 — `/ship <idea>`.** After plan confirmation at the temporary debug checkpoint the Dark Factory
+creates the slot, implements it, tests it and produces a **debug** build to review. It does
+**not** sign, render store assets or capture screenshots; that work is wasted if you want the app
+changed.
 
-**Human checkpoint — approve the release.** Install the debug APK
+**Temporary debug checkpoint 1.5 — approve the release.** Install the debug APK
 (`app/build/outputs/apk/debug/app-debug.apk`), check the UI and behaviour yourself, and state
 the approval. Only then is it recorded:
 
@@ -40,7 +49,7 @@ The record is bound to a digest of the app's sources, so editing the app after a
 invalidates the approval and the release tools refuse until you approve the revision you
 actually reviewed (`.cursor/rules/release-gate.mdc`).
 
-**Phase 2 — `/release <slug>`.** Now the factory signs the releases, composes the store pack,
+**Phase 2 — `/release <slug>`.** Now the Dark Factory signs the releases, composes the store pack,
 captures screenshots, verifies the slot and runs `/eval`.
 
 Required handoff evidence:
@@ -60,7 +69,7 @@ accepted /eval
 
 The human reads the final summary and diff. A worker's “done” is not evidence.
 
-Sources: factory contract in `AGENTS.md`; no external citation required.
+Sources: Dark Factory contract in `AGENTS.md`; no external citation required.
 
 ## 3. Create the Play app — Human
 
@@ -74,7 +83,7 @@ this API to make changes to an existing app (that has at least one APK uploaded)
 Until the first manual release exists, a draft app also accepts only draft releases
 through the API — see <https://developers.google.com/android-publisher/tracks>.
 
-## 4. Establish signing — Factory + Human
+## 4. Establish signing — Dark Factory + Human
 
 **The runbook is [`docs/signing.md`](signing.md)**, and the binding boundary is
 `.cursor/rules/signing-keys.mdc`: where the key lives and why outside the repository, what
@@ -82,16 +91,16 @@ through the API — see <https://developers.google.com/android-publisher/tracks>
 section keeps only what belongs to the publishing handoff — the fingerprint comparison and the rotation
 reference.
 
-**Factory:** `scripts/sign-release.mjs` configures or inspects the local upload key,
+**Dark Factory:** `scripts/sign-release.mjs` configures or inspects the local upload key,
 keeps the keystore outside Git, reads ignored `keystore.properties`, and reports the
 upload-certificate SHA-256 fingerprint. `scripts/prepare-release.mjs` builds the
 release APK/AAB, verifies the APK signature, and records the fingerprint in
 `dist/release-manifest.json` as `signing.fingerprintSha256`.
 
 **Human:** enroll the app in Play App Signing during the Console flow and compare the
-expected upload certificate with the factory's recorded fingerprint before upload.
+expected upload certificate with the Dark Factory's recorded fingerprint before upload.
 
-Factory upload-key material and Play App Signing are separate control surfaces. The
+Dark Factory upload-key material and Play App Signing are separate control surfaces. The
 exact external distinction between the upload key and Google's app-signing key is
 **NEEDS-VERIFICATION** because `FACTS.md` provides no signing documentation; `docs/signing.md`
 records the same label for the same reason rather than resolving it by assertion.
@@ -108,7 +117,7 @@ For key rotation or reset — reference only, the procedure is not invented here
 5. Re-run release preparation and verification before any upload.
 
 Sources: **NEEDS-VERIFICATION** — no official Play App Signing or key-rotation URL is present in `FACTS.md`.
-The factory's own half of this section is measured in `docs/signing.md`; `FACTS.md` remains the reason
+The Dark Factory's own half of this section is measured in `docs/signing.md`; `FACTS.md` remains the reason
 the external distinction stays labelled rather than stated.
 
 ## 5. Perform the first upload — Agent (`[assist]` for the file chooser)
@@ -118,7 +127,7 @@ upload. When the sandboxed browser denies `DOM.setFileInputFiles` on the bundle 
 step is an **`[assist]`**: the agent opens the page, names the absolute path under `dist/`,
 asks the owner to drop the file, waits, then continues. Complete any first-upload setup the
 Console requires and confirm that the package name and upload certificate are accepted. The
-factory must not attempt `play-upload.mjs` before this first Console upload succeeds.
+Dark Factory must not attempt `play-upload.mjs` before this first Console upload succeeds.
 
 Uploading a bundle is not creating a release, and a draft release is not a submission. The
 measured ladder that carries a draft release from this upload to `Изменения на проверке` is
@@ -131,7 +140,7 @@ on the file chooser).
 
 ### 5.1 The release-submission ladder — recorded 2026-09-29
 
-Written after the factory's first real slot (`Mark Book for Teachers`, `com.gexetr.teachergradebook`,
+Written after the Dark Factory's first real slot (`Mark Book for Teachers`, `com.gexetr.teachergradebook`,
 app id `4973392289635183576`) was actually submitted — and after an earlier attempt to follow this
 repository's own instructions failed at **every** control, because the instruction named labels that
 are not controls. Everything below was read off the live RU console on 2026-09-29 and walked end to
@@ -164,7 +173,7 @@ sequences those screens; it does not duplicate them. Numbers quoted here (`Вы�
 - *What the agent does:* tick `Подтвердить, что приложение соответствует Правилам программы для
   разработчиков` and `Принять экспортное законодательство США`, **once the slot carries a recorded
   release approval**. These are accepted **once per app** rather than per release, and no field of the
-  pack carries them — the factory transcribes the two rows and their captions and stops. In the
+  pack carries them — the Dark Factory transcribes the two rows and their captions and stops. In the
   observed run both were already ticked and the dialog's primary button was disabled, which is the
   evidence that nothing remained to save there.
 - *Why it is agent-performed:* the approval is the human checkpoint — the owner reviews the plan and
@@ -186,7 +195,7 @@ sequences those screens; it does not duplicate them. Numbers quoted here (`Вы�
   to drop files into the open chooser / fields, waits, then continues the ladder. The pack already
   **renders** every asset (`scripts/store/render.py`) and `scripts/media-capture.mjs` already
   **produces** the screenshots, but the upload itself cannot be done by the sandboxed browser the
-  factory drives: the field is a hidden `input[type=file]` that only appears after `Добавить
+  Dark Factory drives: the field is a hidden `input[type=file]` that only appears after `Добавить
   объекты`, and `DOM.setFileInputFiles` is denied by the browser sandbox. That limitation is why
   the assist exists — not why the owner owns publication.
 - *Why it is a precondition:* while the dashboard row `Настройте страницу приложения` is open,
@@ -201,16 +210,16 @@ sequences those screens; it does not duplicate them. Numbers quoted here (`Вы�
 - *The console's own prose on that page, verbatim:* `Следует разместить ссылку на политику
   конфиденциальности на странице приложения в Google Play и в самом приложении, даже если оно не
   предназначено для детей и не получает...` — the public URL satisfies one half of the
-  requirement and the app satisfies the other. Hosting the URL is **the factory's** act, not the
+  requirement and the app satisfies the other. Hosting the URL is **the Dark Factory's** act, not the
   owner's: `node scripts/publish-privacy.mjs --slot <slug>` publishes `store/privacy.md` to a real
   public HTTPS page during development and records the URL (`docs/privacy-policy-hosting.md`,
   `.cursor/rules/privacy-policy.mdc`).
 - **Defect this ladder surfaced — recorded, not fixed here.** The slot ships the policy **only** as
   a URL. `AboutScreen.kt` renders the support e-mail and the prose `about_privacy_body`, and no
   `Uri.parse`, `ACTION_VIEW` or `CustomTabsIntent` exists anywhere in the slot's Kotlin, so the
-  in-app half is missing. No factory gate looked for it, so it passed every check.
+  in-app half is missing. No Dark Factory gate looked for it, so it passed every check.
 - **Fix class:** the About screen opens the same URL through an openable link (`ACTION_VIEW` or
-  `CustomTabsIntent`), plus a factory check that a slot declaring `listing.privacyPolicyUrl` has an
+  `CustomTabsIntent`), plus a Dark Factory check that a slot declaring `listing.privacyPolicyUrl` has an
   openable-link call site in its own Kotlin. Not done in this change.
 
 #### The ladder
@@ -321,7 +330,7 @@ sequences those screens; it does not duplicate them. Numbers quoted here (`Вы�
   будут отправлены сразу.`
 - *Read this literally:* **when the check finds nothing, the changes go to review immediately —
   there is no second confirm button to look for.** `Осталось: максимум 13 минут` is the console's
-  own estimate and not a wait the factory has to schedule.
+  own estimate and not a wait the Dark Factory has to schedule.
 
 **Step 9 — the terminal state.** `[verify]`
 
@@ -373,21 +382,21 @@ screens of `.../tracks/4699531965830041024/releases/1/`; the
 compliance floor (the privacy policy in both places) and §Store-pack contract; `DESIGN.md`; the
 generated [`docs/play-console-walkthrough.md`](play-console-walkthrough.md) for field-level detail.
 
-## 6. Complete the store listing — Factory prepares, Agent pastes after checkpoint 2
+## 6. Complete the store listing — Dark Factory prepares, Agent pastes after temporary debug checkpoint 2
 
-**Factory:** generates listing text within 30/80/4000-character limits, a 512×512
+**Dark Factory:** generates listing text within 30/80/4000-character limits, a 512×512
 icon, a 1024×500 feature graphic, 6 phone screenshots, 4 seven-inch screenshots,
 and 4 ten-inch screenshots per locale. It validates format, dimensions, alpha, byte
 size, and count.
 
 **Agent:** after the publish yes, pastes listing fields and continues the ladder. Store
 graphics use `[assist]` (file chooser). The owner may correct copy that is wrong; the
-product decision that the pack matches the app was checkpoint 1.5. Provide demo
+product decision that the pack matches the app was temporary debug checkpoint 1.5. Provide demo
 credentials in `store/review-notes.md` when the app is gated.
 
 Sources: **NEEDS-VERIFICATION** — `FACTS.md` names Play Console Help article 9866151 but provides no official URL.
 
-## 7. Complete legal and audience declarations — Agent after checkpoint 2
+## 7. Complete legal and audience declarations — Agent after temporary debug checkpoint 2
 
 Use the generated files as evidence, not as authorization to guess. After the publish
 yes, the **agent** fills these Console forms from the pack:
@@ -401,7 +410,7 @@ yes, the **agent** fills these Console forms from the pack:
 - Complete target-audience declarations.
 - Confirm permissions, foreground-service types, exact-alarm use, and reviewer access.
 
-The owner owns the truth via checkpoint 1.5 / checkpoint 2 and may correct answers; the
+The owner owns the truth via temporary debug checkpoints 1.5 / 2 and may correct answers; the
 agent performs the clicks. If code, policy, and form disagree, stop and fix the app or
 the draft before submission.
 
@@ -437,7 +446,7 @@ the valid ID list. The agent submits the derived answers after the publish yes; 
 owner corrects if they are wrong. Editing the generated prose to contradict the
 declarations cannot make the gate pass.
 
-Data safety is the one form with a documented write endpoint, so the factory may
+Data safety is the one form with a documented write endpoint, so the Dark Factory may
 upload it from a reviewed CSV instead of typing it by hand:
 `POST /androidpublisher/v3/applications/{packageName}/dataSafety` with body
 `{"safetyLabels": "<CSV contents>"}`. The CSV is still authored from the slot's real
@@ -453,9 +462,9 @@ Sources: <https://developers.google.com/android-publisher/api-ref/rest/v3/applic
 <https://developers.google.com/android-publisher/api-ref/rest/v3/edits.details>.
 Full surface: [`docs/research/2026-09-23-google-play-automation-surface.md`](research/2026-09-23-google-play-automation-surface.md).
 
-## 8. Complete AI-content declarations when relevant — Factory + Agent
+## 8. Complete AI-content declarations when relevant — Dark Factory + Agent
 
-**Factory:** verify that generative-AI features include in-app reporting or flagging,
+**Dark Factory:** verify that generative-AI features include in-app reporting or flagging,
 do not produce prohibited content, and are more than a thin API wrapper.
 
 **Agent:** after the publish yes, complete the applicable Console declarations from the
@@ -584,7 +593,7 @@ A repeated press opens repeated save windows and leaves the owner dismissing dup
 this section was written from. Sources: `.cursor/rules/release-gate.mdc` § "Tooling assists";
 `docs/play-console-checklist.md` §5 and §10; owner's instruction, recorded 2026-10-07.
 
-## 10. Roll out — Agent after checkpoint 2; Factory may automate later updates
+## 10. Roll out — Agent after temporary debug checkpoint 2; Dark Factory may automate later updates
 
 A release reaches review through the ladder in **§5.1**; nothing can be rolled out before it has
 been submitted there and approved. After Google's approval, the agent chooses the production release
@@ -599,18 +608,18 @@ an explicit publish yes in the current conversation.
 
 Sources: **NEEDS-VERIFICATION** — no official edits/tracks/staged-rollout URL is present in `FACTS.md`.
 
-## 11. Publish — Agent (after checkpoint 2)
+## 11. Publish — Agent (after temporary debug checkpoint 2)
 
 Review Console warnings, legal declarations, countries, price, and rollout choice.
 Press **Publish** only when they match the approved release and the owner has answered yes to
-«may I proceed to publish?». Checkpoint 2 is that authorization — not labour for the owner.
+«may I proceed to publish?». Temporary debug checkpoint 2 is that authorization — not labour for the owner.
 The agent presses Publish; the owner is yes/no and corrections, plus `[assist]` file drops where
 tooling requires them (owner's decision, recorded 2026-10-04). Supersedes any earlier text that
 assigned the Publish click exclusively to the owner.
 
 Sources: owner's decision 2026-10-04 in `.cursor/rules/release-gate.mdc`; `MISSION.md`.
 
-## 12. Monitor after launch — Human + Factory
+## 12. Monitor after launch — Human + Dark Factory
 
 Monitor Android vitals and user feedback. Treat these as bad-behavior ceilings:
 

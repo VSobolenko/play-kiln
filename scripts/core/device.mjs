@@ -1,6 +1,6 @@
 // The on-device run, as an artifact with a sensor: "I tested it on the phone" resolving to a file.
 //
-// Why this exists. `.cursor/rules/device-testing.mdc` states the factory's contract — the agent that
+// Why this exists. `.cursor/rules/device-testing.mdc` states the Dark Factory's contract — the agent that
 // built the app installs it on the attached phone, drives every screen itself, and only then hands
 // the owner a product to judge — and its own "How it is verified" section records the gap this
 // module closes: the rule is "enforced by **the run and its record**, not by a script", and nothing
@@ -323,7 +323,7 @@ export function deviceChecks(slotDir) {
  */
 export function deviceFixtures() {
   return guard('device.fixtures', () => {
-    // `.kiln/scratch/` is the only place a factory process may write, and a run-unique directory
+    // `.kiln/scratch/` is the only place a Dark Factory process may write, and a run-unique directory
     // under it keeps two concurrent runs from reading each other's fixtures
     // (`.cursor/rules/workspace-hygiene.mdc`). A passing run removes its sandbox; a failing one
     // keeps it, because the tree is what tells a reader what happened.

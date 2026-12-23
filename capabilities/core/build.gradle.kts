@@ -33,7 +33,7 @@ android {
         }
     }
 
-    // Publish one release variant; the factory pins the version, never a branch.
+    // Publish one release variant; the Dark Factory pins the version, never a branch.
     publishing {
         singleVariant("release") {
             withSourcesJar()

@@ -5,7 +5,7 @@
  * throwaway sandboxes: one implementation, two callers, and a CLI failure and a test failure cannot
  * drift apart.
  *
- * Why this exists: the factory's `secret-guard` hook and `.cursor/rules/security-secrets.mdc` protect
+ * Why this exists: the Dark Factory's `secret-guard` hook and `.cursor/rules/security-secrets.mdc` protect
  * the **repository**, and nothing protected the shipped **APK**. A slot that compiled a provider key
  * into `app/src/main/` would pass every other gate and ship the credential. The measured exposure is
  * in `docs/research/2026-09-29-app-factory-prior-art.md` §3 row 8; the rule is

@@ -20,10 +20,10 @@ The screen assumes a rating is proof the category supports an app at all (Play w
 
 ## Queries scanned
 
-- **trade-calculators** — Trade and professional calculators. The measured electrician field has a 5M+ install leader selling ads + IAP, with weak mid-tier competitors. That is a fact about that one shelf, recorded so the sensor can be checked - it is not a template the factory should copy. The factory shipped a calculator out of this group and it failed commercially, which is why calculators are now a closed topic. (5 queries)
+- **trade-calculators** — Trade and professional calculators. The measured electrician field has a 5M+ install leader selling ads + IAP, with weak mid-tier competitors. That is a fact about that one shelf, recorded so the sensor can be checked - it is not a template the Dark Factory should copy. The Dark Factory shipped a calculator out of this group and it failed commercially, which is why calculators are now a closed topic. (5 queries)
 - **hobby-tools** — Hobby and enthusiast tools. Passionate users with repeat use and disposable income, and jobs that incumbents often serve badly. (5 queries)
 - **narrow-health** — Narrow-angle health and care tracking. The measured assistive field (visual schedule autism) had the weakest incumbents seen: many rated apps, most of them poor. (4 queries)
-- **ai-engine** — AI-capability tools (DeepSeek as engine). The factory holds a DeepSeek key, so a slot can sell consumable inference credit (SERVER_COST fulfilment). Only viable where AI does a tedious niche job, never as a chat window — see AGENTS.md 'Defaults to suppress'. (2 queries)
+- **ai-engine** — AI-capability tools (DeepSeek as engine). The Dark Factory holds a DeepSeek key, so a slot can sell consumable inference credit (SERVER_COST fulfilment). Only viable where AI does a tedious niche job, never as a chat window — see AGENTS.md 'Defaults to suppress'. (2 queries)
 - **controls** — Calibration controls. Known verdicts from manual reading. Used to detect sensor drift, not as candidates. (1 queries)
 - **ad-hoc** — Ad-hoc queries. Queries supplied with --query on this invocation. (2 queries)
 

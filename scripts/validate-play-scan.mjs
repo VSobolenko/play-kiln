@@ -55,7 +55,7 @@ const EXPECTED = {
  *
  * `mechanismSays` is therefore an OBSERVATION for the pollution class — recorded from a real run and
  * printed, never compared. Honestly: **`late blight` currently returns `candidate`**, and the
- * `candidate` label is the dangerous part of this defect, because the factory acts on a GO.
+ * `candidate` label is the dangerous part of this defect, because the Dark Factory acts on a GO.
  */
 const BLIND_SPOTS = {
   'first aid guide': {

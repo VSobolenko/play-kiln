@@ -6,7 +6,7 @@ alwaysApply: false
 
 # The test runs on the phone, not in an emulator
 
-The factory hands the owner a **finished product**, so testing is not a stage that can be outsourced to
+The Dark Factory hands the owner a **finished product**, so testing is not a stage that can be outsourced to
 the reviewer. The agent that built the app runs it. The owner's instruction, recorded 2026-10-01:
 
 > "Есть такой очень важный пункт, как тестирование, потому что агент должен сам себя полностью всё
@@ -20,7 +20,7 @@ the reviewer. The agent that built the app runs it. The owner's instruction, rec
 In one sentence: **the attached Samsung Galaxy A40 over adb is the test target, it is fully ours to
 drive, and an emulator is not used** — because a running AVD loads the machine, and a slow machine
 slows every later slot in the same day. The emulator is not a cheaper device; it is a tax on the whole
-factory.
+Dark Factory.
 
 **The target is named by serial, because more than one phone can be attached.** On 2026-10-03 two
 devices were on `adb` at once and an agent drove the wrong one for a whole run, so the identity is
@@ -54,7 +54,7 @@ as any second device does.
   `exec-out uiautomator dump /dev/tty` and `dumpsys package`, drives `shell input tap` / `input text` /
   `input keyevent`, and photographs with `exec-out screencap -p` as **bytes**.
 - That is the whole controllable surface this rule relies on. Nothing here is invented: every action
-  the rule asks for is a subcommand the factory already runs, or a `DroidAgentKit` tool already
+  the rule asks for is a subcommand the Dark Factory already runs, or a `DroidAgentKit` tool already
   configured for this project in `.cursor/mcp.json`.
 - Two pieces of existing text still point at an emulator, and this rule supersedes both: the hint
   `emulatorHint()` prints when no device is attached, and `.cursor/commands/ui-verify.md`'s table,
@@ -113,9 +113,9 @@ as any second device does.
   `uiautomator` dumps and logcat captures are written through `scripts/lib/scratch.mjs`
   (`SCRATCH_DIR`, `scratchDirFor('device-<slot>')`) — not `%TEMP%`/`%TMP%`, not `$TMPDIR`, not
   anywhere else outside the repository. `.cursor/rules/workspace-hygiene.mdc` governs this and the
-  reason is the owner's machine: a factory that fills the system temp directory has spent something
+  reason is the owner's machine: a Dark Factory that fills the system temp directory has spent something
   that was not its to spend, and a PNG among the files makes that mess unreadable rather than small.
-- **From a factory process, `adb` goes through `scripts/adb.mjs`** (`node scripts/adb.mjs -s R58MB3SGZVL shell …`, `--out <path>` for a screenshot): it decides adb's state directory inside `.kiln/scratch/`, where a sandboxed worker has a writable home, and falls back to setting the variables inside `cmd.exe` when a sandbox strips the environment block.
+- **From a Dark Factory process, `adb` goes through `scripts/adb.mjs`** (`node scripts/adb.mjs -s R58MB3SGZVL shell …`, `--out <path>` for a screenshot): it decides adb's state directory inside `.kiln/scratch/`, where a sandboxed worker has a writable home, and falls back to setting the variables inside `cmd.exe` when a sandbox strips the environment block.
 - **A capture is bytes, and on Windows it is never piped as text.** `adb exec-out screencap -p`
   through a text pipeline mangles CR/LF and yields a file that is not a PNG — the device-capture
   readiness probe recorded the trap, and `media-capture.mjs` passes `{ binary: true }` for exactly
@@ -131,7 +131,7 @@ as any second device does.
 - Reporting a UI journey as verified while the taps were hand-guessed from coordinates nobody read
   from the hierarchy.
 - Making a second Gradle invocation concurrent with an install or a run in the same slot.
-- Wiping, resetting or uninstalling anything on the owner's phone that the factory did not put there,
+- Wiping, resetting or uninstalling anything on the owner's phone that the Dark Factory did not put there,
   and leaving a device-wide setting changed behind a run.
 - Writing a screenshot, a UI dump or a log to the system temp directory because it was the convenient
   path.

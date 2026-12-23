@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "note": "Exploratory screen for the 2026-09-26 ideation run. Eight occupation/hobby/life families the factory has not screened, plus two calibration controls with known manual verdicts (habit tracker = fortress, bjj training log = dead-zone) so sensor drift is detectable in the same run.",
+  "note": "Exploratory screen for the 2026-09-26 ideation run. Eight occupation/hobby/life families the Dark Factory has not screened, plus two calibration controls with known manual verdicts (habit tracker = fortress, bjj training log = dead-zone) so sensor drift is detectable in the same run.",
   "steeringWarning": "This file is a SENSOR INPUT, not a build direction. A query appearing here is not a recommendation, and a `candidate` verdict is a spot check over ratings, not a measurement of demand or revenue. Every idea chosen for a slot must come from docs/ideation/ and pass scripts/check-economics.mjs. Calculators, converters and generic arithmetic tools are a closed topic (.cursor/rules/ideation-gate.mdc).",
   "archetypes": [
     {
       "id": "unscreened-professions",
       "label": "Professionals whose users are not developers",
-      "why": "The niche-selection heuristic: a job where the person doing the work would never build the app. None of these families has been screened by this factory.",
+      "why": "The niche-selection heuristic: a job where the person doing the work would never build the app. None of these families has been screened by this Dark Factory.",
       "queries": [
         "massage therapist notes",
         "personal trainer client tracker",
@@ -60,7 +60,7 @@
     {
       "id": "daily-use-health",
       "label": "Daily-use behaviour and health counters",
-      "why": "The highest-frequency use shape the factory can build offline; frequency is what an ads-led plan needs (docs/monetization-strategy.md 2.1). Health claims are a posture question, not a demand question.",
+      "why": "The highest-frequency use shape the Dark Factory can build offline; frequency is what an ads-led plan needs (docs/monetization-strategy.md 2.1). Health claims are a posture question, not a demand question.",
       "queries": [
         "sober days counter",
         "quit vaping tracker",

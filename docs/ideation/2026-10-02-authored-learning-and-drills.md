@@ -5,7 +5,7 @@ refusals that led to it. Everything below is labelled **MEASURED** (a command ru
 this session), **ON RECORD** (a named source states it and was read), **INFERRED**, or
 **UNVERIFIED**.
 
-**Read boundary observed.** Nothing under `apps/**` was opened. The only views of the factory's own
+**Read boundary observed.** Nothing under `apps/**` was opened. The only views of the Dark Factory's own
 work were the `id` / `name` / `idea` fields of `registry/apps.json` and the killed lists in
 `docs/research/2026-09-24-market-decision.md` and `docs/niche-selection.md`.
 
@@ -85,7 +85,7 @@ Three further visible cards (`xyz.plus44.part107ready`, `com.logicpathsystems.fa
 
 **The demand is proven and the money is rent.** An **occupied shelf is demand evidence**, and the
 10K+ install bucket with 440 exact reviews is the proof someone earns here. **8 of the 11** visible
-incumbents are unrated — per the factory's own discipline an unrated incumbent is evidence of
+incumbents are unrated — per the Dark Factory's own discipline an unrated incumbent is evidence of
 *failure*, not vacancy: the rated ones (10K+, 1K+, 1K+) are where the installs are, and the two
 best-rated are free with no in-app purchase at all.
 
@@ -197,7 +197,7 @@ Every clause answers a complaint a named user wrote:
 | "sUAS-only" | *"there are topics that are specifically fixed wing topics only"* (`com.part107.faa.exam`, 3★) |
 | "no ads" | *"literally constant pornographic ads"*; *"breaks for commercial at 13 questions"* (ads = 33% of the pocket's critical reviews) |
 | "no subscription" | *"if you pay for the week/month subscription"* (paywall = 33%) |
-| "no account" | the login class is the shelf's neighbour complaint on the factory's other shelves; on **this** shelf it is **INFERRED** from the job, not measured — no login complaint appeared in the 6 critical reviews read |
+| "no account" | the login class is the shelf's neighbour complaint on the Dark Factory's other shelves; on **this** shelf it is **INFERRED** from the job, not measured — no login complaint appeared in the 6 critical reviews read |
 
 ## 5. The archetype, and the three that were rejected with a revenue reason
 

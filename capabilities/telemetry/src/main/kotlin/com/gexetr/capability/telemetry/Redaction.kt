@@ -4,7 +4,7 @@ package com.gexetr.capability.telemetry
  * Removes values that must never reach a log sink, a crash report or an event stream.
  *
  * This is a safety net, not a licence: never pass user content, tokens, e-mail addresses or
- * free-form user text to telemetry in the first place. [scrub] exists because a factory ships
+ * free-form user text to telemetry in the first place. [scrub] exists because a Dark Factory ships
  * many apps and one careless `log("$request")` should not leak anything.
  */
 object Redaction {

@@ -40,7 +40,7 @@ UNVERIFIED — Ceiling: at the deliberately conservative hypothetical of convert
 
 INFERRED — The target is possible but not yet shown reachable: 169 monthly purchases requires a high conversion from a new unknown listing, so the first 30-day kill criteria are 500 installs and $1,000 revenue rather than a claim that the target will happen.
 
-MEASURED — Archetype selection: `purchase_led_single_unlock` fits the complaint-backed “bought once, never rented” wedge; `purchase_led_repeat_sales` is rejected because local drills and recordings do not create a consumable that costs the factory to serve; `ads_led_utility` is rejected because ad complaints are explicit and interrupting a timing drill conflicts with the job; `purchase_only_no_ads` is rejected because $6.99 needs starter-flow discovery and an in-app unlock. Evidence: sampled ads/paywall complaints and declared IAP in the cited enrich/complaint artifacts.
+MEASURED — Archetype selection: `purchase_led_single_unlock` fits the complaint-backed “bought once, never rented” wedge; `purchase_led_repeat_sales` is rejected because local drills and recordings do not create a consumable that costs the Dark Factory to serve; `ads_led_utility` is rejected because ad complaints are explicit and interrupting a timing drill conflicts with the job; `purchase_only_no_ads` is rejected because $6.99 needs starter-flow discovery and an in-app unlock. Evidence: sampled ads/paywall complaints and declared IAP in the cited enrich/complaint artifacts.
 
 ## Audio honesty and build estimate
 
@@ -48,7 +48,7 @@ INFERRED — Android implementation: `AudioRecord` plus `AudioTrack` for low-lat
 
 INFERRED — Latency risk is the product's largest technical risk: Bluetooth output and device audio paths can drift enough to make feedback misleading, so timing scoring must use wired/speaker calibration and display confidence instead of claiming exact performance assessment; an unacceptable measured offset falsifies the proposal.
 
-INFERRED — Honest agent estimate: chart/transposition/fretboard 5h; loop/click/tempo scheduler 6h; AudioRecord onset confidence and device calibration 12h; ear-training scheduler 5h; recorder/A-B/export 6h; persistence/progress/notifications 4h; tests and device latency matrix 8h; total **46h**, substantially above the factory direction and therefore a material approval risk rather than trimmed scope.
+INFERRED — Honest agent estimate: chart/transposition/fretboard 5h; loop/click/tempo scheduler 6h; AudioRecord onset confidence and device calibration 12h; ear-training scheduler 5h; recorder/A-B/export 6h; persistence/progress/notifications 4h; tests and device latency matrix 8h; total **46h**, substantially above the Dark Factory direction and therefore a material approval risk rather than trimmed scope.
 
 ## Device capabilities
 

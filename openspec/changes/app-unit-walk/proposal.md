@@ -3,7 +3,7 @@
 **Slot:** `apps/2026-10-05-unit-walk` — **UnitWalk: Rental Unit Walk** — `com.gexetr.unitwalk` —
 `purchase_led_single_unlock`, one-time price **$9.99**.
 
-Every factual claim below carries the factory's four labels (`.cursor/rules/grounded-claims.mdc`):
+Every factual claim below carries the Dark Factory's four labels (`.cursor/rules/grounded-claims.mdc`):
 **MEASURED** (read or run in this session, with the path or command), **ON RECORD** (a named source
 states it, and this session read that source), **INFERRED**, or **UNVERIFIED** (with the command that
 would decide it).
@@ -17,7 +17,7 @@ plan is recorded in the session that created this change (2026-10-05). Scout B r
 hobby/narrow-health shelf in `docs/ideation/2026-10-05-scout-b-hobby-health-refusal.md`; there is no
 second live recipe from that recon.
 
-The slot is new and independent. Per `.cursor/rules/ideation-gate.mdc` § "The factory is not the
+The slot is new and independent. Per `.cursor/rules/ideation-gate.mdc` § "The Dark Factory is not the
 market" it is built from its own plan, its own promise contract and the shared harness only — no
 sibling slot's code is read or reused.
 
@@ -108,7 +108,7 @@ Contract: `apps/2026-10-05-unit-walk/docs/unit-walk.economics.json`; stress test
 - **Kill criteria:** `windowDays 60`, `minRevenueUsd 80`, `minInstalls 800` — judged afterwards by
   `node scripts/check-outcomes.mjs --slot unit-walk`. These are the numbers **recorded in the plan at
   checkpoint 1** and the numbers this change matches.
-- **Build estimate:** **5 agent hours** (`economics.json`), in the band of this factory's own recipes
+- **Build estimate:** **5 agent hours** (`economics.json`), in the band of this Dark Factory's own recipes
   (3.5–6). The cost is the camera walk, the crash-safe local draft store, the PDF/classic
   `PdfDocument` report and the billing unlock.
 

@@ -131,7 +131,7 @@ def draw_abstract_mark(
 def render_icon(path: Path, listing: dict[str, Any]) -> None:
     graphics = listing["graphicsSource"]
     start, end = rgb(graphics["brandColor"]), rgb(graphics["accentColor"])
-    # Keep the source artwork rectangular: the factory contract forbids a baked-in rounded mask or
+    # Keep the source artwork rectangular: the Dark Factory contract forbids a baked-in rounded mask or
     # transparent corners, and it forbids a drawn shadow.
     canvas = gradient(ICON_CANVAS, start, end).convert("RGBA")
     draw = ImageDraw.Draw(canvas)

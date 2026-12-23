@@ -73,7 +73,7 @@ entry point does not run SHALL fail the run rather than sit in the repository un
 
 ### Requirement: The program surface has a stated budget and is measured
 
-The factory SHALL state a line-count budget for its program surface and for the test surface inside
+The Dark Factory SHALL state a line-count budget for its program surface and for the test surface inside
 it, and SHALL report both from a measurement. A measured value over budget SHALL be reported as such.
 
 #### Scenario: Budget breach is visible
@@ -94,10 +94,10 @@ the comparison SHALL be recorded with the change rather than asserted in prose.
 
 ### Requirement: A configuration file is verified by something that reads it
 
-A configuration file the factory depends on SHALL be parsed by the verification run, and a file that
+A configuration file the Dark Factory depends on SHALL be parsed by the verification run, and a file that
 does not parse SHALL fail the run rather than be silently ignored.
 
 #### Scenario: An unparseable configuration fails the run
 
-- **WHEN** a configuration file the factory depends on is invalid
+- **WHEN** a configuration file the Dark Factory depends on is invalid
 - **THEN** the verification run fails and names the file and the parse error

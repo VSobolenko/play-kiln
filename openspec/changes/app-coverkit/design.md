@@ -36,7 +36,7 @@ Creators need sharp social covers for YouTube, Instagram, TikTok and WhatsApp. P
 | Editor | Canvas + tool row | Thumbnail Maker / Ultimate |
 | Projects | Open / duplicate / delete | Social Media Post Maker |
 | Brand | Logo + colors + fonts (local) | Unfold Pro, offline |
-| Settings | Locale, theme, restore, about | Factory baseline |
+| Settings | Locale, theme, restore, about | Dark Factory baseline |
 
 Entry: Destinations. Brand and Sizes are **after** first success.
 
@@ -72,7 +72,7 @@ Paywall on watermark-free Export, Sizes pack, locked templates/Brand gates — *
 
 ### 7. Visual identity
 
-Slot-owned `store/studio.json` + `Color.kt` (factory visual-identity). Distinct from Plinth. Remix icons for chrome; mark from studio.
+Slot-owned `store/studio.json` + `Color.kt` (Dark Factory visual-identity). Distinct from Plinth. Remix icons for chrome; mark from studio.
 
 ### 8. Architecture sketch
 

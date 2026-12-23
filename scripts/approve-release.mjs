@@ -39,7 +39,7 @@ const USAGE = `Usage:
 
 Options:
   --slot <slug>      slot resolved beneath apps/
-  --slot-dir <path>  explicit slot directory (used by the factory self-test)
+  --slot-dir <path>  explicit slot directory (used by the Dark Factory self-test)
   --note "<words>"   the owner's own approval words; required to record
   --check            verify only; never writes
   --revoke           delete the recorded approval

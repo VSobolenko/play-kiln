@@ -26,7 +26,7 @@ The test: if the icon would be the same in a competitor's app, it is UI iconogra
 the library; if it would be the same in no other app, it is identity and belongs to the slot.
 (**ON RECORD**, research §6.)
 
-Labels are the factory's four: **MEASURED** (read in the source or a run), **ON RECORD** (stated by
+Labels are the Dark Factory's four: **MEASURED** (read in the source or a run), **ON RECORD** (stated by
 a named source), **INFERRED** (this document's reasoning), **UNVERIFIED** (claimed but not
 established).
 
@@ -44,10 +44,10 @@ apps/<slot>/icons/
 ```
 
 **Rule 1 — the path is fixed.** `apps/<slot>/icons/provenance.json` and
-`apps/<slot>/icons/LICENSES/<SPDX>.txt`. It mirrors the factory's existing `store/provenance.json`
+`apps/<slot>/icons/LICENSES/<SPDX>.txt`. It mirrors the Dark Factory's existing `store/provenance.json`
 (a committed record binding committed bytes to a source) and the `economics.json` /
 `differentiators.json` / `naming.json` convention that a decision is a build input with a schema.
-(**ON RECORD**, research §5.1 and factory convention; the exact shape is a recommendation in the
+(**ON RECORD**, research §5.1 and Dark Factory convention; the exact shape is a recommendation in the
 research, adopted here as the contract.)
 
 ### 1.2 Schema
@@ -230,7 +230,7 @@ conversion. Research §3c.)
 **Rule 8 — the slot does not depend on `androidx.compose.material:material-icons-core` or
 `material-icons-extended`** (nor their `org.jetbrains.compose.material` equivalents). Both were
 removed from current Material 3 and are intentionally pinned at `1.7.3`, so they cannot resolve from
-the factory's pinned Compose BOM **2026.09.00**; Google's own recommendation is to download Vector
+the Dark Factory's pinned Compose BOM **2026.09.00**; Google's own recommendation is to download Vector
 Drawable XML from the Material Symbols "Android" tab instead. Failure shape: either coordinate in
 `gradle/libs.versions.toml` or any `build.gradle.kts`. (**MEASURED** — developer.android.com
 package-summary and images guide, AOSP commit, JetBrains commit, all cited in research §2.2.)

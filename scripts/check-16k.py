@@ -2,7 +2,7 @@
 """Measure 16 KB page-size readiness on a built artifact, from the artifact itself.
 
 `scripts/prepare-release.mjs` writes `pageSizeReadiness.status = "confirmation-required"` whenever
-the app ships any native library, because the factory never wrote the check that would confirm it:
+the app ships any native library, because the Dark Factory never wrote the check that would confirm it:
 the OpenSpec task for slot 1 says "if no native library is shipped, ..." and stops there. So an app
 with `.so` files - this one, through AndroidX graphics-path and datastore - carries an honestly
 unconfirmed Play requirement in its release manifest. This is that check.

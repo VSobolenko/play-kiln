@@ -1,6 +1,6 @@
 # DoseFold Clinic Log — proposal (2026-10-10)
 
-One recipe. Primitive solo recon, no subagents, no factory scan scripts — the
+One recipe. Primitive solo recon, no subagents, no Dark Factory scan scripts — the
 owner asked for that shape. The measured shelf and the refused hype of the same
 week live in `docs/research/2026-10-10-glp1-tracker-shelf.md`. This file is the
 human decision document.
@@ -12,7 +12,7 @@ is not another astronomy pack and not a thin AI wrapper.**
 
 The week of 2026-10-08 the Play charts are AI video, AI rooms, and glass
 widgets. Those pay. They are refused below. The job that is *on the hype of
-2026* and that this factory can ship without a client secret is the GLP-1
+2026* and that this Dark Factory can ship without a client secret is the GLP-1
 weekly routine: a drug class that hit primary care in 2024, that MyFitnessPal
 bolted a module onto in **April 2026**, and that still puts a dedicated tracker
 at **US Health & Fitness Grossing #56** in October 2026.
@@ -32,7 +32,7 @@ subscription and then guess the plate wrong.
 | Line | Amount | Label |
 |---|---|---|
 | Price | **$5.99** one-time Play Billing unlock | proposed |
-| Play fee | 15% (first-million bracket) | ON RECORD factory default; whether this account is still in that bracket is UNVERIFIED |
+| Play fee | 15% (first-million bracket) | ON RECORD Dark Factory default; whether this account is still in that bracket is UNVERIFIED |
 | Tax / refund haircut | 8% | assumption, same as recent ideation plans |
 | Net per sale | $5.99 × 0.85 × 0.92 = **$4.68** | INFERRED |
 | Target used for the decision | **$200 net / month** | owner information, not a gate |

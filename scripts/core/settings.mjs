@@ -4,7 +4,7 @@
 // shipped with a working app, a complete store pack and an About screen, and **no place to change
 // anything** — no theme, no language, and no preference of any kind. The owner's verdict was that the
 // settings screen "should have been added"; his instruction was not to repair that app but to make the
-// next ones unable to repeat it. Nothing in the factory read for a settings surface, so every gate
+// next ones unable to repeat it. Nothing in the Dark Factory read for a settings surface, so every gate
 // stayed green: the APK built, the pack validated, the icon measured inside its masks. This module is
 // the program that was missing.
 //
@@ -36,7 +36,7 @@
 // Applicability is derived, never hand-maintained: the four slots that already exist predate the
 // baseline and report their findings as notes, while every slot created from 2026-09-30 is gated.
 // `baselineVerdict` is this module's only route to that decision — importing `baselineApplies` as well
-// would be a second code path to one answer, which is the duplication this factory removes.
+// would be a second code path to one answer, which is the duplication this Dark Factory removes.
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { SCRATCH_DIR } from '../lib/scratch.mjs'
 import path from 'node:path'
@@ -71,7 +71,7 @@ export const SETTINGS_SLOT_CHECK_IDS = Object.freeze([
   'settings.persistence'
 ])
 
-/** The factory-scoped ids. `settings.documented` exists so the rule cannot drift from the sensor. */
+/** The Dark Factory-scoped ids. `settings.documented` exists so the rule cannot drift from the sensor. */
 export const SETTINGS_PROJECT_CHECK_IDS = Object.freeze([...SETTINGS_SLOT_CHECK_IDS, 'settings.documented'])
 
 /** The template every slot is copied from. A defect here is a defect in every future slot. */
@@ -89,9 +89,9 @@ const LANGUAGE_TOKENS = /lang|locale/i
 const THEME_TOKENS = /theme|dark|light|appearance|night|contrast/i
 
 // The *banned* system routes for the settings Language row. Opening these leaves the app for a
-// device settings screen; the factory standard is an in-app AppCompat picker instead.
+// device settings screen; the Dark Factory standard is an in-app AppCompat picker instead.
 const SYSTEM_LANGUAGE_ROUTE = /(?:\bSettings\s*\.\s*)?ACTION_(?:APP_LOCALE_SETTINGS|APPLICATION_DETAILS_SETTINGS|LOCALE_SETTINGS)\b/
-// The framework picker, API 33+ only: `LocaleManager.applicationLocales = ...` — not the factory path.
+// The framework picker, API 33+ only: `LocaleManager.applicationLocales = ...` — not the Dark Factory path.
 const FRAMEWORK_LOCALE_SETTER = /\bapplicationLocales\s*=/
 // The required AndroidX in-app picker: `AppCompatDelegate.setApplicationLocales(...)`.
 const APPCOMPAT_LOCALE_SETTER = /\bAppCompatDelegate\s*\.\s*setApplicationLocales\b/
@@ -134,7 +134,7 @@ export function resolveSettingsDir(input) {
  *
  * It is the one reader in `scripts/core/` that replaces a comment with spaces, so a line number
  * survives and `file:line` stays a reference a fix can be made from. A comment naming
- * `preferencesDataStore` or `ACTION_APP_LOCALE_SETTINGS` must not count as a use: these factory files
+ * `preferencesDataStore` or `ACTION_APP_LOCALE_SETTINGS` must not count as a use: these Dark Factory files
  * discuss the APIs they are about, and a sensor that reads prose as evidence reports its own
  * documentation.
  *
@@ -148,7 +148,7 @@ export { stripKotlinComments }
  * Every Kotlin source of a module or slot, comment-stripped, with NUL-bearing files skipped.
  *
  * The walk starts at `app/src/main/` and filters by extension rather than assuming `java/` and
- * `kotlin/`, so a source tree laid out differently is still read. `walkSlotFiles` is the factory's
+ * `kotlin/`, so a source tree laid out differently is still read. `walkSlotFiles` is the Dark Factory's
  * walker: it is the one that knows `build/` must not be descended into, because a stale generated copy
  * of a source file reads exactly like a source file.
  */
@@ -355,7 +355,7 @@ function languageCheck(dir, sources) {
       findings.push(
         `${systemRoute[0].rel}:${systemRoute[0].line}: language row opens the system settings ` +
           '(ACTION_APP_LOCALE_SETTINGS / ACTION_APPLICATION_DETAILS_SETTINGS) instead of an in-app ' +
-          'picker; the factory standard is AppCompatDelegate.setApplicationLocales hosted in an ' +
+          'picker; the Dark Factory standard is AppCompatDelegate.setApplicationLocales hosted in an ' +
           'AppCompatActivity (reference: apps/2026-10-01-lawn-round-log)'
       )
     } else {
@@ -382,7 +382,7 @@ function languageCheck(dir, sources) {
   }
 
   // LocaleManager exists only on API 33+. minSdk 26 means an unguarded write silently does nothing
-  // on API 26-32 — no crash, no effect, which is the worst shape of failure. Not the factory path
+  // on API 26-32 — no crash, no effect, which is the worst shape of failure. Not the Dark Factory path
   // either; AppCompat is required above, and this remains an extra defect when present.
   for (const site of framework) {
     const file = sources.find((candidate) => candidate.rel === site.rel)
@@ -710,7 +710,7 @@ export function settingsChecks(slotDir) {
 }
 
 /**
- * The settings facts about the FACTORY: the scaffold every new slot is copied from.
+ * The settings facts about the DARK FACTORY: the scaffold every new slot is copied from.
  *
  * The scaffold has no grandfathering — a defect here is copied into every future slot — so a finding is
  * `FAIL`, including the expected red rows while the scaffold's own settings screen is not yet wired into

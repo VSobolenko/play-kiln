@@ -1,7 +1,7 @@
 # AGENTS.md — slot: __APP_NAME__
 
 This file is **nested** guidance for `apps/<this-slot>/` only. Root
-`../../AGENTS.md` (factory) still applies and wins on conflicts about harness,
+`../../AGENTS.md` (Dark Factory) still applies and wins on conflicts about harness,
 Play floors, and isolation.
 
 ## Slot identity
@@ -20,7 +20,7 @@ Play floors, and isolation.
 
 ## Boundaries
 
-- Do not edit factory `.cursor/` or `.agents/` from slot work — open a harness
+- Do not edit Dark Factory `.cursor/` or `.agents/` from slot work — open a harness
   change at repo root instead (`/improve-harness`).
 - Do not depend on other `apps/*` modules.
 - Secrets only in local `.env` / keystore paths.

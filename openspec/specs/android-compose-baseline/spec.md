@@ -1,4 +1,4 @@
-# Factory capability: Android Compose baseline
+# Dark Factory capability: Android Compose baseline
 
 ## Purpose
 
