@@ -51,6 +51,7 @@ fun UnlockRoute(
     viewModel: UnlockViewModel = viewModel(factory = UnlockViewModel.factory(billing)),
 ) {
     val isUnlocked by viewModel.isUnlocked.collectAsStateWithLifecycle()
+    val pending by viewModel.pending.collectAsStateWithLifecycle()
     val availability by viewModel.availability.collectAsStateWithLifecycle()
     val priceLabel by viewModel.priceLabel.collectAsStateWithLifecycle()
     val message by viewModel.message.collectAsStateWithLifecycle()
@@ -62,8 +63,10 @@ fun UnlockRoute(
         priceLabel = priceLabel,
         message = message,
         busy = busy,
+        pending = pending,
         onPurchase = viewModel::purchase,
         onRestore = viewModel::restore,
+        onRetry = viewModel::retry,
         onDismissMessage = viewModel::clearMessage,
         onBack = onBack,
         modifier = modifier,
@@ -89,6 +92,8 @@ fun UnlockScreen(
     onDismissMessage: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onRetry: () -> Unit = {},
+    pending: Boolean = false,
 ) {
     val priceText = priceLabel ?: stringResource(R.string.unlock_price_fallback)
     val storeReady = availability == CapabilityAvailability.READY
@@ -158,6 +163,21 @@ fun UnlockScreen(
             } else {
                 UnlockFeatureList()
 
+                if (pending) {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = EaveCardShape,
+                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.unlock_message_pending),
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                        )
+                    }
+                }
+
                 if (message != null) {
                     UnlockMessagePanel(
                         message = message,
@@ -180,6 +200,16 @@ fun UnlockScreen(
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
                         )
                     }
+                    OutlinedButton(
+                        onClick = onRetry,
+                        enabled = !busy,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp),
+                        shape = EaveCardShape,
+                    ) {
+                        Text(text = stringResource(R.string.unlock_retry_action))
+                    }
                 } else if (availability == CapabilityAvailability.UNINITIALIZED || busy) {
                     Text(
                         text = stringResource(R.string.unlock_busy),
@@ -197,14 +227,18 @@ fun UnlockScreen(
                     shape = EaveCardShape,
                 ) {
                     Text(
-                        text = stringResource(R.string.unlock_purchase_action, priceText),
+                        text = if (priceLabel != null) {
+                            stringResource(R.string.unlock_purchase_action, priceLabel)
+                        } else {
+                            stringResource(R.string.unlock_purchase_action_no_price)
+                        },
                         style = MaterialTheme.typography.titleMedium,
                     )
                 }
 
                 OutlinedButton(
                     onClick = onRestore,
-                    enabled = !busy && storeReady,
+                    enabled = !busy,
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp),

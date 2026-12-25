@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="true">Eave: Home Maintenance</string>
+    <string name="app_name" translatable="true">Eave: Журнал дома</string>
     <string name="settings_title" translatable="true">Настройки</string>
     <string name="about_title" translatable="true">Об этом приложении</string>
     <string name="action_cancel" translatable="true">Отмена</string>
@@ -22,7 +22,7 @@
     <string name="settings_haptics_title" translatable="true">Виброотклик</string>
     <string name="settings_haptics_summary" translatable="true">Вибрировать при важных действиях: сохранении и удалении.</string>
     <string name="settings_confirm_delete_title" translatable="true">Подтверждать удаление</string>
-    <string name="settings_confirm_delete_summary" translatable="true">Спрашивать перед удалением актива, записи обслуживания или напоминания.</string>
+    <string name="settings_confirm_delete_summary" translatable="true">Спрашивать перед удалением объекта, записи обслуживания или интервала напоминания.</string>
     <string name="settings_due_soon_title" translatable="true">Окно «скоро срок»</string>
     <string name="settings_due_soon_summary" translatable="true">За сколько дней задача обслуживания помечается как «скоро срок».</string>
     <string name="settings_due_soon_option_7" translatable="true">7 дней</string>
@@ -37,23 +37,24 @@
     <string name="about_tagline" translatable="true">Тихий журнал для техники, которая поддерживает дом в порядке.</string>
     <string name="about_description" translatable="true">Eave записывает каждый прибор, фильтр, крышу и узел в одном месте, вместе с историей обслуживания и следующими сроками. Всё остаётся на этом телефоне: без аккаунта и без сервера. Одна покупка открывает весь журнал.</string>
     <string name="about_what_heading" translatable="true">Что записывает Eave</string>
-    <string name="about_feature_assets_title" translatable="true">Свои активы</string>
+    <string name="about_feature_assets_title" translatable="true">Свои объекты</string>
     <string name="about_feature_assets_body" translatable="true">Учитывайте любой прибор или узел: марка, модель, серийный номер, дата установки и конец гарантии.</string>
     <string name="about_feature_history_title" translatable="true">История обслуживания</string>
     <string name="about_feature_history_body" translatable="true">Записывайте каждый визит: дата, стоимость, мастер, заметка и фото чека.</string>
     <string name="about_feature_reminders_title" translatable="true">Локальные напоминания</string>
-    <string name="about_feature_reminders_body" translatable="true">Интервалы и сроки предупреждают заранее, прежде чем обслуживание станет просроченным.</string>
+    <string name="about_feature_reminders_body" translatable="true">Напоминания приходят в день наступления срока следующего обслуживания.</string>
     <string name="about_feature_export_title" translatable="true">Экспорт и копия</string>
     <string name="about_feature_export_body" translatable="true">Делитесь историей в PDF или CSV и храните JSON-копию всего журнала.</string>
     <string name="about_privacy_title" translatable="true">Ваши данные остаются на телефоне</string>
     <string name="about_privacy_body" translatable="true">Eave работает без сети. Журнал, фото и напоминания хранятся только на этом устройстве и никогда не отправляются на сервер.</string>
     <string name="about_privacy_policy_action" translatable="true">Политика конфиденциальности</string>
+    <string name="about_privacy_policy_open_failed" translatable="true">Не удалось открыть политику конфиденциальности. Проверьте, что доступен браузер, и повторите попытку.</string>
     <string name="about_version" translatable="true">Версия %1$s</string>
 
     <!-- Export, import and backup -->
     <string name="export_title" translatable="true">Экспорт и копия</string>
     <string name="export_intro" translatable="true">Перенесите историю обслуживания с телефона или добавьте существующие записи.</string>
-    <string name="export_stat_assets" translatable="true">Активы</string>
+    <string name="export_stat_assets" translatable="true">Объекты</string>
     <string name="export_stat_entries" translatable="true">Записи обслуживания</string>
     <string name="export_stat_reminders" translatable="true">Напоминания</string>
     <string name="export_working" translatable="true">Выполняется…</string>
@@ -62,7 +63,7 @@
     <string name="export_locked_action" translatable="true">Открыть разблокировку</string>
     <string name="export_section_share" translatable="true">Поделиться документом</string>
     <string name="export_pdf_title" translatable="true">История обслуживания в PDF</string>
-    <string name="export_pdf_summary" translatable="true">Печатная запись о доме, активах, обслуживании и сроках.</string>
+    <string name="export_pdf_summary" translatable="true">Печатная запись о доме, объектах, обслуживании и сроках.</string>
     <string name="export_pdf_save" translatable="true">Сохранить PDF</string>
     <string name="export_pdf_share" translatable="true">Поделиться PDF</string>
     <string name="export_csv_title" translatable="true">История обслуживания в CSV</string>
@@ -73,16 +74,16 @@
     <string name="export_share_chooser_csv" translatable="true">Отправить историю в CSV</string>
     <string name="export_section_import" translatable="true">Добавить записи</string>
     <string name="export_import_csv_title" translatable="true">Импорт файла CSV</string>
-    <string name="export_import_csv_summary" translatable="true">Перенесите активы и обслуживание из таблицы или другого приложения.</string>
+    <string name="export_import_csv_summary" translatable="true">Перенесите объекты и обслуживание из таблицы или другого приложения.</string>
     <string name="export_import_csv_action" translatable="true">Выбрать файл CSV</string>
     <string name="export_import_paste_title" translatable="true">Вставить строки текста</string>
-    <string name="export_import_paste_summary" translatable="true">Добавляйте активы по одному в строке, поля через вертикальную черту, табуляцию или запятую.</string>
+    <string name="export_import_paste_summary" translatable="true">Добавляйте объекты по одному в строке, поля через вертикальную черту, табуляцию или запятую.</string>
     <string name="export_import_paste_action" translatable="true">Вставить текст</string>
     <string name="export_import_home_csv" translatable="true">Импорт из CSV</string>
     <string name="export_import_home_text" translatable="true">Импорт из текста</string>
     <string name="export_section_backup" translatable="true">Копия и восстановление</string>
     <string name="export_backup_title" translatable="true">Сохранить JSON-копию</string>
-    <string name="export_backup_summary" translatable="true">Храните все дома, активы, обслуживание и напоминания в одном файле.</string>
+    <string name="export_backup_summary" translatable="true">Храните все дома, объекты, обслуживание и напоминания в одном файле.</string>
     <string name="export_backup_action" translatable="true">Сохранить копию</string>
     <string name="export_restore_title" translatable="true">Восстановить из копии</string>
     <string name="export_restore_summary" translatable="true">Объедините файл копии с журналом на этом телефоне.</string>
@@ -95,39 +96,40 @@
     <string name="export_error_read" translatable="true">Не удалось прочитать этот файл.</string>
     <string name="export_error_write" translatable="true">Не удалось сохранить файл.</string>
     <string name="export_error_share" translatable="true">Нет приложения, чтобы поделиться этим файлом.</string>
+    <string name="export_error_locked" translatable="true">Экспорт PDF и CSV входит в разовую покупку.</string>
     <string name="export_import_confirm_title" translatable="true">Импортировать записи?</string>
     <string name="export_import_nothing_title" translatable="true">Ничего не удалось импортировать</string>
-    <string name="export_import_nothing_body" translatable="true">В этих данных не найдено строк с активами.</string>
-    <string name="export_import_confirm_summary" translatable="true">Найдено активов: %1$d, записей обслуживания: %2$d. Пропущено строк: %3$d.</string>
-    <string name="export_import_confirm_summary_clean" translatable="true">Найдено активов: %1$d, записей обслуживания: %2$d.</string>
+    <string name="export_import_nothing_body" translatable="true">В этих данных не найдено строк с объектами.</string>
+    <string name="export_import_confirm_summary" translatable="true">Найдено объектов: %1$d, записей обслуживания: %2$d. Пропущено строк: %3$d.</string>
+    <string name="export_import_confirm_summary_clean" translatable="true">Найдено объектов: %1$d, записей обслуживания: %2$d.</string>
     <string name="export_import_skipped_header" translatable="true">Пропущенные строки</string>
     <string name="export_import_action" translatable="true">Импортировать</string>
-    <string name="export_import_done" translatable="true">Добавлено активов: %1$d, записей обслуживания: %2$d.</string>
-    <string name="export_import_done_skipped" translatable="true">Добавлено активов: %1$d, записей обслуживания: %2$d; пропущено строк: %3$d.</string>
+    <string name="export_import_done" translatable="true">Добавлено объектов: %1$d, записей обслуживания: %2$d.</string>
+    <string name="export_import_done_skipped" translatable="true">Добавлено объектов: %1$d, записей обслуживания: %2$d; пропущено строк: %3$d.</string>
     <string name="export_close_action" translatable="true">Закрыть</string>
     <string name="export_restore_confirm_title" translatable="true">Восстановить эту копию?</string>
-    <string name="export_restore_confirm_body" translatable="true">Будут объединены с текущим журналом: домов — %1$d, активов — %2$d, записей обслуживания — %3$d.</string>
+    <string name="export_restore_confirm_body" translatable="true">Будут объединены с текущим журналом: домов — %1$d, объектов — %2$d, записей обслуживания — %3$d.</string>
     <string name="export_restore_confirm_action" translatable="true">Объединить копию</string>
-    <string name="export_paste_dialog_title" translatable="true">Вставьте строки активов</string>
-    <string name="export_paste_dialog_hint" translatable="true">По одному активу в строке. Пример: Котёл | Vaillant | ecoTEC | 2019-05-12 | 12</string>
-    <string name="export_paste_field_label" translatable="true">Строки активов</string>
+    <string name="export_paste_dialog_title" translatable="true">Вставьте строки объектов</string>
+    <string name="export_paste_dialog_hint" translatable="true">По одному объекту в строке. Пример: Котёл | Vaillant | ecoTEC | 2019-05-12 | 12</string>
+    <string name="export_paste_field_label" translatable="true">Строки объектов</string>
     <string name="export_paste_confirm" translatable="true">Разобрать строки</string>
 
     <!-- One-time unlock -->
     <string name="unlock_title" translatable="true">Разблокировать Eave</string>
     <string name="unlock_hero_kicker" translatable="true">Разовая покупка</string>
     <string name="unlock_hero_title" translatable="true">Откройте весь журнал</string>
-    <string name="unlock_hero_body" translatable="true">Заплатите один раз и храните все активы, фото, напоминания и экспорт на этом телефоне. Без подписки и аккаунта.</string>
-    <string name="unlock_feature_assets_title" translatable="true">Без лимита активов</string>
-    <string name="unlock_feature_assets_body" translatable="true">Учитывайте все приборы, фильтры, крышу и узлы в доме.</string>
-    <string name="unlock_feature_photos_title" translatable="true">Фото табличек и чеков</string>
-    <string name="unlock_feature_photos_body" translatable="true">Прикрепляйте фото шильдиков, чеков и актов к записям.</string>
-    <string name="unlock_feature_reminders_title" translatable="true">Локальные напоминания</string>
-    <string name="unlock_feature_reminders_body" translatable="true">Получайте подсказку до наступления срока обслуживания.</string>
+    <string name="unlock_hero_body" translatable="true">На бесплатном плане можно вести до 4 объектов, одну запись обслуживания и бесплатно хранить фото табличек и чеков. Одна покупка открывает неограниченные объекты и записи, повторяющиеся напоминания с уведомлениями, а также экспорт PDF и CSV. Резервная копия, восстановление и импорт собственных данных всегда бесплатны. Без подписки и аккаунта.</string>
+    <string name="unlock_feature_assets_title" translatable="true">Без лимита объектов и записей</string>
+    <string name="unlock_feature_assets_body" translatable="true">Бесплатный план включает до 4 объектов и 1 запись обслуживания. Покупка снимает оба лимита; фото табличек и чеков остаются бесплатными.</string>
+    <string name="unlock_feature_photos_title" translatable="true">Фото всегда бесплатны</string>
+    <string name="unlock_feature_photos_body" translatable="true">Фото табличек и чеков бесплатны и на бесплатном плане, и после разблокировки — они не спрятаны за покупкой.</string>
+    <string name="unlock_feature_reminders_title" translatable="true">Повторяющиеся напоминания</string>
+    <string name="unlock_feature_reminders_body" translatable="true">На бесплатном плане расписание напоминаний доступно только для просмотра. Покупка открывает создание, изменение, планирование и уведомления о сроках.</string>
     <string name="unlock_feature_export_title" translatable="true">Экспорт PDF и CSV</string>
-    <string name="unlock_feature_export_body" translatable="true">Сохраняйте и отправляйте печатную историю и табличную копию.</string>
+    <string name="unlock_feature_export_body" translatable="true">Покупка открывает оформленный экспорт PDF и CSV. Резервная копия JSON/ZIP, восстановление и импорт CSV бесплатны.</string>
     <string name="unlock_price_label" translatable="true">Разовая цена</string>
-    <string name="unlock_price_fallback" translatable="true">$6.99</string>
+    <string name="unlock_price_fallback" translatable="true">Цена показывается при оплате в Google Play</string>
     <string name="unlock_price_note" translatable="true">Разовая оплата. Не подписка.</string>
     <string name="unlock_purchase_action" translatable="true">Купить за %1$s</string>
     <string name="unlock_restore_action" translatable="true">Восстановить покупку</string>
@@ -141,4 +143,198 @@
     <string name="unlock_message_purchase_failed" translatable="true">Покупка не завершена. Проверьте Google Play и повторите попытку.</string>
     <string name="unlock_message_restore_failed" translatable="true">Не удалось восстановить покупку из Google Play.</string>
     <string name="unlock_dismiss_action" translatable="true">Закрыть</string>
+    <string name="action_discard" translatable="true">Отменить изменения</string>
+    <string name="action_keep_editing" translatable="true">Продолжить редактирование</string>
+    <string name="unsaved_changes_title" translatable="true">Отменить изменения?</string>
+    <string name="unsaved_changes_body" translatable="true">Изменения на этом экране ещё не сохранены.</string>
+    <string name="date_picker_title" translatable="true">Выберите дату</string>
+    <string name="date_picker_clear" translatable="true">Очистить дату</string>
+    <string name="date_picker_confirm" translatable="true">ОК</string>
+    <string name="date_field_supporting" translatable="true">Нажмите, чтобы выбрать дату, или введите ГГГГ-ММ-ДД.</string>
+    <string name="recovery_corrupt_title" translatable="true">Не удалось открыть журнал</string>
+    <string name="recovery_corrupt_body" translatable="true">Файл журнала повреждён. Его копия сохранена как %1$s, поэтому данные не потеряны.</string>
+    <string name="recovery_corrupt_restore_action" translatable="true">Восстановить из копии</string>
+    <string name="recovery_corrupt_restore_failed" translatable="true">Не удалось восстановить сохранённую копию. Её можно оставить и начать заново.</string>
+    <string name="recovery_corrupt_start_fresh_action" translatable="true">Начать заново</string>
+    <string name="recovery_start_fresh_confirm_title" translatable="true">Начать с пустого журнала?</string>
+    <string name="recovery_start_fresh_confirm_body" translatable="true">Сохранённая копия останется на устройстве, но приложение покажет пустой журнал, пока вы не восстановите или не импортируете данные.</string>
+    <string name="recovery_start_fresh_confirm_action" translatable="true">Начать заново</string>
+    <string name="recovery_future_title" translatable="true">Журнал из более новой версии</string>
+    <string name="recovery_future_body" translatable="true">Этот журнал сохранён в формате версии %1$d, которую эта версия Eave не может изменять. Редактирование заблокировано, чтобы данные не были перезаписаны.</string>
+    <string name="recovery_future_preserved" translatable="true">Исходный файл сохранён как %1$s.</string>
+    <string name="recovery_future_keep_action" translatable="true">Оставить журнал и закрыть</string>
+    <string name="recovery_future_start_fresh_action" translatable="true">Начать заново, сохранив копию</string>
+    <string name="recovery_write_blocked" translatable="true">Сохранение заблокировано, пока защищён журнал из более новой версии.</string>
+    <string name="recovery_restored_snackbar" translatable="true">Журнал восстановлен из сохранённой копии.</string>
+    <string name="recovery_started_fresh_snackbar" translatable="true">Начат пустой журнал.</string>
+    <string name="recovery_dismiss" translatable="true">Закрыть</string>
+    <string name="photo_camera_unavailable" translatable="true">Приложение камеры недоступно. Выберите фото из галереи.</string>
+    <string name="photo_camera_unavailable_fallback" translatable="true">Приложение камеры недоступно, поэтому открывается галерея.</string>
+    <string name="photo_load_failed" translatable="true">Фото недоступно</string>
+    <string name="settings_purchase_header" translatable="true">Покупка</string>
+    <string name="settings_purchase_status_label" translatable="true">Тариф</string>
+    <string name="settings_purchase_status_unlocked" translatable="true">Полная версия</string>
+    <string name="settings_purchase_status_free" translatable="true">Бесплатный план</string>
+    <string name="settings_purchase_price" translatable="true">Цена в Google Play: %1$s</string>
+    <string name="settings_purchase_price_unknown" translatable="true">Цена показывается при оплате в Google Play</string>
+    <string name="settings_purchase_restore_title" translatable="true">Восстановить покупку</string>
+    <string name="settings_purchase_restore_summary" translatable="true">Проверить в Google Play, была ли покупка на этом аккаунте.</string>
+    <string name="settings_purchase_retry_title" translatable="true">Повторить подключение к Google Play</string>
+    <string name="settings_purchase_retry_summary" translatable="true">Попробовать подключиться к Google Play снова без перезапуска приложения.</string>
+    <string name="settings_purchase_unavailable" translatable="true">Google Play сейчас не подключён. Повторите попытку или восстановите покупку, когда магазин будет доступен.</string>
+    <string name="settings_purchase_message_restored" translatable="true">Покупка восстановлена. Eave разблокирован.</string>
+    <string name="settings_purchase_message_already_unlocked" translatable="true">Eave уже разблокирован на этом аккаунте.</string>
+    <string name="settings_purchase_message_none" translatable="true">Среди покупок этого аккаунта Google ничего не найдено.</string>
+    <string name="settings_purchase_message_failed" translatable="true">Google Play не смог подтвердить покупку. Повторите попытку позже.</string>
+    <string name="settings_notifications_header" translatable="true">Уведомления</string>
+    <string name="settings_notifications_status_on" translatable="true">Уведомления разрешены. Напоминания о сроках могут приходить.</string>
+    <string name="settings_notifications_status_off" translatable="true">Уведомления выключены. Напоминания остаются в списке приложения, но телефон не будет о них сообщать.</string>
+    <string name="settings_notifications_open_title" translatable="true">Системные настройки уведомлений</string>
+    <string name="settings_notifications_open_summary" translatable="true">Открыть настройки уведомлений Eave в Android.</string>
+    <string name="settings_data_header" translatable="true">Данные</string>
+    <string name="settings_delete_all_title" translatable="true">Удалить все локальные данные</string>
+    <string name="settings_delete_all_summary" translatable="true">Удалить журнал, записи обслуживания, фото, напоминания и настройки с этого телефона.</string>
+    <string name="settings_delete_all_confirm_title" translatable="true">Удалить все локальные данные?</string>
+    <string name="settings_delete_all_confirm_body" translatable="true">Будут безвозвратно удалены журнал, объекты, записи обслуживания, фото, запланированные напоминания и настройки приложения на этом устройстве. Покупка остаётся за вашим аккаунтом Google и может быть восстановлена. Это действие нельзя отменить.</string>
+    <string name="settings_delete_all_confirm_action" translatable="true">Удалить всё</string>
+    <string name="settings_delete_all_done" translatable="true">Все локальные данные удалены.</string>
+    <string name="settings_delete_all_failed" translatable="true">Не удалось удалить все локальные данные. Попробуйте снова.</string>
+    <string name="settings_about_version_label" translatable="true">Версия приложения</string>
+    <string name="pdf_title" translatable="true">История обслуживания</string>
+    <string name="pdf_all_homes" translatable="true">Все дома</string>
+    <string name="pdf_home_fallback" translatable="true">Дом</string>
+    <string name="pdf_summary_format" translatable="true">Объектов: %1$d · Записей обслуживания: %2$d · Сформировано %3$s</string>
+    <string name="pdf_assets_heading" translatable="true">Объекты</string>
+    <string name="pdf_no_assets" translatable="true">Объекты не добавлены.</string>
+    <string name="pdf_unnamed_asset" translatable="true">Объект без названия</string>
+    <string name="pdf_archived" translatable="true">В архиве</string>
+    <string name="pdf_disabled" translatable="true">Отключено</string>
+    <string name="pdf_make" translatable="true">Производитель</string>
+    <string name="pdf_model" translatable="true">Модель</string>
+    <string name="pdf_serial" translatable="true">Серийный номер</string>
+    <string name="pdf_location" translatable="true">Расположение</string>
+    <string name="pdf_notes" translatable="true">Заметки</string>
+    <string name="pdf_installed" translatable="true">Установлено</string>
+    <string name="pdf_warranty_ends" translatable="true">Гарантия до</string>
+    <string name="pdf_interval" translatable="true">Интервал</string>
+    <string name="pdf_every_months_format" translatable="true">Каждые %1$d мес.</string>
+    <string name="pdf_last_done" translatable="true">Последний раз</string>
+    <string name="pdf_next_due" translatable="true">Следующий срок</string>
+    <string name="pdf_not_available" translatable="true">—</string>
+    <string name="pdf_service_history" translatable="true">История обслуживания</string>
+    <string name="pdf_no_entries" translatable="true">Записей об обслуживании нет.</string>
+    <string name="pdf_cost" translatable="true">Стоимость</string>
+    <string name="pdf_receipt_attached" translatable="true">Чек прикреплён</string>
+    <string name="pdf_page_format" translatable="true">Страница %1$d</string>
+    <string name="pdf_kind_service" translatable="true">Обслуживание</string>
+    <string name="pdf_kind_repair" translatable="true">Ремонт</string>
+    <string name="pdf_kind_filter_change" translatable="true">Замена фильтра</string>
+    <string name="pdf_kind_inspection" translatable="true">Осмотр</string>
+    <string name="pdf_kind_other" translatable="true">Другое</string>
+    <string name="unlock_price_unavailable" translatable="true">Цена показывается при оплате в Google Play</string>
+    <string name="unlock_purchase_action_no_price" translatable="true">Купить в Google Play</string>
+    <string name="unlock_retry_action" translatable="true">Повторить подключение к Google Play</string>
+    <string name="unlock_message_pending" translatable="true">Google Play ещё обрабатывает покупку. Она откроется автоматически после завершения оплаты.</string>
+    <string name="unlock_message_busy" translatable="true">Google Play сейчас занят. Повторите попытку чуть позже.</string>
+    <string name="export_import_choose_action" translatable="true">Выбрать файл</string>
+    <string name="export_import_paste_apply" translatable="true">Предпросмотр импорта</string>
+    <string name="export_import_preview_title" translatable="true">Проверьте импорт</string>
+    <string name="export_import_preview_body" translatable="true">Импорт добавит новый дом, его объекты и записи. Существующие записи на телефоне не изменяются. Ничего не сохраняется до подтверждения.</string>
+    <string name="export_import_preview_errors" translatable="true">Ошибки (строки пропущены)</string>
+    <string name="export_import_preview_warnings" translatable="true">Предупреждения</string>
+    <string name="export_import_issue_row" translatable="true">Строка %1$d</string>
+    <string name="export_import_issue_detail" translatable="true">Подробности: %1$s</string>
+    <string name="export_import_default_interval" translatable="true">Обслуживание</string>
+    <string name="export_backup_title_zip" translatable="true">Сохранить полную копию</string>
+    <string name="export_backup_summary_zip" translatable="true">Сохраните все дома, объекты, записи обслуживания, напоминания и прикреплённые фото в один ZIP-архив. Покупка в копию не входит.</string>
+    <string name="export_restore_title_zip" translatable="true">Восстановить из копии</string>
+    <string name="export_restore_summary_zip" translatable="true">Объедините полную ZIP-копию или старую JSON-копию с данными на этом телефоне. Текущий журнал сохраняется, совпадения объединяются по идентификатору.</string>
+    <string name="export_restore_confirm_body_zip" translatable="true">Сначала копия проверяется, затем в текущий журнал добавляются: домов — %1$d, объектов — %2$d, записей обслуживания — %3$d, фото — %4$d. Существующие записи не удаляются; при ошибке проверки ничего не изменится.</string>
+    <string name="export_restore_legacy_note" translatable="true">Старые JSON-копии принимаются без фото.</string>
+    <string name="export_restore_locked_reminders_note" translatable="true">Напоминания, восстановленные на бесплатном плане, сохраняются, но планируются только после разблокировки.</string>
+    <string name="export_restore_apply_failed" translatable="true">Копия прошла проверку, но её не удалось применить. Текущий журнал не изменён.</string>
+    <string name="export_restore_photos_failed" translatable="true">Некоторые фото не удалось сохранить. Журнал и остальные фото применены.</string>
+    <string name="export_backup_saved_photos" translatable="true">Копия сохранена, фото: %1$d.</string>
+    <string name="export_backup_saved_no_photos" translatable="true">Копия сохранена без фото.</string>
+    <string name="export_backup_saved_warnings" translatable="true">Копия сохранена. Пропущено фото: %1$d.</string>
+    <string name="export_backup_invalid_issues" translatable="true">Эту копию не удалось восстановить.</string>
+    <string name="export_import_summary_error" translatable="true">Этот файл не удалось прочитать как импорт.</string>
+    <string name="export_restore_summary_result" translatable="true">Восстановлено: домов — %1$d, объектов — %2$d, записей — %3$d, фото — %4$d.</string>
+    <string name="import_issue_empty_file" translatable="true">Файл пуст.</string>
+    <string name="import_issue_file_too_large" translatable="true">Файл слишком большой для импорта.</string>
+    <string name="import_issue_too_many_rows" translatable="true">Слишком много строк для импорта.</string>
+    <string name="import_issue_csv_parse_error" translatable="true">Строку не удалось прочитать как CSV.</string>
+    <string name="import_issue_unknown_section" translatable="true">Неизвестный заголовок раздела пропущен.</string>
+    <string name="import_issue_unknown_column" translatable="true">Неизвестный столбец пропущен.</string>
+    <string name="import_issue_duplicate_column" translatable="true">Повторяющийся столбец пропущен.</string>
+    <string name="import_issue_missing_required_column" translatable="true">Не хватает обязательного столбца, поэтому таблица пропущена.</string>
+    <string name="import_issue_missing_asset_name" translatable="true">В строке не указано название объекта.</string>
+    <string name="import_issue_missing_asset_name_entry" translatable="true">В записи обслуживания не указан объект.</string>
+    <string name="import_issue_duplicate_asset" translatable="true">Объект с таким названием уже встречался в этом импорте.</string>
+    <string name="import_issue_invalid_install_date" translatable="true">Дата установки не является корректной датой ГГГГ-ММ-ДД.</string>
+    <string name="import_issue_invalid_warranty_end" translatable="true">Дата окончания гарантии не является корректной датой ГГГГ-ММ-ДД.</string>
+    <string name="import_issue_invalid_archived_value" translatable="true">Значение архивности не распознано.</string>
+    <string name="import_issue_invalid_reminder_interval" translatable="true">Интервал напоминания не является целым числом месяцев.</string>
+    <string name="import_issue_invalid_last_done_date" translatable="true">Дата последнего обслуживания не является корректной датой ГГГГ-ММ-ДД.</string>
+    <string name="import_issue_invalid_next_due_date" translatable="true">Следующая дата не является корректной датой ГГГГ-ММ-ДД.</string>
+    <string name="import_issue_invalid_enabled_value" translatable="true">Значение включения не распознано.</string>
+    <string name="import_issue_missing_service_date" translatable="true">В записи обслуживания не указана дата.</string>
+    <string name="import_issue_invalid_service_date" translatable="true">Дата обслуживания не является корректной датой ГГГГ-ММ-ДД.</string>
+    <string name="import_issue_invalid_cost" translatable="true">Стоимость не является числом от 0.</string>
+    <string name="import_issue_unknown_service_kind" translatable="true">Вид работ не распознан.</string>
+    <string name="import_issue_unknown_asset" translatable="true">Запись обслуживания ссылается на объект, которого нет в импорте.</string>
+    <string name="import_issue_unsafe_photo_ref" translatable="true">Ссылка на фото пропущена как небезопасная.</string>
+    <string name="import_issue_pasted_line_parse_error" translatable="true">Вставленную строку не удалось разобрать.</string>
+    <string name="archive_issue_empty_input" translatable="true">Файл копии пуст.</string>
+    <string name="archive_issue_invalid_zip" translatable="true">Файл копии повреждён или не является ZIP-архивом.</string>
+    <string name="archive_issue_missing_ledger" translatable="true">В архиве нет файла журнала.</string>
+    <string name="archive_issue_ledger_invalid" translatable="true">Журнал в копии некорректен.</string>
+    <string name="archive_issue_future_version" translatable="true">Копия создана более новой версией Eave.</string>
+    <string name="archive_issue_ledger_too_large" translatable="true">Журнал в копии слишком большой.</string>
+    <string name="archive_issue_unsafe_entry_name" translatable="true">Элемент архива пропущен из-за небезопасного имени.</string>
+    <string name="archive_issue_duplicate_entry" translatable="true">В архиве есть повторяющийся элемент.</string>
+    <string name="archive_issue_entry_too_large" translatable="true">Элемент архива слишком большой.</string>
+    <string name="archive_issue_archive_too_large" translatable="true">Архив слишком большой для восстановления.</string>
+    <string name="archive_issue_too_many_entries" translatable="true">В архиве слишком много элементов.</string>
+    <string name="archive_issue_unsupported_entry" translatable="true">Неподдерживаемый элемент архива пропущен.</string>
+    <string name="archive_issue_photo_missing" translatable="true">В архиве нет фото, на которое ссылается журнал.</string>
+    <string name="archive_issue_photo_too_large" translatable="true">Фото в архиве слишком большое и пропущено.</string>
+    <string name="archive_issue_unreferenced_photo" translatable="true">Фото, не указанное в журнале, пропущено.</string>
+    <string name="archive_issue_unsafe_photo_ref" translatable="true">Небезопасная ссылка на фото пропущена.</string>
+    <string name="archive_issue_legacy_json" translatable="true">Это старая JSON-копия; фото в ней нет.</string>
+    <plurals name="export_count_assets">
+        <item quantity="one">%1$d объект</item>
+        <item quantity="few">%1$d объекта</item>
+        <item quantity="many">%1$d объектов</item>
+        <item quantity="other">%1$d объектов</item>
+    </plurals>
+    <plurals name="export_count_entries">
+        <item quantity="one">%1$d запись обслуживания</item>
+        <item quantity="few">%1$d записи обслуживания</item>
+        <item quantity="many">%1$d записей обслуживания</item>
+        <item quantity="other">%1$d записей обслуживания</item>
+    </plurals>
+    <plurals name="export_count_skipped">
+        <item quantity="one">%1$d строка пропущена</item>
+        <item quantity="few">%1$d строки пропущены</item>
+        <item quantity="many">%1$d строк пропущено</item>
+        <item quantity="other">%1$d строк пропущено</item>
+    </plurals>
+    <plurals name="settings_due_soon_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дней</item>
+    </plurals>
+    <plurals name="asset_edit_interval_months">
+        <item quantity="one">%1$d месяц</item>
+        <item quantity="few">%1$d месяца</item>
+        <item quantity="many">%1$d месяцев</item>
+        <item quantity="other">%1$d месяцев</item>
+    </plurals>
+    <string name="settings_purchase_unlock_title" translatable="true">Разблокировать Eave</string>
+    <string name="settings_purchase_unlock_summary" translatable="true">Посмотреть, что даёт разовая покупка: неограниченные объекты и записи, напоминания и экспорт PDF/CSV.</string>
+    <string name="settings_purchase_message_retry_failed" translatable="true">Google Play всё ещё недоступен. Проверьте подключение и повторите попытку.</string>
+    <string name="settings_about_row_title" translatable="true">Об Eave</string>
+    <string name="settings_about_row_summary" translatable="true">Что записывает Eave, где хранятся данные, политика конфиденциальности и версия приложения.</string>
 </resources>

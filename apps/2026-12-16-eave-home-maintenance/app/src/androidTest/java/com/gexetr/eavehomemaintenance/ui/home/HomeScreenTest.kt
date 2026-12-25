@@ -1,12 +1,21 @@
 package com.gexetr.eavehomemaintenance.ui.home
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.test.platform.app.InstrumentationRegistry
+import com.gexetr.eavehomemaintenance.R
 import com.gexetr.eavehomemaintenance.domain.DueStatus
 import com.gexetr.eavehomemaintenance.domain.DueTask
+import com.gexetr.eavehomemaintenance.domain.StoreRecovery
 import com.gexetr.eavehomemaintenance.ui.theme.PlayKilnTheme
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
@@ -142,5 +151,200 @@ class HomeScreenTest {
         }
 
         composeRule.onNodeWithTag("home_empty_state").assertExists()
+    }
+
+    private fun text(id: Int): String =
+        InstrumentationRegistry.getInstrumentation().targetContext.getString(id)
+
+    @Test
+    fun corruptRecoveryOffersRestoreAndConfirmedStartFresh() {
+        var restored = false
+        var startedFresh = false
+        composeRule.setContent {
+            PlayKilnTheme(darkTheme = false) {
+                HomeScreen(
+                    state = sampleState().copy(
+                        recovery = StoreRecovery.CorruptQuarantined("ledger-corrupt-1.json"),
+                    ),
+                    isUnlocked = true,
+                    hapticsEnabled = false,
+                    onOpenAsset = {},
+                    onAddAsset = {},
+                    onOpenReminders = {},
+                    onOpenExport = {},
+                    onOpenUnlock = {},
+                    onSettingsClick = {},
+                    onAboutClick = {},
+                    onDismissMessage = {},
+                    onRestoreFromQuarantine = { restored = true },
+                    onStartFresh = { startedFresh = true },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("recovery_panel").performScrollTo().assertExists()
+        composeRule.onNodeWithTag("recovery_restore").performScrollTo().performClick()
+        composeRule.runOnIdle { assertTrue(restored) }
+
+        composeRule.onNodeWithTag("recovery_start_fresh").performScrollTo().performClick()
+        composeRule.onNodeWithText(text(R.string.home_recovery_start_fresh_confirm_title)).assertExists()
+        composeRule.runOnIdle { assertFalse(startedFresh) }
+        composeRule.onNode(
+            hasText(text(R.string.home_recovery_start_fresh)) and hasAnyAncestor(isDialog()),
+        ).performClick()
+        composeRule.runOnIdle { assertTrue(startedFresh) }
+    }
+
+    @Test
+    fun futureSchemaRecoveryBlocksResetAndAllowsDismiss() {
+        var dismissed = false
+        composeRule.setContent {
+            PlayKilnTheme(darkTheme = false) {
+                HomeScreen(
+                    state = sampleState().copy(
+                        recovery = StoreRecovery.FutureSchemaVersion(
+                            version = 99,
+                            preservedFileName = "ledger-v99.json",
+                        ),
+                    ),
+                    isUnlocked = true,
+                    hapticsEnabled = false,
+                    onOpenAsset = {},
+                    onAddAsset = {},
+                    onOpenReminders = {},
+                    onOpenExport = {},
+                    onOpenUnlock = {},
+                    onSettingsClick = {},
+                    onAboutClick = {},
+                    onDismissMessage = {},
+                    onDismissRecovery = { dismissed = true },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("recovery_panel").performScrollTo().assertExists()
+        composeRule.onNodeWithTag("recovery_restore").assertDoesNotExist()
+        composeRule.onNodeWithText(text(R.string.home_recovery_dismiss)).performScrollTo().performClick()
+        composeRule.runOnIdle { assertTrue(dismissed) }
+    }
+
+    @Test
+    fun searchFilterAndSortCallbacksAreWired() {
+        var query: String? = null
+        var filter: HomeFilter? = null
+        var sort: HomeSort? = null
+        composeRule.setContent {
+            PlayKilnTheme(darkTheme = false) {
+                HomeScreen(
+                    state = sampleState(),
+                    isUnlocked = true,
+                    hapticsEnabled = false,
+                    onOpenAsset = {},
+                    onAddAsset = {},
+                    onOpenReminders = {},
+                    onOpenExport = {},
+                    onOpenUnlock = {},
+                    onSettingsClick = {},
+                    onAboutClick = {},
+                    onDismissMessage = {},
+                    onQueryChange = { query = it },
+                    onFilterChange = { filter = it },
+                    onSortChange = { sort = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("home_search").performScrollTo().performTextInput("fridge")
+        composeRule.runOnIdle { assertEquals("fridge", query) }
+
+        composeRule.onNodeWithText(text(R.string.home_filter_overdue)).performScrollTo().performClick()
+        composeRule.runOnIdle { assertEquals(HomeFilter.OVERDUE, filter) }
+
+        composeRule.onNodeWithTag("home_sort").performScrollTo().performClick()
+        composeRule.onNodeWithText(text(R.string.home_sort_warranty)).performClick()
+        composeRule.runOnIdle { assertEquals(HomeSort.WARRANTY, sort) }
+    }
+
+    @Test
+    fun filteredEmptyStateReplacesFirstRunEmptyState() {
+        composeRule.setContent {
+            PlayKilnTheme(darkTheme = false) {
+                HomeScreen(
+                    state = HomeUiState(isLoaded = true, query = "no-match"),
+                    isUnlocked = false,
+                    hapticsEnabled = false,
+                    onOpenAsset = {},
+                    onAddAsset = {},
+                    onOpenReminders = {},
+                    onOpenExport = {},
+                    onOpenUnlock = {},
+                    onSettingsClick = {},
+                    onAboutClick = {},
+                    onDismissMessage = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("home_filtered_empty_state").performScrollTo().assertExists()
+        composeRule.onNodeWithTag("home_empty_state").assertDoesNotExist()
+    }
+
+    @Test
+    fun logServicePickerRoutesSelectedAsset() {
+        var loggedAsset: String? = null
+        composeRule.setContent {
+            PlayKilnTheme(darkTheme = false) {
+                HomeScreen(
+                    state = sampleState(),
+                    isUnlocked = true,
+                    hapticsEnabled = false,
+                    onOpenAsset = {},
+                    onAddAsset = {},
+                    onOpenReminders = {},
+                    onOpenExport = {},
+                    onOpenUnlock = {},
+                    onSettingsClick = {},
+                    onAboutClick = {},
+                    onDismissMessage = {},
+                    onLogService = { loggedAsset = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("home_log_service").performScrollTo().performClick()
+        composeRule.onNodeWithText(text(R.string.home_log_service_pick_asset)).assertExists()
+        composeRule.onNode(
+            hasText("Kitchen fridge") and hasAnyAncestor(isDialog()),
+        ).performClick()
+        composeRule.runOnIdle { assertEquals("a1", loggedAsset) }
+    }
+
+    @Test
+    fun startFreshDialogSurvivesStateRestoration() {
+        val restorationTester = StateRestorationTester(composeRule)
+        restorationTester.setContent {
+            PlayKilnTheme(darkTheme = false) {
+                HomeScreen(
+                    state = sampleState().copy(
+                        recovery = StoreRecovery.CorruptQuarantined("ledger-corrupt-1.json"),
+                    ),
+                    isUnlocked = true,
+                    hapticsEnabled = false,
+                    onOpenAsset = {},
+                    onAddAsset = {},
+                    onOpenReminders = {},
+                    onOpenExport = {},
+                    onOpenUnlock = {},
+                    onSettingsClick = {},
+                    onAboutClick = {},
+                    onDismissMessage = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("recovery_start_fresh").performScrollTo().performClick()
+        composeRule.onNodeWithText(text(R.string.home_recovery_start_fresh_confirm_title)).assertExists()
+        restorationTester.emulateSavedInstanceStateRestore()
+        composeRule.onNodeWithText(text(R.string.home_recovery_start_fresh_confirm_title)).assertExists()
     }
 }

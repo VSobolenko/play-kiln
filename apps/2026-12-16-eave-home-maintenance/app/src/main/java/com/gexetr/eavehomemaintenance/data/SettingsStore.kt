@@ -78,6 +78,10 @@ class DataStoreSettingsStore(context: Context) : SettingsStore {
         }
     }
 
+    override suspend fun clear() {
+        appContext.settingsDataStore.edit { preferences -> preferences.clear() }
+    }
+
     private companion object {
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val HAPTICS_ENABLED = booleanPreferencesKey("haptics_enabled")

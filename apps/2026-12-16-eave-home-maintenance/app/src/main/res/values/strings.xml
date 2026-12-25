@@ -26,7 +26,7 @@
     <string name="settings_haptics_title" translatable="true">Haptic feedback</string>
     <string name="settings_haptics_summary" translatable="true">Vibrate on key actions like saving or deleting.</string>
     <string name="settings_confirm_delete_title" translatable="true">Confirm before deleting</string>
-    <string name="settings_confirm_delete_summary" translatable="true">Ask before removing an asset, service entry or reminder.</string>
+    <string name="settings_confirm_delete_summary" translatable="true">Ask before removing an asset, service entry or reminder interval.</string>
     <string name="settings_due_soon_title" translatable="true">Due-soon window</string>
     <string name="settings_due_soon_summary" translatable="true">How early a service task is marked due soon.</string>
     <string name="settings_due_soon_option_7" translatable="true">7 days</string>
@@ -46,12 +46,13 @@
     <string name="about_feature_history_title" translatable="true">Service timeline</string>
     <string name="about_feature_history_body" translatable="true">Log each service visit with date, cost, vendor, note and an optional receipt photo.</string>
     <string name="about_feature_reminders_title" translatable="true">Local reminders</string>
-    <string name="about_feature_reminders_body" translatable="true">Repeating intervals and due dates warn you before the next service is overdue.</string>
+    <string name="about_feature_reminders_body" translatable="true">Reminders arrive on the day the next service is due.</string>
     <string name="about_feature_export_title" translatable="true">Export and backup</string>
     <string name="about_feature_export_body" translatable="true">Share a PDF or CSV history, and keep a JSON backup of the whole ledger.</string>
     <string name="about_privacy_title" translatable="true">Your data stays on this phone</string>
     <string name="about_privacy_body" translatable="true">Eave works offline. Your ledger, photos and reminders are stored only on this device and are never sent to a server.</string>
     <string name="about_privacy_policy_action" translatable="true">Privacy policy</string>
+    <string name="about_privacy_policy_open_failed" translatable="true">Could not open the privacy policy. Check that a browser is available and try again.</string>
     <string name="about_version" translatable="true">Version %1$s</string>
 
     <!-- Export, import and backup -->
@@ -99,6 +100,7 @@
     <string name="export_error_read" translatable="true">Could not read that file.</string>
     <string name="export_error_write" translatable="true">Could not save the file.</string>
     <string name="export_error_share" translatable="true">No app is available to share this file.</string>
+    <string name="export_error_locked" translatable="true">PDF and CSV export are part of the one-time unlock.</string>
     <string name="export_import_confirm_title" translatable="true">Import records?</string>
     <string name="export_import_nothing_title" translatable="true">Nothing could be imported</string>
     <string name="export_import_nothing_body" translatable="true">No asset rows could be read from that input.</string>
@@ -121,17 +123,17 @@
     <string name="unlock_title" translatable="true">Unlock Eave</string>
     <string name="unlock_hero_kicker" translatable="true">One-time purchase</string>
     <string name="unlock_hero_title" translatable="true">Unlock the full ledger</string>
-    <string name="unlock_hero_body" translatable="true">Pay once and keep every asset, photo, reminder and export on this phone. No subscription, no account.</string>
-    <string name="unlock_feature_assets_title" translatable="true">Unlimited assets</string>
-    <string name="unlock_feature_assets_body" translatable="true">Track every appliance, filter, roof and fixture in your home.</string>
-    <string name="unlock_feature_photos_title" translatable="true">Nameplate and receipt photos</string>
-    <string name="unlock_feature_photos_body" translatable="true">Attach photos of nameplates, receipts and service slips to your records.</string>
-    <string name="unlock_feature_reminders_title" translatable="true">Local due-date reminders</string>
-    <string name="unlock_feature_reminders_body" translatable="true">Get a nudge before each service interval falls due.</string>
+    <string name="unlock_hero_body" translatable="true">The free plan keeps up to 4 assets, one service entry and nameplate or receipt photos at no cost. Unlock once for unlimited assets and entries, recurring reminders with notifications, and PDF/CSV export. Your own backup, restore and import stay free. No subscription, no account.</string>
+    <string name="unlock_feature_assets_title" translatable="true">Unlimited assets and entries</string>
+    <string name="unlock_feature_assets_body" translatable="true">The free plan covers up to 4 assets and 1 service entry. Unlock removes both limits and keeps your nameplate and receipt photos free.</string>
+    <string name="unlock_feature_photos_title" translatable="true">Photos are always free</string>
+    <string name="unlock_feature_photos_body" translatable="true">Nameplate and receipt photos are free on the free plan and after unlocking — never locked behind the purchase.</string>
+    <string name="unlock_feature_reminders_title" translatable="true">Recurring reminders</string>
+    <string name="unlock_feature_reminders_body" translatable="true">The free plan shows your reminder schedule read-only. Unlock creates, edits, schedules and notifies due-date reminders.</string>
     <string name="unlock_feature_export_title" translatable="true">PDF and CSV export</string>
-    <string name="unlock_feature_export_body" translatable="true">Save or share a printable history and a spreadsheet copy.</string>
+    <string name="unlock_feature_export_body" translatable="true">Unlock formatted PDF and CSV exports. Your own JSON/ZIP backup, restore and CSV import are free.</string>
     <string name="unlock_price_label" translatable="true">One-time price</string>
-    <string name="unlock_price_fallback" translatable="true">$6.99</string>
+    <string name="unlock_price_fallback" translatable="true">Price shown at checkout in Google Play</string>
     <string name="unlock_price_note" translatable="true">One-time payment. Not a subscription.</string>
     <string name="unlock_purchase_action" translatable="true">Purchase for %1$s</string>
     <string name="unlock_restore_action" translatable="true">Restore purchase</string>
@@ -145,4 +147,188 @@
     <string name="unlock_message_purchase_failed" translatable="true">The purchase did not complete. Check Google Play and try again.</string>
     <string name="unlock_message_restore_failed" translatable="true">No purchase could be restored from Google Play.</string>
     <string name="unlock_dismiss_action" translatable="true">Dismiss</string>
+    <string name="action_discard" translatable="true">Discard</string>
+    <string name="action_keep_editing" translatable="true">Keep editing</string>
+    <string name="unsaved_changes_title" translatable="true">Discard changes?</string>
+    <string name="unsaved_changes_body" translatable="true">Your edits on this screen have not been saved.</string>
+    <string name="date_picker_title" translatable="true">Choose a date</string>
+    <string name="date_picker_clear" translatable="true">Clear date</string>
+    <string name="date_picker_confirm" translatable="true">OK</string>
+    <string name="date_field_supporting" translatable="true">Tap to choose a date, or type YYYY-MM-DD.</string>
+    <string name="recovery_corrupt_title" translatable="true">Your ledger could not be opened</string>
+    <string name="recovery_corrupt_body" translatable="true">The saved ledger file was damaged. A copy was preserved as %1$s so nothing was thrown away.</string>
+    <string name="recovery_corrupt_restore_action" translatable="true">Restore from copy</string>
+    <string name="recovery_corrupt_restore_failed" translatable="true">That preserved copy could not be restored. You can keep it and start fresh instead.</string>
+    <string name="recovery_corrupt_start_fresh_action" translatable="true">Start fresh</string>
+    <string name="recovery_start_fresh_confirm_title" translatable="true">Start with an empty ledger?</string>
+    <string name="recovery_start_fresh_confirm_body" translatable="true">The preserved copy stays on this device, but the app will show an empty ledger until you restore or import data.</string>
+    <string name="recovery_start_fresh_confirm_action" translatable="true">Start fresh</string>
+    <string name="recovery_future_title" translatable="true">Ledger from a newer version</string>
+    <string name="recovery_future_body" translatable="true">This ledger was saved by schema version %1$d, which this version of Eave cannot change. Editing is blocked so its data is not overwritten.</string>
+    <string name="recovery_future_preserved" translatable="true">The original file was preserved as %1$s.</string>
+    <string name="recovery_future_keep_action" translatable="true">Keep ledger and dismiss</string>
+    <string name="recovery_future_start_fresh_action" translatable="true">Start fresh and preserve copy</string>
+    <string name="recovery_write_blocked" translatable="true">Saving is blocked while a newer-version ledger is protected.</string>
+    <string name="recovery_restored_snackbar" translatable="true">Ledger restored from the preserved copy.</string>
+    <string name="recovery_started_fresh_snackbar" translatable="true">Started with an empty ledger.</string>
+    <string name="recovery_dismiss" translatable="true">Dismiss</string>
+    <string name="photo_camera_unavailable" translatable="true">No camera app is available. Choose a photo from the gallery instead.</string>
+    <string name="photo_camera_unavailable_fallback" translatable="true">No camera app is available, so the gallery is opening instead.</string>
+    <string name="photo_load_failed" translatable="true">Photo unavailable</string>
+    <string name="settings_purchase_header" translatable="true">Purchase</string>
+    <string name="settings_purchase_status_label" translatable="true">Plan</string>
+    <string name="settings_purchase_status_unlocked" translatable="true">Unlocked</string>
+    <string name="settings_purchase_status_free" translatable="true">Free plan</string>
+    <string name="settings_purchase_price" translatable="true">Google Play price: %1$s</string>
+    <string name="settings_purchase_price_unknown" translatable="true">Price shown at checkout in Google Play</string>
+    <string name="settings_purchase_restore_title" translatable="true">Restore purchase</string>
+    <string name="settings_purchase_restore_summary" translatable="true">Check Google Play for a previous unlock on this account.</string>
+    <string name="settings_purchase_retry_title" translatable="true">Retry Google Play</string>
+    <string name="settings_purchase_retry_summary" translatable="true">Try connecting to Google Play again without restarting the app.</string>
+    <string name="settings_purchase_unavailable" translatable="true">Google Play is not connected right now. Retry or restore when the store is reachable.</string>
+    <string name="settings_purchase_message_restored" translatable="true">Purchase restored. Eave is unlocked.</string>
+    <string name="settings_purchase_message_already_unlocked" translatable="true">Eave is already unlocked on this account.</string>
+    <string name="settings_purchase_message_none" translatable="true">No previous purchase was found for this Google account.</string>
+    <string name="settings_purchase_message_failed" translatable="true">Google Play could not confirm the purchase right now. Try again later.</string>
+    <string name="settings_notifications_header" translatable="true">Notifications</string>
+    <string name="settings_notifications_status_on" translatable="true">Notifications are allowed. Due reminders can be delivered.</string>
+    <string name="settings_notifications_status_off" translatable="true">Notifications are off. Reminders remain in the app list, but your phone will not alert you.</string>
+    <string name="settings_notifications_open_title" translatable="true">System notification settings</string>
+    <string name="settings_notifications_open_summary" translatable="true">Open Android settings for Eave notifications.</string>
+    <string name="settings_data_header" translatable="true">Data</string>
+    <string name="settings_delete_all_title" translatable="true">Delete all local data</string>
+    <string name="settings_delete_all_summary" translatable="true">Remove the ledger, service entries, photos, reminders and preferences from this phone.</string>
+    <string name="settings_delete_all_confirm_title" translatable="true">Delete all local data?</string>
+    <string name="settings_delete_all_confirm_body" translatable="true">This permanently removes the ledger, assets, service entries, photos, scheduled reminders and app preferences from this device. Your purchase stays with your Google account and can be restored. This action cannot be undone.</string>
+    <string name="settings_delete_all_confirm_action" translatable="true">Delete everything</string>
+    <string name="settings_delete_all_done" translatable="true">All local data was deleted.</string>
+    <string name="settings_delete_all_failed" translatable="true">Could not clear all local data. Try again.</string>
+    <string name="settings_about_version_label" translatable="true">App version</string>
+    <string name="pdf_title" translatable="true">Service history</string>
+    <string name="pdf_all_homes" translatable="true">All homes</string>
+    <string name="pdf_home_fallback" translatable="true">Home</string>
+    <string name="pdf_summary_format" translatable="true">Assets: %1$d · Service entries: %2$d · Generated %3$s</string>
+    <string name="pdf_assets_heading" translatable="true">Equipment</string>
+    <string name="pdf_no_assets" translatable="true">No assets recorded.</string>
+    <string name="pdf_unnamed_asset" translatable="true">Untitled asset</string>
+    <string name="pdf_archived" translatable="true">Archived</string>
+    <string name="pdf_disabled" translatable="true">Disabled</string>
+    <string name="pdf_make" translatable="true">Make</string>
+    <string name="pdf_model" translatable="true">Model</string>
+    <string name="pdf_serial" translatable="true">Serial</string>
+    <string name="pdf_location" translatable="true">Location</string>
+    <string name="pdf_notes" translatable="true">Notes</string>
+    <string name="pdf_installed" translatable="true">Installed</string>
+    <string name="pdf_warranty_ends" translatable="true">Warranty ends</string>
+    <string name="pdf_interval" translatable="true">Interval</string>
+    <string name="pdf_every_months_format" translatable="true">Every %1$d months</string>
+    <string name="pdf_last_done" translatable="true">Last done</string>
+    <string name="pdf_next_due" translatable="true">Next due</string>
+    <string name="pdf_not_available" translatable="true">—</string>
+    <string name="pdf_service_history" translatable="true">Service history</string>
+    <string name="pdf_no_entries" translatable="true">No service entries recorded.</string>
+    <string name="pdf_cost" translatable="true">Cost</string>
+    <string name="pdf_receipt_attached" translatable="true">Receipt attached</string>
+    <string name="pdf_page_format" translatable="true">Page %1$d</string>
+    <string name="pdf_kind_service" translatable="true">Service</string>
+    <string name="pdf_kind_repair" translatable="true">Repair</string>
+    <string name="pdf_kind_filter_change" translatable="true">Filter change</string>
+    <string name="pdf_kind_inspection" translatable="true">Inspection</string>
+    <string name="pdf_kind_other" translatable="true">Other</string>
+    <string name="unlock_price_unavailable" translatable="true">Price shown at checkout in Google Play</string>
+    <string name="unlock_purchase_action_no_price" translatable="true">Purchase in Google Play</string>
+    <string name="unlock_retry_action" translatable="true">Retry Google Play</string>
+    <string name="unlock_message_pending" translatable="true">Google Play is still processing this purchase. It will unlock automatically once payment completes.</string>
+    <string name="unlock_message_busy" translatable="true">Google Play is busy. Try again in a moment.</string>
+    <string name="export_import_choose_action" translatable="true">Choose file</string>
+    <string name="export_import_paste_apply" translatable="true">Preview import</string>
+    <string name="export_import_preview_title" translatable="true">Review import</string>
+    <string name="export_import_preview_body" translatable="true">The import adds a new home and its assets and entries. Existing records on this phone are not changed. Nothing is saved until you confirm.</string>
+    <string name="export_import_preview_errors" translatable="true">Errors (rows skipped)</string>
+    <string name="export_import_preview_warnings" translatable="true">Warnings</string>
+    <string name="export_import_issue_row" translatable="true">Row %1$d</string>
+    <string name="export_import_issue_detail" translatable="true">Details: %1$s</string>
+    <string name="export_import_default_interval" translatable="true">Maintenance</string>
+    <string name="export_backup_title_zip" translatable="true">Save a full backup</string>
+    <string name="export_backup_summary_zip" translatable="true">Keep every home, asset, service entry, reminder and attached photo in one ZIP archive. Entitlement is not included.</string>
+    <string name="export_restore_title_zip" translatable="true">Restore from backup</string>
+    <string name="export_restore_summary_zip" translatable="true">Merge a full ZIP backup or an older plain-JSON backup into this phone. Your current ledger is kept and matches are merged by id.</string>
+    <string name="export_restore_confirm_body_zip" translatable="true">This validates the backup first, then merges %1$d homes, %2$d assets, %3$d service entries and %4$d photos into your current ledger. Existing records are not deleted, and nothing changes if validation fails.</string>
+    <string name="export_restore_legacy_note" translatable="true">Older JSON backups are accepted without photos.</string>
+    <string name="export_restore_locked_reminders_note" translatable="true">Reminders restored while the free plan is active are stored, but only scheduled after you unlock.</string>
+    <string name="export_restore_apply_failed" translatable="true">The backup was valid, but it could not be applied. Your current ledger was not changed.</string>
+    <string name="export_restore_photos_failed" translatable="true">Some photos could not be saved. The ledger and remaining photos were applied.</string>
+    <string name="export_backup_saved_photos" translatable="true">Backup saved with %1$d photos.</string>
+    <string name="export_backup_saved_no_photos" translatable="true">Backup saved without photos.</string>
+    <string name="export_backup_saved_warnings" translatable="true">Backup saved. Some photos were skipped: %1$d.</string>
+    <string name="export_backup_invalid_issues" translatable="true">That backup could not be restored.</string>
+    <string name="export_import_summary_error" translatable="true">That file could not be read as an import.</string>
+    <string name="export_restore_summary_result" translatable="true">Restored %1$d homes, %2$d assets, %3$d entries and %4$d photos.</string>
+    <string name="import_issue_empty_file" translatable="true">The file is empty.</string>
+    <string name="import_issue_file_too_large" translatable="true">The file is too large to import.</string>
+    <string name="import_issue_too_many_rows" translatable="true">There are too many rows to import.</string>
+    <string name="import_issue_csv_parse_error" translatable="true">A row could not be read as CSV.</string>
+    <string name="import_issue_unknown_section" translatable="true">An unknown section heading was ignored.</string>
+    <string name="import_issue_unknown_column" translatable="true">An unknown column was ignored.</string>
+    <string name="import_issue_duplicate_column" translatable="true">A duplicated column was ignored.</string>
+    <string name="import_issue_missing_required_column" translatable="true">A required column is missing, so that table was skipped.</string>
+    <string name="import_issue_missing_asset_name" translatable="true">A row has no asset name.</string>
+    <string name="import_issue_missing_asset_name_entry" translatable="true">A service entry has no asset name.</string>
+    <string name="import_issue_duplicate_asset" translatable="true">An asset with the same name already appeared in this import.</string>
+    <string name="import_issue_invalid_install_date" translatable="true">The install date is not a valid YYYY-MM-DD date.</string>
+    <string name="import_issue_invalid_warranty_end" translatable="true">The warranty end is not a valid YYYY-MM-DD date.</string>
+    <string name="import_issue_invalid_archived_value" translatable="true">The archived value is not recognised.</string>
+    <string name="import_issue_invalid_reminder_interval" translatable="true">The reminder interval is not a whole number of months.</string>
+    <string name="import_issue_invalid_last_done_date" translatable="true">The last-done date is not a valid YYYY-MM-DD date.</string>
+    <string name="import_issue_invalid_next_due_date" translatable="true">The next due date is not a valid YYYY-MM-DD date.</string>
+    <string name="import_issue_invalid_enabled_value" translatable="true">The enabled value is not recognised.</string>
+    <string name="import_issue_missing_service_date" translatable="true">A service entry has no date.</string>
+    <string name="import_issue_invalid_service_date" translatable="true">The service date is not a valid YYYY-MM-DD date.</string>
+    <string name="import_issue_invalid_cost" translatable="true">The cost is not a number of 0 or more.</string>
+    <string name="import_issue_unknown_service_kind" translatable="true">The service kind is not recognised.</string>
+    <string name="import_issue_unknown_asset" translatable="true">A service entry refers to an asset that is not in the import.</string>
+    <string name="import_issue_unsafe_photo_ref" translatable="true">A photo reference was skipped because it is unsafe.</string>
+    <string name="import_issue_pasted_line_parse_error" translatable="true">A pasted line could not be parsed.</string>
+    <string name="archive_issue_empty_input" translatable="true">The backup file is empty.</string>
+    <string name="archive_issue_invalid_zip" translatable="true">The backup file is damaged or not a ZIP archive.</string>
+    <string name="archive_issue_missing_ledger" translatable="true">The archive does not contain a ledger.</string>
+    <string name="archive_issue_ledger_invalid" translatable="true">The ledger in the backup is invalid.</string>
+    <string name="archive_issue_future_version" translatable="true">The backup was created by a newer version of Eave.</string>
+    <string name="archive_issue_ledger_too_large" translatable="true">The ledger in the backup is too large.</string>
+    <string name="archive_issue_unsafe_entry_name" translatable="true">An archive entry was skipped because its name is unsafe.</string>
+    <string name="archive_issue_duplicate_entry" translatable="true">The archive contains a duplicate entry.</string>
+    <string name="archive_issue_entry_too_large" translatable="true">An archive entry is too large.</string>
+    <string name="archive_issue_archive_too_large" translatable="true">The archive is too large to restore.</string>
+    <string name="archive_issue_too_many_entries" translatable="true">The archive contains too many entries.</string>
+    <string name="archive_issue_unsupported_entry" translatable="true">An unsupported archive entry was skipped.</string>
+    <string name="archive_issue_photo_missing" translatable="true">A photo referenced by the ledger is missing from the archive.</string>
+    <string name="archive_issue_photo_too_large" translatable="true">A photo in the archive is too large and was skipped.</string>
+    <string name="archive_issue_unreferenced_photo" translatable="true">A photo not referenced by the ledger was skipped.</string>
+    <string name="archive_issue_unsafe_photo_ref" translatable="true">An unsafe photo reference was skipped.</string>
+    <string name="archive_issue_legacy_json" translatable="true">This is a legacy JSON backup; photos are not included.</string>
+    <plurals name="export_count_assets">
+        <item quantity="one">%1$d asset</item>
+        <item quantity="other">%1$d assets</item>
+    </plurals>
+    <plurals name="export_count_entries">
+        <item quantity="one">%1$d service entry</item>
+        <item quantity="other">%1$d service entries</item>
+    </plurals>
+    <plurals name="export_count_skipped">
+        <item quantity="one">%1$d row skipped</item>
+        <item quantity="other">%1$d rows skipped</item>
+    </plurals>
+    <plurals name="settings_due_soon_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="asset_edit_interval_months">
+        <item quantity="one">%1$d month</item>
+        <item quantity="other">%1$d months</item>
+    </plurals>
+    <string name="settings_purchase_unlock_title" translatable="true">Unlock Eave</string>
+    <string name="settings_purchase_unlock_summary" translatable="true">See what the one-time unlock adds: unlimited assets and entries, reminders and PDF/CSV export.</string>
+    <string name="settings_purchase_message_retry_failed" translatable="true">Google Play is still unavailable. Check your connection and try again.</string>
+    <string name="settings_about_row_title" translatable="true">About Eave</string>
+    <string name="settings_about_row_summary" translatable="true">What Eave records, where your data lives, privacy policy and app version.</string>
 </resources>

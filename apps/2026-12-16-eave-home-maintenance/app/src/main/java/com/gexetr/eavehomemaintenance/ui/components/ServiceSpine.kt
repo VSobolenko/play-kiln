@@ -31,13 +31,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.gexetr.eavehomemaintenance.R
 import com.gexetr.eavehomemaintenance.domain.ServiceEntry
 import com.gexetr.eavehomemaintenance.domain.ServiceKind
-import java.text.DecimalFormat
-import java.text.DecimalFormatSymbols
 
 /**
  * A service-history timeline: a vertical spine in the primary tonal role with a node per record and
@@ -111,8 +108,10 @@ private fun RowScope.ServiceSpineItem(
         ServiceKind.INSPECTION -> PillTone.NEUTRAL
         ServiceKind.OTHER -> PillTone.NEUTRAL
     }
+    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+        ?: java.util.Locale.getDefault()
     val costText = entry.cost?.let { cost ->
-        stringResource(R.string.component_cost_format, formatAmount(cost))
+        stringResource(R.string.component_cost_format, formatCost(cost, locale))
     }
     val metaText = listOf(entry.vendor.trim(), costText.orEmpty())
         .filter { it.isNotEmpty() }
@@ -123,7 +122,7 @@ private fun RowScope.ServiceSpineItem(
             .weight(1f)
             .padding(start = 8.dp, bottom = 14.dp)
             .heightIn(min = 48.dp)
-            .semantics { stateDescription = kindLabel }
+            .semantics(mergeDescendants = true) {}
             .clickable(
                 onClickLabel = openLabel,
                 role = Role.Button,
@@ -177,8 +176,8 @@ private fun RowScope.ServiceSpineItem(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Icon(
+                        contentDescription = null,
                         painter = painterResource(R.drawable.ic_photo),
-                        contentDescription = stringResource(R.string.component_receipt_icon),
                         tint = scheme.onSurfaceVariant,
                         modifier = Modifier.size(16.dp),
                     )
@@ -193,7 +192,3 @@ private fun RowScope.ServiceSpineItem(
     }
 }
 
-private fun formatAmount(value: Double): String {
-    val format = DecimalFormat("#,##0.##", DecimalFormatSymbols.getInstance())
-    return format.format(value)
-}

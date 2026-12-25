@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "billing",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "artifact": "com.gexetr.capability:billing",
   "summary": "Intent-bound Google Play Billing with authority-confirmed entitlements, durable purchase state, acknowledgement and pending-purchase recovery.",
   "status": "stable",
@@ -41,6 +41,7 @@
     "ProductId",
     "ProductKey",
     "Entitlements",
+    "EntitlementReconciliation",
     "SubscriptionStatus",
     "FakeBillingController"
   ],

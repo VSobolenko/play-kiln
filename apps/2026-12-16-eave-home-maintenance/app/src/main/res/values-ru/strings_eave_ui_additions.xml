@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="asset_detail_archive_action" translatable="true">Архивировать</string>
+    <string name="asset_detail_archived_pill" translatable="true">В архиве</string>
+    <string name="asset_detail_archived_snackbar" translatable="true">Объект в архиве</string>
+    <string name="asset_detail_free_entry_new_limit_note" translatable="true">Бесплатный план включает 1 запись обслуживания. Откройте полную версию для неограниченных записей.</string>
+    <string name="asset_detail_last_service_format" translatable="true">Последнее обслуживание: %1$s · %2$s</string>
+    <string name="asset_detail_location_label" translatable="true">Расположение</string>
+    <string name="asset_detail_notes_label" translatable="true">Заметки</string>
+    <string name="asset_detail_photo_unavailable" translatable="true">Фото недоступно</string>
+    <string name="asset_detail_unarchive_action" translatable="true">Вернуть из архива</string>
+    <string name="asset_detail_unarchived_snackbar" translatable="true">Объект возвращён</string>
+    <string name="asset_edit_camera_unavailable" translatable="true">Приложение камеры не найдено. Выберите фото из галереи.</string>
+    <string name="asset_edit_interval_enabled_label" translatable="true">Включено</string>
+    <string name="asset_edit_interval_next_due_helper" translatable="true">Используется до выполнения задачи; после выполнения дата сбрасывается и отсчёт идёт от даты выполнения.</string>
+    <string name="asset_edit_interval_next_due_label" translatable="true">Следующая дата (необязательно)</string>
+    <string name="asset_edit_interval_remove_confirm_title" translatable="true">Удалить напоминание?</string>
+    <string name="asset_edit_interval_remove_confirm_body" translatable="true">Удалить это напоминание у объекта? Записи обслуживания сохранятся.</string>
+    <string name="asset_edit_location_label" translatable="true">Расположение</string>
+    <string name="asset_edit_notes_label" translatable="true">Заметки</string>
+    <string name="asset_edit_photos_free_note" translatable="true">Фото шильдиков и чеков бесплатны на любом плане.</string>
+    <string name="asset_warranty_label" translatable="true">Гарантия</string>
+    <string name="date_picker_short_action" translatable="true">Выбрать</string>
+    <string name="entry_edit_cost_helper" translatable="true">Введите стоимость; разделитель дробной части — . или ,.</string>
+    <string name="entry_edit_cost_preview" translatable="true">Отображается как %1$s</string>
+    <string name="entry_edit_interval_label" translatable="true">Связанное напоминание (необязательно)</string>
+    <string name="entry_edit_interval_next_due_invalid" translatable="true">Введите корректную дату обслуживания, чтобы увидеть следующую дату.</string>
+    <string name="entry_edit_interval_next_due_preview" translatable="true">Следующая дата: %1$s</string>
+    <string name="entry_edit_interval_none" translatable="true">Нет</string>
+    <string name="entry_edit_paywall_action" translatable="true">Открыть полную версию</string>
+    <string name="entry_edit_paywall_body" translatable="true">Бесплатный план включает одну запись обслуживания. Откройте полную версию для неограниченных записей и повторяющихся напоминаний.</string>
+    <string name="entry_edit_paywall_title" translatable="true">Достигнут лимит бесплатных записей</string>
+    <string name="entry_edit_receipt_free_note" translatable="true">Фото чеков бесплатны на любом плане.</string>
+    <string name="export_backup_restored_with_counts" translatable="true">Резервная копия восстановлена: объектов — %1$d, записей — %2$d, фото — %3$d.</string>
+    <string name="export_backup_saved_with_photos" translatable="true">Резервная копия сохранена, фото: %1$d.</string>
+    <string name="export_import_confirm_mode_note" translatable="true">Объединение добавляет данные без удаления существующих; Замена заменяет локальный журнал после проверки.</string>
+    <string name="export_pdf_filename" translatable="true">eave-istoriya-obsluzhivaniya</string>
+    <string name="export_restore_entitlement_note" translatable="true">Покупка не восстанавливается из копии; она привязана к аккаунту Google Play.</string>
+    <string name="export_restore_failed_body" translatable="true">Не удалось проверить резервную копию. Данные не изменены.</string>
+    <string name="export_restore_failed_title" translatable="true">Ошибка восстановления</string>
+    <string name="export_restore_issues_header" translatable="true">Найденные проблемы</string>
+    <string name="export_restore_merge_note" translatable="true">Существующие данные сохраняются, копия объединяется с ними.</string>
+    <string name="export_restore_photos_count" translatable="true">Фото в копии: %1$d</string>
+    <string name="export_restore_reminders_locked_note" translatable="true">Напоминания из копии сохраняются сейчас, а планируются после открытия полной версии.</string>
+    <string name="export_restore_reminders_note" translatable="true">Напоминания из копии восстановлены и запланированы.</string>
+    <string name="home_asset_archived_pill" translatable="true">В архиве</string>
+    <string name="home_asset_last_service_format" translatable="true">Последнее обслуживание: %1$s · %2$s</string>
+    <string name="home_asset_location_format" translatable="true">Расположение: %1$s</string>
+    <string name="home_filter_all" translatable="true">Все</string>
+    <string name="home_filter_due_soon" translatable="true">Скоро</string>
+    <string name="home_filter_overdue" translatable="true">Просрочено</string>
+    <string name="home_filter_warranty_expiring" translatable="true">Гарантия истекает</string>
+    <string name="home_log_service_action" translatable="true">Записать обслуживание</string>
+    <string name="home_log_service_pick_asset" translatable="true">Выберите объект для обслуживания</string>
+    <string name="home_recovery_action_failed" translatable="true">Не удалось выполнить действие восстановления.</string>
+    <string name="home_recovery_corrupt_body" translatable="true">Сохранённые данные не удалось прочитать; они сохранены как %1$s. Восстановите их или начните заново.</string>
+    <string name="home_recovery_corrupt_title" translatable="true">Сохранённым данным требуется внимание</string>
+    <string name="home_recovery_dismiss" translatable="true">Скрыть</string>
+    <string name="home_recovery_future_body" translatable="true">Данные записаны более новой версией приложения (схема %1$d) и сохранены как %2$s. Запись заблокирована, пока вы не обновите приложение или не начнёте заново.</string>
+    <string name="home_recovery_future_title" translatable="true">Данные из более новой версии</string>
+    <string name="home_recovery_restore" translatable="true">Восстановить из карантина</string>
+    <string name="home_recovery_start_fresh" translatable="true">Начать заново</string>
+    <string name="home_recovery_start_fresh_confirm_body" translatable="true">Журнал начнётся с пустого. Сохранённые копии останутся на устройстве до удаления всех локальных данных.</string>
+    <string name="home_recovery_start_fresh_confirm_title" translatable="true">Начать с пустых данных?</string>
+    <string name="home_search_clear" translatable="true">Очистить поиск</string>
+    <string name="home_search_empty_body" translatable="true">Измените запрос или сбросьте фильтры.</string>
+    <string name="home_search_empty_title" translatable="true">Ничего не найдено</string>
+    <string name="home_search_label" translatable="true">Поиск объектов</string>
+    <string name="home_section_archived_title" translatable="true">В архиве</string>
+    <string name="home_sort_button" translatable="true">Сортировка</string>
+    <string name="home_sort_name" translatable="true">По названию</string>
+    <string name="home_sort_next_due" translatable="true">По сроку</string>
+    <string name="home_sort_recent_service" translatable="true">По обслуживанию</string>
+    <string name="home_sort_warranty" translatable="true">По гарантии</string>
+    <string name="home_stat_warranty_expiring" translatable="true">Гарантия истекает</string>
+    <string name="import_issue_detail" translatable="true">%1$s (%2$s)</string>
+    <string name="import_issue_row" translatable="true">Строка %1$d: %2$s</string>
+    <string name="reminder_recurrence_helper" translatable="true">После выполнения задачи следующая дата — дата выполнения плюс интервал (с округлением до конца месяца). Явная следующая дата используется до выполнения, затем сбрасывается.</string>
+    <string name="reminders_action_complete" translatable="true">Отметить выполненным</string>
+    <string name="reminders_action_delete" translatable="true">Удалить</string>
+    <string name="reminders_action_disable" translatable="true">Отключить</string>
+    <string name="reminders_action_edit" translatable="true">Изменить</string>
+    <string name="reminders_action_enable" translatable="true">Включить</string>
+    <string name="reminders_action_snooze" translatable="true">Отложить на 7 дней</string>
+    <string name="reminders_add_task" translatable="true">Добавить напоминание</string>
+    <string name="reminders_delete_confirm_action" translatable="true">Удалить</string>
+    <string name="reminders_delete_confirm_body" translatable="true">Удалить это напоминание? Записи обслуживания объекта сохранятся.</string>
+    <string name="reminders_delete_confirm_title" translatable="true">Удалить напоминание?</string>
+    <string name="reminders_disabled_badge" translatable="true">Выкл.</string>
+    <string name="reminders_editor_asset_label" translatable="true">Объект</string>
+    <string name="reminders_editor_asset_required" translatable="true">Выберите объект</string>
+    <string name="reminders_editor_date_invalid" translatable="true">Введите корректную дату (ГГГГ-ММ-ДД)</string>
+    <string name="reminders_editor_edit_title" translatable="true">Изменить напоминание</string>
+    <string name="reminders_editor_enabled_helper" translatable="true">Отключённые напоминания остаются в списке, но не планируются.</string>
+    <string name="reminders_editor_enabled_label" translatable="true">Включено</string>
+    <string name="reminders_editor_last_done_label" translatable="true">Последнее выполнение (необязательно)</string>
+    <string name="reminders_editor_months_helper" translatable="true">От 1 до 120 месяцев</string>
+    <string name="reminders_editor_months_invalid" translatable="true">Введите от 1 до 120</string>
+    <string name="reminders_editor_months_label" translatable="true">Каждые N месяцев</string>
+    <string name="reminders_editor_new_title" translatable="true">Новое напоминание</string>
+    <string name="reminders_editor_next_due_label" translatable="true">Следующая дата (необязательно)</string>
+    <string name="reminders_editor_save" translatable="true">Сохранить</string>
+    <string name="reminders_editor_task_label" translatable="true">Задача</string>
+    <string name="reminders_editor_task_placeholder" translatable="true">Например, заменить фильтр</string>
+    <string name="reminders_editor_task_required" translatable="true">Введите задачу</string>
+    <string name="reminders_message_completed" translatable="true">Отмечено выполненным</string>
+    <string name="reminders_message_deleted" translatable="true">Напоминание удалено</string>
+    <string name="reminders_message_failed" translatable="true">Не удалось выполнить действие. Повторите попытку.</string>
+    <string name="reminders_message_no_assets" translatable="true">Сначала добавьте объект, чтобы создать напоминание.</string>
+    <string name="reminders_message_restore_failed" translatable="true">Не удалось отменить. Повторите попытку.</string>
+    <string name="reminders_message_restored" translatable="true">Отменено</string>
+    <string name="reminders_message_saved" translatable="true">Напоминание сохранено</string>
+    <string name="reminders_message_snoozed" translatable="true">Отложено на 7 дней</string>
+    <string name="reminders_message_updated" translatable="true">Напоминание обновлено</string>
+    <string name="reminders_notifications_open_settings" translatable="true">Открыть настройки уведомлений</string>
+    <string name="reminders_notifications_permanently_denied" translatable="true">Уведомления заблокированы. Включите их в настройках системы, чтобы получать напоминания.</string>
+    <string name="reminders_notifications_rationale" translatable="true">Разрешите уведомления, чтобы получать напоминания на этом устройстве.</string>
+    <string name="reminders_recurrence_helper" translatable="true">После выполнения задачи следующая дата — дата выполнения плюс интервал (с округлением до конца месяца). Явная следующая дата используется до выполнения, затем сбрасывается.</string>
+    <string name="reminders_row_actions" translatable="true">Действия с напоминанием</string>
+    <string name="reminders_row_every_months" translatable="true">Каждые %1$d мес.</string>
+</resources>

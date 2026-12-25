@@ -66,4 +66,7 @@ interface SettingsStore {
     suspend fun setConfirmBeforeDelete(enabled: Boolean)
 
     suspend fun setDueSoonDays(days: Int)
+
+    /** Resets every stored preference to its default (used by "Delete all local data"). */
+    suspend fun clear() {}
 }

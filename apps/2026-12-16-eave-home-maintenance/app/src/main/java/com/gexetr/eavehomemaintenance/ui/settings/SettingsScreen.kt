@@ -2,7 +2,17 @@ package com.gexetr.eavehomemaintenance.ui.settings
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
+import android.provider.Settings
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.runtime.DisposableEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.core.app.NotificationManagerCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import com.gexetr.capability.core.CapabilityAvailability
+import com.gexetr.eavehomemaintenance.domain.BillingService
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -64,15 +74,52 @@ import org.xmlpull.v1.XmlPullParser
 fun SettingsRoute(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    billing: BillingService? = null,
+    onOpenUnlock: () -> Unit = {},
+    onOpenAbout: () -> Unit = {},
+    onDeletedAllData: () -> Unit = {},
     viewModel: SettingsViewModel = viewModel(
-        factory = SettingsViewModel.factory(LocalAppContainer.current.settings),
+        factory = SettingsViewModel.factory(
+            store = LocalAppContainer.current.settings,
+            billing = billing,
+            ledger = LocalAppContainer.current.ledger,
+            photos = LocalAppContainer.current.photos,
+            reminders = LocalAppContainer.current.reminders,
+        ),
     ),
 ) {
     val settings by viewModel.state.collectAsStateWithLifecycle()
+    val billingBusy by viewModel.billingBusy.collectAsStateWithLifecycle()
+    val billingMessage by viewModel.billingMessage.collectAsStateWithLifecycle()
+    val deleting by viewModel.deleting.collectAsStateWithLifecycle()
+    val fallbackUnlocked = remember { kotlinx.coroutines.flow.MutableStateFlow(false) }
+    val fallbackAvailability = remember {
+        kotlinx.coroutines.flow.MutableStateFlow(CapabilityAvailability.UNINITIALIZED)
+    }
+    val fallbackPrice = remember { kotlinx.coroutines.flow.MutableStateFlow<String?>(null) }
+    val isUnlocked by (billing?.isUnlocked ?: fallbackUnlocked)
+        .collectAsStateWithLifecycle(initialValue = false)
+    val availability by (billing?.availability ?: fallbackAvailability)
+        .collectAsStateWithLifecycle(initialValue = CapabilityAvailability.UNINITIALIZED)
+    val priceLabel by (billing?.priceLabel ?: fallbackPrice)
+        .collectAsStateWithLifecycle(initialValue = null)
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() }
     val coroutineScope = rememberCoroutineScope()
     val reviewPrompter = LocalAppContainer.current.reviewPrompter
+    var notificationsAllowed by remember {
+        mutableStateOf(NotificationManagerCompat.from(context).areNotificationsEnabled())
+    }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, context) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                notificationsAllowed = NotificationManagerCompat.from(context).areNotificationsEnabled()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
     SettingsScreen(
         settings = settings,
         onBack = onBack,
@@ -89,6 +136,22 @@ fun SettingsRoute(
                 )
             }
         },
+        isUnlocked = isUnlocked,
+        billingUnavailable = availability == CapabilityAvailability.FAILED ||
+            availability == CapabilityAvailability.UNSUPPORTED,
+        priceLabel = priceLabel,
+        billingBusy = billingBusy,
+        billingMessage = billingMessage,
+        onRestorePurchase = viewModel::restorePurchase,
+        onRetryBilling = viewModel::retryBilling,
+        onOpenUnlock = onOpenUnlock,
+        notificationsAllowed = notificationsAllowed,
+        onOpenNotificationSettings = { openAppNotificationSettings(context) },
+        deleting = deleting,
+        onDeleteAllLocalData = {
+            viewModel.deleteAllLocalData(onDone = onDeletedAllData)
+        },
+        onOpenAbout = onOpenAbout,
         modifier = modifier,
     )
 }
@@ -115,10 +178,24 @@ fun SettingsScreen(
     onDueSoonDaysChange: (Int) -> Unit,
     onRateApp: () -> Unit,
     modifier: Modifier = Modifier,
+    isUnlocked: Boolean = false,
+    billingUnavailable: Boolean = false,
+    priceLabel: String? = null,
+    billingBusy: Boolean = false,
+    billingMessage: SettingsBillingMessage? = null,
+    onRestorePurchase: () -> Unit = {},
+    onRetryBilling: () -> Unit = {},
+    onOpenUnlock: () -> Unit = {},
+    notificationsAllowed: Boolean = true,
+    onOpenNotificationSettings: () -> Unit = {},
+    deleting: Boolean = false,
+    onDeleteAllLocalData: () -> Unit = {},
+    onOpenAbout: () -> Unit = {},
 ) {
     val context = LocalContext.current
     var languagePickerOpen by rememberSaveable { mutableStateOf(false) }
     var dueSoonPickerOpen by rememberSaveable { mutableStateOf(false) }
+    var deleteAllDialogOpen by rememberSaveable { mutableStateOf(false) }
 
     val appliedTag = remember {
         AppCompatDelegate.getApplicationLocales().let { locales ->
@@ -193,14 +270,115 @@ fun SettingsScreen(
                 )
             }
 
+            SettingsPanel(title = stringResource(R.string.settings_purchase_header)) {
+                Text(
+                    text = stringResource(
+                        if (isUnlocked) {
+                            R.string.settings_purchase_status_unlocked
+                        } else {
+                            R.string.settings_purchase_status_free
+                        },
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                if (!isUnlocked) {
+                    Text(
+                        text = priceLabel ?: stringResource(R.string.settings_purchase_price_unknown),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                billingMessage?.let { message ->
+                    Text(
+                        text = stringResource(message.labelResource()),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (
+                            message == SettingsBillingMessage.RESTORE_FAILED ||
+                            message == SettingsBillingMessage.RETRY_FAILED
+                        ) {
+                            MaterialTheme.colorScheme.error
+                        } else {
+                            MaterialTheme.colorScheme.primary
+                        },
+                    )
+                }
+                ActionRow(
+                    title = stringResource(R.string.settings_purchase_restore_title),
+                    supporting = stringResource(R.string.settings_purchase_restore_summary),
+                    onClick = onRestorePurchase,
+                    enabled = !billingBusy,
+                )
+                ActionRow(
+                    title = stringResource(R.string.settings_purchase_retry_title),
+                    supporting = stringResource(R.string.settings_purchase_retry_summary),
+                    onClick = onRetryBilling,
+                    enabled = !billingBusy,
+                )
+                if (!isUnlocked) {
+                    ActionRow(
+                        title = stringResource(R.string.settings_purchase_unlock_title),
+                        supporting = stringResource(R.string.settings_purchase_unlock_summary),
+                        onClick = onOpenUnlock,
+                    )
+                }
+                if (billingUnavailable) {
+                    Text(
+                        text = stringResource(R.string.settings_purchase_unavailable),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+
+            SettingsPanel(title = stringResource(R.string.settings_notifications_header)) {
+                ActionRow(
+                    title = stringResource(R.string.settings_notifications_open_title),
+                    supporting = stringResource(
+                        if (notificationsAllowed) {
+                            R.string.settings_notifications_status_on
+                        } else {
+                            R.string.settings_notifications_status_off
+                        },
+                    ),
+                    onClick = onOpenNotificationSettings,
+                )
+            }
+
+            SettingsPanel(title = stringResource(R.string.settings_data_header)) {
+                ActionRow(
+                    title = stringResource(R.string.settings_delete_all_title),
+                    supporting = stringResource(R.string.settings_delete_all_summary),
+                    onClick = { if (!deleting) deleteAllDialogOpen = true },
+                    enabled = !deleting,
+                    destructive = true,
+                )
+            }
+
             SettingsPanel(title = stringResource(R.string.settings_about_header)) {
                 ActionRow(
                     title = stringResource(R.string.settings_rate_title),
                     supporting = stringResource(R.string.settings_rate_summary),
                     onClick = onRateApp,
                 )
+                ActionRow(
+                    title = stringResource(R.string.settings_about_row_title),
+                    supporting = stringResource(R.string.settings_about_row_summary),
+                    onClick = onOpenAbout,
+                )
             }
         }
+    }
+
+    if (deleteAllDialogOpen) {
+        DeleteAllLocalDataDialog(
+            deleting = deleting,
+            onConfirm = {
+                deleteAllDialogOpen = false
+                onDeleteAllLocalData()
+            },
+            onDismiss = { deleteAllDialogOpen = false },
+        )
     }
 
     if (languagePickerOpen) {
@@ -331,12 +509,14 @@ private fun ActionRow(
     supporting: String,
     onClick: () -> Unit,
     value: String? = null,
+    enabled: Boolean = true,
+    destructive: Boolean = false,
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .clickable(onClick = onClick)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -345,7 +525,11 @@ private fun ActionRow(
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = if (destructive) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
             )
             Text(
                 text = supporting,
@@ -363,10 +547,70 @@ private fun ActionRow(
         Icon(
             painter = painterResource(R.drawable.ic_chevron_right),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = if (destructive) {
+                MaterialTheme.colorScheme.error
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
             modifier = Modifier.size(20.dp),
         )
     }
+}
+
+@Composable
+private fun DeleteAllLocalDataDialog(
+    deleting: Boolean,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = { if (!deleting) onDismiss() },
+        title = { Text(text = stringResource(R.string.settings_delete_all_confirm_title)) },
+        text = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_delete_all_confirm_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onConfirm,
+                enabled = !deleting,
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_delete_all_confirm_action),
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, enabled = !deleting) {
+                Text(text = stringResource(R.string.action_cancel))
+            }
+        },
+    )
+}
+
+private fun SettingsBillingMessage.labelResource(): Int = when (this) {
+    SettingsBillingMessage.RESTORED -> R.string.settings_purchase_message_restored
+    SettingsBillingMessage.NOTHING_TO_RESTORE -> R.string.settings_purchase_message_none
+    SettingsBillingMessage.RESTORE_FAILED -> R.string.settings_purchase_message_failed
+    SettingsBillingMessage.RETRY_FAILED -> R.string.settings_purchase_message_retry_failed
+}
+
+/** Opens this app's system notification settings page (API 26+ supports the app-specific page). */
+internal fun openAppNotificationSettings(context: Context) {
+    val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+        .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+    if (context !is Activity) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(intent) }
 }
 
 @Composable

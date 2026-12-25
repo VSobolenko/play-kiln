@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Notification channel and shared actions -->
+    <string name="reminder_channel_name" translatable="true">Service and warranty reminders</string>
+    <string name="reminder_channel_description" translatable="true">Local due-date reminders for your home maintenance tasks.</string>
     <string name="reminder_warranty_label" translatable="true">Service and warranty reminders</string>
     <string name="assets_undo" translatable="true">Undo</string>
-    <string name="assets_back" translatable="true">Back</string>
     <string name="assets_unlock_action" translatable="true">Unlock</string>
 
     <!-- Due status labels -->
@@ -45,8 +46,8 @@
     <string name="asset_detail_stat_next_due_none" translatable="true">None</string>
     <string name="asset_detail_photos_header" translatable="true">Nameplate photos</string>
     <string name="asset_detail_photos_empty" translatable="true">No nameplate photos yet</string>
-    <string name="asset_detail_photo_content_description" translatable="true">Nameplate photo %1$d</string>
-    <string name="asset_detail_photo_fullscreen_description" translatable="true">Nameplate photo enlarged</string>
+    <string name="asset_detail_photo_content_description" translatable="true">%1$s — photo %2$d of %3$d</string>
+    <string name="asset_detail_photo_fullscreen_description" translatable="true">%1$s — photo %2$d of %3$d, enlarged</string>
     <string name="asset_detail_close_photo" translatable="true">Close photo</string>
     <string name="asset_detail_free_entry_note" translatable="true">Service entries are free. Reminders, photos and export unlock with the one-time purchase.</string>
     <string name="asset_detail_unlock_action" translatable="true">Unlock reminders and export</string>
@@ -72,7 +73,7 @@
     <string name="asset_edit_take_photo" translatable="true">Take photo</string>
     <string name="asset_edit_pick_gallery" translatable="true">Choose from gallery</string>
     <string name="asset_edit_photo_remove" translatable="true">Remove photo</string>
-    <string name="asset_edit_photo_content_description" translatable="true">Nameplate photo %1$d</string>
+    <string name="asset_edit_photo_content_description" translatable="true">%1$s — photo %2$d of %3$d</string>
     <string name="asset_edit_photos_locked" translatable="true">Nameplate photos are part of the one-time unlock.</string>
     <string name="asset_edit_photo_error" translatable="true">Could not add that photo. Try again.</string>
     <string name="asset_edit_intervals_header" translatable="true">Service intervals</string>
@@ -82,6 +83,7 @@
     <string name="asset_edit_interval_task_required" translatable="true">Describe the task</string>
     <string name="asset_edit_interval_months_label" translatable="true">Every N months</string>
     <string name="asset_edit_interval_months_chip" translatable="true">%1$d mo</string>
+    <string name="asset_edit_interval_summary" translatable="true">%1$s · %2$s</string>
     <string name="asset_edit_interval_months_invalid" translatable="true">Enter a whole number of months from 1 to 120</string>
     <string name="asset_edit_interval_last_done_label" translatable="true">Last done (YYYY-MM-DD)</string>
     <string name="asset_edit_interval_add" translatable="true">Add interval</string>

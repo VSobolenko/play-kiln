@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "telemetry",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "artifact": "com.gexetr.capability:telemetry",
   "summary": "PII-safe logging and product-event surface whose shipped default is a no-op recorder, so a slot collects nothing until it opts in.",
   "status": "stable",

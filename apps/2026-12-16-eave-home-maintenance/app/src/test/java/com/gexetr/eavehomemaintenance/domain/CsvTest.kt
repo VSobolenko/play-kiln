@@ -117,9 +117,9 @@ class CsvTest {
         val result = ImportParser.parseCsv(csv, "Maple St")
 
         assertEquals(2, result.skipped)
-        assertEquals(2, result.skippedReasons.size)
-        assertTrue(result.skippedReasons.any { it.contains("install date") })
-        assertTrue(result.skippedReasons.any { it.contains("service date") })
+        assertEquals(2, result.errors.size)
+        assertTrue(result.errors.any { it.code == ImportIssueCode.INVALID_INSTALL_DATE && it.row == 3 })
+        assertTrue(result.errors.any { it.code == ImportIssueCode.INVALID_SERVICE_DATE && it.row == 7 })
         assertEquals(1, result.assets.size)
         assertEquals("Washer", result.assets.single().name)
         assertEquals("2024-01-01", result.assets.single().installDate)

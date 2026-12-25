@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Exactly two app permissions, each tied to a declared feature:
+    <!-- Exactly one app permission, tied to a declared feature:
          - POST_NOTIFICATIONS: local due-date reminders only; denial leaves the in-app due list working.
-         - CAMERA: optional nameplate/receipt capture through the system camera; the rest works without it.
-         Billing's transitive manifest entries are merged by the library and measured in the artifact. -->
+         Nameplate/receipt capture uses the system camera through ActivityResultContracts.TakePicture
+         (ACTION_IMAGE_CAPTURE). Because CAMERA is not declared, no runtime camera permission is needed
+         and the app never requests one. Billing's transitive manifest entries are merged by the library
+         and measured in the artifact. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.CAMERA" />
 
     <!-- The camera is optional: capture is a convenience, never a requirement for any screen. -->
     <uses-feature
@@ -54,6 +55,19 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+
+        <!-- Reschedules local due-date work after a timezone, manual clock or date change. Not
+             exported: only the system's protected time broadcasts reach it. -->
+        <receiver
+            android:name=".data.ReminderRescheduleReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
 
         <!-- Export/photo handoff: shares files from cacheDir/exports and filesDir/photos through
              this authority. Never exported; access is granted per intent via FLAG_GRANT_READ_URI_PERMISSION.

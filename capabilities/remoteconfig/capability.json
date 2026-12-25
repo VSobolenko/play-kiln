@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "remoteconfig",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "artifact": "com.gexetr.capability:remoteconfig",
   "summary": "Offline-safe feature flags and monetization parameters over Firebase Remote Config, with declared defaults and a deterministic test double.",
   "status": "stable",

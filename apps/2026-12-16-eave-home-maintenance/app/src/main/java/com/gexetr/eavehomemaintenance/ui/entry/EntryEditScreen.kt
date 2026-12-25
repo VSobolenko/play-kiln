@@ -1,6 +1,7 @@
 package com.gexetr.eavehomemaintenance.ui.entry
 
 import android.net.Uri
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -20,6 +21,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -44,12 +46,18 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -57,15 +65,26 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import com.gexetr.eavehomemaintenance.R
 import com.gexetr.eavehomemaintenance.domain.PhotoRepository
 import com.gexetr.eavehomemaintenance.domain.ServiceKind
 import com.gexetr.eavehomemaintenance.ui.LocalAppContainer
 import com.gexetr.eavehomemaintenance.ui.asset.rememberStoredPhoto
+import com.gexetr.eavehomemaintenance.ui.components.EaveDateField
 import com.gexetr.eavehomemaintenance.ui.components.EaveTopBar
 import com.gexetr.eavehomemaintenance.ui.components.EmptyState
+import com.gexetr.eavehomemaintenance.ui.components.formatCost
+import com.gexetr.eavehomemaintenance.ui.components.localizedDate
+import com.gexetr.eavehomemaintenance.ui.components.parseCostInput
+import com.gexetr.eavehomemaintenance.ui.components.rememberEaveHaptics
 import com.gexetr.eavehomemaintenance.ui.components.serviceKindLabel
+import com.gexetr.eavehomemaintenance.ui.findActivity
+import com.gexetr.eavehomemaintenance.ui.review.InAppReview
 import com.gexetr.eavehomemaintenance.ui.theme.PlayKilnTheme
+import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun EntryEditRoute(
@@ -92,13 +111,59 @@ fun EntryEditRoute(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val photoStore = container.photos
 
-    val cameraLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.TakePicture(),
-    ) { success -> viewModel.onCameraResult(success) }
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
     ) { uri: Uri? ->
         if (uri != null) viewModel.addReceiptFromUri(uri)
+    }
+    val cameraLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicture(),
+    ) { success -> viewModel.onCameraResult(success) }
+
+    val launchGallery: () -> Unit = {
+        galleryLauncher.launch(
+            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+        )
+    }
+    val launchCamera: () -> Unit = {
+        val uri = viewModel.newCameraUri()
+        if (uri == null) {
+            viewModel.cameraUnavailableShown()
+            launchGallery()
+        } else {
+            try {
+                cameraLauncher.launch(uri)
+            } catch (_: Exception) {
+                viewModel.onCameraResult(false)
+                viewModel.cameraUnavailableShown()
+                launchGallery()
+            }
+        }
+    }
+
+    val discardAndLeave: () -> Unit = {
+        viewModel.discardDraft()
+        onBack()
+    }
+
+    // Throttled soft In-App Review prompt after the ledger holds at least three service entries.
+    // ReviewPromptStore enforces the cooldown/completion limits; this only chooses the milestone.
+    val context = LocalContext.current
+    val activity = remember(context) { context.findActivity() }
+    val reviewScope = rememberCoroutineScope()
+    LaunchedEffect(state.message) {
+        if (state.message == EntryEditMessage.SAVED) {
+            val entryCount = withContext(Dispatchers.IO) {
+                runCatching { container.ledger.load().entries.size }.getOrDefault(0)
+            }
+            if (entryCount >= 3 && activity != null) {
+                InAppReview.maybeSoftPromptAfterSuccess(
+                    activity = activity,
+                    prompter = container.reviewPrompter,
+                    scope = reviewScope,
+                )
+            }
+        }
     }
 
     EntryEditScreen(
@@ -106,27 +171,15 @@ fun EntryEditRoute(
         isUnlocked = isUnlocked,
         photoStore = photoStore,
         onBack = onBack,
+        onDiscardAndLeave = discardAndLeave,
         onDateChange = viewModel::onDateChange,
         onKindChange = viewModel::onKindChange,
         onCostChange = viewModel::onCostChange,
         onVendorChange = viewModel::onVendorChange,
         onNoteChange = viewModel::onNoteChange,
-        onTakeReceiptPhoto = {
-            if (!isUnlocked) {
-                onOpenUnlock()
-            } else {
-                viewModel.newCameraUri()?.let(cameraLauncher::launch)
-            }
-        },
-        onPickReceipt = {
-            if (!isUnlocked) {
-                onOpenUnlock()
-            } else {
-                galleryLauncher.launch(
-                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                )
-            }
-        },
+        onIntervalChange = viewModel::onIntervalChange,
+        onTakeReceiptPhoto = launchCamera,
+        onPickReceipt = launchGallery,
         onRemoveReceipt = viewModel::removeReceipt,
         onSave = viewModel::save,
         onUndoSave = viewModel::undoSave,
@@ -140,7 +193,6 @@ fun EntryEditRoute(
     )
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun EntryEditScreen(
     state: EntryEditUiState,
@@ -164,30 +216,43 @@ fun EntryEditScreen(
     onOpenUnlock: () -> Unit,
     modifier: Modifier = Modifier,
     photoStore: PhotoRepository? = null,
+    onDiscardAndLeave: () -> Unit = onBack,
+    onIntervalChange: (String?) -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
+    val performHaptic = rememberEaveHaptics()
     val undoLabel = stringResource(R.string.assets_undo)
-    val savedLabel = stringResource(R.string.entry_edit_saved)
     val deletedLabel = stringResource(R.string.entry_edit_deleted)
     val restoredLabel = stringResource(R.string.entry_edit_restored)
     val saveFailedLabel = stringResource(R.string.save_failed)
+    var showDiscardDialog by rememberSaveable { mutableStateOf(false) }
+    val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+
+    BackHandler(enabled = state.hasUnsavedChanges && !state.paywallBlocked) {
+        showDiscardDialog = true
+    }
+
+    val handleBack: () -> Unit = {
+        if (state.hasUnsavedChanges && !state.paywallBlocked) {
+            showDiscardDialog = true
+        } else {
+            onBack()
+        }
+    }
 
     LaunchedEffect(state.message) {
         when (state.message) {
             EntryEditMessage.SAVED -> {
-                val result = snackbarHostState.showSnackbar(
-                    message = savedLabel,
-                    actionLabel = undoLabel,
-                    duration = SnackbarDuration.Short,
-                )
+                // Navigate immediately after a successful save; the old blocking snackbar cost the
+                // user four seconds before returning to the asset.
                 onMessageConsumed()
-                if (result == SnackbarResult.ActionPerformed) onUndoSave() else onBack()
+                onBack()
             }
             EntryEditMessage.DELETED -> {
                 val result = snackbarHostState.showSnackbar(
                     message = deletedLabel,
                     actionLabel = undoLabel,
-                    duration = SnackbarDuration.Short,
+                    duration = SnackbarDuration.Long,
                 )
                 onMessageConsumed()
                 if (result == SnackbarResult.ActionPerformed) onUndoDelete() else onBack()
@@ -204,6 +269,36 @@ fun EntryEditScreen(
         }
     }
 
+    if (showDiscardDialog) {
+        AlertDialog(
+            onDismissRequest = { showDiscardDialog = false },
+            title = { Text(stringResource(R.string.unsaved_changes_title)) },
+            text = { Text(stringResource(R.string.unsaved_changes_body)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showDiscardDialog = false
+                        onDiscardAndLeave()
+                    },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_discard),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showDiscardDialog = false },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.action_keep_editing))
+                }
+            },
+        )
+    }
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
@@ -215,12 +310,13 @@ fun EntryEditScreen(
                         R.string.entry_edit_title_edit
                     },
                 ),
-                onBack = onBack,
+                onBack = handleBack,
                 actions = {
                     if (state.entryId != null && !state.assetMissing) {
                         IconButton(
                             onClick = onRequestDelete,
                             enabled = !state.busy,
+                            modifier = Modifier.heightIn(min = 48.dp),
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_delete),
@@ -239,6 +335,20 @@ fun EntryEditScreen(
             .padding(innerPadding)
             .consumeWindowInsets(innerPadding)
         when {
+            state.paywallBlocked -> {
+                Box(
+                    modifier = contentModifier.padding(24.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    EmptyState(
+                        title = stringResource(R.string.entry_edit_paywall_title),
+                        body = stringResource(R.string.entry_edit_paywall_body),
+                        iconRes = R.drawable.ic_lock,
+                        actionLabel = stringResource(R.string.entry_edit_paywall_action),
+                        onAction = onOpenUnlock,
+                    )
+                }
+            }
             state.assetMissing -> {
                 Box(
                     modifier = contentModifier.padding(24.dp),
@@ -254,161 +364,213 @@ fun EntryEditScreen(
                 }
             }
             else -> {
-                Column(
-                    modifier = contentModifier
-                        .imePadding()
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 20.dp, vertical = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                Box(
+                    modifier = contentModifier,
+                    contentAlignment = Alignment.TopCenter,
                 ) {
-                    Surface(
-                        shape = MaterialTheme.shapes.large,
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.fillMaxWidth(),
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .widthIn(max = 640.dp)
+                            .imePadding()
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = 20.dp, vertical = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
-                        Row(
-                            modifier = Modifier.padding(14.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        Surface(
+                            shape = MaterialTheme.shapes.large,
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Icon(painterResource(R.drawable.ic_wrench), contentDescription = null)
-                            Text(
-                                text = stringResource(R.string.entry_edit_for_asset, state.assetName),
-                                style = MaterialTheme.typography.titleMedium,
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
-                    }
-
-                    OutlinedTextField(
-                        value = state.date,
-                        onValueChange = onDateChange,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 56.dp),
-                        singleLine = true,
-                        isError = state.dateError != null,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
-                        label = { Text(stringResource(R.string.entry_edit_date_label)) },
-                        supportingText = if (state.dateError != null) {
-                            {
-                                val errorText = when (state.dateError) {
-                                    EntryDateError.REQUIRED ->
-                                        stringResource(R.string.entry_edit_date_required)
-                                    EntryDateError.INVALID ->
-                                        stringResource(R.string.entry_edit_date_invalid)
-                                }
+                            Row(
+                                modifier = Modifier.padding(14.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                Icon(painterResource(R.drawable.ic_wrench), contentDescription = null)
                                 Text(
-                                    text = errorText,
-                                    color = MaterialTheme.colorScheme.error,
+                                    text = stringResource(R.string.entry_edit_for_asset, state.assetName),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    modifier = Modifier.weight(1f),
                                 )
                             }
-                        } else {
-                            null
-                        },
-                    )
-
-                    Text(
-                        text = stringResource(R.string.entry_edit_kind_label),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onBackground,
-                    )
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        ServiceKind.entries.forEach { kind ->
-                            FilterChip(
-                                selected = state.kind == kind,
-                                onClick = { onKindChange(kind) },
-                                label = { Text(serviceKindLabel(kind)) },
-                            )
                         }
-                    }
 
-                    OutlinedTextField(
-                        value = state.cost,
-                        onValueChange = onCostChange,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 56.dp),
-                        singleLine = true,
-                        isError = state.costError,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        label = { Text(stringResource(R.string.entry_edit_cost_label)) },
-                        supportingText = if (state.costError) {
-                            {
-                                Text(
-                                    text = stringResource(R.string.entry_edit_cost_invalid),
-                                    color = MaterialTheme.colorScheme.error,
+                        EaveDateField(
+                            value = state.date,
+                            onValueChange = onDateChange,
+                            label = stringResource(R.string.entry_edit_date_label),
+                            isError = state.dateError != null,
+                            errorText = when (state.dateError) {
+                                EntryDateError.REQUIRED ->
+                                    stringResource(R.string.entry_edit_date_required)
+                                EntryDateError.INVALID ->
+                                    stringResource(R.string.entry_edit_date_invalid)
+                                null -> ""
+                            },
+                        )
+
+                        Text(
+                            text = stringResource(R.string.entry_edit_kind_label),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onBackground,
+                        )
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            ServiceKind.entries.forEach { kind ->
+                                FilterChip(
+                                    selected = state.kind == kind,
+                                    onClick = { onKindChange(kind) },
+                                    label = { Text(serviceKindLabel(kind)) },
+                                    modifier = Modifier.heightIn(min = 48.dp),
                                 )
                             }
-                        } else {
-                            null
-                        },
-                    )
+                        }
 
-                    OutlinedTextField(
-                        value = state.vendor,
-                        onValueChange = onVendorChange,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 56.dp),
-                        singleLine = true,
-                        label = { Text(stringResource(R.string.entry_edit_vendor_label)) },
-                    )
-
-                    OutlinedTextField(
-                        value = state.note,
-                        onValueChange = onNoteChange,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 120.dp),
-                        minLines = 3,
-                        label = { Text(stringResource(R.string.entry_edit_note_label)) },
-                        placeholder = { Text(stringResource(R.string.entry_edit_note_placeholder)) },
-                    )
-
-                    ReceiptSection(
-                        receiptRef = state.receiptPhotoRef,
-                        receiptError = state.receiptError,
-                        isUnlocked = isUnlocked,
-                        photoStore = photoStore,
-                        onTakeReceiptPhoto = onTakeReceiptPhoto,
-                        onPickReceipt = onPickReceipt,
-                        onRemoveReceipt = onRemoveReceipt,
-                    )
-
-                    Button(
-                        onClick = onSave,
-                        enabled = !state.busy && state.loaded,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp),
-                    ) {
-                        Icon(painterResource(R.drawable.ic_check), contentDescription = null)
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.entry_edit_save))
-                    }
-
-                    if (state.entryId != null) {
-                        OutlinedButton(
-                            onClick = onRequestDelete,
-                            enabled = !state.busy,
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                contentColor = MaterialTheme.colorScheme.error,
-                            ),
+                        val parsedCost = if (state.cost.isBlank()) null else parseCostInput(state.cost)
+                        OutlinedTextField(
+                            value = state.cost,
+                            onValueChange = onCostChange,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .heightIn(min = 48.dp),
-                        ) {
-                            Icon(painterResource(R.drawable.ic_delete), contentDescription = null)
-                            Spacer(Modifier.width(8.dp))
-                            Text(stringResource(R.string.entry_edit_delete))
+                                .heightIn(min = 56.dp),
+                            singleLine = true,
+                            isError = state.costError,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                            label = { Text(stringResource(R.string.entry_edit_cost_label)) },
+                            supportingText = {
+                                when {
+                                    state.costError -> Text(
+                                        text = stringResource(R.string.entry_edit_cost_invalid),
+                                        color = MaterialTheme.colorScheme.error,
+                                    )
+                                    parsedCost != null -> Text(
+                                        text = stringResource(
+                                            R.string.entry_edit_cost_preview,
+                                            formatCost(parsedCost, locale),
+                                        ),
+                                    )
+                                    else -> Text(stringResource(R.string.entry_edit_cost_helper))
+                                }
+                            },
+                        )
+
+                        OutlinedTextField(
+                            value = state.vendor,
+                            onValueChange = onVendorChange,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 56.dp),
+                            singleLine = true,
+                            label = { Text(stringResource(R.string.entry_edit_vendor_label)) },
+                        )
+
+                        OutlinedTextField(
+                            value = state.note,
+                            onValueChange = onNoteChange,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 120.dp),
+                            minLines = 3,
+                            label = { Text(stringResource(R.string.entry_edit_note_label)) },
+                            placeholder = { Text(stringResource(R.string.entry_edit_note_placeholder)) },
+                        )
+
+                        if (state.intervals.isNotEmpty()) {
+                            Text(
+                                text = stringResource(R.string.entry_edit_interval_label),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onBackground,
+                            )
+                            Text(
+                                text = stringResource(R.string.reminder_recurrence_helper),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                FilterChip(
+                                    selected = state.intervalId == null,
+                                    onClick = { onIntervalChange(null) },
+                                    label = { Text(stringResource(R.string.entry_edit_interval_none)) },
+                                    modifier = Modifier.heightIn(min = 48.dp),
+                                )
+                                state.intervals.forEach { interval ->
+                                    FilterChip(
+                                        selected = state.intervalId == interval.id,
+                                        onClick = { onIntervalChange(interval.id) },
+                                        label = { Text(interval.taskLabel) },
+                                        modifier = Modifier.heightIn(min = 48.dp),
+                                    )
+                                }
+                            }
+                            val linked = state.intervals.firstOrNull { it.id == state.intervalId }
+                            if (linked != null) {
+                                val preview = previewLinkedNextDue(state.date, linked)
+                                Text(
+                                    text = if (preview != null) {
+                                        stringResource(
+                                            R.string.entry_edit_interval_next_due_preview,
+                                            localizedDate(preview.toString()),
+                                        )
+                                    } else {
+                                        stringResource(R.string.entry_edit_interval_next_due_invalid)
+                                    },
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                            }
                         }
+
+                        ReceiptSection(
+                            receiptRef = state.receiptPhotoRef,
+                            receiptError = state.receiptError,
+                            cameraUnavailable = state.cameraUnavailable,
+                            photoStore = photoStore,
+                            onTakeReceiptPhoto = onTakeReceiptPhoto,
+                            onPickReceipt = onPickReceipt,
+                            onRemoveReceipt = onRemoveReceipt,
+                        )
+
+                        Button(
+                            onClick = {
+                                performHaptic(HapticFeedbackType.LongPress)
+                                onSave()
+                            },
+                            enabled = !state.busy && state.loaded,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .testTag("entry_save_button"),
+                        ) {
+                            Icon(painterResource(R.drawable.ic_check), contentDescription = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.entry_edit_save))
+                        }
+
+                        if (state.entryId != null) {
+                            OutlinedButton(
+                                onClick = onRequestDelete,
+                                enabled = !state.busy,
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.error,
+                                ),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = 48.dp),
+                            ) {
+                                Icon(painterResource(R.drawable.ic_delete), contentDescription = null)
+                                Spacer(Modifier.width(8.dp))
+                                Text(stringResource(R.string.entry_edit_delete))
+                            }
+                        }
+                        Spacer(Modifier.heightIn(min = 12.dp))
                     }
-                    Spacer(Modifier.heightIn(min = 12.dp))
                 }
             }
         }
@@ -421,7 +583,10 @@ fun EntryEditScreen(
             text = { Text(stringResource(R.string.entry_edit_delete_confirm_body)) },
             confirmButton = {
                 TextButton(
-                    onClick = onDeleteConfirm,
+                    onClick = {
+                        performHaptic(HapticFeedbackType.LongPress)
+                        onDeleteConfirm()
+                    },
                     enabled = !state.busy,
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
@@ -447,7 +612,7 @@ fun EntryEditScreen(
 private fun ReceiptSection(
     receiptRef: String?,
     receiptError: Boolean,
-    isUnlocked: Boolean,
+    cameraUnavailable: Boolean,
     photoStore: PhotoRepository?,
     onTakeReceiptPhoto: () -> Unit,
     onPickReceipt: () -> Unit,
@@ -459,29 +624,13 @@ private fun ReceiptSection(
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
         )
-        if (!isUnlocked) {
-            Surface(
-                shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Row(
-                    modifier = Modifier.padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Icon(painterResource(R.drawable.ic_lock), contentDescription = null)
-                    Text(
-                        text = stringResource(R.string.entry_edit_receipt_locked),
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-            }
-        }
+        Text(
+            text = stringResource(R.string.entry_edit_receipt_free_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         if (receiptRef != null) {
-            val bitmap = rememberStoredPhoto(receiptRef, photoStore)
+            val bitmap = rememberStoredPhoto(receiptRef, photoStore, maxDimensionPx = 1024)
             val description = stringResource(R.string.entry_edit_receipt_content_description)
             Box(modifier = Modifier.size(132.dp, 99.dp)) {
                 Surface(
@@ -505,7 +654,9 @@ private fun ReceiptSection(
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_photo),
-                                contentDescription = description,
+                                contentDescription = stringResource(
+                                    R.string.asset_detail_photo_unavailable,
+                                ),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
@@ -555,6 +706,13 @@ private fun ReceiptSection(
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(R.string.entry_edit_receipt_pick))
             }
+        }
+        if (cameraUnavailable) {
+            Text(
+                text = stringResource(R.string.asset_edit_camera_unavailable),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
         if (receiptError) {
             Text(

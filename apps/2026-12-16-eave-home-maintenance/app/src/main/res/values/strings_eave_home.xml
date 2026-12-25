@@ -3,9 +3,6 @@
     <!-- Shared brand and component strings owned by the home screen worker. -->
     <string name="component_brand_wordmark" translatable="true">Eave</string>
     <string name="component_back" translatable="true">Back</string>
-    <string name="component_retry" translatable="true">Try again</string>
-    <string name="component_empty_title" translatable="true">Nothing here yet</string>
-    <string name="component_empty_body" translatable="true">Content will appear here once it is added.</string>
     <string name="component_loading" translatable="true">Loading…</string>
     <string name="component_due_none" translatable="true">Not scheduled</string>
     <string name="component_due_scheduled" translatable="true">Scheduled</string>
@@ -37,9 +34,7 @@
     <string name="home_plan_free" translatable="true">Free plan</string>
     <string name="home_plan_unlocked" translatable="true">Unlocked</string>
     <string name="home_unlock_action" translatable="true">Unlock</string>
-    <string name="home_unlock_description" translatable="true">Unlock full access</string>
     <string name="home_export_action" translatable="true">Export history</string>
-    <string name="home_export_description" translatable="true">Export or share your service history</string>
 
     <string name="home_section_due_title" translatable="true">Due &amp; upcoming</string>
     <string name="home_section_due_empty_title" translatable="true">Nothing due yet</string>

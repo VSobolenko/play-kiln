@@ -144,6 +144,11 @@ class PlayBillingController(
         }
 
         this.catalog = catalog
+        // A previous transient failure keeps local entitlements intact; reset the availability
+        // signal to a retryable state before attempting the connection again.
+        if (mutableAvailability.value == CapabilityAvailability.FAILED) {
+            mutableAvailability.value = CapabilityAvailability.UNINITIALIZED
+        }
 
         val result = withTimeoutOrNull(CONNECT_TIMEOUT_MS) { connectWithRetry() }
         if (result == null || result.responseCode != BillingClient.BillingResponseCode.OK) {
@@ -174,7 +179,7 @@ class PlayBillingController(
             return PlayKilnResult.Failure(PlayKilnResult.Reason.NETWORK)
         }
 
-        applyPurchases(inApp + subscriptions)
+        applyPurchases(inApp + subscriptions, authoritative = true)
         return PlayKilnResult.Success(mutableEntitlements.value)
     }
 
@@ -233,6 +238,25 @@ class PlayBillingController(
             awaitingProduct = null
             awaitingIntent = null
             intent?.let { store.clearPendingPurchaseIntent(it.intentId) }
+            if (launch.responseCode == BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED) {
+                // Play says the account already owns it: reconcile via the authoritative restore
+                // path instead of reporting a generic failure.
+                val restored = restore()
+                if (restored is PlayKilnResult.Success) {
+                    return PlayKilnResult.Success(
+                        PurchaseResolution(
+                            product = product,
+                            state = if (restored.value.owns(product.key())) {
+                                PurchaseResolutionState.ENTITLEMENT_GRANTED
+                            } else {
+                                PurchaseResolutionState.PURCHASE_OBSERVED
+                            },
+                            entitlements = restored.value,
+                            wallet = mutableWallet.value,
+                        )
+                    )
+                }
+            }
             return PlayKilnResult.Failure(PlayKilnResult.Reason.UNKNOWN)
         }
 
@@ -253,7 +277,7 @@ class PlayBillingController(
             return PlayKilnResult.Failure(PlayKilnResult.Reason.NETWORK)
         }
 
-        applyPurchases(inApp + subscriptions)
+        applyPurchases(inApp + subscriptions, authoritative = true)
         return PlayKilnResult.Success(Unit)
     }
 
@@ -398,14 +422,11 @@ class PlayBillingController(
      * granting a pending purchase, never crediting one payment twice, never acknowledging a
      * consumable instead of consuming it — live in testable code.
      */
-    private suspend fun applyPurchases(purchases: List<Purchase>) {
-        applyPurchases(purchases, purchaseProduct = null, purchaseIntent = null)
-    }
-
     private suspend fun applyPurchases(
         purchases: List<Purchase>,
-        purchaseProduct: ProductId?,
-        purchaseIntent: PurchaseIntent?,
+        purchaseProduct: ProductId? = null,
+        purchaseIntent: PurchaseIntent? = null,
+        authoritative: Boolean = false,
     ): Settlement {
         val pending = store.loadPendingPurchaseIntent()
         val records = purchases.map { purchase ->
@@ -426,7 +447,22 @@ class PlayBillingController(
         }
 
         val settlement = ledger.settle(records, catalog)
-        mutableEntitlements.value = settlement.entitlements
+        var entitlements = settlement.entitlements
+        if (authoritative) {
+            // A successful queryPurchases on INAPP + SUBS is Play's authoritative answer for what
+            // is currently owned. Remove cached keys Play no longer reports; only PURCHASED
+            // purchases keep ownership (PENDING grants nothing).
+            val activeIds = records
+                .filter { record -> record.state == PurchaseState.PURCHASED }
+                .flatMap { record -> record.productIds }
+                .toSet()
+            val reconciled = EntitlementReconciliation.reconcile(entitlements, activeIds)
+            if (reconciled != entitlements) {
+                store.saveEntitlements(reconciled)
+                entitlements = reconciled
+            }
+        }
+        mutableEntitlements.value = entitlements
         mutableWallet.value = settlement.wallet
 
         if (pending != null && settlement.outcomes.any { outcome ->
@@ -439,7 +475,7 @@ class PlayBillingController(
 
         settlement.acknowledge.forEach { token -> acknowledge(token) }
         settlement.consume.forEach { token -> consume(token) }
-        return settlement
+        return settlement.copy(entitlements = entitlements)
     }
 
     /** Consuming is what makes a consumable purchasable again; it also implies acknowledgement. */

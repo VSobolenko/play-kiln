@@ -74,17 +74,26 @@ class ImportParserTest {
     }
 
     @Test
-    fun pastedSkipsLinesWithoutANameAndNeverThrows() {
+    fun pastedSkipsLinesWithoutANameAndReportsTypedIssue() {
         val result = ImportParser.parsePastedText(
             "|||\nKitchen fridge, Whirlpool WRF555, 2024-05-01\n\"unterminated, weird, line",
             "Maple St",
         )
 
         assertEquals(1, result.skipped)
-        assertEquals(1, result.skippedReasons.size)
-        assertTrue(result.skippedReasons.single().contains("missing asset name"))
+        assertEquals(1, result.errors.size)
+        assertEquals(ImportIssueCode.MISSING_ASSET_NAME, result.errors.single().code)
+        assertEquals(1, result.errors.single().row)
         assertNotNull(result.home)
         assertEquals(2, result.assets.size)
+    }
+
+    @Test
+    fun pastedEmptyInputReportsEmptyFileWarning() {
+        val result = ImportParser.parsePastedText("  \n\n", "Maple St")
+        assertTrue(result.assets.isEmpty())
+        assertEquals(ImportIssueCode.EMPTY_FILE, result.warnings.single().code)
+        assertEquals(0, result.skipped)
     }
 
     @Test

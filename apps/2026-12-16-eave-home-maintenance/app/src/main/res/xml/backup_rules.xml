@@ -5,6 +5,9 @@
     <include domain="sharedpref" path="." />
     <include domain="file" path="." />
     <include domain="database" path="." />
+    <!-- The cached billing entitlement is NOT restored from backup: a copied prefs file must
+         never unlock paid features on another device. Play is the authority on ownership. -->
+    <exclude domain="sharedpref" path="billing_state.xml" />
     <exclude domain="sharedpref" path="secrets.xml" />
     <exclude domain="sharedpref" path="auth_tokens.xml" />
     <exclude domain="file" path="secrets/" />

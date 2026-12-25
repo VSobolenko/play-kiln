@@ -8,6 +8,7 @@ import com.gexetr.eavehomemaintenance.domain.Ledger
 import com.gexetr.eavehomemaintenance.domain.ReminderInterval
 import com.gexetr.eavehomemaintenance.domain.ServiceEntry
 import com.gexetr.eavehomemaintenance.domain.ServiceKind
+import com.gexetr.eavehomemaintenance.domain.StoreRecovery
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -103,7 +104,8 @@ class HomeViewModelTest {
             listOf("i-overdue", "i-soon", "a1:warranty", "i-fridge"),
             state.dueTasks.map { it.id },
         )
-        assertEquals(listOf("a1", "a2"), state.assets.map { it.id })
+        // Default sort is NAME: Fridge sorts before Furnace.
+        assertEquals(listOf("a2", "a1"), state.assets.map { it.id })
 
         val furnace = state.assets.first { it.id == "a1" }
         assertEquals("Replace filter", furnace.nextTaskLabel)
@@ -179,14 +181,192 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun assetLimitIsReachedAtFreeTierMaximum() {
+    fun assetLimitIsReachedAtFreeTierMaximumOfFour() {
         assertFalse(
             buildHomeUiState(Ledger(), AppSettings(), today).assetLimitReached,
         )
-        val one = listOf(Asset(id = "a1", homeId = "h", name = "Asset 1", typeLabel = "Type"))
+        val assets = (1..4).map { Asset(id = "a$it", homeId = "h", name = "Asset $it", typeLabel = "Type") }
         assertTrue(
-            buildHomeUiState(Ledger(assets = one), AppSettings(), today).assetLimitReached,
+            buildHomeUiState(Ledger(assets = assets), AppSettings(), today).assetLimitReached,
         )
+        assertFalse(
+            buildHomeUiState(Ledger(assets = assets), AppSettings(), today, isUnlocked = true).assetLimitReached,
+        )
+    }
+
+    @Test
+    fun archivedAssetIsExcludedFromActiveDueListsButKeptReachable() {
+        val ledger = Ledger(
+            assets = listOf(
+                Asset(
+                    id = "a1",
+                    homeId = "h",
+                    name = "Old furnace",
+                    typeLabel = "HVAC",
+                    archivedAt = 100L,
+                    intervals = listOf(
+                        ReminderInterval(
+                            id = "i1",
+                            assetId = "a1",
+                            taskLabel = "Replace filter",
+                            intervalMonths = 6,
+                            lastDoneDate = "2025-01-01",
+                        ),
+                    ),
+                ),
+                Asset(
+                    id = "a2",
+                    homeId = "h",
+                    name = "Fridge",
+                    typeLabel = "Appliance",
+                ),
+            ),
+        )
+
+        val state = buildHomeUiState(ledger, AppSettings(), today)
+
+        assertEquals(listOf("a2"), state.assets.map { it.id })
+        assertEquals(listOf("a1"), state.archivedAssets.map { it.id })
+        assertTrue(state.archivedAssets.single().archived)
+        assertTrue(state.dueTasks.isEmpty())
+        assertEquals(0, state.overdueCount)
+        assertEquals(0, state.dueSoonCount)
+    }
+
+    @Test
+    fun searchMatchesNameBrandModelSerialLocationAndType() {
+        val ledger = Ledger(
+            assets = listOf(
+                Asset(
+                    id = "a1",
+                    homeId = "h",
+                    name = "Kitchen fridge",
+                    typeLabel = "Appliance",
+                    make = "Nordic",
+                    model = "Fresh 400",
+                    serial = "FR-2291-88413",
+                    location = "Kitchen",
+                ),
+                Asset(
+                    id = "a2",
+                    homeId = "h",
+                    name = "Water heater",
+                    typeLabel = "Plumbing",
+                    make = "Thermo",
+                    model = "TH-50",
+                    serial = "WH-999",
+                    location = "Basement",
+                ),
+            ),
+        )
+
+        assertEquals(listOf("a1"), buildHomeUiState(ledger, AppSettings(), today, query = "kitchen").assets.map { it.id })
+        assertEquals(listOf("a1"), buildHomeUiState(ledger, AppSettings(), today, query = "nordic").assets.map { it.id })
+        assertEquals(listOf("a1"), buildHomeUiState(ledger, AppSettings(), today, query = "fresh 400").assets.map { it.id })
+        assertEquals(listOf("a1"), buildHomeUiState(ledger, AppSettings(), today, query = "fr-2291").assets.map { it.id })
+        assertEquals(listOf("a2"), buildHomeUiState(ledger, AppSettings(), today, query = "basement").assets.map { it.id })
+        assertEquals(listOf("a2"), buildHomeUiState(ledger, AppSettings(), today, query = "plumbing").assets.map { it.id })
+        assertTrue(buildHomeUiState(ledger, AppSettings(), today, query = "no-such-thing").assets.isEmpty())
+    }
+
+    @Test
+    fun filterChipsSelectOverdueDueSoonAndWarrantyExpiring() {
+        val ledger = Ledger(
+            assets = listOf(
+                Asset(
+                    id = "overdue",
+                    homeId = "h",
+                    name = "A overdue",
+                    typeLabel = "HVAC",
+                    intervals = listOf(
+                        ReminderInterval(
+                            id = "i-overdue",
+                            assetId = "overdue",
+                            taskLabel = "Filter",
+                            intervalMonths = 6,
+                            lastDoneDate = "2025-01-01",
+                        ),
+                    ),
+                ),
+                Asset(
+                    id = "soon",
+                    homeId = "h",
+                    name = "B soon",
+                    typeLabel = "HVAC",
+                    intervals = listOf(
+                        ReminderInterval(
+                            id = "i-soon",
+                            assetId = "soon",
+                            taskLabel = "Filter",
+                            intervalMonths = 3,
+                            lastDoneDate = "2025-12-10",
+                        ),
+                    ),
+                ),
+                Asset(
+                    id = "warranty",
+                    homeId = "h",
+                    name = "C warranty",
+                    typeLabel = "HVAC",
+                    warrantyEnd = "2026-03-20",
+                ),
+            ),
+        )
+
+        assertEquals(
+            listOf("overdue"),
+            buildHomeUiState(ledger, AppSettings(), today, filter = HomeFilter.OVERDUE).assets.map { it.id },
+        )
+        assertEquals(
+            listOf("soon", "warranty"),
+            buildHomeUiState(ledger, AppSettings(), today, filter = HomeFilter.DUE_SOON).assets.map { it.id },
+        )
+        assertEquals(
+            listOf("warranty"),
+            buildHomeUiState(ledger, AppSettings(), today, filter = HomeFilter.WARRANTY_EXPIRING).assets.map { it.id },
+        )
+        assertEquals(1, buildHomeUiState(ledger, AppSettings(), today).warrantyExpiringCount)
+    }
+
+    @Test
+    fun sortOrdersByRecentServiceNextDueAndWarranty() {
+        val ledger = Ledger(
+            assets = listOf(
+                Asset(id = "a", homeId = "h", name = "Alpha", typeLabel = "T", warrantyEnd = "2028-01-01"),
+                Asset(id = "b", homeId = "h", name = "Beta", typeLabel = "T", warrantyEnd = "2027-01-01"),
+                Asset(id = "c", homeId = "h", name = "Gamma", typeLabel = "T"),
+            ),
+            entries = listOf(
+                ServiceEntry(id = "e1", assetId = "b", date = "2026-02-01", kind = ServiceKind.SERVICE),
+                ServiceEntry(id = "e2", assetId = "a", date = "2026-02-10", kind = ServiceKind.SERVICE),
+            ),
+        )
+
+        assertEquals(
+            listOf("a", "b", "c"),
+            buildHomeUiState(ledger, AppSettings(), today, sort = HomeSort.RECENT_SERVICE).assets.map { it.id },
+        )
+        assertEquals(
+            listOf("b", "a", "c"),
+            buildHomeUiState(ledger, AppSettings(), today, sort = HomeSort.WARRANTY).assets.map { it.id },
+        )
+        val gamma = buildHomeUiState(ledger, AppSettings(), today, sort = HomeSort.NAME)
+            .assets.first { it.id == "c" }
+        assertNull(gamma.lastServiceDate)
+        val alpha = buildHomeUiState(ledger, AppSettings(), today).assets.first { it.id == "a" }
+        assertEquals("2026-02-10", alpha.lastServiceDate)
+        assertEquals(ServiceKind.SERVICE, alpha.lastServiceKind)
+    }
+
+    @Test
+    fun recoveryStateIsCarriedIntoHomeStateForTheBanner() {
+        listOf(
+            StoreRecovery.CorruptQuarantined("ledger-corrupt-1.json"),
+            StoreRecovery.FutureSchemaVersion(version = 99, preservedFileName = "ledger-v99.json"),
+        ).forEach { recovery ->
+            val state = buildHomeUiState(Ledger(), AppSettings(), today, recovery = recovery)
+            assertEquals(recovery, state.recovery)
+        }
     }
 
     @Test

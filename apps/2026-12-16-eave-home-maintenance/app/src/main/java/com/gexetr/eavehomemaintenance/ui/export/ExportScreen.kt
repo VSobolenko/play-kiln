@@ -69,12 +69,15 @@ fun ExportRoute(
     isUnlocked: Boolean,
     onOpenUnlock: () -> Unit,
     modifier: Modifier = Modifier,
+    entitlement: () -> Boolean = { isUnlocked },
     viewModel: ExportViewModel = viewModel(
         factory = ExportViewModel.factory(
             context = LocalContext.current,
             ledger = LocalAppContainer.current.ledger,
             reminders = LocalAppContainer.current.reminders,
             pdf = LocalAppContainer.current.pdfExport,
+            photos = LocalAppContainer.current.photos,
+            isEntitled = entitlement,
         ),
     ),
 ) {
@@ -87,6 +90,7 @@ fun ExportRoute(
     val pendingImport by viewModel.pendingImport.collectAsStateWithLifecycle()
     val nothingImported by viewModel.nothingImported.collectAsStateWithLifecycle()
     val pendingRestore by viewModel.pendingRestore.collectAsStateWithLifecycle()
+    val restoreFailure by viewModel.restoreFailure.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     var pasteDialogOpen by rememberSaveable { mutableStateOf(false) }
     var pasteText by rememberSaveable { mutableStateOf("") }
@@ -102,7 +106,7 @@ fun ExportRoute(
         if (uri != null) viewModel.saveCsv(uri)
     }
     val saveBackupLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("application/json"),
+        contract = ActivityResultContracts.CreateDocument("application/zip"),
     ) { uri ->
         if (uri != null) viewModel.saveBackup(uri)
     }
@@ -122,12 +126,20 @@ fun ExportRoute(
         val message = when (current) {
             ExportEvent.PdfSaved -> resources.getString(R.string.export_save_pdf_done)
             ExportEvent.CsvSaved -> resources.getString(R.string.export_save_csv_done)
-            ExportEvent.BackupSaved -> resources.getString(R.string.export_backup_saved)
-            ExportEvent.BackupRestored -> resources.getString(R.string.export_backup_restored)
-            ExportEvent.BackupInvalid -> resources.getString(R.string.export_backup_invalid)
+            is ExportEvent.BackupSaved -> resources.getString(
+                R.string.export_backup_saved_with_photos,
+                current.photos,
+            )
+            is ExportEvent.BackupRestored -> resources.getString(
+                R.string.export_backup_restored_with_counts,
+                current.assets,
+                current.entries,
+                current.photos,
+            )
             ExportEvent.ErrorRead -> resources.getString(R.string.export_error_read)
             ExportEvent.ErrorWrite -> resources.getString(R.string.export_error_write)
             ExportEvent.ErrorShare -> resources.getString(R.string.export_error_share)
+            ExportEvent.ExportDenied -> resources.getString(R.string.export_error_locked)
             is ExportEvent.Imported -> if (current.skipped > 0) {
                 resources.getString(
                     R.string.export_import_done_skipped,
@@ -190,7 +202,14 @@ fun ExportRoute(
         onSaveBackup = { saveBackupLauncher.launch(ExportViewModel.BACKUP_FILE_NAME) },
         onRestoreBackup = {
             openRestoreLauncher.launch(
-                arrayOf("application/json", "text/json", "text/plain", "*/*"),
+                arrayOf(
+                    "application/zip",
+                    "application/octet-stream",
+                    "application/json",
+                    "text/json",
+                    "text/plain",
+                    "*/*",
+                ),
             )
         },
         snackbarHostState = snackbarHostState,
@@ -229,8 +248,16 @@ fun ExportRoute(
     pendingRestore?.let { incoming ->
         RestoreConfirmDialog(
             incoming = incoming,
+            isUnlocked = isUnlocked,
             onConfirm = viewModel::confirmRestore,
             onDismiss = viewModel::dismissRestore,
+        )
+    }
+
+    restoreFailure?.let { issues ->
+        RestoreFailureDialog(
+            issues = issues,
+            onDismiss = viewModel::dismissRestoreFailure,
         )
     }
 }
@@ -628,19 +655,46 @@ private fun PasteDialog(
 }
 
 @Composable
-private fun SkippedReasons(reasons: List<String>) {
-    if (reasons.isEmpty()) return
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+private fun ImportIssuesList(issues: List<com.gexetr.eavehomemaintenance.domain.ImportIssue>) {
+    if (issues.isEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
             text = stringResource(R.string.export_import_skipped_header),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary,
         )
-        for (reason in reasons) {
+        for (issue in issues) {
             Text(
-                text = reason,
+                text = "\u2022 " + importIssueText(issue),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (issue.severity == com.gexetr.eavehomemaintenance.domain.ImportIssueSeverity.ERROR) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun ArchiveIssuesList(issues: List<com.gexetr.eavehomemaintenance.data.ArchiveIssue>) {
+    if (issues.isEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            text = stringResource(R.string.export_restore_issues_header),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        for (issue in issues) {
+            Text(
+                text = "\u2022 " + archiveIssueText(issue),
+                style = MaterialTheme.typography.bodySmall,
+                color = if (issue.severity == com.gexetr.eavehomemaintenance.data.ArchiveIssueSeverity.ERROR) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
             )
         }
     }
@@ -679,7 +733,12 @@ private fun ImportConfirmDialog(
                     },
                     style = MaterialTheme.typography.bodyMedium,
                 )
-                SkippedReasons(reasons = result.skippedReasons)
+                Text(
+                    text = stringResource(R.string.export_import_confirm_mode_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                ImportIssuesList(issues = result.issues)
             }
         },
         confirmButton = {
@@ -720,7 +779,7 @@ private fun NothingImportedDialog(
                     text = stringResource(R.string.export_import_nothing_body),
                     style = MaterialTheme.typography.bodyMedium,
                 )
-                SkippedReasons(reasons = result.skippedReasons)
+                ImportIssuesList(issues = result.issues)
             }
         },
         confirmButton = {
@@ -736,23 +795,61 @@ private fun NothingImportedDialog(
 
 @Composable
 private fun RestoreConfirmDialog(
-    incoming: com.gexetr.eavehomemaintenance.domain.Ledger,
+    incoming: PendingRestore,
+    isUnlocked: Boolean,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val ledger = incoming.ledger
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(text = stringResource(R.string.export_restore_confirm_title)) },
         text = {
-            Text(
-                text = stringResource(
-                    R.string.export_restore_confirm_body,
-                    incoming.homes.size,
-                    incoming.assets.size,
-                    incoming.entries.size,
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = stringResource(
+                        R.string.export_restore_confirm_body,
+                        ledger.homes.size,
+                        ledger.assets.size,
+                        ledger.entries.size,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                if (incoming.photoCount > 0) {
+                    Text(
+                        text = stringResource(R.string.export_restore_photos_count, incoming.photoCount),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.export_restore_merge_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = stringResource(
+                        if (isUnlocked) {
+                            R.string.export_restore_reminders_note
+                        } else {
+                            R.string.export_restore_reminders_locked_note
+                        },
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = stringResource(R.string.export_restore_entitlement_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                ArchiveIssuesList(issues = incoming.issues)
+            }
         },
         confirmButton = {
             TextButton(
@@ -768,6 +865,39 @@ private fun RestoreConfirmDialog(
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Text(text = stringResource(R.string.action_cancel))
+            }
+        },
+    )
+}
+
+@Composable
+private fun RestoreFailureDialog(
+    issues: List<com.gexetr.eavehomemaintenance.data.ArchiveIssue>,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(text = stringResource(R.string.export_restore_failed_title)) },
+        text = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.export_restore_failed_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                ArchiveIssuesList(issues = issues)
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text(text = stringResource(R.string.export_close_action))
             }
         },
     )

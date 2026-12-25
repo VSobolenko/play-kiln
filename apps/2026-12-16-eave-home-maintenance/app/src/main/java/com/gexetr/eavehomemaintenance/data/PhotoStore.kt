@@ -4,32 +4,21 @@ import android.content.Context
 import android.net.Uri
 import androidx.core.content.FileProvider
 import com.gexetr.eavehomemaintenance.domain.Ledger
+import com.gexetr.eavehomemaintenance.domain.PhotoRefs
 import com.gexetr.eavehomemaintenance.domain.PhotoRepository
 import java.io.File
-import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.util.UUID
-
-/**
- * True when [ref] is a bare filename safe to resolve inside the app-private photos directory.
- * Rejects blank refs, path separators, parent-directory segments and dot-only names so a stored
- * ref can never escape the directory.
- */
-fun isSafePhotoRef(ref: String): Boolean {
-    if (ref.isBlank()) return false
-    if (ref.contains('/') || ref.contains('\\')) return false
-    if (ref.contains("..")) return false
-    if (ref.contains('\u0000')) return false
-    if (ref == "." || ref == "..") return false
-    return true
-}
 
 /**
  * App-private photo storage for asset/receipt images.
  *
  * Files live in `filesDir/photos/` and are referenced by bare filenames (`photo_<uuid>.jpg`).
  * Camera capture creates an empty target file and returns its [FileProvider] URI string so the
- * camera app can write into it; gallery imports copy an input stream into a new file. A malicious or
- * corrupt ref containing path separators or `..` is rejected rather than resolved.
+ * camera app can write into it; gallery imports copy an input stream into a new file with a hard
+ * 64 MB bound. A malicious or corrupt ref containing path separators or `..` is rejected rather
+ * than resolved (canonical containment is checked by [PhotoFiles.resolveFile]).
  */
 class PhotoStore(context: Context) : PhotoRepository {
     private val appContext = context.applicationContext
@@ -61,55 +50,91 @@ class PhotoStore(context: Context) : PhotoRepository {
         val target = File(photosDir, name)
         return try {
             val input = appContext.contentResolver.openInputStream(uri) ?: return null
-            input.use { source ->
-                target.outputStream().use { sink ->
-                    val buffer = ByteArray(COPY_BUFFER_SIZE)
-                    var total = 0L
-                    while (true) {
-                        val read = source.read(buffer)
-                        if (read < 0) break
-                        total += read
-                        if (total > MAX_IMPORT_BYTES) {
-                            throw IOException("Image exceeds the import size limit")
-                        }
-                        sink.write(buffer, 0, read)
-                    }
-                }
-            }
-            name
+            val ok = input.use { source -> PhotoFiles.copyBounded(source, target) }
+            if (ok) name else null
         } catch (_: Throwable) {
-            if (target.exists()) target.delete()
+            runCatching { if (target.exists()) target.delete() }
             null
         }
     }
 
     /** Resolves a safe ref to its File in the photos directory; null for unsafe refs. */
-    override fun fileFor(ref: String): File? {
-        if (!isSafePhotoRef(ref)) return null
-        val dir = photosDir
-        val candidate = File(dir, ref)
-        return if (candidate.parentFile?.canonicalPath == dir.canonicalPath) candidate else null
-    }
+    override fun fileFor(ref: String): File? = PhotoFiles.resolveFile(photosDir, ref)
 
     /** Deletes the photo file for [ref], ignoring missing or unsafe refs. */
     override fun delete(ref: String) {
         val file = fileFor(ref) ?: return
-        if (file.exists()) file.delete()
+        runCatching { if (file.exists()) file.delete() }
+    }
+
+    override fun deleteAll() {
+        val files = photosDir.listFiles().orEmpty()
+        for (file in files) {
+            if (file.isFile) runCatching { file.delete() }
+        }
     }
 
     override fun cleanupOrphans(ledger: Ledger) {
-        val referenced = buildSet {
-            ledger.assets.forEach { asset -> addAll(asset.photoRefs) }
-            ledger.entries.forEach { entry -> entry.receiptPhotoRef?.let(::add) }
-        }
+        val referenced = PhotoFiles.referencedRefs(ledger)
         val files = photosDir.listFiles() ?: return
-        val cutoff = System.currentTimeMillis() - ORPHAN_GRACE_MILLIS
+        val now = System.currentTimeMillis()
         for (file in files) {
-            if (!file.isFile) continue
-            if (file.name in referenced) continue
-            if (file.lastModified() <= cutoff) {
+            if (PhotoFiles.isOrphanCandidate(file, referenced, now)) {
                 runCatching { file.delete() }
             }
+        }
+    }
+
+    override fun importFileAs(ref: String, source: File): Boolean {
+        if (!PhotoRefs.isSafe(ref)) return false
+        if (!source.isFile) return false
+        ensureDir()
+        val target = PhotoFiles.resolveFile(photosDir, ref) ?: return false
+        val temp = File(photosDir, ".restore_${UUID.randomUUID()}.tmp")
+        return try {
+            val ok = source.inputStream().use { input -> PhotoFiles.copyBounded(input, temp) }
+            if (!ok) {
+                runCatching { if (temp.exists()) temp.delete() }
+                return false
+            }
+            moveIntoPlace(temp, target)
+            true
+        } catch (_: Throwable) {
+            runCatching { if (temp.exists()) temp.delete() }
+            false
+        }
+    }
+
+    override fun importBytes(ref: String, bytes: ByteArray): Boolean {
+        if (!PhotoRefs.isSafe(ref)) return false
+        if (bytes.size.toLong() > PhotoFiles.MAX_IMPORT_BYTES) return false
+        ensureDir()
+        val target = PhotoFiles.resolveFile(photosDir, ref) ?: return false
+        val temp = File(photosDir, ".restore_${UUID.randomUUID()}.tmp")
+        return try {
+            java.io.FileOutputStream(temp).use { output -> output.write(bytes) }
+            moveIntoPlace(temp, target)
+            true
+        } catch (_: Throwable) {
+            runCatching { if (temp.exists()) temp.delete() }
+            false
+        }
+    }
+
+    private fun moveIntoPlace(temp: File, target: File) {
+        try {
+            Files.move(
+                temp.toPath(),
+                target.toPath(),
+                StandardCopyOption.REPLACE_EXISTING,
+                StandardCopyOption.ATOMIC_MOVE,
+            )
+        } catch (_: Exception) {
+            Files.move(
+                temp.toPath(),
+                target.toPath(),
+                StandardCopyOption.REPLACE_EXISTING,
+            )
         }
     }
 
@@ -119,8 +144,7 @@ class PhotoStore(context: Context) : PhotoRepository {
 
     companion object {
         const val DIR_NAME: String = "photos"
-        private const val COPY_BUFFER_SIZE: Int = 64 * 1024
-        private const val MAX_IMPORT_BYTES: Long = 64L * 1024 * 1024
-        private const val ORPHAN_GRACE_MILLIS: Long = 24L * 60 * 60 * 1000
+        const val MAX_IMPORT_BYTES: Long = PhotoFiles.MAX_IMPORT_BYTES
+        const val ORPHAN_GRACE_MILLIS: Long = PhotoFiles.ORPHAN_GRACE_MILLIS
     }
 }

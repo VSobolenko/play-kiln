@@ -67,5 +67,6 @@ large-screen quality and Play requirements at submission time.
 
 Six phone shots per locale correspond to the six `screenshotCaptions` in `store/listing.json`:
 home ledger overview, adding a custom asset, photographing a nameplate, the per-asset service
-timeline, local due-date reminders, and PDF/CSV export. `store/journey.json` (owned by the capture
-worker) defines the real device interactions that produce those screens.
+timeline, local due-date reminders, and PDF/CSV export. `store/journey.json` is not present in
+phase 1; the capture worker will author it in phase 2 to define the real device interactions that
+produce those screens. No store images or `store/provenance.json` exist yet.

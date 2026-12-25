@@ -109,7 +109,11 @@ private data object SettingsDestination : NavKey
  */
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
-fun PlayKilnApp(hapticsEnabled: Boolean = false) {
+fun PlayKilnApp(
+    hapticsEnabled: Boolean = false,
+    deepLink: DeepLinkRequest? = null,
+    onDeepLinkHandled: () -> Unit = {},
+) {
     val context = LocalContext.current
     val appContainer = LocalAppContainer.current
     val billing: BillingService = remember(appContainer, context) {
@@ -131,6 +135,17 @@ fun PlayKilnApp(hapticsEnabled: Boolean = false) {
 
     val backStack: NavBackStack<NavKey> = rememberNavBackStack(HomeDestination)
     val listDetailStrategy = rememberListDetailSceneStrategy<NavKey>()
+
+    // A tapped reminder notification opens the owning asset with Home beneath it. A deleted or
+    // unknown asset resolves to Home rather than a blank detail pane.
+    LaunchedEffect(deepLink) {
+        val request = deepLink ?: return@LaunchedEffect
+        val assetId = resolveDeepLinkAsset(request, appContainer.ledger)
+        while (backStack.isNotEmpty()) backStack.removeLastOrNull()
+        backStack.add(HomeDestination)
+        if (assetId != null) backStack.add(AssetDestination(assetId))
+        onDeepLinkHandled()
+    }
 
     // Without this Surface nothing between the window and `NavDisplay` provides a content colour, so
     // `LocalContentColor` keeps Compose's default `Color.Black` and every default-coloured Text/Icon
@@ -249,6 +264,7 @@ fun PlayKilnApp(hapticsEnabled: Boolean = false) {
                         onOpenUnlock = {
                             backStack.push(UnlockDestination)
                         },
+                        entitlement = { billing.isUnlocked.value },
                     )
                 }
 
@@ -264,7 +280,20 @@ fun PlayKilnApp(hapticsEnabled: Boolean = false) {
                 }
 
                 entry<SettingsDestination>(metadata = ListDetailSceneStrategy.detailPane()) {
-                    SettingsRoute(onBack = { backStack.pop() })
+                    SettingsRoute(
+                        onBack = { backStack.pop() },
+                        billing = billing,
+                        onOpenUnlock = {
+                            backStack.push(UnlockDestination)
+                        },
+                        onOpenAbout = {
+                            backStack.push(AboutDestination)
+                        },
+                        onDeletedAllData = {
+                            while (backStack.isNotEmpty()) backStack.removeLastOrNull()
+                            backStack.add(HomeDestination)
+                        },
+                    )
                 }
             },
         )
@@ -281,8 +310,8 @@ private fun NavBackStack<NavKey>.push(destination: NavKey) {
     if (lastOrNull() != destination) add(destination)
 }
 
-/** Resolves the hosting Activity so Play Billing can launch its purchase sheet. */
-private fun Context.findActivity(): Activity? {
+/** Resolves the hosting Activity so Play Billing and In-App Review can use the live window. */
+internal fun Context.findActivity(): Activity? {
     var current: Context = this
     while (current is ContextWrapper) {
         if (current is Activity) return current

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="asset_detail_archive_action" translatable="true">Archive asset</string>
+    <string name="asset_detail_archived_pill" translatable="true">Archived</string>
+    <string name="asset_detail_archived_snackbar" translatable="true">Asset archived</string>
+    <string name="asset_detail_free_entry_new_limit_note" translatable="true">The free plan includes 1 service entry. Unlock for unlimited entries.</string>
+    <string name="asset_detail_last_service_format" translatable="true">Last service: %1$s · %2$s</string>
+    <string name="asset_detail_location_label" translatable="true">Location</string>
+    <string name="asset_detail_notes_label" translatable="true">Notes</string>
+    <string name="asset_detail_photo_unavailable" translatable="true">Photo unavailable</string>
+    <string name="asset_detail_unarchive_action" translatable="true">Unarchive</string>
+    <string name="asset_detail_unarchived_snackbar" translatable="true">Asset restored</string>
+    <string name="asset_edit_camera_unavailable" translatable="true">No camera app found. Choose a photo from the gallery instead.</string>
+    <string name="asset_edit_interval_enabled_label" translatable="true">Enabled</string>
+    <string name="asset_edit_interval_next_due_helper" translatable="true">Used until the task is completed; completion clears this date and counts from the completion date.</string>
+    <string name="asset_edit_interval_next_due_label" translatable="true">Next due date (optional)</string>
+    <string name="asset_edit_interval_remove_confirm_title" translatable="true">Remove reminder?</string>
+    <string name="asset_edit_interval_remove_confirm_body" translatable="true">Remove this reminder from the asset? Existing service entries stay.</string>
+    <string name="asset_edit_location_label" translatable="true">Location</string>
+    <string name="asset_edit_notes_label" translatable="true">Notes</string>
+    <string name="asset_edit_photos_free_note" translatable="true">Nameplate and receipt photos are free on every plan.</string>
+    <string name="asset_warranty_label" translatable="true">Warranty</string>
+    <string name="date_picker_short_action" translatable="true">Pick date</string>
+    <string name="entry_edit_cost_helper" translatable="true">Enter a cost using . or , as the decimal separator.</string>
+    <string name="entry_edit_cost_preview" translatable="true">Shown as %1$s</string>
+    <string name="entry_edit_interval_label" translatable="true">Linked reminder (optional)</string>
+    <string name="entry_edit_interval_next_due_invalid" translatable="true">Enter a valid service date to preview the next due date.</string>
+    <string name="entry_edit_interval_next_due_preview" translatable="true">Next due: %1$s</string>
+    <string name="entry_edit_interval_none" translatable="true">None</string>
+    <string name="entry_edit_paywall_action" translatable="true">Unlock</string>
+    <string name="entry_edit_paywall_body" translatable="true">The free plan includes one service entry. Unlock for unlimited entries and recurring reminders.</string>
+    <string name="entry_edit_paywall_title" translatable="true">Free entry limit reached</string>
+    <string name="entry_edit_receipt_free_note" translatable="true">Receipt photos are free on every plan.</string>
+    <string name="export_backup_restored_with_counts" translatable="true">Backup restored: %1$d assets, %2$d entries, %3$d photos.</string>
+    <string name="export_backup_saved_with_photos" translatable="true">Backup saved with %1$d photos.</string>
+    <string name="export_import_confirm_mode_note" translatable="true">Merge adds incoming items without deleting existing ones; Replace replaces the local ledger after validation.</string>
+    <string name="export_pdf_filename" translatable="true">eave-service-history</string>
+    <string name="export_restore_entitlement_note" translatable="true">Your purchase is never restored from a backup; it stays with your Google Play account.</string>
+    <string name="export_restore_failed_body" translatable="true">The backup could not be validated. Nothing was changed.</string>
+    <string name="export_restore_failed_title" translatable="true">Restore failed</string>
+    <string name="export_restore_issues_header" translatable="true">Issues found</string>
+    <string name="export_restore_merge_note" translatable="true">Existing data stays and the backup is merged with it.</string>
+    <string name="export_restore_photos_count" translatable="true">Photos in backup: %1$d</string>
+    <string name="export_restore_reminders_locked_note" translatable="true">Reminders from the backup are stored now and scheduled after you unlock.</string>
+    <string name="export_restore_reminders_note" translatable="true">Reminders from the backup are restored and scheduled.</string>
+    <string name="home_asset_archived_pill" translatable="true">Archived</string>
+    <string name="home_asset_last_service_format" translatable="true">Last service: %1$s · %2$s</string>
+    <string name="home_asset_location_format" translatable="true">Location: %1$s</string>
+    <string name="home_filter_all" translatable="true">All</string>
+    <string name="home_filter_due_soon" translatable="true">Due soon</string>
+    <string name="home_filter_overdue" translatable="true">Overdue</string>
+    <string name="home_filter_warranty_expiring" translatable="true">Warranty expiring</string>
+    <string name="home_log_service_action" translatable="true">Log service</string>
+    <string name="home_log_service_pick_asset" translatable="true">Choose asset to service</string>
+    <string name="home_recovery_action_failed" translatable="true">Could not complete the recovery action.</string>
+    <string name="home_recovery_corrupt_body" translatable="true">The saved data could not be read and was preserved as %1$s. Restore it or start fresh.</string>
+    <string name="home_recovery_corrupt_title" translatable="true">Saved data needs attention</string>
+    <string name="home_recovery_dismiss" translatable="true">Dismiss</string>
+    <string name="home_recovery_future_body" translatable="true">This data was written by a newer app version (schema %1$d) and is preserved as %2$s. Writes are blocked until you update the app or start fresh.</string>
+    <string name="home_recovery_future_title" translatable="true">Data from a newer version</string>
+    <string name="home_recovery_restore" translatable="true">Restore from quarantine</string>
+    <string name="home_recovery_start_fresh" translatable="true">Start fresh</string>
+    <string name="home_recovery_start_fresh_confirm_body" translatable="true">This starts with an empty ledger. Preserved copies stay on the device until you delete all local data.</string>
+    <string name="home_recovery_start_fresh_confirm_title" translatable="true">Start with empty data?</string>
+    <string name="home_search_clear" translatable="true">Clear search</string>
+    <string name="home_search_empty_body" translatable="true">Try another search or clear the filters.</string>
+    <string name="home_search_empty_title" translatable="true">No matches</string>
+    <string name="home_search_label" translatable="true">Search assets</string>
+    <string name="home_section_archived_title" translatable="true">Archived</string>
+    <string name="home_sort_button" translatable="true">Sort</string>
+    <string name="home_sort_name" translatable="true">Name</string>
+    <string name="home_sort_next_due" translatable="true">Next due</string>
+    <string name="home_sort_recent_service" translatable="true">Recent service</string>
+    <string name="home_sort_warranty" translatable="true">Warranty</string>
+    <string name="home_stat_warranty_expiring" translatable="true">Warranty expiring</string>
+    <string name="import_issue_detail" translatable="true">%1$s (%2$s)</string>
+    <string name="import_issue_row" translatable="true">Row %1$d: %2$s</string>
+    <string name="reminder_recurrence_helper" translatable="true">When completed on a date, the next due date is that date plus the interval (clamped to month end). An explicit next-due date is used until completion, then cleared.</string>
+    <string name="reminders_action_complete" translatable="true">Mark done</string>
+    <string name="reminders_action_delete" translatable="true">Delete</string>
+    <string name="reminders_action_disable" translatable="true">Disable</string>
+    <string name="reminders_action_edit" translatable="true">Edit</string>
+    <string name="reminders_action_enable" translatable="true">Enable</string>
+    <string name="reminders_action_snooze" translatable="true">Snooze 7 days</string>
+    <string name="reminders_add_task" translatable="true">Add reminder</string>
+    <string name="reminders_delete_confirm_action" translatable="true">Delete</string>
+    <string name="reminders_delete_confirm_body" translatable="true">Delete this reminder? Service entries for the asset stay.</string>
+    <string name="reminders_delete_confirm_title" translatable="true">Delete reminder?</string>
+    <string name="reminders_disabled_badge" translatable="true">Off</string>
+    <string name="reminders_editor_asset_label" translatable="true">Asset</string>
+    <string name="reminders_editor_asset_required" translatable="true">Choose an asset</string>
+    <string name="reminders_editor_date_invalid" translatable="true">Enter a valid date (YYYY-MM-DD)</string>
+    <string name="reminders_editor_edit_title" translatable="true">Edit reminder</string>
+    <string name="reminders_editor_enabled_helper" translatable="true">Disabled reminders stay in the list but are not scheduled.</string>
+    <string name="reminders_editor_enabled_label" translatable="true">Enabled</string>
+    <string name="reminders_editor_last_done_label" translatable="true">Last done (optional)</string>
+    <string name="reminders_editor_months_helper" translatable="true">1–120 months</string>
+    <string name="reminders_editor_months_invalid" translatable="true">Enter 1 to 120</string>
+    <string name="reminders_editor_months_label" translatable="true">Every N months</string>
+    <string name="reminders_editor_new_title" translatable="true">New reminder</string>
+    <string name="reminders_editor_next_due_label" translatable="true">Next due date (optional)</string>
+    <string name="reminders_editor_save" translatable="true">Save</string>
+    <string name="reminders_editor_task_label" translatable="true">Task</string>
+    <string name="reminders_editor_task_placeholder" translatable="true">e.g. Replace water filter</string>
+    <string name="reminders_editor_task_required" translatable="true">Enter a task</string>
+    <string name="reminders_message_completed" translatable="true">Marked done</string>
+    <string name="reminders_message_deleted" translatable="true">Reminder deleted</string>
+    <string name="reminders_message_failed" translatable="true">Something went wrong. Try again.</string>
+    <string name="reminders_message_no_assets" translatable="true">Add an asset before creating a reminder.</string>
+    <string name="reminders_message_restore_failed" translatable="true">Could not undo. Try again.</string>
+    <string name="reminders_message_restored" translatable="true">Undone</string>
+    <string name="reminders_message_saved" translatable="true">Reminder saved</string>
+    <string name="reminders_message_snoozed" translatable="true">Snoozed for 7 days</string>
+    <string name="reminders_message_updated" translatable="true">Reminder updated</string>
+    <string name="reminders_notifications_open_settings" translatable="true">Open notification settings</string>
+    <string name="reminders_notifications_permanently_denied" translatable="true">Notifications are blocked. Enable them in system settings to get reminder alerts.</string>
+    <string name="reminders_notifications_rationale" translatable="true">Allow notifications to receive reminders on this device.</string>
+    <string name="reminders_recurrence_helper" translatable="true">When a task is completed on a date, the next due date becomes that date plus the interval (clamped to month end). An explicit next-due date is used until completion, then cleared.</string>
+    <string name="reminders_row_actions" translatable="true">Reminder actions</string>
+    <string name="reminders_row_every_months" translatable="true">Every %1$d months</string>
+</resources>

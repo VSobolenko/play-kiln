@@ -17,10 +17,10 @@ text box** and separates them with a tag whose name is the language, the tags on
 
 ```text
 <en-US>
-Eave keeps every appliance and home system — from the fridge water filter to the roof and gutters — with its nameplate photo, serial, warranty end and service timeline on your phone. Log repairs and filter changes, set local due-date reminders, and export a clean PDF or CSV history to share or save. Works offline, with no account and no ads; a one-time $6.99 unlock adds unlimited assets, photos, reminders and export. Have a wish or hit a snag? Tell us in a Play review — we read them.
+Eave keeps every appliance and home system — from the fridge water filter to the roof and gutters — with nameplate photos, serials, warranty dates and service history. Log repairs, keep local reminders and export a PDF or CSV history. Works offline, with no account and no ads. Free: up to 4 assets with photos, 1 service entry, manual backup/restore and CSV import. One-time unlock: unlimited assets and entries, recurring reminders, PDF/CSV export. Tell us in a Play review what you think.
 </en-US>
 <ru-RU>
-Eave хранит всю технику и системы дома — от фильтра холодильника до крыши и водостоков — с фото шильдика, серийным номером, гарантией и историей обслуживания в телефоне. Записывайте ремонты и замену фильтров, ставьте локальные напоминания, выгружайте историю в PDF или CSV и делитесь ею. Работает офлайн, без аккаунта и рекламы; разовая покупка за $6.99 открывает безлимит техники, фото, напоминания и экспорт. Есть пожелание или нашли ошибку? Напишите в отзыве Play — мы читаем.
+Eave хранит технику и системы дома — от фильтра холодильника до крыши и водостоков — с фото шильдиков, серийными номерами, гарантией и историей обслуживания. Записывайте ремонты, ставьте локальные напоминания и выгружайте историю в PDF или CSV. Работает офлайн, без аккаунта и рекламы. Бесплатно: до 4 единиц техники с фото, 1 запись обслуживания, резервная копия и импорт CSV. Разовая покупка: безлимит техники и записей, напоминания, экспорт PDF и CSV. Расскажите в отзыве Play, что думаете.
 </ru-RU>
 ```
 

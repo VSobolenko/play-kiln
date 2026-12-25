@@ -32,7 +32,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -138,7 +137,9 @@ fun StatusPill(
 ) {
     val colors = pillColors(tone)
     Surface(
-        modifier = modifier.semantics { stateDescription = text },
+        // The visible label already carries the words; concatenating descendants keeps TalkBack
+        // from announcing the text twice (the old stateDescription duplicated it).
+        modifier = modifier.semantics(mergeDescendants = true) {},
         shape = EavePillShape,
         color = colors.container,
         contentColor = colors.content,
@@ -360,8 +361,3 @@ fun serviceKindLabel(kind: ServiceKind): String = when (kind) {
     ServiceKind.OTHER -> stringResource(R.string.service_kind_other)
 }
 
-/** Formats an optional ISO date for display, or an em dash when absent. */
-fun formatIsoDate(iso: String?): String {
-    val trimmed = iso?.trim().orEmpty()
-    return if (trimmed.isEmpty()) "\u2014" else trimmed
-}

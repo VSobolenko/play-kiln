@@ -17,6 +17,7 @@ data class AssetDetailUiState(
     val loaded: Boolean = false,
     val asset: Asset? = null,
     val entries: List<ServiceEntry> = emptyList(),
+    val lastService: ServiceEntry? = null,
     val nextDueTask: DueTask? = null,
     val nextDueStatus: DueStatus = DueStatus.NONE,
     val warrantyStatus: DueStatus = DueStatus.NONE,
@@ -30,6 +31,8 @@ data class AssetDetailUiState(
 enum class AssetDetailMessage {
     DELETED,
     RESTORED,
+    ARCHIVED,
+    UNARCHIVED,
     SAVE_FAILED,
 }
 
@@ -40,9 +43,12 @@ data class IntervalDraft(
     val taskLabel: String = "",
     val intervalMonths: String = "12",
     val lastDoneDate: String = "",
+    val nextDueDate: String = "",
+    val enabled: Boolean = true,
     val taskError: Boolean = false,
     val monthsError: Boolean = false,
     val lastDoneError: Boolean = false,
+    val nextDueError: Boolean = false,
 )
 
 /** The add/edit asset form's immutable state, including per-field validation flags. */
@@ -56,6 +62,8 @@ data class AssetEditUiState(
     val make: String = "",
     val model: String = "",
     val serial: String = "",
+    val location: String = "",
+    val notes: String = "",
     val installDate: String = "",
     val warrantyEnd: String = "",
     val photoRefs: List<String> = emptyList(),
@@ -67,22 +75,32 @@ data class AssetEditUiState(
     val saving: Boolean = false,
     val saveError: Boolean = false,
     val savedAssetId: String? = null,
+    val hasUnsavedChanges: Boolean = false,
+    val confirmBeforeDelete: Boolean = true,
+    val pendingIntervalRemovalIndex: Int? = null,
+    val cameraUnavailable: Boolean = false,
+    val validationFailed: Boolean = false,
 )
 
 /**
  * The free-tier boundary as pure functions, so the rule can be unit-tested without Android.
  *
- * Free: one asset and its service entries. Unlock: unlimited assets, nameplate and receipt photos,
- * reminders and ledger export.
+ * Free: up to [MAX_FREE_ASSETS] assets, nameplate/receipt photos, and one service entry.
+ * Unlock: unlimited assets and entries, recurring reminders (scheduling/notifications),
+ * and formatted PDF/CSV export. Manual backup/restore and CSV/paste import are free.
  */
 object FreeTierLimits {
-    const val MAX_FREE_ASSETS: Int = 1
-    const val MAX_FREE_PHOTOS: Int = 0
+    const val MAX_FREE_ASSETS: Int = 4
+    const val MAX_FREE_PHOTOS: Int = Int.MAX_VALUE
+    const val MAX_FREE_ENTRIES: Int = 1
 
     fun canAddAsset(isUnlocked: Boolean, assetCount: Int): Boolean =
         isUnlocked || assetCount < MAX_FREE_ASSETS
 
-    fun canAddPhoto(isUnlocked: Boolean): Boolean = isUnlocked
+    fun canAddPhoto(isUnlocked: Boolean): Boolean = true
+
+    fun canAddEntry(isUnlocked: Boolean, entryCount: Int): Boolean =
+        isUnlocked || entryCount < MAX_FREE_ENTRIES
 
     fun canAddReminder(isUnlocked: Boolean): Boolean = isUnlocked
 

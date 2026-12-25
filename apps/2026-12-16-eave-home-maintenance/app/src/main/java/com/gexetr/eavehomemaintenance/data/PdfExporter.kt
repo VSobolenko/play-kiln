@@ -1,6 +1,7 @@
 package com.gexetr.eavehomemaintenance.data
 
 import android.content.Context
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
@@ -9,8 +10,10 @@ import com.gexetr.eavehomemaintenance.domain.Asset
 import com.gexetr.eavehomemaintenance.domain.DueDates
 import com.gexetr.eavehomemaintenance.domain.Ledger
 import com.gexetr.eavehomemaintenance.domain.PdfExportService
+import com.gexetr.eavehomemaintenance.domain.PdfFormatting
+import com.gexetr.eavehomemaintenance.domain.PdfLayout
+import com.gexetr.eavehomemaintenance.domain.PdfStrings
 import com.gexetr.eavehomemaintenance.domain.ServiceEntry
-import com.gexetr.eavehomemaintenance.domain.ServiceKind
 import java.io.File
 import java.io.FileOutputStream
 import java.time.LocalDate
@@ -21,16 +24,29 @@ import java.util.Locale
  * [PdfDocument] — no external PDF library and no network. The file is written into
  * `cacheDir/exports/` so the export/share flow can hand its URI out through FileProvider.
  *
- * The PDF has a cover-style header (title, selected home label/address, summary, generated date),
- * then each asset with its nameplate fields, install/warranty dates and recurring intervals, then
- * that asset's service history lines. Long text wraps and pages break automatically; every page
- * carries a page-number footer. An empty ledger still produces a valid cover page.
+ * Localization: every label, date format, cost format and locale comes from [PdfStrings]. The
+ * default provider uses [PdfStrings.forLocale] (EN/RU); UI code with string resources should pass
+ * a `strings` object built from them through the three-argument [write].
+ *
+ * Typography uses the platform's default sans-serif typeface (`Typeface.DEFAULT` /
+ * `Typeface.DEFAULT_BOLD`), which renders Cyrillic and is embedded by `PdfDocument`; no monospace
+ * or ASCII-only typeface is used, and paint text locale follows the document locale so
+ * punctuation/date digits match it. The PDF flows across multiple pages with wrapped long text,
+ * long words split by character, and a localized page-number footer on every page.
  */
-class PdfExporter(context: Context) : PdfExportService {
+class PdfExporter(
+    context: Context,
+    private val stringsProvider: () -> PdfStrings = { PdfStrings.forLocale(Locale.getDefault()) },
+    private val todayProvider: () -> LocalDate = { LocalDate.now() },
+    private val clock: () -> Long = { System.currentTimeMillis() },
+) : PdfExportService {
 
-    private val appContext = context.applicationContext ?: context
+    private val appContext: Context = context.applicationContext ?: context
 
-    override fun write(ledger: Ledger, homeId: String?): File {
+    override fun write(ledger: Ledger, homeId: String?): File =
+        write(ledger, homeId, stringsProvider())
+
+    override fun write(ledger: Ledger, homeId: String?, strings: PdfStrings): File {
         val assets = if (homeId == null) {
             ledger.assets
         } else {
@@ -48,19 +64,19 @@ class PdfExporter(context: Context) : PdfExportService {
             else -> null
         }
         val homeLabel = when {
-            home != null -> home.label.ifBlank { "Home" }
-            homeId != null -> "Home"
-            else -> "All homes"
+            home != null -> home.label.ifBlank { strings.homeFallback }
+            homeId != null -> strings.homeFallback
+            else -> strings.allHomes
         }
         val homeAddress = home?.address?.takeIf { it.isNotBlank() }
 
         val document = PdfDocument()
-        val titlePaint = textPaint(20f, Color.BLACK, bold = true)
-        val headingPaint = textPaint(13f, Color.BLACK, bold = true)
-        val strongPaint = textPaint(11f, 0xFF1F2933.toInt(), bold = true)
-        val bodyPaint = textPaint(10f, 0xFF3E4C59.toInt())
-        val mutedPaint = textPaint(9f, 0xFF616E7C.toInt())
-        val footerPaint = textPaint(9f, Color.GRAY).apply { textAlign = Paint.Align.CENTER }
+        val titlePaint = textPaint(20f, Color.BLACK, strings, bold = true)
+        val headingPaint = textPaint(13f, Color.BLACK, strings, bold = true)
+        val strongPaint = textPaint(11f, 0xFF1F2933.toInt(), strings, bold = true)
+        val bodyPaint = textPaint(10f, 0xFF3E4C59.toInt(), strings)
+        val mutedPaint = textPaint(9f, 0xFF616E7C.toInt(), strings)
+        val footerPaint = textPaint(9f, Color.GRAY, strings).apply { textAlign = Paint.Align.CENTER }
 
         var pageNumber = 1
         var page = document.startPage(
@@ -69,8 +85,13 @@ class PdfExporter(context: Context) : PdfExportService {
         var canvas = page.canvas
         var y = MARGIN + titlePaint.textSize
 
-        fun drawFooter(pageNumberOnPage: Int, target: android.graphics.Canvas) {
-            target.drawText("Page $pageNumberOnPage", PAGE_WIDTH / 2f, FOOTER_BASELINE, footerPaint)
+        fun drawFooter(pageNumberOnPage: Int, target: Canvas) {
+            target.drawText(
+                PdfFormatting.pageLabel(pageNumberOnPage, strings),
+                PAGE_WIDTH / 2f,
+                FOOTER_BASELINE,
+                footerPaint,
+            )
         }
 
         fun startNewPage() {
@@ -91,52 +112,71 @@ class PdfExporter(context: Context) : PdfExportService {
             indent: Float,
         ) {
             val maxWidth = CONTENT_WIDTH - indent
-            for (line in wrapText(text, paint, maxWidth)) {
-                if (y + lineHeight > CONTENT_BOTTOM) startNewPage()
+            val lines = PdfLayout.wrapText(text, maxWidth) { candidate -> paint.measureText(candidate) }
+            for (line in lines) {
+                if (PdfLayout.needsNewPage(y, lineHeight, CONTENT_BOTTOM)) startNewPage()
                 canvas.drawText(line, MARGIN + indent, y, paint)
                 y += lineHeight
             }
         }
 
         fun spacer(amount: Float) {
-            if (y + amount > CONTENT_BOTTOM) startNewPage() else y += amount
+            if (PdfLayout.needsNewPage(y, amount, CONTENT_BOTTOM)) startNewPage() else y += amount
         }
 
-        drawFooter(pageNumber, canvas)
+        try {
+            drawFooter(pageNumber, canvas)
 
-        // Header.
-        drawWrapped(TITLE, titlePaint, titlePaint.textSize + 10f, 0f)
-        drawWrapped(homeLabel, strongPaint, 17f, 0f)
-        homeAddress?.let { address ->
-            drawWrapped(address, bodyPaint, 14f, 0f)
-        }
-        val summary = "Assets: ${assets.size}   ·   Entries: ${entries.size}   ·   " +
-            "Generated: ${LocalDate.now()}"
-        drawWrapped(summary, mutedPaint, 14f, 0f)
-        spacer(10f)
-
-        // Assets and their service histories.
-        drawWrapped("Assets", headingPaint, 19f, 0f)
-        if (assets.isEmpty()) {
-            drawWrapped("No assets recorded.", bodyPaint, 14f, 0f)
-        } else {
-            for (asset in assets) {
-                drawAsset(asset, entries, ::drawWrapped, ::spacer, strongPaint, headingPaint, bodyPaint, mutedPaint)
+            // Header.
+            drawWrapped(strings.title, titlePaint, titlePaint.textSize + 10f, 0f)
+            drawWrapped(homeLabel, strongPaint, 17f, 0f)
+            homeAddress?.let { address ->
+                drawWrapped(address, bodyPaint, 14f, 0f)
             }
-        }
+            val summary = PdfFormatting.summaryLine(assets.size, entries.size, todayProvider(), strings)
+            drawWrapped(summary, mutedPaint, 14f, 0f)
+            spacer(10f)
 
-        document.finishPage(page)
-        val outputDirectory = File(appContext.cacheDir, "exports")
-        if (!outputDirectory.exists()) outputDirectory.mkdirs()
-        val output = File(outputDirectory, "eave-service-history-${System.currentTimeMillis()}.pdf")
-        FileOutputStream(output).use { stream -> document.writeTo(stream) }
-        document.close()
-        return output
+            // Assets and their service histories.
+            drawWrapped(strings.assetsHeading, headingPaint, 19f, 0f)
+            if (assets.isEmpty()) {
+                drawWrapped(strings.noAssets, bodyPaint, 14f, 0f)
+            } else {
+                for (asset in assets) {
+                    drawAsset(
+                        asset = asset,
+                        entries = entries,
+                        strings = strings,
+                        drawWrapped = ::drawWrapped,
+                        spacer = ::spacer,
+                        strongPaint = strongPaint,
+                        headingPaint = headingPaint,
+                        bodyPaint = bodyPaint,
+                        mutedPaint = mutedPaint,
+                    )
+                }
+            }
+
+            document.finishPage(page)
+            val outputDirectory = File(appContext.cacheDir, "exports")
+            if (!outputDirectory.exists()) outputDirectory.mkdirs()
+            val output = File(outputDirectory, "eave-service-history-${clock()}.pdf")
+            try {
+                FileOutputStream(output).use { stream -> document.writeTo(stream) }
+            } finally {
+                document.close()
+            }
+            return output
+        } catch (failure: Throwable) {
+            runCatching { document.close() }
+            throw failure
+        }
     }
 
     private fun drawAsset(
         asset: Asset,
         entries: List<ServiceEntry>,
+        strings: PdfStrings,
         drawWrapped: (String, Paint, Float, Float) -> Unit,
         spacer: (Float) -> Unit,
         strongPaint: Paint,
@@ -146,27 +186,42 @@ class PdfExporter(context: Context) : PdfExportService {
     ) {
         spacer(6f)
         val heading = buildString {
-            append(asset.name.ifBlank { "Unnamed asset" })
-            if (asset.typeLabel.isNotBlank()) append("  ·  ${asset.typeLabel}")
+            append(asset.name.ifBlank { strings.unnamedAsset })
+            if (asset.typeLabel.isNotBlank()) append("  ·  ").append(asset.typeLabel)
+            if (asset.archivedAt != null) append("  ·  ").append(strings.archived)
         }
         drawWrapped(heading, headingPaint, 17f, 0f)
 
         val nameplate = buildList {
-            if (asset.make.isNotBlank()) add("Make: ${asset.make}")
-            if (asset.model.isNotBlank()) add("Model: ${asset.model}")
-            if (asset.serial.isNotBlank()) add("Serial: ${asset.serial}")
+            if (asset.make.isNotBlank()) add("${strings.make}: ${asset.make}")
+            if (asset.model.isNotBlank()) add("${strings.model}: ${asset.model}")
+            if (asset.serial.isNotBlank()) add("${strings.serial}: ${asset.serial}")
+            if (asset.location.isNotBlank()) add("${strings.location}: ${asset.location}")
         }
         if (nameplate.isNotEmpty()) {
             drawWrapped(nameplate.joinToString("   ·   "), bodyPaint, 14f, 0f)
         }
-        val dates = "Installed: ${asset.installDate ?: "-"}   ·   Warranty ends: ${asset.warrantyEnd ?: "-"}"
+        if (asset.notes.isNotBlank()) {
+            drawWrapped("${strings.notes}: ${asset.notes}", bodyPaint, 14f, 0f)
+        }
+        val dates = "${strings.installed}: ${PdfFormatting.formatDate(asset.installDate, strings)}" +
+            "   ·   ${strings.warrantyEnds}: ${PdfFormatting.formatDate(asset.warrantyEnd, strings)}"
         drawWrapped(dates, bodyPaint, 14f, 0f)
 
         if (asset.intervals.isNotEmpty()) {
             for (interval in asset.intervals) {
-                val nextDue = DueDates.nextIntervalDue(interval)?.toString() ?: "-"
-                val line = "Interval: ${interval.taskLabel}  ·  every ${interval.intervalMonths} mo" +
-                    "  ·  last done ${interval.lastDoneDate ?: "-"}  ·  next due $nextDue"
+                val nextDue = DueDates.nextIntervalDue(interval)
+                    ?.let { due -> PdfFormatting.formatDate(due, strings) }
+                    ?: strings.notAvailable
+                val lastDone = PdfFormatting.formatDate(interval.lastDoneDate, strings)
+                val every = String.format(strings.locale, strings.everyMonthsFormat, interval.intervalMonths)
+                val line = buildString {
+                    append(strings.interval).append(": ").append(interval.taskLabel)
+                    append("  ·  ").append(every)
+                    append("  ·  ").append(strings.lastDone).append(' ').append(lastDone)
+                    append("  ·  ").append(strings.nextDue).append(' ').append(nextDue)
+                    if (!interval.enabled) append("  ·  ").append(strings.disabled)
+                }
                 drawWrapped(line, bodyPaint, 14f, 0f)
             }
         }
@@ -175,69 +230,34 @@ class PdfExporter(context: Context) : PdfExportService {
             .filter { entry -> entry.assetId == asset.id }
             .sortedWith(compareByDescending<ServiceEntry> { it.date }.thenBy { it.id })
         if (history.isEmpty()) {
-            drawWrapped("No service entries recorded.", mutedPaint, 14f, 0f)
+            drawWrapped(strings.noEntries, mutedPaint, 14f, 0f)
         } else {
-            drawWrapped("Service history", strongPaint, 15f, 0f)
+            drawWrapped(strings.serviceHistory, strongPaint, 15f, 0f)
             for (entry in history) {
                 val segments = buildList {
-                    add(entry.date)
-                    add(serviceKindLabel(entry.kind))
-                    add("cost ${entry.cost?.let { formatCost(it) } ?: "-"}")
+                    add(PdfFormatting.formatDate(entry.date, strings))
+                    add(strings.serviceKindLabel(entry.kind))
+                    add("${strings.cost}: ${PdfFormatting.formatCost(entry.cost, strings)}")
                     if (entry.vendor.isNotBlank()) add(entry.vendor)
                     if (entry.note.isNotBlank()) add(entry.note)
-                    if (!entry.receiptPhotoRef.isNullOrBlank()) add("receipt: ${entry.receiptPhotoRef}")
+                    if (!entry.receiptPhotoRef.isNullOrBlank()) add(strings.receiptAttached)
                 }
                 drawWrapped("•  " + segments.joinToString("  ·  "), bodyPaint, 14f, 8f)
             }
         }
     }
 
-    private fun serviceKindLabel(kind: ServiceKind): String =
-        kind.name.lowercase().replace('_', ' ')
-
-    private fun formatCost(cost: Double): String = String.format(Locale.US, "%.2f", cost)
-
-    private fun textPaint(size: Float, color: Int, bold: Boolean = false): Paint =
-        Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            this.color = color
-            textSize = size
-            typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-        }
-
-    private fun wrapText(text: String, paint: Paint, maxWidth: Float): List<String> {
-        val trimmed = text.trim()
-        if (trimmed.isEmpty()) return listOf("")
-        val words = trimmed.split(Regex("\\s+"))
-        val lines = mutableListOf<String>()
-        val current = StringBuilder()
-        for (word in words) {
-            val candidate = if (current.isEmpty()) word else "$current $word"
-            if (paint.measureText(candidate) <= maxWidth) {
-                current.clear().append(candidate)
-            } else {
-                if (current.isNotEmpty()) {
-                    lines += current.toString()
-                    current.clear()
-                }
-                if (paint.measureText(word) <= maxWidth) {
-                    current.append(word)
-                } else {
-                    var chunk = StringBuilder()
-                    for (character in word) {
-                        if (chunk.isNotEmpty() &&
-                            paint.measureText(chunk.toString() + character) > maxWidth
-                        ) {
-                            lines += chunk.toString()
-                            chunk = StringBuilder()
-                        }
-                        chunk.append(character)
-                    }
-                    current.append(chunk)
-                }
-            }
-        }
-        if (current.isNotEmpty()) lines += current.toString()
-        return if (lines.isEmpty()) listOf("") else lines
+    private fun textPaint(
+        size: Float,
+        color: Int,
+        strings: PdfStrings,
+        bold: Boolean = false,
+    ): Paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        this.color = color
+        textSize = size
+        textLocale = strings.locale
+        // Platform default sans-serif embeds Cyrillic cleanly in PdfDocument; never monospace.
+        typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
     }
 
     private companion object {
@@ -247,6 +267,5 @@ class PdfExporter(context: Context) : PdfExportService {
         const val CONTENT_BOTTOM = PAGE_HEIGHT - 56f
         const val CONTENT_WIDTH = PAGE_WIDTH - 2 * MARGIN
         const val FOOTER_BASELINE = PAGE_HEIGHT - 24f
-        const val TITLE = "Eave — Home Maintenance"
     }
 }

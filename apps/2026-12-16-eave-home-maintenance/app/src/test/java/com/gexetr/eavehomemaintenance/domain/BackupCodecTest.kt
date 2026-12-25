@@ -48,10 +48,12 @@ class BackupCodecTest {
     }
 
     @Test
-    fun corruptOrWrongVersionDecodesToNull() {
+    fun corruptOrFutureVersionDecodesToNullButEmptyV2IsValid() {
         assertNull(BackupCodec.decode(""))
         assertNull(BackupCodec.decode("not json {{"))
-        assertNull(BackupCodec.decode("""{"schemaVersion":2,"homes":[],"assets":[],"entries":[]}"""))
+        assertNotNull(BackupCodec.decode("""{"schemaVersion":2,"homes":[],"assets":[],"entries":[]}"""))
+        assertNull(BackupCodec.decode("""{"schemaVersion":3,"homes":[],"assets":[],"entries":[]}"""))
+        assertNull(BackupCodec.decode("""{"schemaVersion":0,"homes":[],"assets":[],"entries":[]}"""))
         assertNull(BackupCodec.decode("""{"homes":"wrong type"}"""))
     }
 

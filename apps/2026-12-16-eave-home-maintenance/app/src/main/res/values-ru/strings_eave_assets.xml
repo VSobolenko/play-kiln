@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Notification channel and shared actions -->
+    <string name="reminder_channel_name" translatable="true">Напоминания об обслуживании и гарантии</string>
+    <string name="reminder_channel_description" translatable="true">Локальные напоминания о сроках обслуживания дома.</string>
     <string name="reminder_warranty_label" translatable="true">Напоминания об обслуживании и гарантии</string>
     <string name="assets_undo" translatable="true">Отменить</string>
-    <string name="assets_back" translatable="true">Назад</string>
     <string name="assets_unlock_action" translatable="true">Открыть</string>
 
     <!-- Due status labels -->
@@ -14,24 +15,24 @@
     <string name="due_status_warranty" translatable="true">Гарантия: %1$s</string>
 
     <!-- Asset detail -->
-    <string name="asset_detail_title_fallback" translatable="true">Оборудование</string>
-    <string name="asset_detail_edit" translatable="true">Изменить оборудование</string>
-    <string name="asset_detail_delete" translatable="true">Удалить оборудование</string>
-    <string name="asset_detail_delete_confirm_title" translatable="true">Удалить это оборудование?</string>
+    <string name="asset_detail_title_fallback" translatable="true">Объект</string>
+    <string name="asset_detail_edit" translatable="true">Изменить объект</string>
+    <string name="asset_detail_delete" translatable="true">Удалить объект</string>
+    <string name="asset_detail_delete_confirm_title" translatable="true">Удалить этот объект?</string>
     <string name="asset_detail_delete_confirm_body" translatable="true">Его записи об обслуживании и напоминания будут удалены. Сразу после этого можно отменить действие.</string>
     <string name="asset_detail_delete_confirm_action" translatable="true">Удалить</string>
-    <string name="asset_detail_deleted_snackbar" translatable="true">Оборудование удалено</string>
-    <string name="asset_detail_restored_snackbar" translatable="true">Оборудование восстановлено</string>
-    <string name="asset_detail_deleted_title" translatable="true">Оборудование удалено</string>
-    <string name="asset_detail_deleted_body" translatable="true">Записи об обслуживании тоже удалены. Отмените действие, чтобы вернуть оборудование в точности как было.</string>
-    <string name="asset_detail_missing_title" translatable="true">Оборудование не найдено</string>
-    <string name="asset_detail_missing_body" translatable="true">Этого оборудования больше нет в вашем журнале.</string>
+    <string name="asset_detail_deleted_snackbar" translatable="true">Объект удалён</string>
+    <string name="asset_detail_restored_snackbar" translatable="true">Объект восстановлен</string>
+    <string name="asset_detail_deleted_title" translatable="true">Объект удалён</string>
+    <string name="asset_detail_deleted_body" translatable="true">Записи об обслуживании тоже удалены. Отмените действие, чтобы вернуть объект в точности как было.</string>
+    <string name="asset_detail_missing_title" translatable="true">Объект не найден</string>
+    <string name="asset_detail_missing_body" translatable="true">Этого объекта больше нет в вашем журнале.</string>
     <string name="asset_detail_go_back" translatable="true">Назад</string>
     <string name="asset_detail_add_entry" translatable="true">Добавить запись об обслуживании</string>
     <string name="asset_detail_service_history" translatable="true">История обслуживания</string>
     <string name="asset_detail_empty_title" translatable="true">Записей об обслуживании пока нет</string>
     <string name="asset_detail_empty_body" translatable="true">Записывайте ремонты, замену фильтров и осмотры, чтобы следующий мастер видел, что уже сделано.</string>
-    <string name="asset_detail_details_header" translatable="true">Сведения об оборудовании</string>
+    <string name="asset_detail_details_header" translatable="true">Сведения об объекте</string>
     <string name="asset_detail_type_label" translatable="true">Тип</string>
     <string name="asset_detail_make_label" translatable="true">Производитель</string>
     <string name="asset_detail_model_label" translatable="true">Модель</string>
@@ -45,16 +46,16 @@
     <string name="asset_detail_stat_next_due_none" translatable="true">Нет</string>
     <string name="asset_detail_photos_header" translatable="true">Фото шильдика</string>
     <string name="asset_detail_photos_empty" translatable="true">Фото шильдика пока нет</string>
-    <string name="asset_detail_photo_content_description" translatable="true">Фото шильдика %1$d</string>
-    <string name="asset_detail_photo_fullscreen_description" translatable="true">Фото шильдика увеличено</string>
+    <string name="asset_detail_photo_content_description" translatable="true">%1$s — фото %2$d из %3$d</string>
+    <string name="asset_detail_photo_fullscreen_description" translatable="true">%1$s — фото %2$d из %3$d, увеличено</string>
     <string name="asset_detail_close_photo" translatable="true">Закрыть фото</string>
     <string name="asset_detail_free_entry_note" translatable="true">Записи об обслуживании бесплатны. Напоминания, фото и экспорт открываются разовой покупкой.</string>
     <string name="asset_detail_unlock_action" translatable="true">Открыть напоминания и экспорт</string>
 
     <!-- Asset edit -->
-    <string name="asset_edit_title_add" translatable="true">Добавить оборудование</string>
-    <string name="asset_edit_title_edit" translatable="true">Изменить оборудование</string>
-    <string name="asset_edit_save" translatable="true">Сохранить оборудование</string>
+    <string name="asset_edit_title_add" translatable="true">Добавить объект</string>
+    <string name="asset_edit_title_edit" translatable="true">Изменить объект</string>
+    <string name="asset_edit_save" translatable="true">Сохранить объект</string>
     <string name="save_failed" translatable="true">Не удалось сохранить изменения. Попробуйте ещё раз.</string>
     <string name="asset_edit_name_label" translatable="true">Название</string>
     <string name="asset_edit_name_placeholder" translatable="true">Холодильник на кухне</string>
@@ -72,7 +73,7 @@
     <string name="asset_edit_take_photo" translatable="true">Сделать фото</string>
     <string name="asset_edit_pick_gallery" translatable="true">Выбрать из галереи</string>
     <string name="asset_edit_photo_remove" translatable="true">Удалить фото</string>
-    <string name="asset_edit_photo_content_description" translatable="true">Фото шильдика %1$d</string>
+    <string name="asset_edit_photo_content_description" translatable="true">%1$s — фото %2$d из %3$d</string>
     <string name="asset_edit_photos_locked" translatable="true">Фото шильдика входят в разовую покупку.</string>
     <string name="asset_edit_photo_error" translatable="true">Не удалось добавить фото. Попробуйте снова.</string>
     <string name="asset_edit_intervals_header" translatable="true">Интервалы обслуживания</string>
@@ -82,13 +83,15 @@
     <string name="asset_edit_interval_task_required" translatable="true">Опишите задачу</string>
     <string name="asset_edit_interval_months_label" translatable="true">Каждые N месяцев</string>
     <string name="asset_edit_interval_months_chip" translatable="true">%1$d мес.</string>
+    <string name="asset_edit_interval_summary" translatable="true">%1$s · %2$s</string>
     <string name="asset_edit_interval_months_invalid" translatable="true">Укажите целое число месяцев от 1 до 120</string>
     <string name="asset_edit_interval_last_done_label" translatable="true">Последний раз (ГГГГ-ММ-ДД)</string>
     <string name="asset_edit_interval_add" translatable="true">Добавить интервал</string>
     <string name="asset_edit_interval_remove" translatable="true">Удалить интервал</string>
     <string name="asset_edit_intervals_locked" translatable="true">Напоминания входят в разовую покупку. Существующие интервалы остаются без изменений.</string>
-    <string name="asset_edit_paywall_title" translatable="true">Бесплатно доступно одно оборудование</string>
+    <string name="asset_edit_paywall_title" translatable="true">На бесплатном плане доступен один объект</string>
     <string name="asset_edit_paywall_body" translatable="true">Откройте один раз и ведите неограниченное число объектов, фото шильдиков и чеков, напоминания и экспорт.</string>
+
     <string name="asset_edit_paywall_action" translatable="true">Открыть без ограничений</string>
     <string name="asset_edit_default_home_label" translatable="true">Мой дом</string>
     <string name="asset_type_fridge" translatable="true">Холодильник</string>
@@ -107,7 +110,7 @@
     <string name="entry_edit_title_add" translatable="true">Новая запись об обслуживании</string>
     <string name="entry_edit_title_edit" translatable="true">Изменить запись об обслуживании</string>
     <string name="entry_edit_save" translatable="true">Сохранить запись</string>
-    <string name="entry_edit_for_asset" translatable="true">Оборудование: %1$s</string>
+    <string name="entry_edit_for_asset" translatable="true">Объект: %1$s</string>
     <string name="entry_edit_date_label" translatable="true">Дата (ГГГГ-ММ-ДД)</string>
     <string name="entry_edit_date_required" translatable="true">Укажите дату</string>
     <string name="entry_edit_date_invalid" translatable="true">Используйте формат даты ГГГГ-ММ-ДД</string>
@@ -131,8 +134,8 @@
     <string name="entry_edit_saved" translatable="true">Запись сохранена</string>
     <string name="entry_edit_deleted" translatable="true">Запись удалена</string>
     <string name="entry_edit_restored" translatable="true">Запись восстановлена</string>
-    <string name="entry_edit_asset_missing" translatable="true">Оборудование не найдено</string>
-    <string name="entry_edit_asset_missing_body" translatable="true">Откройте оборудование снова из вашего журнала.</string>
+    <string name="entry_edit_asset_missing" translatable="true">Объект не найден</string>
+    <string name="entry_edit_asset_missing_body" translatable="true">Откройте объект снова из вашего журнала.</string>
 
     <!-- Reminders -->
     <string name="reminders_title" translatable="true">Напоминания</string>
@@ -148,10 +151,10 @@
     <string name="reminders_section_scheduled" translatable="true">Запланировано</string>
     <string name="reminders_section_warranty" translatable="true">Гарантия</string>
     <string name="reminders_empty_title" translatable="true">Напоминаний пока нет</string>
-    <string name="reminders_empty_body" translatable="true">Добавьте интервал обслуживания или дату окончания гарантии у оборудования, и сроки появятся здесь.</string>
+    <string name="reminders_empty_body" translatable="true">Добавьте интервал обслуживания или дату окончания гарантии у объекта, и сроки появятся здесь.</string>
     <string name="reminders_empty_action" translatable="true">Назад</string>
     <string name="reminders_due_on" translatable="true">Срок: %1$s</string>
     <string name="reminders_no_date" translatable="true">Дата не задана</string>
     <string name="reminders_warranty_badge" translatable="true">Гарантия</string>
-    <string name="reminders_open_asset" translatable="true">Открыть оборудование</string>
+    <string name="reminders_open_asset" translatable="true">Открыть объект</string>
 </resources>

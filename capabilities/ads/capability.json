@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "ads",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "artifact": "com.gexetr.capability:ads",
   "summary": "Consent-gated ad loading over the Google Mobile Ads and UMP SDKs, with banner, interstitial and opt-in rewarded formats that never request inventory before consent resolves.",
   "status": "stable",

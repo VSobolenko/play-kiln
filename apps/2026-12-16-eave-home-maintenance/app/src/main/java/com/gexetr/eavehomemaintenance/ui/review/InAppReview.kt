@@ -13,6 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
 
 /**
@@ -62,12 +63,18 @@ object InAppReview {
         withContext(Dispatchers.Main) {
             try {
                 val manager = ReviewManagerFactory.create(activity)
-                val reviewInfo = manager.requestReviewFlow().awaitOrNull() ?: return@withContext false
-                manager.launchReviewFlow(activity, reviewInfo).awaitOrNull() != null
+                val reviewInfo = withTimeoutOrNull(REVIEW_FLOW_TIMEOUT_MS) {
+                    manager.requestReviewFlow().awaitOrNull()
+                } ?: return@withContext false
+                withTimeoutOrNull(REVIEW_FLOW_TIMEOUT_MS) {
+                    manager.launchReviewFlow(activity, reviewInfo).awaitOrNull()
+                } != null
             } catch (_: Exception) {
                 false
             }
         }
+
+    private const val REVIEW_FLOW_TIMEOUT_MS = 5_000L
 
     fun openPlayStoreListing(context: Context) {
         val packageName = context.packageName.removeSuffix(".debug")

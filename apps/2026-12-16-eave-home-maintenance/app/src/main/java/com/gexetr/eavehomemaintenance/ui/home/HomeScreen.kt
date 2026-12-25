@@ -2,7 +2,6 @@ package com.gexetr.eavehomemaintenance.ui.home
 
 import android.content.res.Configuration
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,16 +17,23 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -38,14 +44,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -63,6 +70,7 @@ import com.gexetr.eavehomemaintenance.R
 import com.gexetr.eavehomemaintenance.domain.DueDates
 import com.gexetr.eavehomemaintenance.domain.DueStatus
 import com.gexetr.eavehomemaintenance.domain.DueTask
+import com.gexetr.eavehomemaintenance.domain.StoreRecovery
 import com.gexetr.eavehomemaintenance.ui.LocalAppContainer
 import com.gexetr.eavehomemaintenance.ui.asset.FreeTierLimits
 import com.gexetr.eavehomemaintenance.ui.components.BrandMark
@@ -74,6 +82,8 @@ import com.gexetr.eavehomemaintenance.ui.components.PillTone
 import com.gexetr.eavehomemaintenance.ui.components.StatTile
 import com.gexetr.eavehomemaintenance.ui.components.StatusPill
 import com.gexetr.eavehomemaintenance.ui.components.formatIsoDate
+import com.gexetr.eavehomemaintenance.ui.components.localizedDate
+import com.gexetr.eavehomemaintenance.ui.components.serviceKindLabel
 import com.gexetr.eavehomemaintenance.ui.theme.PlayKilnTheme
 import java.time.LocalDate
 
@@ -93,6 +103,7 @@ fun HomeRoute(
     isUnlocked: Boolean,
     hapticsEnabled: Boolean,
     modifier: Modifier = Modifier,
+    onLogServiceForAsset: (String) -> Unit = {},
     viewModel: HomeViewModel = viewModel(
         factory = HomeViewModel.factory(
             ledger = LocalAppContainer.current.ledger,
@@ -111,7 +122,10 @@ fun HomeRoute(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    LaunchedEffect(isUnlocked) { viewModel.refresh() }
+    LaunchedEffect(isUnlocked) {
+        viewModel.setUnlocked(isUnlocked)
+        viewModel.refresh()
+    }
 
     HomeScreen(
         state = state,
@@ -125,6 +139,13 @@ fun HomeRoute(
         onSettingsClick = onNavigateToSettings,
         onAboutClick = onNavigateToAbout,
         onDismissMessage = viewModel::dismissMessage,
+        onQueryChange = viewModel::setQuery,
+        onFilterChange = viewModel::setFilter,
+        onSortChange = viewModel::setSort,
+        onRestoreFromQuarantine = viewModel::restoreFromQuarantine,
+        onStartFresh = viewModel::startFresh,
+        onDismissRecovery = viewModel::dismissRecovery,
+        onLogService = onLogServiceForAsset,
         modifier = modifier,
     )
 }
@@ -143,9 +164,18 @@ fun HomeScreen(
     onAboutClick: () -> Unit,
     onDismissMessage: () -> Unit,
     modifier: Modifier = Modifier,
+    onQueryChange: (String) -> Unit = {},
+    onFilterChange: (HomeFilter) -> Unit = {},
+    onSortChange: (HomeSort) -> Unit = {},
+    onRestoreFromQuarantine: () -> Unit = {},
+    onStartFresh: () -> Unit = {},
+    onDismissRecovery: () -> Unit = {},
+    onLogService: (String) -> Unit = {},
 ) {
     val haptics = LocalHapticFeedback.current
     val snackbarHostState = remember { SnackbarHostState() }
+    var showAssetPicker by rememberSaveable { mutableStateOf(false) }
+    var showStartFreshConfirm by rememberSaveable { mutableStateOf(false) }
 
     val onAddAssetClick: () -> Unit = {
         // The haptics preference changes what the app does at the primary action, not just how it
@@ -160,6 +190,7 @@ fun HomeScreen(
 
     val messageText = when (state.snackbarMessage) {
         HomeMessage.ASSET_LIMIT_REACHED -> stringResource(R.string.home_message_asset_limit)
+        HomeMessage.RECOVERY_ACTION_FAILED -> stringResource(R.string.home_recovery_action_failed)
         null -> null
     }
     LaunchedEffect(messageText) {
@@ -167,6 +198,72 @@ fun HomeScreen(
             snackbarHostState.showSnackbar(messageText)
             onDismissMessage()
         }
+    }
+
+    if (showStartFreshConfirm) {
+        AlertDialog(
+            onDismissRequest = { showStartFreshConfirm = false },
+            title = { Text(stringResource(R.string.home_recovery_start_fresh_confirm_title)) },
+            text = { Text(stringResource(R.string.home_recovery_start_fresh_confirm_body)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showStartFreshConfirm = false
+                        onStartFresh()
+                    },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.home_recovery_start_fresh))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showStartFreshConfirm = false },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            },
+        )
+    }
+
+    if (showAssetPicker) {
+        AlertDialog(
+            onDismissRequest = { showAssetPicker = false },
+            title = { Text(stringResource(R.string.home_log_service_pick_asset)) },
+            text = {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    state.assets.forEach { asset ->
+                        TextButton(
+                            onClick = {
+                                showAssetPicker = false
+                                onLogService(asset.id)
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp),
+                        ) {
+                            Text(
+                                text = asset.name.ifBlank { stringResource(R.string.home_asset_untitled) },
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(
+                    onClick = { showAssetPicker = false },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            },
+        )
     }
 
     Scaffold(
@@ -202,37 +299,305 @@ fun HomeScreen(
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { innerPadding ->
-        Column(
+        LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .consumeWindowInsets(innerPadding)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
-                .padding(top = 16.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(22.dp),
+                .consumeWindowInsets(innerPadding),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                start = 20.dp,
+                end = 20.dp,
+                top = 16.dp,
+                bottom = 24.dp,
+            ),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            HomeHeroPanel(
-                state = state,
-                isUnlocked = isUnlocked,
-                onAddAsset = onAddAssetClick,
-                onExport = onOpenExport,
-                onUnlock = onOpenUnlock,
-            )
-            DueTasksSection(
-                state = state,
-                onOpenAsset = onOpenAsset,
-                onOpenReminders = onOpenReminders,
-            )
-            AssetsSection(
-                state = state,
-                isUnlocked = isUnlocked,
-                onAssetClick = onOpenAsset,
-                onAddAsset = onAddAssetClick,
-                onUnlock = onOpenUnlock,
-            )
+            state.recovery?.let { recovery ->
+                item(key = "recovery") {
+                    RecoveryPanel(
+                        recovery = recovery,
+                        onRestore = onRestoreFromQuarantine,
+                        onStartFreshRequest = { showStartFreshConfirm = true },
+                        onDismiss = onDismissRecovery,
+                    )
+                }
+            }
+            item(key = "hero") {
+                HomeHeroPanel(
+                    state = state,
+                    isUnlocked = isUnlocked,
+                    onAddAsset = onAddAssetClick,
+                    onExport = onOpenExport,
+                    onUnlock = onOpenUnlock,
+                    onLogService = if (state.assets.isNotEmpty()) {
+                        { showAssetPicker = true }
+                    } else {
+                        null
+                    },
+                )
+            }
+            item(key = "due") {
+                DueTasksSection(
+                    state = state,
+                    onOpenAsset = onOpenAsset,
+                    onOpenReminders = onOpenReminders,
+                )
+            }
+            item(key = "assets_controls") {
+                AssetsControls(
+                    state = state,
+                    onQueryChange = onQueryChange,
+                    onFilterChange = onFilterChange,
+                    onSortChange = onSortChange,
+                )
+            }
+            if (state.isLoaded && !isUnlocked && state.assetLimitReached) {
+                item(key = "free_limit") {
+                    FreeLimitNotice(onUnlock = onOpenUnlock)
+                }
+            }
+            when {
+                !state.isLoaded -> item(key = "loading") { LoadingRow() }
+                state.assets.isEmpty() -> item(key = "empty") {
+                    if (state.query.isNotBlank() || state.filter != HomeFilter.ALL) {
+                        EmptyState(
+                            title = stringResource(R.string.home_search_empty_title),
+                            body = stringResource(R.string.home_search_empty_body),
+                            iconRes = R.drawable.ic_search,
+                            modifier = Modifier.testTag("home_filtered_empty_state"),
+                        )
+                    } else {
+                        EmptyState(
+                            title = stringResource(R.string.home_assets_empty_title),
+                            body = stringResource(R.string.home_assets_empty_body),
+                            iconRes = R.drawable.ic_home,
+                            actionLabel = stringResource(R.string.home_add_first_asset),
+                            onAction = onAddAssetClick,
+                            modifier = Modifier
+                                .testTag("home_empty_state"),
+                        )
+                    }
+                }
+                else -> items(
+                    items = state.assets,
+                    key = { asset -> "asset_${asset.id}" },
+                ) { asset ->
+                    AssetCard(
+                        asset = asset,
+                        onClick = { onOpenAsset(asset.id) },
+                    )
+                }
+            }
+            if (state.archivedAssets.isNotEmpty()) {
+                item(key = "archived_header") {
+                    SectionTitle(stringResource(R.string.home_section_archived_title))
+                }
+                items(
+                    items = state.archivedAssets,
+                    key = { asset -> "archived_${asset.id}" },
+                ) { asset ->
+                    AssetCard(
+                        asset = asset,
+                        onClick = { onOpenAsset(asset.id) },
+                    )
+                }
+            }
         }
     }
+}
+
+@Composable
+private fun RecoveryPanel(
+    recovery: StoreRecovery,
+    onRestore: () -> Unit,
+    onStartFreshRequest: () -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val (title, body) = when (recovery) {
+        is StoreRecovery.CorruptQuarantined -> stringResource(
+            R.string.home_recovery_corrupt_title,
+        ) to stringResource(
+            R.string.home_recovery_corrupt_body,
+            recovery.quarantineFileName,
+        )
+        is StoreRecovery.FutureSchemaVersion -> stringResource(
+            R.string.home_recovery_future_title,
+        ) to stringResource(
+            R.string.home_recovery_future_body,
+            recovery.version,
+            recovery.preservedFileName,
+        )
+    }
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("recovery_panel"),
+        shape = EaveCardShape,
+        color = scheme.errorContainer.copy(alpha = 0.70f),
+        contentColor = scheme.onErrorContainer,
+        border = BorderStroke(1.dp, scheme.error.copy(alpha = 0.50f)),
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = scheme.onErrorContainer,
+            )
+            Text(
+                text = body,
+                style = MaterialTheme.typography.bodyMedium,
+                color = scheme.onErrorContainer,
+            )
+            if (recovery is StoreRecovery.CorruptQuarantined) {
+                Button(
+                    onClick = onRestore,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .testTag("recovery_restore"),
+                    shape = EaveCardShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = scheme.error,
+                        contentColor = scheme.onError,
+                    ),
+                ) {
+                    Text(stringResource(R.string.home_recovery_restore))
+                }
+            }
+            OutlinedButton(
+                onClick = onStartFreshRequest,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("recovery_start_fresh"),
+                shape = EaveCardShape,
+            ) {
+                Text(stringResource(R.string.home_recovery_start_fresh))
+            }
+            if (recovery is StoreRecovery.FutureSchemaVersion) {
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.home_recovery_dismiss))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AssetsControls(
+    state: HomeUiState,
+    onQueryChange: (String) -> Unit,
+    onFilterChange: (HomeFilter) -> Unit,
+    onSortChange: (HomeSort) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var sortMenuOpen by remember { mutableStateOf(false) }
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        SectionTitle(stringResource(R.string.home_section_assets_title))
+        if (state.archivedAssets.isEmpty() && state.assets.isEmpty() && !state.isLoaded) return@Column
+        OutlinedTextField(
+            value = state.query,
+            onValueChange = onQueryChange,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("home_search"),
+            label = { Text(stringResource(R.string.home_search_label)) },
+            singleLine = true,
+            leadingIcon = {
+                Icon(
+                    painter = painterResource(R.drawable.ic_search),
+                    contentDescription = null,
+                )
+            },
+            trailingIcon = {
+                if (state.query.isNotBlank()) {
+                    TextButton(
+                        onClick = { onQueryChange("") },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        Text(stringResource(R.string.home_search_clear))
+                    }
+                }
+            },
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Box(modifier = Modifier.weight(1f)) {
+                OutlinedButton(
+                    onClick = { sortMenuOpen = true },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .testTag("home_sort"),
+                    shape = EaveCardShape,
+                ) {
+                    Text(
+                        text = stringResource(
+                            R.string.home_sort_button,
+                            stringResource(sortLabelRes(state.sort)),
+                        ),
+                        maxLines = 2,
+                    )
+                }
+                DropdownMenu(
+                    expanded = sortMenuOpen,
+                    onDismissRequest = { sortMenuOpen = false },
+                ) {
+                    HomeSort.entries.forEach { sort ->
+                        DropdownMenuItem(
+                            text = { Text(stringResource(sortLabelRes(sort))) },
+                            onClick = {
+                                sortMenuOpen = false
+                                onSortChange(sort)
+                            },
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        )
+                    }
+                }
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            HomeFilter.entries.forEach { filter ->
+                FilterChip(
+                    selected = state.filter == filter,
+                    onClick = { onFilterChange(filter) },
+                    label = { Text(stringResource(filterLabelRes(filter)), maxLines = 2) },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                )
+            }
+        }
+    }
+}
+
+private fun filterLabelRes(filter: HomeFilter): Int = when (filter) {
+    HomeFilter.ALL -> R.string.home_filter_all
+    HomeFilter.OVERDUE -> R.string.home_filter_overdue
+    HomeFilter.DUE_SOON -> R.string.home_filter_due_soon
+    HomeFilter.WARRANTY_EXPIRING -> R.string.home_filter_warranty_expiring
+}
+
+private fun sortLabelRes(sort: HomeSort): Int = when (sort) {
+    HomeSort.NAME -> R.string.home_sort_name
+    HomeSort.RECENT_SERVICE -> R.string.home_sort_recent_service
+    HomeSort.NEXT_DUE -> R.string.home_sort_next_due
+    HomeSort.WARRANTY -> R.string.home_sort_warranty
 }
 
 @Composable
@@ -242,6 +607,7 @@ private fun HomeHeroPanel(
     onAddAsset: () -> Unit,
     onExport: () -> Unit,
     onUnlock: () -> Unit,
+    onLogService: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val scheme = MaterialTheme.colorScheme
@@ -276,10 +642,10 @@ private fun HomeHeroPanel(
                 )
                 .padding(20.dp),
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = Alignment.Top,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     BrandMark(size = 40.dp)
@@ -298,17 +664,19 @@ private fun HomeHeroPanel(
                             color = scheme.onSurface,
                         )
                     }
-                    if (isUnlocked) {
-                        StatusPill(
-                            text = stringResource(R.string.home_plan_unlocked),
-                            tone = PillTone.OK,
-                        )
-                    } else {
-                        StatusPill(
-                            text = stringResource(R.string.home_plan_free),
-                            tone = PillTone.NEUTRAL,
-                        )
-                    }
+                }
+                // The plan pill sits on its own line so a long Russian label or a large font size
+                // cannot squeeze the hero title into a narrow column.
+                if (isUnlocked) {
+                    StatusPill(
+                        text = stringResource(R.string.home_plan_unlocked),
+                        tone = PillTone.OK,
+                    )
+                } else {
+                    StatusPill(
+                        text = stringResource(R.string.home_plan_free),
+                        tone = PillTone.NEUTRAL,
+                    )
                 }
 
                 Text(
@@ -346,9 +714,9 @@ private fun HomeHeroPanel(
                             modifier = Modifier.weight(1f),
                         )
                         StatTile(
-                            value = state.entriesCount.toString(),
-                            label = stringResource(R.string.home_stat_entries),
-                            tone = PillTone.OK,
+                            value = state.warrantyExpiringCount.toString(),
+                            label = stringResource(R.string.home_stat_warranty_expiring),
+                            tone = if (state.warrantyExpiringCount > 0) PillTone.SOON else PillTone.NEUTRAL,
                             modifier = Modifier.weight(1f),
                         )
                     }
@@ -374,6 +742,31 @@ private fun HomeHeroPanel(
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.home_add_asset))
+                    }
+                }
+
+                if (onLogService != null) {
+                    Row(modifier = Modifier.fillMaxWidth()) {
+                        OutlinedButton(
+                            onClick = onLogService,
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp)
+                                .testTag("home_log_service"),
+                            shape = EaveCardShape,
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                contentColor = scheme.primary,
+                            ),
+                            border = BorderStroke(1.dp, scheme.primary.copy(alpha = 0.55f)),
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_wrench),
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.home_log_service_action))
+                        }
                     }
                 }
 
@@ -449,12 +842,11 @@ private fun DueTasksSection(
                 body = stringResource(R.string.home_section_due_empty_body),
             )
             else -> Column(
-                modifier = Modifier.animateContentSize(),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 upcoming.forEach { task ->
                     val status = DueDates.status(task.dueDate, today, state.dueSoonDays)
-                    key(task.id) {
+                    androidx.compose.runtime.key(task.id) {
                         DueTaskRow(
                             task = task,
                             status = status,
@@ -558,59 +950,13 @@ private fun DueTaskRow(
                 )
                 if (task.dueDate != null) {
                     Text(
-                        text = formatIsoDate(task.dueDate.toString()),
+                        text = localizedDate(task.dueDate.toString()),
                         style = MaterialTheme.typography.labelMedium,
                         color = scheme.onSurfaceVariant,
                     )
                 }
             }
             DueStatusPill(status)
-        }
-    }
-}
-
-@Composable
-private fun AssetsSection(
-    state: HomeUiState,
-    isUnlocked: Boolean,
-    onAssetClick: (String) -> Unit,
-    onAddAsset: () -> Unit,
-    onUnlock: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        SectionTitle(stringResource(R.string.home_section_assets_title))
-        AnimatedVisibility(visible = state.isLoaded && !isUnlocked && state.assetLimitReached) {
-            FreeLimitNotice(onUnlock = onUnlock)
-        }
-        when {
-            !state.isLoaded -> LoadingRow()
-            state.assets.isEmpty() -> EmptyState(
-                title = stringResource(R.string.home_assets_empty_title),
-                body = stringResource(R.string.home_assets_empty_body),
-                iconRes = R.drawable.ic_home,
-                actionLabel = stringResource(R.string.home_add_first_asset),
-                onAction = onAddAsset,
-                modifier = Modifier
-                    .testTag("home_empty_state")
-                    .animateContentSize(),
-            )
-            else -> Column(
-                modifier = Modifier.animateContentSize(),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                state.assets.forEach { asset ->
-                    key(asset.id) {
-                        AssetCard(
-                            asset = asset,
-                            onClick = { onAssetClick(asset.id) },
-                        )
-                    }
-                }
-            }
         }
     }
 }
@@ -655,7 +1001,7 @@ private fun AssetCard(
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -679,12 +1025,26 @@ private fun AssetCard(
                         )
                     }
                 }
-                DueStatusPill(asset.nextDueStatus)
+                if (asset.archived) {
+                    StatusPill(
+                        text = stringResource(R.string.home_asset_archived_pill),
+                        tone = PillTone.NEUTRAL,
+                    )
+                } else {
+                    DueStatusPill(asset.nextDueStatus)
+                }
             }
             if (modelLine.isNotEmpty()) {
                 Text(
                     text = modelLine,
                     style = MaterialTheme.typography.bodyMedium,
+                    color = scheme.onSurfaceVariant,
+                )
+            }
+            if (asset.location.isNotBlank()) {
+                Text(
+                    text = stringResource(R.string.home_asset_location_format, asset.location),
+                    style = MaterialTheme.typography.bodySmall,
                     color = scheme.onSurfaceVariant,
                 )
             }
@@ -708,12 +1068,25 @@ private fun AssetCard(
                     color = scheme.onSurfaceVariant,
                 )
             }
-            if (asset.nextTaskLabel != null && asset.nextDueDate != null && asset.nextDueStatus != DueStatus.NONE) {
+            if (asset.lastServiceDate != null && asset.lastServiceKind != null) {
+                Text(
+                    text = stringResource(
+                        R.string.home_asset_last_service_format,
+                        localizedDate(asset.lastServiceDate),
+                        serviceKindLabel(asset.lastServiceKind),
+                    ),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = scheme.onSurfaceVariant,
+                )
+            }
+            if (!asset.archived && asset.nextTaskLabel != null && asset.nextDueDate != null &&
+                asset.nextDueStatus != DueStatus.NONE
+            ) {
                 Text(
                     text = stringResource(
                         R.string.home_asset_next_task_format,
                         nextTaskLabel,
-                        formatIsoDate(asset.nextDueDate.toString()),
+                        localizedDate(asset.nextDueDate.toString()),
                     ),
                     style = MaterialTheme.typography.labelMedium,
                     color = when (asset.nextDueStatus) {
@@ -912,6 +1285,7 @@ private fun previewState(assetLimitReached: Boolean = false): HomeUiState = Home
             make = "Nordic",
             model = "Fresh 400",
             serial = "FR-2291-88413",
+            location = "Kitchen",
             warrantyEnd = "2027-04-18",
             nextDueDate = LocalDate.of(2026, 12, 20),
             nextTaskLabel = "Replace water filter",
@@ -936,15 +1310,6 @@ private fun previewState(assetLimitReached: Boolean = false): HomeUiState = Home
             typeLabel = "Roofing",
             nextDueStatus = DueStatus.NONE,
         ),
-        HomeAssetUi(
-            id = "a4",
-            name = "Water softener",
-            typeLabel = "Water softener",
-            nextDueDate = LocalDate.of(2027, 2, 10),
-            nextTaskLabel = "Add salt",
-            nextDueStatus = DueStatus.SCHEDULED,
-            entryCount = 4,
-        ),
     ),
     dueTasks = listOf(
         DueTask(
@@ -961,18 +1326,11 @@ private fun previewState(assetLimitReached: Boolean = false): HomeUiState = Home
             taskLabel = "Replace water filter",
             dueDate = LocalDate.of(2026, 12, 20),
         ),
-        DueTask(
-            id = "a1:warranty",
-            assetId = "a1",
-            assetName = "Kitchen fridge",
-            taskLabel = "Warranty",
-            dueDate = LocalDate.of(2027, 4, 18),
-            isWarranty = true,
-        ),
     ),
     overdueCount = 1,
     dueSoonCount = 1,
-    entriesCount = 12,
+    warrantyExpiringCount = 1,
+    entriesCount = 8,
     dueSoonDays = 30,
     assetLimitReached = assetLimitReached,
 )

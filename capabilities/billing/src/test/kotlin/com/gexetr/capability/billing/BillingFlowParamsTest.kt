@@ -1,6 +1,7 @@
 package com.gexetr.capability.billing
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
 
@@ -13,17 +14,15 @@ class BillingFlowParamsTest {
             obfuscatedProfileId = "profile-hash",
         )
 
-        val params = BillingFlowParamsFactory.create(emptyList(), intent)
+        val binding = BillingFlowParamsFactory.obfuscationBinding(intent)
 
-        assertEquals("account-hash", params.obfuscatedAccountId)
-        assertEquals("profile-hash", params.obfuscatedProfileId)
+        assertNotNull(binding)
+        assertEquals("account-hash", binding?.accountId)
+        assertEquals("profile-hash", binding?.profileId)
     }
 
     @Test
     fun `params without an intent leave Play obfuscation ids unset`() {
-        val params = BillingFlowParamsFactory.create(emptyList(), null)
-
-        assertNull(params.obfuscatedAccountId)
-        assertNull(params.obfuscatedProfileId)
+        assertNull(BillingFlowParamsFactory.obfuscationBinding(null))
     }
 }

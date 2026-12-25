@@ -1,6 +1,5 @@
 package com.gexetr.eavehomemaintenance.ui.asset
 
-import android.graphics.BitmapFactory
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
@@ -45,6 +44,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -55,9 +55,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -70,6 +74,7 @@ import com.gexetr.eavehomemaintenance.R
 import com.gexetr.eavehomemaintenance.domain.Asset
 import com.gexetr.eavehomemaintenance.domain.DueStatus
 import com.gexetr.eavehomemaintenance.domain.PhotoRepository
+import com.gexetr.eavehomemaintenance.ui.asset.FreeTierLimits
 import com.gexetr.eavehomemaintenance.domain.ServiceEntry
 import com.gexetr.eavehomemaintenance.domain.ServiceKind
 import com.gexetr.eavehomemaintenance.ui.LocalAppContainer
@@ -79,23 +84,38 @@ import com.gexetr.eavehomemaintenance.ui.components.PillTone
 import com.gexetr.eavehomemaintenance.ui.components.ServiceSpine
 import com.gexetr.eavehomemaintenance.ui.components.StatTile
 import com.gexetr.eavehomemaintenance.ui.components.StatusPill
+import com.gexetr.eavehomemaintenance.ui.components.localizedDate
+import com.gexetr.eavehomemaintenance.ui.components.rememberEaveHaptics
 import com.gexetr.eavehomemaintenance.ui.theme.PlayKilnTheme
 
-/** Loads an app-private photo ref into an ImageBitmap, or null when the file is absent/unreadable. */
+/**
+ * Decodes an app-private photo ref off the main thread into a sampled [ImageBitmap], or null when
+ * the file is absent/unreadable. Decoding never happens inside composition.
+ */
 @Composable
-internal fun rememberStoredPhoto(ref: String?, photoStore: PhotoRepository?): ImageBitmap? {
-    return remember(ref, photoStore) {
+internal fun rememberStoredPhoto(
+    ref: String?,
+    photoStore: PhotoRepository?,
+    maxDimensionPx: Int = com.gexetr.eavehomemaintenance.data.PhotoDecode.DEFAULT_MAX_DIMENSION_PX,
+): ImageBitmap? {
+    val file = remember(ref, photoStore) {
         if (ref == null || photoStore == null) {
             null
         } else {
-            val file = photoStore.fileFor(ref)
-            if (file != null && file.isFile) {
-                runCatching { BitmapFactory.decodeFile(file.absolutePath)?.asImageBitmap() }.getOrNull()
-            } else {
-                null
-            }
+            photoStore.fileFor(ref)?.takeIf { it.isFile }
         }
     }
+    val bitmap by produceState<ImageBitmap?>(initialValue = null, key1 = file, key2 = maxDimensionPx) {
+        value = if (file == null) {
+            null
+        } else {
+            runCatching {
+                com.gexetr.eavehomemaintenance.data.PhotoDecode
+                    .decodeSampledAsync(file, maxDimensionPx)?.asImageBitmap()
+            }.getOrNull()
+        }
+    }
+    return bitmap
 }
 
 @Composable
@@ -134,6 +154,7 @@ fun AssetRoute(
             ledger = container.ledger,
             reminders = container.reminders,
             settings = container.settings,
+            photos = container.photos,
         ),
     )
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -160,6 +181,7 @@ fun AssetRoute(
         onMessageConsumed = viewModel::messageConsumed,
         onOpenUnlock = onOpenUnlock,
         photoStore = photoStore,
+        onArchiveToggle = { viewModel.setArchived(state.asset?.archivedAt == null) },
         modifier = modifier,
     )
 }
@@ -181,12 +203,16 @@ fun AssetScreen(
     onOpenUnlock: () -> Unit,
     modifier: Modifier = Modifier,
     photoStore: PhotoRepository? = null,
+    onArchiveToggle: () -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
+    val performHaptic = rememberEaveHaptics()
     var fullscreenRef by rememberSaveable { mutableStateOf<String?>(null) }
     val asset = state.asset
     val deletedSnackbar = stringResource(R.string.asset_detail_deleted_snackbar)
     val restoredSnackbar = stringResource(R.string.asset_detail_restored_snackbar)
+    val archivedSnackbar = stringResource(R.string.asset_detail_archived_snackbar)
+    val unarchivedSnackbar = stringResource(R.string.asset_detail_unarchived_snackbar)
     val saveFailedSnackbar = stringResource(R.string.save_failed)
     val undoLabel = stringResource(R.string.assets_undo)
 
@@ -196,7 +222,7 @@ fun AssetScreen(
                 val result = snackbarHostState.showSnackbar(
                     message = deletedSnackbar,
                     actionLabel = undoLabel,
-                    duration = SnackbarDuration.Short,
+                    duration = SnackbarDuration.Long,
                 )
                 if (result == SnackbarResult.ActionPerformed) {
                     onUndoDelete()
@@ -206,6 +232,19 @@ fun AssetScreen(
             }
             AssetDetailMessage.RESTORED -> {
                 snackbarHostState.showSnackbar(message = restoredSnackbar)
+                onMessageConsumed()
+            }
+            AssetDetailMessage.ARCHIVED -> {
+                val result = snackbarHostState.showSnackbar(
+                    message = archivedSnackbar,
+                    actionLabel = undoLabel,
+                    duration = SnackbarDuration.Long,
+                )
+                if (result == SnackbarResult.ActionPerformed) onArchiveToggle()
+                onMessageConsumed()
+            }
+            AssetDetailMessage.UNARCHIVED -> {
+                snackbarHostState.showSnackbar(message = unarchivedSnackbar)
                 onMessageConsumed()
             }
             AssetDetailMessage.SAVE_FAILED -> {
@@ -284,6 +323,7 @@ fun AssetScreen(
                     onAddEntry = onAddEntry,
                     onEditEntry = onEditEntry,
                     onOpenUnlock = onOpenUnlock,
+                    onArchiveToggle = onArchiveToggle,
                     onPhotoClick = { ref -> fullscreenRef = ref },
                     modifier = contentModifier
                         .verticalScroll(rememberScrollState())
@@ -301,7 +341,10 @@ fun AssetScreen(
             text = { Text(stringResource(R.string.asset_detail_delete_confirm_body)) },
             confirmButton = {
                 TextButton(
-                    onClick = onDeleteConfirm,
+                    onClick = {
+                        performHaptic(HapticFeedbackType.LongPress)
+                        onDeleteConfirm()
+                    },
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
                     Text(
@@ -324,6 +367,17 @@ fun AssetScreen(
     val activeFullscreen = fullscreenRef
     if (activeFullscreen != null) {
         val bitmap = rememberStoredPhoto(activeFullscreen, photoStore)
+        val fullscreenFallbackName = stringResource(R.string.asset_detail_title_fallback)
+        val fullscreenDisplayName = asset?.name?.trim()?.ifBlank { fullscreenFallbackName }
+            ?: fullscreenFallbackName
+        val fullscreenRefs = asset?.photoRefs ?: emptyList()
+        val fullscreenIndex = fullscreenRefs.indexOf(activeFullscreen)
+        val fullscreenDescription = stringResource(
+            R.string.asset_detail_photo_fullscreen_description,
+            fullscreenDisplayName,
+            if (fullscreenIndex >= 0) fullscreenIndex + 1 else 1,
+            fullscreenRefs.size.takeIf { it > 0 } ?: 1,
+        )
         Dialog(onDismissRequest = { fullscreenRef = null }) {
             Surface(
                 shape = MaterialTheme.shapes.large,
@@ -337,9 +391,7 @@ fun AssetScreen(
                     if (bitmap != null) {
                         Image(
                             bitmap = bitmap,
-                            contentDescription = stringResource(
-                                R.string.asset_detail_photo_fullscreen_description,
-                            ),
+                            contentDescription = fullscreenDescription,
                             contentScale = ContentScale.Fit,
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -355,9 +407,7 @@ fun AssetScreen(
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_photo),
-                                contentDescription = stringResource(
-                                    R.string.asset_detail_photo_fullscreen_description,
-                                ),
+                                contentDescription = fullscreenDescription,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(48.dp),
                             )
@@ -386,25 +436,47 @@ private fun AssetDetailContent(
     onAddEntry: () -> Unit,
     onEditEntry: (ServiceEntry) -> Unit,
     onOpenUnlock: () -> Unit,
+    onArchiveToggle: () -> Unit,
     onPhotoClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(20.dp)) {
         AssetHero(asset = asset, state = state)
         DetailCard(asset = asset)
+        OutlinedButton(
+            onClick = onArchiveToggle,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp),
+        ) {
+            Text(
+                stringResource(
+                    if (asset.archivedAt == null) {
+                        R.string.asset_detail_archive_action
+                    } else {
+                        R.string.asset_detail_unarchive_action
+                    },
+                ),
+            )
+        }
         AssetPhotos(
+            assetName = asset.name,
             photoRefs = asset.photoRefs,
             photoStore = photoStore,
             onPhotoClick = onPhotoClick,
         )
         AnimatedVisibility(visible = !isUnlocked) {
-            FreeTierPanel(onOpenUnlock = onOpenUnlock)
+            FreeTierPanel(
+                hasReachedEntryLimit = state.entries.size >= FreeTierLimits.MAX_FREE_ENTRIES,
+                onOpenUnlock = onOpenUnlock,
+            )
         }
         Button(
             onClick = onAddEntry,
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 48.dp),
+                .heightIn(min = 48.dp)
+                .testTag("asset_add_entry"),
         ) {
             Icon(painterResource(R.drawable.ic_add), contentDescription = null)
             Spacer(Modifier.width(8.dp))
@@ -519,11 +591,27 @@ private fun AssetHero(asset: Asset, state: AssetDetailUiState) {
                     modifier = Modifier.weight(1f),
                 )
                 StatTile(
-                    value = state.nextDueTask?.dueDate?.toString()
-                        ?: stringResource(R.string.asset_detail_stat_next_due_none),
+                    value = localizedDate(state.nextDueTask?.dueDate?.toString()),
                     label = stringResource(R.string.asset_detail_stat_next_due),
                     tone = dueStatusTone(state.nextDueStatus),
                     modifier = Modifier.weight(1f),
+                )
+            }
+            state.lastService?.let { last ->
+                Text(
+                    text = stringResource(
+                        R.string.asset_detail_last_service_format,
+                        localizedDate(last.date),
+                        com.gexetr.eavehomemaintenance.ui.components.serviceKindLabel(last.kind),
+                    ),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (asset.archivedAt != null) {
+                StatusPill(
+                    text = stringResource(R.string.asset_detail_archived_pill),
+                    tone = PillTone.NEUTRAL,
                 )
             }
         }
@@ -564,13 +652,27 @@ private fun DetailCard(asset: Asset) {
                     value = asset.serial,
                 )
             }
+            if (asset.location.isNotBlank()) {
+                DetailRow(
+                    label = stringResource(R.string.asset_detail_location_label),
+                    value = asset.location,
+                )
+            }
+            if (asset.notes.isNotBlank()) {
+                DetailRow(
+                    label = stringResource(R.string.asset_detail_notes_label),
+                    value = asset.notes,
+                )
+            }
             DetailRow(
                 label = stringResource(R.string.asset_detail_installed_label),
-                value = asset.installDate ?: stringResource(R.string.asset_detail_not_set),
+                value = asset.installDate?.let { localizedDate(it) }
+                    ?: stringResource(R.string.asset_detail_not_set),
             )
             DetailRow(
                 label = stringResource(R.string.asset_detail_warranty_label),
-                value = asset.warrantyEnd ?: stringResource(R.string.asset_detail_not_set),
+                value = asset.warrantyEnd?.let { localizedDate(it) }
+                    ?: stringResource(R.string.asset_detail_not_set),
             )
         }
     }
@@ -594,10 +696,13 @@ private fun DetailRow(label: String, value: String) {
 
 @Composable
 private fun AssetPhotos(
+    assetName: String,
     photoRefs: List<String>,
     photoStore: PhotoRepository?,
     onPhotoClick: (String) -> Unit,
 ) {
+    val fallbackName = stringResource(R.string.asset_detail_title_fallback)
+    val displayName = assetName.trim().ifBlank { fallbackName }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
             text = stringResource(R.string.asset_detail_photos_header),
@@ -621,7 +726,9 @@ private fun AssetPhotos(
                     val bitmap = rememberStoredPhoto(ref, photoStore)
                     val description = stringResource(
                         R.string.asset_detail_photo_content_description,
+                        displayName,
                         index + 1,
+                        photoRefs.size,
                     )
                     Surface(
                         shape = MaterialTheme.shapes.medium,
@@ -629,12 +736,13 @@ private fun AssetPhotos(
                         modifier = Modifier
                             .size(132.dp, 99.dp)
                             .clip(MaterialTheme.shapes.medium)
-                            .clickable(onClickLabel = description) { onPhotoClick(ref) },
+                            .semantics { contentDescription = description }
+                            .clickable { onPhotoClick(ref) },
                     ) {
                         if (bitmap != null) {
                             Image(
                                 bitmap = bitmap,
-                                contentDescription = description,
+                                contentDescription = null,
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxSize(),
                             )
@@ -645,7 +753,9 @@ private fun AssetPhotos(
                             ) {
                                 Icon(
                                     painter = painterResource(R.drawable.ic_photo),
-                                    contentDescription = description,
+                                    contentDescription = stringResource(
+                                        R.string.asset_detail_photo_unavailable,
+                                    ),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
@@ -658,7 +768,10 @@ private fun AssetPhotos(
 }
 
 @Composable
-private fun FreeTierPanel(onOpenUnlock: () -> Unit) {
+private fun FreeTierPanel(
+    hasReachedEntryLimit: Boolean,
+    onOpenUnlock: () -> Unit,
+) {
     Surface(
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.secondaryContainer,
@@ -675,7 +788,13 @@ private fun FreeTierPanel(onOpenUnlock: () -> Unit) {
             ) {
                 Icon(painterResource(R.drawable.ic_lock), contentDescription = null)
                 Text(
-                    text = stringResource(R.string.asset_detail_free_entry_note),
+                    text = stringResource(
+                        if (hasReachedEntryLimit) {
+                            R.string.asset_detail_free_entry_new_limit_note
+                        } else {
+                            R.string.asset_detail_free_entry_note
+                        },
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )

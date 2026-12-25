@@ -3,6 +3,7 @@ package com.gexetr.eavehomemaintenance.data
 import android.app.Activity
 import android.content.Context
 import com.gexetr.capability.billing.BillingCatalog
+import com.gexetr.capability.billing.BillingController
 import com.gexetr.capability.billing.BillingStateStore
 import com.gexetr.capability.billing.Entitlements
 import com.gexetr.capability.billing.PlayBillingController
@@ -32,18 +33,30 @@ import kotlinx.coroutines.sync.withLock
  * adapts them to the app's one product and exposes a crash-safe state surface for the UI. Every
  * call into the controller is wrapped because a debug device without Play services, or a user who
  * cannot reach Play, must degrade to "not unlocked / unavailable" rather than crash the app.
+ *
+ * Connection failure is never sticky: [retry] re-attempts initialization after an offline launch or
+ * Play outage while keeping the locally cached confirmed entitlement intact. Only a successful
+ * `queryPurchases` (through [refresh]/[restore]) may clear a cached entitlement that Play no longer
+ * reports as owned.
  */
-class BillingRepository(
-    context: Context,
-    activityProvider: () -> Activity?,
+class BillingRepository internal constructor(
+    private val controller: BillingController,
 ) : BillingService {
-    private val appContext: Context = context.applicationContext ?: context
-    private val stateStore = SharedPreferencesBillingStateStore(appContext)
-    private val controller = PlayBillingController(
-        context = appContext,
-        activityProvider = activityProvider,
-        authority = null,
-        store = stateStore,
+
+    /**
+     * Production constructor: wires the real Play Billing controller over the durable
+     * SharedPreferences-backed entitlement cache.
+     */
+    constructor(
+        context: Context,
+        activityProvider: () -> Activity?,
+    ) : this(
+        PlayBillingController(
+            context = context.applicationContext ?: context,
+            activityProvider = activityProvider,
+            authority = null,
+            store = SharedPreferencesBillingStateStore(context.applicationContext ?: context),
+        ),
     )
 
     private val catalog = BillingCatalog(inAppProducts = listOf(UNLOCK_PRODUCT_ID))
@@ -53,8 +66,9 @@ class BillingRepository(
     private var initialized = false
 
     private val mutablePriceLabel = MutableStateFlow<String?>(null)
+    private val mutablePendingUnlock = MutableStateFlow(false)
 
-    /** What the user currently owns, as a flow that survives process death through [stateStore]. */
+    /** What the user currently owns, as a flow that survives process death through the store. */
     override val availability: StateFlow<CapabilityAvailability> = controller.availability
 
     /** True once the single one-time unlock is owned. */
@@ -67,6 +81,12 @@ class BillingRepository(
         )
 
     /**
+     * True when Play reported the unlock purchase as pending. Pending grants nothing: the
+     * purchase is acknowledged only after Play settles it as `PURCHASED`.
+     */
+    override val pendingUnlock: StateFlow<Boolean> = mutablePendingUnlock.asStateFlow()
+
+    /**
      * Play's localized formatted price for the unlock, or `null` while it is not known.
      * `null` is never a guessed amount; the UI keeps its own fallback until Play answers.
      */
@@ -76,12 +96,27 @@ class BillingRepository(
      * Connects the billing client and asks Play for the localized price.
      *
      * Repeated calls after a successful connection are ignored. Every failure is swallowed so the
-     * app stays usable offline, and [initialized] stays false so a later call (for example after
-     * the network returns) retries the connection instead of being stuck unavailable forever.
+     * app stays usable offline, and [initialized] stays false so a later [initialize]/[retry] call
+     * retries the connection instead of being stuck unavailable forever.
      */
     override suspend fun initialize() {
+        attemptConnect(force = false)
+    }
+
+    /**
+     * Explicit retry path for an offline launch, Play outage or transient connection failure. Resets
+     * a transient `FAILED` availability through the capability's retry-safe `connect()` and preserves
+     * the local entitlement cache until Play answers authoritatively.
+     */
+    override suspend fun retry() {
+        attemptConnect(force = true)
+    }
+
+    private suspend fun attemptConnect(force: Boolean) {
         initMutex.withLock {
-            if (initialized) return@withLock
+            if (initialized && controller.availability.value == CapabilityAvailability.READY) return@withLock
+            if (!force && initialized) return@withLock
+            initialized = false
             val connected = runCatching { controller.connect(catalog) }
                 .getOrNull() is PlayKilnResult.Success
             if (connected) {
@@ -102,16 +137,37 @@ class BillingRepository(
             .getOrElse { cause ->
                 PlayKilnResult.Failure(PlayKilnResult.Reason.UNKNOWN, cause)
             }
+        if (result is PlayKilnResult.Success) {
+            // A successful purchase flow that owns nothing is Play's pending/unsettled answer:
+            // surface it truthfully without ever granting entitlement.
+            mutablePendingUnlock.value = !result.value.owns(BillingService.UNLOCK_PRODUCT_KEY)
+        }
         refreshPriceLocked()
         return result
     }
 
     /** Re-reads purchases from Play after a reinstall or device change. */
-    override suspend fun restore(): PlayKilnResult<Entitlements> =
-        runCatching { controller.restore() }
+    override suspend fun restore(): PlayKilnResult<Entitlements> {
+        if (controller.availability.value != CapabilityAvailability.READY) {
+            retry()
+        }
+        val result = runCatching { controller.restore() }
             .getOrElse { cause ->
                 PlayKilnResult.Failure(PlayKilnResult.Reason.UNKNOWN, cause)
             }
+        if (result is PlayKilnResult.Success) {
+            mutablePendingUnlock.value =
+                !result.value.owns(BillingService.UNLOCK_PRODUCT_KEY) && mutablePendingUnlock.value
+            refreshPriceLocked()
+        }
+        return result
+    }
+
+    /**
+     * Reconciles the local entitlement cache with Play. If the client is not connected it first
+     * retries initialization; a failed query returns the failure and leaves local ownership as-is.
+     */
+    override suspend fun refresh(): PlayKilnResult<Entitlements> = restore()
 
     override fun shutdown() {
         runCatching { controller.shutdown() }
@@ -129,11 +185,22 @@ class BillingRepository(
 }
 
 /**
+ * Local read of the durable entitlement cache, shared by the reminder scheduling boundary and the
+ * notification worker so paid reminders are gated on the same single source of truth.
+ */
+internal fun localEntitlementUnlocked(context: Context): Boolean =
+    SharedPreferencesBillingStateStore(context).loadEntitlements().owns(BillingService.UNLOCK_PRODUCT_KEY)
+
+/**
  * Durable [BillingStateStore] backed by SharedPreferences `billing_state`.
  *
  * Only the parts this app needs persist: owned entitlement keys and settled purchase tokens (so
  * Play's repeated reports are idempotent). There are no consumables, so the wallet is always empty
  * and no server-bound pending purchase intent exists.
+ *
+ * `billing_state.xml` is excluded from Android Auto Backup and device-to-device transfer in
+ * `res/xml/backup_rules.xml` and `res/xml/data_extraction_rules.xml`, so cached ownership cannot
+ * travel between devices through backup; Play's restore is the only recovery path.
  */
 class SharedPreferencesBillingStateStore(context: Context) : BillingStateStore {
 

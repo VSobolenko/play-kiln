@@ -6,6 +6,8 @@
         <include domain="sharedpref" path="." />
         <include domain="file" path="." />
         <include domain="database" path="." />
+        <!-- Never restore the cached billing entitlement from cloud backup; Play is the authority. -->
+        <exclude domain="sharedpref" path="billing_state.xml" />
         <exclude domain="sharedpref" path="secrets.xml" />
         <exclude domain="sharedpref" path="auth_tokens.xml" />
         <exclude domain="file" path="secrets/" />
@@ -17,6 +19,8 @@
         <include domain="sharedpref" path="." />
         <include domain="file" path="." />
         <include domain="database" path="." />
+        <!-- Never transfer the cached billing entitlement to another device; Play is the authority. -->
+        <exclude domain="sharedpref" path="billing_state.xml" />
         <exclude domain="sharedpref" path="secrets.xml" />
         <exclude domain="sharedpref" path="auth_tokens.xml" />
         <exclude domain="file" path="secrets/" />
